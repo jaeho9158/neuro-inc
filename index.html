@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEURO INC. 알츠하이머 치료제 개발</title>
-<meta name="description" content="알츠하이머 치료제를 만드는 10개의 퀘스트를 풀고 모의 임상 심사를 받는 화학 게임이에요. 개발하고, 품질을 검증하고, 한 번 고쳐 봐요.">
+<meta name="description" content="알츠하이머 치료제를 설계하는 전략 게임이에요. 실험실에서 약을 합성하고 임상 시험으로 고쳐 가며 3년 동안 환자의 뇌를 지켜요.">
 <meta property="og:title" content="NEURO INC. 알츠하이머 치료제 개발">
-<meta property="og:description" content="알츠하이머 치료제를 만드는 10개의 퀘스트를 풀고 모의 임상 심사를 받는 화학 게임이에요. 개발하고, 품질을 검증하고, 한 번 고쳐 봐요.">
+<meta property="og:description" content="알츠하이머 치료제를 설계하는 전략 게임이에요. 실험실에서 약을 합성하고 임상 시험으로 고쳐 가며 3년 동안 환자의 뇌를 지켜요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaeho9158.github.io/neuro-inc/">
 <meta property="og:image" content="https://jaeho9158.github.io/neuro-inc/og.png">
@@ -33,20 +33,64 @@ button:disabled{opacity:.4;cursor:not-allowed}
 b,.b{font-weight:800}
 #stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--sea)}
 #game{position:absolute;inset:0}
+#brain{position:absolute;left:210px;right:350px;top:150px;bottom:150px;width:auto;height:auto}
 /* HUD */
+#hudL{position:absolute;left:12px;top:6px;z-index:5}
+.rp{width:76px;height:76px;border-radius:50%;background:var(--green);border:5px solid #b9ffd5;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rp b{font-size:26px;color:#05301a}.rp small{font-size:12px;color:#05301a;margin-top:3px}
+#date{position:absolute;left:92px;top:-6px;height:56px;display:flex;align-items:center;white-space:nowrap;font-size:15px;color:var(--txt)}#date b{margin-right:6px;font-size:15px}
+#hudTop{position:absolute;left:0;top:0;right:0;height:56px;background:#0a1220e6;border-bottom:4px solid #24364d;display:flex;align-items:center;gap:18px;padding:0 20px 0 350px;z-index:3}
+.gz{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap;flex:none}.gz:last-child{margin-left:auto;color:#ff6b70}
+.gz .l{display:contents}
+.gz .l b{order:2;color:inherit;font-size:15px}
+.gz .bar{order:1;flex:none;width:84px;height:14px;background:#24364d;border-radius:8px;overflow:hidden}.gz .bar i{display:block;height:100%;transition:width .25s}
+#hudR{position:absolute;right:20px;top:76px;width:300px;z-index:3;background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:12px 14px;max-height:560px;overflow:auto}
+#hudR h4{margin:0 0 6px;font-size:13px;color:var(--green);display:flex;justify-content:space-between;align-items:center}
+.st{margin:7px 0}.st .l{display:flex;justify-content:space-between;font-size:12.5px}.st .l span{color:var(--dim)}.st .bar{height:7px;background:#0a1220;border-radius:4px;margin-top:3px;overflow:hidden}.st .bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.st small{display:block;color:var(--dim);font-size:12px;font-weight:600}
 .pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.35);color:#fff}}
 .spk{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--green);z-index:60;pointer-events:none;animation:spk .7s ease-out forwards}@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .card{animation:cin .22s ease-out}@keyframes cin{from{transform:translateY(14px) scale(.97);opacity:0}}
 .nd{transition:transform .15s,border-color .15s}.nd:hover{transform:scale(1.1)}.rbtn,.btn,.ch{transition:transform .12s,filter .12s}.rbtn:hover,.btn:hover,.ch:hover{transform:translateY(-2px);filter:brightness(1.12)}
+#news{animation:tk .5s}@keyframes tk{from{opacity:0;transform:translateX(16px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fu{animation:fu 1.2s}.fd{animation:fd 1.2s}@keyframes fu{from{background:#3fe08a55}}@keyframes fd{from{background:#ffb45466}}
+#doseBox{margin-top:10px;padding-top:10px;border-top:3px solid var(--line)}
 input[type=range]{width:100%;height:54px;margin:0;accent-color:var(--green)}
 details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;position:relative}summary::after{content:"";position:absolute;left:0;right:0;top:-19px;bottom:-19px}
+#mats{position:absolute;left:20px;top:92px;width:150px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mat{background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:3px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.matH{font-size:12px;font-weight:800;color:var(--green);line-height:1.2}.matH small{color:var(--dim);font-weight:600;font-size:12px}.mat i{font-style:normal;color:var(--dim);font-size:12px}
+/* bottom */
+#bottom{position:absolute;left:0;right:0;bottom:46px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 18px 24px;z-index:3;pointer-events:none}
+#bottom>*{pointer-events:auto}
+#cats{display:flex;align-items:flex-end;gap:12px}
 .rbtn{width:64px;height:64px;border-radius:50%;border:5px solid var(--green);background:#0f1d2e;color:var(--green);font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1;position:relative}
 .rbtn small{font-size:12px;font-weight:700;margin-top:2px}
+.tbtn{width:64px;height:64px;border-radius:50%;border:5px solid var(--amber);background:#0f1d2e;color:var(--amber);font-weight:900;font-size:13px;line-height:1.1;cursor:pointer;font-family:inherit}.tbtn:hover{background:#2a2112}.tbtn[disabled]{opacity:.45}
+.tr-pass{color:var(--green)}.tr-fail{color:#ff8f8f}.tr-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:2px solid var(--line2)}
 .rbtn:hover{background:#15304a}
 .rbtn.sm{width:44px;height:44px;border-width:4px;font-size:16px}.rbtn.sm::after{content:"";position:absolute;inset:-5px}
 .rbtn.on{background:var(--green);color:#05301a}
+.evolve{width:104px;height:104px;border-radius:50%;background:var(--green);border:7px solid #b9ffd5;color:#05301a;font-weight:900;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.evolve small{font-size:12px;font-weight:800}
+.evolve.pulse{animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 0 12px #3fe08a33}}
+#goal{position:absolute;left:380px;top:72px;width:560px;line-height:1.5;z-index:3;background:var(--panel);border:3px solid var(--green);border-radius:14px;padding:7px 14px;font-size:13.5px;text-align:center;line-height:1.45}
+#goal b{color:var(--green)}#goal .w{color:#ff8f8f;font-weight:800}
+#danger{position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 0 #e0242b;transition:box-shadow .5s}#danger.on{animation:dg 1.2s infinite}@keyframes dg{50%{box-shadow:inset 0 0 90px 10px #e0242b66}}
 
+#hint{display:none!important}#hint0{position:absolute;left:14px;bottom:128px;z-index:3;max-width:330px;background:var(--panel);border:3px solid var(--amber);border-radius:16px;padding:8px 12px;font-size:13px;display:none}
+#hint b{color:var(--amber)}#hint .x{position:absolute;right:8px;top:2px;color:var(--dim);font-size:16px}
+#pipe{position:absolute;left:520px;bottom:18px;width:620px;display:flex;gap:10px;align-items:stretch}
+.slot{flex:1;min-height:58px;background:var(--panel);border:4px dashed var(--line2);border-radius:14px;padding:6px 10px;font-size:12px}
+.slot.run{border-style:solid;border-color:var(--blue)}.slot .sr{display:flex;justify-content:space-between;align-items:center;gap:6px}.sc{position:relative;font-size:12px;font-weight:800;line-height:20px;padding:0 10px;color:var(--dim);border:2px solid var(--line2);border-radius:10px}.sc::after{content:"";position:absolute;left:-12px;right:-12px;top:-17px;bottom:-17px}
+.slot .pb{height:7px;background:#0a1220;border-radius:4px;margin:5px 0;overflow:hidden}.slot .pb i{display:block;height:100%;background:var(--blue)}
+.slot.empty{color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:default}
+.slot .w{color:var(--amber)}
+#speed{display:flex;gap:10px;align-items:center}
+#ticker{position:absolute;left:0;right:0;bottom:0;height:46px;background:#0a1220;border-top:4px solid var(--red);display:flex;align-items:center;gap:12px;padding:0 16px;z-index:4}
+#ticker .tag{background:var(--red);color:#fff;font-size:12px;font-weight:900;border-radius:8px;padding:2px 9px;flex:none}
+#news{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 /* overlays */
 .ov{position:absolute;inset:0;background:#050a12dd;display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
 .ov.show{display:flex}
@@ -65,10 +109,59 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
 .co small{display:block;color:var(--dim);font-weight:600;font-size:12.5px}
 .btn{min-height:44px;background:var(--green);color:#05301a;border-radius:14px;padding:9px 22px;font-weight:900}
 .btn.gh{background:none;border:3px solid var(--line2);color:var(--txt)}
+#start{background:var(--sea);align-items:flex-start;justify-content:center;overflow:hidden}
+#start .deco{position:absolute;left:0;top:0;opacity:.5;pointer-events:none}
+#start .col{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:58px}
+#start .lg{display:flex;align-items:center;gap:20px}#start .logo{font-size:84px;letter-spacing:2px}
+#start .sub{color:#9fb4cf;font-size:20px}
+#start .row{display:flex;align-items:center;gap:16px;color:var(--dim)}#start .pills{margin:0;gap:14px}
+#start .pill{padding:8px 26px;font-size:20px;font-weight:900}
+#cos{display:flex;gap:26px;margin-top:6px}
+#start .co{display:block;width:340px;text-align:center;padding:26px;margin:0;border-radius:22px;background:var(--panel);border:3px solid var(--line)}
+#start .co.on{border-color:var(--green)}
+#start .co .ic{width:84px;height:84px;margin:auto;font-size:34px;border-width:6px}
+#start .co>span:last-child{display:block}#start .co b{display:block;font-size:26px;font-weight:900;margin-top:10px}
+#start .co small{font-size:15px;font-weight:500;margin-top:6px}
+#start .tg{display:block;font-style:normal;font-weight:900;color:var(--amber);margin-top:6px}#start .tg.hd{color:#ff6b70}
+#start .btn.big{margin-top:14px;border:6px solid #b9ffd5;border-radius:50px;padding:12px 70px;font-size:28px}
+#start .dsc{color:var(--dim);font-size:15px;font-weight:500;min-height:22px;margin-top:-12px;text-align:center}
+#start .fine{color:var(--dim);font-size:12px;margin:0;max-width:900px;text-align:center;font-weight:500}
+.chip{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border-radius:12px;font-size:12.5px;border:2px solid var(--line2)}.chip.ok{color:var(--green);border-color:#3fe08a66}.chip.no{color:#ff8f8f;border-color:#ff8f8f88}
+.stock{background:var(--sea);border:3px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stock .sk{background:var(--panel2);border-radius:12px;padding:3px 12px;font-size:15px}.stock .sk b{font-size:18px;color:var(--green)}
+.st small{display:none}.st.open small{display:block}.st[role=button]{cursor:pointer;position:relative}.st[role=button]::after{content:"";position:absolute;left:0;right:0;top:-13px;bottom:-13px}
+.v-g{color:var(--green)}.v-w{color:var(--amber)}.v-b{color:#ff8f8f}
+#trial{margin-top:8px;padding:8px 10px;border:3px solid var(--line2);border-radius:12px;font-size:12.5px;line-height:1.45}#trial b{color:var(--green)}
+#labOv .card{max-width:1360px}#labOv .card .in{padding:10px 22px}#labOv h2{margin:0 0 4px}.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.labgrid .rule{margin:0}
+.lab{display:flex;flex-direction:column;gap:5px;padding:6px 12px}.lab .t1{display:flex;align-items:baseline;gap:8px;font-size:16px}.lab .t1 .good{margin-left:auto;font-size:13px}.lab .r1{display:flex;gap:12px;align-items:center}.lab .r2{display:flex;gap:12px;align-items:flex-end}.lab .r2>*{flex:1}.lbtn{display:flex;flex-direction:column;gap:6px}.lbtn .btn{padding:6px 14px;font-size:14px}
+.lt{border-collapse:collapse;font-size:12.5px}.lt th{color:var(--dim);font-weight:700}.lt th,.lt td{padding:1px 8px;text-align:right}.lt th:first-child,.lt td:first-child{text-align:left}.lt td.no{color:#ff8f8f;font-weight:800}
+.pv{margin:4px 0;font-size:12.5px}.pv .u{color:var(--green)}.pv .d{color:#ff8f8f}
+.dim{color:var(--dim)}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
 .logo{font-size:44px;font-weight:900;letter-spacing:.02em;line-height:1}.logo i{font-style:normal;color:var(--red)}
+/* evolve screen */
+#evo{width:1300px;height:780px;display:flex;flex-direction:column;background:var(--panel);border:3px solid var(--line);border-radius:22px;overflow:hidden}
+#evoTop{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:3px solid var(--line);flex-wrap:wrap}
+#evoTop .sp{flex:1}
+#treeWrap{flex:1;overflow:auto;position:relative;background:var(--sea)}
+#tree{position:relative}#tree svg{position:absolute;left:0;top:0;pointer-events:none}
+.nd{position:absolute;width:64px;height:64px;border-radius:50%;border:4px solid #3a4a5e;background:#162233;color:#6f8299;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.nd svg,.rbtn svg{pointer-events:none}.nd .nm{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:100px;text-align:center;font-size:12px;font-weight:700;color:var(--dim);line-height:1.2}
+.nd.buy{border-color:var(--amber);background:#2a2112;color:var(--amber)}
+.nd.own{border-color:var(--green);background:#0f3a24;color:var(--green);box-shadow:0 0 0 5px #3fe08a33,0 0 22px #3fe08a}
+.nd.run{border-color:var(--blue);color:var(--blue);animation:pl2 1.4s infinite}@keyframes pl2{50%{box-shadow:0 0 0 8px #3da5ff33}}
+.nd.sel{outline:4px solid #fff;outline-offset:3px}
+.nd.x{border-color:var(--red);color:var(--red);opacity:.5}
+.cost{position:absolute;right:-12px;bottom:-8px;background:var(--amber);color:#2a1a00;border-radius:12px;padding:1px 7px;font-size:12px;font-weight:900}
+#evoBot{display:flex;gap:16px;padding:12px 18px;border-top:3px solid var(--line);align-items:stretch;flex-wrap:wrap}
+#desc{flex:1;min-width:260px;font-size:13px}#desc h3{margin:0 0 4px;font-size:18px}
+#desc .g{color:var(--green)}#desc .r{color:var(--amber)}
+#evoGo{align-self:center}
+.legend{display:none;position:absolute;left:20px;top:420px;font-size:12px;color:var(--dim);z-index:2;max-width:180px;pointer-events:none}
+#banner{position:absolute;left:50%;top:96px;transform:translateX(-50%);background:var(--green);color:#05301a;padding:6px 18px;border-radius:20px;font-weight:900;display:none;z-index:6}
+.bub{cursor:pointer}
 .hl{outline:4px solid #fff;outline-offset:3px;position:relative;z-index:9;border-radius:14px}.evolve.hl,.tbtn.hl,.rbtn.hl{border-radius:50%}
 #note{position:absolute;left:50%;top:20px;transform:translateX(-50%);max-width:900px;background:var(--panel);color:#fff;border:3px solid var(--amber);padding:8px 20px;border-radius:20px;font-weight:800;display:none;z-index:40;pointer-events:none;text-align:center}
 #coach{position:absolute;left:auto;right:20px;bottom:110px;width:400px;background:var(--panel);border:4px solid #fff;border-radius:20px;padding:14px 18px;z-index:30;display:none}
+#tip{position:absolute;right:20px;bottom:110px;width:400px;background:var(--panel);border:4px solid #fff;border-radius:20px;padding:14px 18px;z-index:30;display:none}#tip p{margin:6px 0}#tip .nav{display:flex;justify-content:flex-end;margin-top:8px}
 #coach p{margin:6px 0}#coach .nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px}
 .rule{background:var(--sea);border-radius:12px;padding:8px 12px;font-size:12.5px;margin:8px 0;color:var(--dim)}
 .rule b{color:var(--txt)}
@@ -77,72 +170,14 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
 
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .card[tabindex="-1"]:focus{outline:none}sub{font-size:.7em;line-height:0}
+@keyframes shk{20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,-1px)}80%{transform:translate(1px,1px)}}
+#game.shake{animation:shk .25s}
+@keyframes tfl{30%{color:#fff;background:var(--red);border-radius:6px}}
+.tflash{animation:tfl .8s}
+.rbtn.pulse{animation:pl 1.6s infinite}
 #menu .card{max-width:460px}#menu .ch:first-of-type{margin-top:12px}
 #dlgB{white-space:pre-line}.cp{display:block;width:100%;height:150px;margin:0 0 16px;background:var(--sea);border:3px solid var(--line2);border-radius:12px;color:var(--txt);padding:10px 12px;font:500 13px/1.5 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
-#dlg{z-index:40}#dlg .card{max-width:520px}#dlg p{margin:0 0 16px;font-size:15px}#dlgBtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-#rot,#crash,#small{position:fixed;inset:0;z-index:100;background:var(--sea);color:var(--txt);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
-#rot h2,#crash h2,#small h2{margin:0;font-size:28px}#rot p,#crash p,#small p{margin:0;color:var(--dim);font-size:16px}
-#small{z-index:105}#small.show{display:flex}
-@media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
-#crash{z-index:110}#crash.show{display:flex}
-/* 의뢰형 화면 */
-#coach{right:20px;bottom:20px}
-.pn.hl{position:absolute}#qTop.hl{position:absolute}
-input[type=text]{user-select:text;-webkit-user-select:text}
-#start{background:var(--sea);align-items:flex-start;justify-content:center;overflow:hidden}
-#start .deco{position:absolute;left:0;top:0;opacity:.5;pointer-events:none}
-#start .col{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:150px}
-#start .lg{display:flex;align-items:center;gap:20px}#start .logo{font-size:84px;letter-spacing:2px}
-#start .sub{color:#9fb4cf;font-size:22px}
-#start .btn.big{margin-top:14px;border:6px solid #b9ffd5;border-radius:50px;padding:12px 70px;font-size:28px}
-#start .fine{color:var(--dim);font-size:13px;margin:0;max-width:900px;text-align:center;font-weight:500}
-#sel{background:var(--sea);align-items:flex-start;justify-content:center}
-#sel .col{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:110px}
-#sel h2{margin:0;font-size:40px}#sel .sub{color:#9fb4cf;font-size:18px;margin-bottom:10px}
-#cos{display:flex;gap:20px}
-#cos .co{display:block;width:320px;height:300px;text-align:center;padding:26px 20px;margin:0;border-radius:22px;background:var(--panel);border:3px solid var(--line)}
-#cos .co .ic{width:84px;height:84px;margin:auto;border-width:6px}
-#cos .co b{display:block;font-size:24px;font-weight:900;margin-top:14px}
-#cos .co small{font-size:15px;font-weight:500;margin-top:8px}
-#cos .co .tg{display:block;font-style:normal;font-weight:900;margin-top:10px;color:var(--green)}
-#cos .co.lock{border-style:dashed}#cos .co.lock .ic{border-color:var(--line2);color:var(--dim)}#cos .co.lock .tg{color:var(--amber)}#cos .co.lock:hover{border-color:var(--line2);transform:none;filter:none}
-#briefBox h2{margin:6px 0 10px;font-size:28px}#briefBox p{margin:0 0 12px;font-size:15px;line-height:1.6}
-.bt{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
-/* 퀘스트 화면 */
-#qTop{position:absolute;left:0;top:0;right:0;height:64px;background:#0a1220e6;border-bottom:4px solid #24364d;display:flex;align-items:center;gap:20px;padding:0 20px;z-index:3}
-#qTop .nm{font-weight:900;font-size:20px;letter-spacing:.02em}#qTop .nm i{font-style:normal;color:var(--red)}
-#qNo{font-size:18px;font-weight:900;color:var(--green);flex:none}
-#qDots{display:flex;gap:8px;flex:1}
-#qDots i{display:block;width:44px;height:12px;border-radius:6px;background:#24364d}#qDots i.p{background:var(--green)}#qDots i.f{background:var(--red)}#qDots i.c{background:#fff}
-#qScore{font-size:18px;font-weight:900;flex:none}
-.pn{position:absolute;top:84px;bottom:20px;background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:16px 20px;overflow:auto;scrollbar-color:var(--line2) transparent}
-#qLeft{left:20px;width:430px}#qMid{left:470px;width:480px}#qRight{left:970px;right:20px}
-.pn h2{margin:0 0 8px;font-size:24px}.pn h3{margin:0 0 10px;font-size:20px;color:var(--green)}
-.pn h4{margin:14px 0 6px;font-size:13px;color:var(--dim);letter-spacing:.02em}
-.pn .goal{font-size:15px;line-height:1.55}
-.pn ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
-.facts{background:var(--sea);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.6}
-.sys{background:var(--panel2);border:3px solid var(--line2);border-radius:14px;padding:10px 12px}
-.sys .sn{font-size:17px;font-weight:900;color:var(--amber);margin-bottom:6px}
-.sys .ev{margin:6px 0;font-size:13.5px}.sys .ev b{display:block}
-.mon{display:inline-block;margin:3px 5px 0 0;padding:1px 9px;border-radius:12px;font-size:12.5px;border:2px solid var(--line2);color:#c9d6e6}
-.in{margin:14px 0}.in label,.in .lb{display:block;font-size:14px;margin-bottom:6px}
-.nr{display:flex;align-items:center;gap:10px}
-.nr input[type=text]{flex:1;min-width:0;height:48px;background:var(--sea);border:3px solid var(--line2);border-radius:12px;color:var(--txt);padding:0 14px;font:700 20px "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
-.nr .u{color:var(--dim);font-size:15px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}.opts .pill{min-height:48px}
-.in .sv{float:right;font-size:18px;color:var(--green)}
-.mkb{margin-top:20px;width:100%;font-size:20px;padding:14px}
-.gp{background:var(--sea);border-radius:12px;padding:6px;margin:8px 0}
-.qr{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:8px 0;border-radius:12px;background:var(--panel2);border:3px solid var(--line2);font-size:14.5px}
-.qr.ok{border-color:var(--green)}.qr.no{border-color:var(--red)}
-.qr .tag{flex:none;min-width:56px;text-align:center;border-radius:10px;padding:2px 8px;font-weight:900;font-size:13px}
-.qr.ok .tag{background:var(--green);color:#05301a}.qr.no .tag{background:var(--red);color:#fff}
-.qr .hn{margin-top:4px;color:var(--amber);font-size:13.5px}
-.res{margin:12px 0;font-size:16px}.res.ok b{color:var(--green)}.res.no b{color:#ff8f8f}
-.ex{background:var(--sea);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6}.ex b{color:var(--amber)}
-.nxb{width:100%;margin-top:6px}
-/* 끝 화면 */
+/* end screen (canvas End board) */
 #end{background:var(--sea);padding:0}
 #end .col{width:1280px;height:100%;padding:28px 64px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
 #end .top{display:flex;align-items:center;gap:32px;flex:none}
@@ -150,46 +185,84 @@ input[type=text]{user-select:text;-webkit-user-select:text}
 #end .gr.l{background:#0f1d2e;border-color:var(--red);color:var(--red)}
 #end .ttl{font-size:44px;font-weight:900;line-height:1.15}#end .why{font-size:20px;margin-top:4px}
 #end .sub{color:#9fb4cf;font-size:18px;margin-top:6px}
-#end .prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
-#end .pill{min-height:0;cursor:default;font-size:16px}
+#end .prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#end .top .prow{margin-top:14px}
+#end .pill{min-height:0;cursor:default}#end .pill.m{font-size:16px}#end .pill.s{font-size:14px;padding:4px 14px}
+#end .pill.bl{border-color:var(--blue);color:var(--blue)}#end .pill.rd{border-color:var(--red);color:#ff6b70}
+#end .card{max-width:none;max-height:none;overflow:visible;animation:none;flex:none;padding:12px 18px}
+#end .card.adv{border-color:var(--amber);font-size:16px}
+#end details{margin:0;font-size:14px}#end .rule{margin:0;flex:none;font-size:14px}
 #end h3{margin:0;font-size:20px;font-weight:900;color:#9fb4cf;flex:none}
-#end .tbl{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;flex:none}
-#end .qrow{display:flex;gap:12px;align-items:center;background:var(--panel);border:3px solid var(--line2);border-radius:12px;padding:7px 12px;font-size:15px}
-#end .qrow.ok{border-color:var(--green)}#end .qrow.no{border-color:var(--red)}
-#end .qrow .n{flex:none;width:26px;color:var(--dim)}#end .qrow .t{flex:1}#end .qrow .tag{flex:none;font-weight:900}#end .qrow.ok .tag{color:var(--green)}#end .qrow.no .tag{color:#ff8f8f}#end .qrow .p{flex:none;width:52px;text-align:right;font-weight:900}
-#end .rule{margin:0;flex:none;font-size:14px}
-#end details{margin:0;font-size:14px}#end details .gt{margin-top:6px;line-height:1.7}
-#end .ft{display:flex;gap:16px;align-items:center;flex:none;margin-top:auto}#end .ft .note{flex:1;color:#9fb4cf;font-weight:500;font-size:14px}
+#end .list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:6px;scrollbar-color:var(--line2) transparent}
+#end .dc{display:flex;gap:16px;align-items:center}#end .dc.g{border-color:var(--green)}#end .dc.b{border-color:var(--red)}
+#end .dc .rbtn{font-size:12px;font-weight:700;letter-spacing:-1.5px;text-indent:-1px;white-space:nowrap;pointer-events:none}#end .dc.g .rbtn{border-color:var(--green);color:var(--green)}#end .dc.b .rbtn{border-color:var(--red);color:var(--red)}
+#end .dc div div{font-weight:500;color:#9fb4cf;font-size:14px}
+#end .ft{display:flex;gap:16px;align-items:center;flex:none}#end .ft .note{flex:1;color:#9fb4cf;font-weight:500;font-size:14px}
 #end .btn.big{border:6px solid #b9ffd5;border-radius:50px;padding:10px 40px;font-size:24px}
-
+#dlg{z-index:40}#dlg .card{max-width:520px}#dlg p{margin:0 0 16px;font-size:15px}#dlgBtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#rot,#crash,#small{position:fixed;inset:0;z-index:100;background:var(--sea);color:var(--txt);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+#rot h2,#crash h2,#small h2{margin:0;font-size:28px}#rot p,#crash p,#small p{margin:0;color:var(--dim);font-size:16px}
+#small{z-index:105}#small.show{display:flex}
+@media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
+#crash{z-index:110}#crash.show{display:flex}
 </style>
 </head>
 <body>
 <div id="stage">
 <div id="game">
-  <div id="qTop"><div class="nm">NEURO <i>INC.</i></div><span id="qNo"></span><div id="qDots"></div><span id="qScore"></span>
-    <button class="rbtn sm" id="bMenu" title="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><button class="rbtn sm" id="bHelp" title="도움말" aria-label="도움말">?</button></div>
-  <div class="pn" id="qLeft"></div>
-  <div class="pn" id="qMid"></div>
-  <div class="pn" id="qRight"></div>
+  <svg id="brain" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg>
+  <div id="hudL"><div class="rp"><b id="rp">0</b><small>연구점수</small></div><div id="date"></div></div>
+  <div id="hudTop"></div>
+  <div id="mats"></div>
+  <div class="legend">빨간 원 = 나쁜 단백질 <b>타우</b>(숫자는 농도)<br>주황 점 = <b>아밀로이드</b> 찌꺼기</div>
+  <div id="banner"></div>
+  <div id="note" role="status" aria-live="polite"></div>
+  <div id="hudR"><h4>지금 약의 성능 <span class="dim" style="font-weight:600">눌러서 설명 보기</span></h4><div id="stats"></div>
+    <div id="doseBox"><div class="st"><div class="l"><span>투여량 (약을 얼마나 줄까)</span><b id="doseV"></b></div></div>
+      <input id="dose" type="range" min="0" max="10" step="0.5">
+      <small class="dim" style="font-size:12px">많이 줄수록 찌꺼기는 빨리 지워지지만 <b class="warn">부작용(뇌 부종·출혈)</b> 위험도 올라가요.</small></div>
+    <button id="x4" class="btn" style="margin-top:8px;width:100%;display:none">조기 개입 (1회)</button>
+    <div id="trial"></div>
+    <details><summary>자세한 수치 보기</summary><div id="raw"></div></details></div>
+  <div id="goal"></div><div id="danger"></div><div id="hint"><span class="x" id="hintX" aria-label="닫기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="pointer-events:none"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div id="hintT"></div></div>
+  <div id="bottom">
+    <div id="cats">
+      <button class="evolve pulse" id="bEvo"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M8 6h8M8 18h8"/></svg>개발</button>
+      <button class="rbtn" data-t="A"></button>
+      <button class="rbtn" data-t="B"></button>
+      <button class="rbtn" data-t="C"></button>
+      <button class="tbtn" id="bTrial" title="지금 약으로 임상 시험을 해요. 지난 시험보다 나아졌다면 통과해서 보상을 받아요">임상<br>시험</button>
+    </div>
+    <div id="pipe"></div>
+    <div id="speed"><button class="rbtn sm" id="bMenu" title="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button><button class="rbtn sm" id="bHelp" title="도움말" aria-label="도움말">?</button><button class="rbtn sm" id="bPause" aria-label="멈추기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button class="rbtn sm" data-sp="1" aria-label="1배속">1x</button><button class="rbtn sm" data-sp="2" aria-label="2배속">2x</button></div>
+  </div>
+  <div id="ticker"><span class="tag">속보</span><span id="news"></span></div>
 </div>
-<div id="note" role="status" aria-live="polite"></div>
 
 <div class="ov show" id="start"><svg class="deco" width="1440" height="900"><g fill="#162233" stroke="#24364d" stroke-width="3"><ellipse cx="220" cy="740" rx="290" ry="170"/><ellipse cx="1240" cy="190" rx="270" ry="150"/></g><g fill="#e0242b" opacity=".35"><circle cx="1240" cy="190" r="50"/><circle cx="190" cy="750" r="34"/></g></svg>
  <div class="col">
   <div class="lg"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="#0f1d2e" stroke="#e0242b" stroke-width="7"/><circle cx="48" cy="48" r="11" fill="#e0242b"/><g stroke="#e0242b" stroke-width="6" stroke-linecap="round"><path d="M48 37V18M48 59v19M37 48H18M59 48h19M40 40L27 27M56 56l13 13M56 40l13-13M40 56L27 69"/></g></svg><div class="logo">NEURO <i>INC.</i></div></div>
-  <div class="sub">치료제를 만드는 퀘스트 10개에 도전하세요</div>
+  <div class="sub">알츠하이머를 막는 약을 설계하세요</div>
+  <div class="row"><span>난이도</span><div class="pills" id="diffs"></div></div><div class="dsc" id="diffD"></div>
+  <div class="row"><span>시나리오</span><div class="pills" id="scns"></div></div><div class="dsc" id="scnD"></div>
+  <div id="cos"></div>
   <button class="btn big" id="goBtn">시작하기</button>
-  <p class="fine">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요.</p>
+  <p class="fine">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
  </div></div>
-<div class="ov" id="sel"><div class="col"><h2>파트 고르기</h2><div class="sub">풀어 볼 파트를 골라요</div><div id="cos"></div><button class="btn gh" id="selBack">처음 화면으로</button></div></div>
 <div class="ov" id="brief"><div class="card"><div class="in" id="briefBox"></div></div></div>
 <div id="coach"></div>
+<div id="tip"></div>
+<div class="ov" id="evoOv"><div id="evo">
+  <div id="evoTop"><b style="font-size:18px">약 개발 트리</b><div class="pills" id="evoTabs" style="margin:0"></div><span class="sp"></span><span id="evoRp" class="b good"></span><button class="rbtn sm" id="evoX" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="treeWrap"><div id="tree"></div></div>
+  <div id="evoBot"><div id="desc"><span class="dim">동그라미를 눌러 설명을 보세요. <b class="warn">주황</b>=지금 살 수 있음, <b class="good">초록</b>=보유, 회색=잠김</span></div><button class="btn" id="evoGo" disabled>개발하기</button></div>
+</div></div>
+<div class="ov" id="pick"><div class="card"><div class="in" id="pickBox"></div></div></div>
+<div class="ov" id="event"><div class="card red"><div class="hd" id="evHd">긴급 상황</div><div class="in" id="evBox"></div></div></div>
 <div class="ov" id="end"><div class="col" id="endBox"></div></div>
 <div class="ov" id="menu"><div class="card"><div class="in" id="menuBox"></div></div></div>
 <div class="ov" id="dlg"><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="dlgT"><div class="in"><h2 id="dlgT"></h2><p id="dlgB"></p><div id="dlgBtns"></div></div></div></div>
 </div>
-
 <div id="rot" role="alert"><h2>화면을 가로로 돌려 주세요</h2><p>이 게임은 가로 화면에 맞춰 만들었어요.</p></div>
 <div id="small" role="alert"><h2>화면이 작아요</h2><p>화면이 작아서 글자가 잘 안 보일 수 있어요. 태블릿이나 PC에서 하는 것을 권해요.</p><button class="btn" id="smallBtn">그래도 하기</button></div>
 <div id="crash" role="alert"><h2>문제가 생겼어요.</h2><p>새로 고침하면 다시 시작할 수 있어요.</p><button class="btn" id="crashBtn">새로 고침</button></div>
@@ -198,283 +271,448 @@ input[type=text]{user-select:text;-webkit-user-select:text}
 window.addEventListener('error',function(e){if(e.filename&&String(e.filename).split(/[?#]/)[0]===base)f();});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason,st=r&&r.stack;if(st&&String(st).indexOf(base)>=0)f();});document.getElementById('crashBtn').onclick=function(){location.reload();};})();</script>
 
-<script id="engine">// ===================== ENGINE (의뢰형 구조: 의뢰 데이터, 퀘스트 판정 함수, 점수와 등급. 브라우저 없이 node 로 돌아요) =====================
-var K = { QUESTS: 10, PTS: 10, PASS_LINE: 60, TRIES: 2 };
-
-// 진화형(도감 이름) 하나가 묶고 있는 케미몬 재료 목록
-var EVOS = {
-  '삼투압': ['몰랄 농도', '판트호프 법칙', '반투막'],
-  '삼투 현상 실험': ['U자관', '반투막', '설탕(설탕물)'],
-  '소금제설사': ['몰랄 농도', '얼음', '염화나트륨'],
-  '끓는점 오름 시럽': ['설탕(설탕물)', '끓는점', '몰랄 오름 상수'],
-  '설탕물 농도차에 따른 증기 압력 내림': ['유리관으로 연결된 두 플라스크', '설탕(설탕물)', '수은'],
-  '정촉매와 반응속도 실험': ['과산화 수소', '아이오딘화 칼륨'],
-  '부촉매와 반응속도 실험': ['과산화 수소', '부촉매(묽은 인산)'],
-  '에너지언덕': ['활성화 에너지', '반응속도', '유효충돌'],
-  '촉매와 유효충돌': ['촉매', '유효충돌', '반응속도'],
-  '볼츠만 부스터': ['온도', '반응속도', '활성화 에너지'],
-  '오산화 이질소 분해 반응의 반감기': ['오산화 이질소', '반감기', '반응속도'],
-  '산소 생성 슬라임': ['과산화 수소', '촉매', '온도'],
-  '열수 생성자': ['수소', '산소', '발열반응'],
-  '압축 마스터': ['압력', '부피', '이상 기체 방정식'],
-  '빵빵몬': ['온도', '부피'],
-  '물과 설탕물의 증기 압력 비교': ['설탕(설탕물)', '수은', '물'],
-  '끊는점 계산기': ['증기 압력 내림', '끓는점', '설탕(설탕물)']   // 끊는점은 도감 표기 그대로
+<script id="engine">
+// ===================== ENGINE (렌더러와 분리, 헤드리스 테스트 대상) =====================
+var K = {
+  WEEKS_PER_SEC: 1, TOTAL_WEEKS: 156, SHUTTLE_BONUS: 4.5, ANTIBODY_POLARITY: 3.0,
+  SPREAD_RATE: 0.03, TAU_PENALTY: 0.6, ARIA_BASE: 0.012, APOE_RISK: 1.3, ARIA_EXP: 1.3, C_REF: 10,
+  BUBBLES: false, RP_BASE: 3.0, ATOM_RATE: 0, ATOM_W: {C:.3,H:.3,O:.2,N:.2}, ATOM_CAP: 40,
+  BUBBLE_EVERY: [6,14], BUBBLE_TTL: 4, BUBBLE_RP: 6, SYNTH_SEC_PER_RP: 0.6, PIPE_SLOTS: 3,
+  CLEAR_K: 0.06, AMY_START: 50, AMY_GROWTH: 0.003, COG_K: 0.0055, COHORT: 40,
+  TAU_THRESHOLD: 30, LOSE_TAU: 50, CATALYST_N: 2
 };
-function sys(name, evoNames) {
-  return { name: name, evos: evoNames.map(function (n) { return { name: n, mons: EVOS[n].slice() }; }) };
-}
-
-// ---------- 판정에 쓰는 순수 함수 ----------
-// 쉼표 없는 숫자(소수 허용)만 받아요. 숫자 타입도 받아요. 그 밖에는 NaN
-function parseNum(v) {
-  if (typeof v === 'number') return isFinite(v) ? v : NaN;
-  var s = String(v == null ? '' : v).trim();
-  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
-}
-function within(v, lo, hi) { return v >= lo - 1e-9 && v <= hi + 1e-9; }
-function fmt(x, d) { var p = Math.pow(10, d); return String(Math.round(x * p) / p); }
-function osmOf(g) { return 2 * (g / 58.5) * 1000; }                 // 1번: NaCl g 을 1 L 로 만들 때 mOsm/L
-function concOf(mL) { return 0.050 / (mL / 1000); }                  // 2번: 0.050 mol 을 mL 로 녹일 때 M
-function rxTime(T, cat) { return 80 / Math.pow(2, (T - 20) / 10) / (cat ? 4 : 1); } // 4번: 분
-function pressOf(L) { return 0.082 * 313 / L; }                      // 8번: 산소 1 mol, 313 K 에서 기압
-function freezeOf(m) { return -1.86 * m; }                           // 9번: 어는점(℃)
-var O_GAS = [5, 8, 10, 12];
-function smallestSafe() { return O_GAS.filter(function (L) { return pressOf(L) <= 3.0 + 1e-9; })[0]; }
-
-function row(label, ok, hint) { return { label: label, ok: ok, hint: ok ? '' : hint }; }
-var CH3 = [['pos', '정촉매'], ['neg', '부촉매'], ['none', '촉매 없음']];
-var NAME3 = { pos: '정촉매', neg: '부촉매', none: '촉매 없음' };
-
-// ---------- 알츠하이머 의뢰의 퀘스트 10개 ----------
-// inputs: num(숫자 입력), slider, choice(선택 버튼). ans 는 정답 예(테스트와 디버그용)
-var QUESTS = [
-  { id: 1, title: '주사 용매 만들기',
-    goal: '소금(NaCl)을 얼마나 녹일지 정해서, 몸과 삼투 농도가 맞는 주사 용매 1 L를 만들어요.',
-    req: ['삼투 농도가 270에서 310 mOsm/L 사이여야 해요.', '최종 부피는 1 L로 정해져 있어요.'],
-    facts: ['NaCl의 몰질량은 58.5 g/mol이에요.', 'NaCl은 물에 녹으면 Na⁺와 Cl⁻ 두 입자로 갈라져요.', '삼투 농도(mOsm/L) = 2 · (g ÷ 58.5) · 1000'],
-    system: sys('등장 수액 설계기', ['삼투압', '삼투 현상 실험', '소금제설사']),
-    inputs: [{ key: 'g', type: 'slider', label: 'NaCl 질량', unit: 'g', min: 0, max: 20, step: 0.1, def: 5 }],
-    ans: { g: 9 },
-    check: function (v) {
-      var o = osmOf(parseNum(v.g));
-      return [row('삼투 농도 ' + fmt(o, 1) + ' mOsm/L (목표 270에서 310)', within(o, 270, 310), o < 270 ? '농도가 낮아요. 소금을 더 녹여요.' : '농도가 높아요. 소금을 줄여요.')];
-    },
-    explain: '정답 예: 9 g. 9 ÷ 58.5 = 0.154 mol이고, 입자가 2배로 갈라지니 2 · 0.154 · 1000 = 308 mOsm/L예요. 약 7.9 g에서 9.06 g 사이면 270에서 310 안에 들어요.' },
-
-  { id: 2, title: '원액 농도 맞추기',
-    goal: '약물 원료 0.050 mol을 녹여 목표 농도 0.20 M 원액을 만들어요. 최종 부피를 정해요.',
-    req: ['최종 부피가 240에서 260 mL 사이여야 해요(농도 0.20 M 근처).'],
-    facts: ['몰 농도(M) = 용질의 몰 수 ÷ 용액의 부피(L)', '원료는 0.050 mol, 목표 농도는 0.20 M이에요.'],
-    system: sys('농도 다이얼', ['끓는점 오름 시럽', '설탕물 농도차에 따른 증기 압력 내림']),
-    inputs: [{ key: 'v', type: 'num', label: '최종 부피', unit: 'mL', min: 1, max: 5000 }],
-    ans: { v: 250 },
-    check: function (v) {
-      var x = parseNum(v.v), c = concOf(x);
-      return [row('지금 농도 ' + fmt(c, 3) + ' M (부피 240에서 260 mL가 목표)', within(x, 240, 260), x < 240 ? '너무 진해요. 부피를 늘려요.' : '너무 묽어요. 부피를 줄여요.')];
-    },
-    explain: '정답: 250 mL. 0.20 M = 0.050 mol ÷ 부피(L)이니, 부피 = 0.050 ÷ 0.20 = 0.25 L, 즉 250 mL예요.' },
-
-  { id: 3, title: '합성 촉매 고르기',
-    goal: '두 가지 상황에 알맞은 촉매를 골라요.',
-    req: ['상황 1과 상황 2를 모두 맞혀야 통과해요.'],
-    facts: ['정촉매는 반응을 빠르게 해요.', '부촉매는 반응을 느리게 해요.'],
-    system: sys('촉매 스위치', ['정촉매와 반응속도 실험', '부촉매와 반응속도 실험']),
-    inputs: [
-      { key: 'a', type: 'choice', label: '상황 1: 합성 단계를 빠르게 하고 싶어요', options: CH3 },
-      { key: 'b', type: 'choice', label: '상황 2: 보관 중 분해를 늦추고 싶어요', options: CH3 }],
-    ans: { a: 'pos', b: 'neg' },
-    check: function (v) {
-      return [
-        row('상황 1: ' + NAME3[v.a], v.a === 'pos', v.a === 'neg' ? '부촉매는 반응을 늦춰요. 빠르게 하려면 반대로 골라요.' : '촉매가 없으면 속도가 그대로예요.'),
-        row('상황 2: ' + NAME3[v.b], v.b === 'neg', v.b === 'pos' ? '정촉매는 분해도 빠르게 해요. 늦추려면 반대로 골라요.' : '촉매가 없으면 분해 속도가 그대로예요.')];
-    },
-    explain: '정답: 상황 1은 정촉매, 상황 2는 부촉매예요. 정촉매는 활성화 에너지를 낮춰 합성을 빠르게 하고, 부촉매는 반응을 늦춰서 보관 중 분해를 줄여요.' },
-
-  { id: 4, title: '반응 속도 올리기',
-    goal: '온도와 촉매를 골라서, 반응 시간을 줄이면서 안전선도 지켜요.',
-    req: ['반응 시간이 10분 이하여야 해요.', '온도가 안전선 60℃ 이하여야 해요.'],
-    rules: ['기준은 20℃, 촉매 없음에서 80분이에요.', '온도가 10℃ 오를 때마다 시간이 절반이 돼요.', '촉매를 쓰면 시간이 다시 1/4이 돼요.'],
-    system: sys('에너지 언덕 가속기', ['에너지언덕', '촉매와 유효충돌', '볼츠만 부스터']),
-    inputs: [
-      { key: 't', type: 'choice', label: '온도', options: [[20, '20℃'], [40, '40℃'], [60, '60℃'], [80, '80℃']] },
-      { key: 'c', type: 'choice', label: '촉매', options: [['no', '촉매 없음'], ['yes', '촉매 있음']] }],
-    ans: { t: 40, c: 'yes' },
-    check: function (v) {
-      var T = Number(v.t), cat = v.c === 'yes', t = rxTime(T, cat);
-      return [
-        row('반응 시간 ' + fmt(t, 2) + '분 (목표 10분 이하)', t <= 10 + 1e-9, '아직 느려요. 온도를 올리거나 촉매를 써 봐요.'),
-        row('온도 ' + T + '℃ (안전선 60℃ 이하)', T <= 60, '너무 뜨거워요. 온도를 낮추고 촉매로 속도를 채워요.')];
-    },
-    explain: '정답 예: 40℃와 촉매. 시간 = 80분 ÷ 2^((온도 - 20) ÷ 10)이고, 촉매가 있으면 다시 1/4이에요. 40℃는 20분이고 촉매로 5분이 돼요. 60℃와 촉매는 1.25분, 60℃ 촉매 없음은 5분이라 둘 다 통과예요. 80℃는 안전선을 넘어요.' },
-
-  { id: 5, title: '분해 속도 재기',
-    goal: '그래프를 보고, 0분에서 10분까지 과산화 수소가 줄어드는 평균 속도를 구해요.',
-    req: ['평균 소모 속도를 M/분 단위 숫자로 적어요(쉼표 없이, 소수 가능).', '0.048에서 0.052 사이면 통과예요.'],
-    facts: ['평균 속도 = 농도 변화 ÷ 걸린 시간', '그래프: 0분 1.0 M, 10분 0.5 M, 20분 0.25 M'],
-    graph: [[0, 1.0], [10, 0.5], [20, 0.25]],
-    system: sys('분해 속도계', ['정촉매와 반응속도 실험', '오산화 이질소 분해 반응의 반감기']),
-    inputs: [{ key: 'r', type: 'num', label: '평균 소모 속도(0분에서 10분)', unit: 'M/분', min: 0, max: 100 }],
-    ans: { r: 0.05 },
-    check: function (v) {
-      var x = parseNum(v.r);
-      return [row('평균 소모 속도 ' + fmt(x, 4) + ' M/분 (목표 0.048에서 0.052)', within(x, 0.048, 0.052), x > 0.052 ? '너무 커요. 농도가 줄어든 양을 시간으로 나눴는지 봐요.' : '너무 작아요. 0분과 10분의 농도 차이를 다시 봐요.')];
-    },
-    explain: '정답: 0.05 M/분. 0분에서 10분 사이에 농도가 1.0 M에서 0.5 M로 0.5 M 줄었어요. 평균 속도 = 0.5 ÷ 10 = 0.05 M/분이에요.' },
-
-  { id: 6, title: '유통기한 정하기',
-    goal: '약이 허용 농도 밑으로 내려가기 전에 팔 수 있는 유통기한을 개월 수로 정해요.',
-    req: ['유통기한이 정확히 맞아야 통과해요.'],
-    facts: ['반감기는 6개월이에요. 반감기마다 농도가 절반이 돼요.', '처음 농도의 1/8이 될 때가 최소 허용이에요.'],
-    system: sys('유통기한 타이머', ['오산화 이질소 분해 반응의 반감기', '볼츠만 부스터']),
-    inputs: [{ key: 'm', type: 'num', label: '유통기한', unit: '개월', min: 0, max: 600 }],
-    ans: { m: 18 },
-    check: function (v) {
-      var x = parseNum(v.m);
-      return [row('유통기한 ' + fmt(x, 2) + '개월 (정확한 값이 목표)', Math.abs(x - 18) < 1e-9, x < 18 ? '정확한 시점이 아니에요. 반감기가 몇 번 지나야 1/8이 될까요?' : '그때는 이미 1/8보다 낮아요. 반감기 횟수를 다시 세어 봐요.')];
-    },
-    explain: '정답: 18개월. 1/8 = (1/2)³이라 반감기가 3번 지나면 1/8이에요. 6개월 · 3 = 18개월이에요.' },
-
-  { id: 7, title: '공정 산소 만들기',
-    goal: '순수한 H₂O₂ 68 g을 분해할 때 생기는 산소의 질량을 구해요.',
-    req: ['산소의 질량(g)이 31에서 33 사이여야 해요.'],
-    facts: ['반응식: 2H₂O₂가 분해되어 2H₂O와 O₂가 돼요.', 'H₂O₂ 몰질량 34 g/mol, O₂ 몰질량 32 g/mol'],
-    system: sys('산소 생산 라인', ['산소 생성 슬라임', '열수 생성자']),
-    inputs: [{ key: 'm', type: 'num', label: '생기는 산소의 질량', unit: 'g', min: 0, max: 1000 }],
-    ans: { m: 32 },
-    check: function (v) {
-      var x = parseNum(v.m);
-      return [row('산소 ' + fmt(x, 2) + ' g (목표 31에서 33)', within(x, 31, 33), x > 33 ? '너무 많아요. 반응식의 계수 비를 다시 봐요.' : '너무 적어요. H₂O₂가 몇 mol인지부터 구해요.')];
-    },
-    explain: '정답: 32 g. H₂O₂ 68 g은 68 ÷ 34 = 2 mol이에요. 2 mol이 분해되면 O₂는 1 mol 생겨요. O₂ 1 mol은 32 g이에요.' },
-
-  { id: 8, title: '산소 용기 고르기',
-    goal: '산소 1 mol을 담을 용기를 골라요. 안전하면서 가장 작은 용기여야 해요.',
-    req: ['용기 안 압력이 3.0 기압 이하여야 해요.', '안전한 용기 중 가장 작은 것을 골라요.'],
-    rules: ['압력 P = nRT ÷ V로 구해요. 용기가 작을수록 압력이 높아져요.', '안전하다는 건 보관 최고 온도에서 압력이 한계를 넘지 않는다는 뜻이에요.'],
-    facts: ['산소 n = 1 mol', '보관 최고 온도 40℃ = 313 K', 'R = 0.082, 압력 한계 3.0 기압'],
-    system: sys('산소 생산·저장', ['산소 생성 슬라임', '압축 마스터', '빵빵몬']),
-    inputs: [{ key: 'v', type: 'choice', label: '용기 부피', options: [[5, '5 L'], [8, '8 L'], [10, '10 L'], [12, '12 L']] }],
-    ans: { v: 10 },
-    check: function (v) {
-      var L = Number(v.v), p = pressOf(L), safe = p <= 3.0 + 1e-9;
-      return [
-        row('압력 ' + fmt(p, 2) + ' 기압 (한계 3.0 기압 이하)', safe, '압력이 한계를 넘어요. 더 큰 용기를 골라요.'),
-        row('안전한 용기 중 가장 작은 용기', safe && L === smallestSafe(), safe ? '더 작아도 안전한 용기가 있어요.' : '안전하지 않아서 가장 작은 안전한 용기가 될 수 없어요.')];
-    },
-    explain: '정답: 10 L. P = 0.082 · 313 ÷ V예요. 5 L는 5.13 기압, 8 L는 3.21 기압으로 한계를 넘어요. 10 L는 2.57 기압으로 안전해요. 12 L도 안전하지만(2.14 기압) 가장 작은 용기는 10 L예요.' },
-
-  { id: 9, title: '저온 운반 액체',
-    goal: '운반 용액의 어는점이 -1.86℃ 이하가 되도록, 녹이는 포도당의 몰랄 농도를 정해요.',
-    req: ['몰랄 농도가 1.00에서 1.20 사이여야 해요. 너무 진하면 점도 문제가 생겨요.'],
-    facts: ['어는점 내림 ΔTf = Kf · m (비전해질)', '물의 Kf는 1.86 ℃·kg/mol이에요.', '포도당은 비전해질이라 녹아도 입자가 갈라지지 않아요.'],
-    system: sys('끓는점 설정기', ['물과 설탕물의 증기 압력 비교', '끊는점 계산기', '소금제설사']),
-    inputs: [{ key: 'm', type: 'slider', label: '포도당 몰랄 농도', unit: 'mol/kg', min: 0, max: 3, step: 0.05, def: 0.5 }],
-    ans: { m: 1.0 },
-    check: function (v) {
-      var m = parseNum(v.m);
-      return [
-        row('어는점 ' + fmt(freezeOf(m), 2) + '℃ (목표 -1.86℃ 이하, 몰랄 농도 1.00 이상)', m >= 1.0 - 1e-9, '어는점이 덜 내려가요. 농도를 더 올려요.'),
-        row('점도가 너무 높지 않아요 (몰랄 농도 1.20 이하)', m <= 1.20 + 1e-9, '너무 진해서 점도가 높아요. 농도를 줄여요.')];
-    },
-    explain: '정답: 1.0 mol/kg. ΔTf = 1.86 · m이므로 어는점을 -1.86℃로 만들려면 m = 1.86 ÷ 1.86 = 1.0이에요. 1.00에서 1.20 사이가 통과이고, 더 낮으면 어는점이 충분히 안 내려가고 더 진하면 점도 문제로 미달이에요.' },
-
-  { id: 10, title: '뇌 전달 펌프',
-    goal: '바깥 농도가 290 mOsm/L일 때, 물이 펌프 안으로 들어와 약을 밀어내도록 펌프 안 용액의 농도를 골라요.',
-    req: ['물이 펌프 안으로 들어오는 농도를 골라요.'],
-    facts: ['삼투: 물은 묽은 쪽에서 진한 쪽으로 반투막을 지나가요.', '펌프 바깥 농도는 290 mOsm/L이에요.'],
-    system: sys('삼투 방출 펌프', ['삼투 현상 실험', '삼투압', '압축 마스터']),
-    inputs: [{ key: 'c', type: 'choice', label: '펌프 안 용액 농도', options: [[150, '150 mOsm/L'], [290, '290 mOsm/L'], [600, '600 mOsm/L']] }],
-    ans: { c: 600 },
-    check: function (v) {
-      var c = Number(v.c);
-      return [row('안쪽 ' + c + ' mOsm/L, 바깥 290 mOsm/L', c > 290, c === 290 ? '안팎 농도가 같아서 물이 움직이지 않아요.' : '안쪽이 더 묽어서 물이 밖으로 나가요.')];
-    },
-    explain: '정답: 600 mOsm/L. 안쪽이 바깥(290)보다 진해야 물이 안으로 들어와 약을 밀어내요. 150은 물이 밖으로 나가고, 290은 물이 움직이지 않아요.' }
+var N = function(id,tree,name,rp,atoms,dH,req,reqAny,excl,mods,g,t,c){
+  return {id:id,tree:tree,name:name,cost:Object.assign({rp:rp},atoms),dH:dH,req:req,reqAny:reqAny,excl:excl,mods:mods,gain:g,tradeoff:t,concept:c};
+};
+var NODES = [
+ N('A1','A','지질친화성 조정 (logP 올리기)',8,{C:6,H:8},-1,[],[],[],{add:{logP:.6},mul:{}},'logP +0.6','수용성 -10%','비극성 영역이 클수록 지질막 통과가 쉬워져요'),
+ N('A2','A','수소결합 주개 감소 (HBD 줄이기)',10,{O:4},-1,['A1'],[],[],{add:{HBD:-1},mul:{Kd:1.15}},'HBD -1','K_d 1.15배 (결합력 낮아짐)','떼어낼 수소결합이 적을수록 막을 넘기 쉬워요'),
+ N('A3','A','극성 표면적 감소 (TPSA 줄이기)',12,{N:3,O:3},1,['A1'],[],[],{add:{TPSA:-20,plasmaBind:.08},mul:{}},'TPSA -20으로 뇌 도달률 올라감','혈장단백 결합 +8%로 유리약물 줄어듦','극성이 클수록 막 지질과의 상호작용이 불리해져요'),
+ N('A4','A','분자량 축소 (MW 줄이기)',14,{C:10},1,['A2'],[],[],{add:{},mul:{MW:.8,Kd:1.25}},'MW 0.8배','K_d 1.25배 (접촉 면적 줄어듦)','작을수록 통과는 쉽지만 결합력이 줄어들어요'),
+ N('A5','A','P-gp 유출 회피',16,{C:8,H:6},-1,['A3'],[],[],{add:{},mul:{retention:1.35}},'뇌 내 잔류율 +35%','없음','통과해도 다시 퍼내는 수송체가 있어요'),
+ N('A6','A','Transferrin receptor shuttle',40,{C:20,H:24,N:8,O:10},-1,['A3','C3'],[],[],{add:{bbb:4.5},mul:{aria:.35},flag:{shuttle:1}},'bbbScore +4.5, ARIA 위험 0.35배','연구점수가 매우 많이 들어요 · 실제 셔틀 항체는 초기 임상에서 주입 반응이 절반 가까이 생겼고(전처치로 줄어듦), 가벼운 빈혈도 보고됐어요(약 8~13%).','TfR1 셔틀(2+1 이중특이 항체)로 크기·극성의 한계를 우회해요. 실제 trontinemab은 3상 진행 중이에요(미허가, 2026.11 기준)'),
+ N('A7','A','SC 제형 전환',18,{H:6,O:4},1,[],['A6','B2'],[],{add:{},mul:{rp:1.25}},'rpRate +25%','없음','피하주사(SC) 제형으로 투여 편의가 좋아져요. 레카네맙 SC는 미국에서 2025년 8월 유지 투여용으로, 2026년 7월 시작 투여용으로 승인됐어요. ARIA를 줄인다는 근거는 없어요.'),
+ N('B1','B','protofibril 선택성',10,{C:8,N:4},-1,[],[],[],{add:{},mul:{tau:.8,clear:.9}},'타우 확산 -20%','plaque 제거 -10%','가용성 응집체를 먼저 잡는 전략이에요 (lecanemab 계열)'),
+ N('B2','B','plaque 선택성',10,{C:8,O:4},-1,[],[],[],{add:{},mul:{clear:1.35,aria:1.3}},'plaque 제거 +35%','ARIA 위험 1.3배 (도나네맙 ARIA-E 약 24% vs 레카네맙 12.6%)','침착된 플라크(N3pG)를 직접 제거하고, 제거 후 투약을 멈추는 한정 기간 치료예요 (donanemab 계열). 제거 후 투약을 멈춘 뒤에도 3년까지 진행을 늦추는 효과가 이어졌다고 보고됐지만(외부 비교군과 비교), 76주에 제거 기준을 못 채워 계속 투여한 군은 ARIA-E 24.2%·ARIA-H 37.6%로 더 높았어요 (사후 분석)'),
+ N('B3','B','친화도 강화 (K_d 낮추기)',15,{N:6,O:4},-1,[],['B1','B2'],[],{add:{},mul:{Kd:.5}},'K_d 0.5배','없음','같은 농도에서 결합률이 올라가요 (평형상수의 의미)'),
+ N('B4','B','pyroglutamate-Aβ 표적화',18,{C:10,N:5},1,['B2'],[],[],{add:{},mul:{clear:1.25}},'성숙 plaque 제거 +25%','없음','변형된 N 말단을 노리는 선택성이에요'),
+ N('B5','B','Fc 조작 (microglia 활성 올리기)',20,{C:12,H:10},-1,['B3'],[],['B6'],{add:{},mul:{clear:1.3,aria:1.4}},'clearRate 1.3배','ariaRisk 1.4배','면역세포를 끌어들이면 제거는 빠르지만 혈관 염증이 커져요'),
+ N('B6','B','Fc 사일싱',20,{C:12,O:6},1,['B3'],[],['B5'],{add:{},mul:{aria:.7,clear:.85}},'ariaRisk 0.7배','clearRate 0.85배','Fc 조작과 둘 중 하나만 고를 수 있어요'),
+ N('B7','B','anti-tau 병용',45,{C:18,H:20,N:10,O:8},-1,['B3','C4'],[],[],{add:{},mul:{tau:.55}},'타우 확산 속도 -45%','연구비가 매우 커요','플라크를 걷어 낸 뒤에도 타우·염증은 이어지는 smoldering disease라서 아밀로이드만으로는 부족해요 (MTBR-tau 표적 항체 등 개발 중)'),
+ N('C1','C','정기 MRI 모니터링',8,{},0,[],[],[],{add:{},mul:{trustDmg:.4},flag:{mri:1}},'ARIA 조기 발견, 신뢰도 피해 0.4배','연구점수만 사용','무증상 ARIA는 MRI로만 보여요. 레카네맙은 3·5·7·14회 투여 전에 안전성 MRI를 찍어요(미국 라벨, 2025.08 개정). ARIA는 첫 3~6개월에 집중돼요. 아직 어떤 검사로도 ARIA를 미리 정확히 예측하지는 못해요.'),
+ N('C2','C','ApoE4 유전형 검사',10,{},0,[],[],[],{add:{},mul:{},flag:{apoe:1}},'동형접합 고위험군을 미리 가려 ARIA 위험 가산(1.3배) 제거','연구점수만 사용','ARIA-E 발생률은 ApoE4 비보인자 5.4% · 이형 10.9% · 동형 32.6% (CLARITY AD). 다만 ARIA-E의 59%는 동형접합이 아닌 환자에서 생겨 유전형만으로는 위험을 다 가려내지 못해요'),
+ N('C3','C','혈장 pTau217 바이오마커',12,{},0,['C1'],[],[],{add:{braakShift:1},mul:{rp:1.1}},'시작 Braak 단계 -1, rpRate +10%','연구점수만 사용','혈액 p-tau217로 조기 진단을 도와요. 절단값을 두 개 쓰면 정확도가 약 90%까지 오르고, 애매한 결과(회색지대)는 20% 이하가 목표예요. 이 구간은 PET이나 뇌척수액으로 확인해요. 같은 p-tau217도 키트마다 절단값이 달라 따로 검증해야 해요.'),
+ N('C4','C','단계적 증량 (titration)',14,{},0,['C1'],[],[],{add:{},mul:{aria:.65},flag:{titration:1}},'ariaRisk 0.65배','초기 26주 clearRate -20%','용량을 천천히 올리면 혈관이 적응할 시간을 벌어요. 도나네맙 점진 증량은 ARIA-E를 약 24%에서 15%로 낮췄어요 (무작위 비교)'),
+ N('C5','C','투약 일시중단 프로토콜',12,{},0,['C4'],[],[],{add:{},mul:{},flag:{autoReduce:1}},'ARIA 발생 시 자동 감량, 피해 0.5배','연구점수만 사용','멈추는 것도 치료 전략이에요. 무증상·경도·안정이면 관찰하고, 증상이 있거나 중등도 이상이면 중단해요. ARIA-E는 3~4개월 안에 사라지는지 MRI로 확인하고 재개하고, ARIA-H(미세출혈)는 더 늘지 않는지(안정화) 확인해요'),
+ N('C6','C','규제 패스트트랙',20,{},0,['C3'],[],[],{add:{},mul:{rp:1.2}},'rpRate +20%','연구점수만 사용','없음'),
+ N('C7','C','환자 등록 확대',16,{},0,['C6'],[],[],{add:{},mul:{rp:1.3,aria:1.15}},'rpRate +30%','ARIA 이벤트 빈도 +15%','규모가 커지면 드문 부작용까지 드러나요')
+];
+var NODE = {}; NODES.forEach(function(n){NODE[n.id]=n;});
+var COMBOS = [
+ {id:'X1',name:'뇌 장벽 투과 최적화',req:['A2','A3'],mods:{add:{bbb:1.2},mul:{}}},
+ {id:'X2',name:'저용량 고효율 요법',req:['A6','C4'],mods:{add:{},mul:{aria:.6}}},
+ {id:'X3',name:'소분자 전환',req:['A4','B3'],mods:{add:{bbb:3.0},mul:{clear:.5}},warn:true},
+ {id:'X4',name:'조기 개입',req:['B2','C3'],mods:{add:{},mul:{}},flag:{earlyIntervention:1}},
+ {id:'X5',name:'이중 표적 셔틀',req:['A6','B7'],mods:{add:{},mul:{tau:.75}}}
+];
+var COMPANIES = {
+ antibody_house:{name:'Antibody House',desc:'결합력 ★★★★★ · 표적 계열 비용 -20% · 첫 플레이 추천',mods:{add:{bbb:-1.0},mul:{Kd:.7,aria:1.2}},base:'ab',discount:{tree:'B',f:.8}},
+ shuttle_lab:{name:'Shuttle Lab',desc:'뇌 장벽 기술 ★★★★★ · 「택배 셔틀 붙이기」 비용 -40%, 선행 조건 면제 (쉬움)',mods:{add:{},mul:{rp:.8}},base:'ab',discount:{id:'A6',f:.6},exempt:{A6:'C3'}},
+ small_lab:{name:'Small-Molecule Lab',desc:'시작 약물이 소분자, 질병 수정 효과 낮음 (하드)',mods:{add:{},mul:{clear:.3}},base:'sm'}
+};
+var BASE_AB = {type:'ab',MW:148000,logP:0,HBD:0,TPSA:0,Kd:0.25,retention:.7,plasmaBind:.1,bbb:0,aria:1,clear:1,rp:1,tau:1,trustDmg:1,braakShift:0};
+var BASE_SM = {type:'sm',MW:379,logP:4.1,HBD:0,TPSA:38.8,Kd:0.25,retention:.7,plasmaBind:.1,bbb:0,aria:1,clear:1,rp:1,tau:1,trustDmg:1,braakShift:0};
+var X3_SM = {type:'sm',MW:450,logP:3.2,HBD:1,TPSA:60};
+var REGIONS = [
+ {id:'ento',ko:'내후각피질',braak:1,w:.10,to:['hippo'],xy:[232,232],tau:55},
+ {id:'hippo',ko:'해마',braak:2,w:.18,to:['amyg'],xy:[200,210],tau:35},
+ {id:'amyg',ko:'편도체',braak:3,w:.10,to:['itc'],xy:[255,213],tau:10},
+ {id:'itc',ko:'하측두엽',braak:4,w:.14,to:['assoc','pfc'],xy:[130,205],tau:0},
+ {id:'assoc',ko:'두정 연합',braak:5,w:.16,to:['occ','sm'],xy:[205,105],tau:0},
+ {id:'pfc',ko:'전두엽',braak:5,w:.16,to:['sm'],xy:[325,135],tau:0},
+ {id:'occ',ko:'후두엽',braak:6,w:.08,to:[],xy:[100,125],tau:0},
+ {id:'sm',ko:'감각운동피질',braak:6,w:.08,to:[],xy:[264,100],tau:0}
 ];
 
-// ==========================================================================================
-// 파트 데이터 (네 파트는 모두 같은 자격이에요. 파트마다 퀘스트 10개를 채우면 열려요)
-//  - id: 저장 기록에 쓰는 이름(바꾸지 마세요)   - name: 카드에 보이는 이름   - blurb: 카드의 한 줄 설명
-//  - brief: 브리핑 한 단락   - quests: 퀘스트 목록. 비어 있으면 잠겨서 "준비 중이에요"가 떠요
-//  퀘스트 한 개의 형식은 위 QUESTS 의 첫 항목을 보고, 채우는 순서는 파트-양식.md 를 따라요.
-// ==========================================================================================
-var COMMISSIONS = [
-  { id: 'alz', name: '알츠하이머 치료제', blurb: '기억을 지키는 약을 만드는 열 단계예요.',
-    brief: '알츠하이머병은 뇌에 쌓인 단백질 때문에 기억과 판단이 서서히 무너지는 병이에요. 이번 의뢰는 치료제를 만드는 열 단계를 하나씩 풀어서, 모의 임상 심사를 통과하는 약을 완성하는 일이에요.',
-    quests: QUESTS },
-  { id: 'part2', name: '파트 2', blurb: '팀원이 의뢰와 퀘스트를 채우는 중이에요.', brief: '', quests: [] },
-  { id: 'part3', name: '파트 3', blurb: '팀원이 의뢰와 퀘스트를 채우는 중이에요.', brief: '', quests: [] },
-  { id: 'part4', name: '파트 4', blurb: '팀원이 의뢰와 퀘스트를 채우는 중이에요.', brief: '', quests: [] }
+// ---- 상황 변수: 환자군(환자 유형) · 난이도 · 이벤트 ----
+K.EVENT_GAP=[14,24];
+var PROFILES={
+ early:{ko:'초기 단계 환자군',brief:'타우가 내후각·해마에 머물고 제거 반응이 좋은 환자들이에요. 아밀로이드를 공격적으로 걷어내는 쪽이 유리해요.',risk:1.2,clear:1.1,spread:1,amy:45,tau:{ento:38,hippo:12,amyg:0}},
+ apoe4:{ko:'APOE4 고위험 환자군',brief:'아밀로이드 부담이 크고 부작용(뇌 부종·출혈)에 매우 취약한 환자들이에요. 유전형 선별·MRI·점진 증량이 핵심이고, 강한 제거 전략은 위험해요.',risk:3.2,clear:1,spread:1,amy:70,tau:{}},
+ advanced:{ko:'진행 단계 환자군',brief:'타우가 이미 변연계·측두엽까지 퍼졌고 제거 반응이 약한 환자들이에요. 아밀로이드만으로는 부족해요. 항타우와 시간 싸움이에요.',risk:1.2,clear:.9,spread:1.15,amy:45,tau:{ento:65,hippo:50,amyg:28,itc:10}}
+};
+var SCN={std:{ko:'표준',d:'특별한 조건이 없어요',rp:1,aria:1,rival:1,cost:1},fast:{ko:'패스트 트랙',d:'심사가 빨라 드문 부작용을 덜 걸러 내요. 개발 비용 30% 할인, 부작용 위험 20% 증가.',rp:1,aria:1.2,rival:1,cost:.7},tight:{ko:'자금난',d:'연구점수가 25% 덜 들어와요. 대신 경쟁사도 느려져요',rp:.75,aria:1,rival:.8,cost:1}};
+var WAVES=[
+ {id:'apoe4',ko:'APOE4 보유 환자군이 합류했어요',d:'부작용에 더 취약해요. 부작용 위험 1.2배, 아밀로이드 +4',fx:function(st){st.ariaPerm*=1.2;st.regions.forEach(function(r){r.amy=Math.min(100,r.amy+4);});}},
+ {id:'advanced',ko:'진행기 환자군이 합류했어요',d:'타우가 이미 퍼져 있어요. 내후각·해마 타우 +8',fx:function(st){st.regions.forEach(function(r){if(r.id==='ento'||r.id==='hippo')r.tau=Math.min(100,r.tau+8);});}},
+ {id:'early',ko:'조기 진단 환자군이 합류했어요',d:'제거 반응이 좋아요. 아밀로이드 -4, 인지 기능 +3',fx:function(st){st.regions.forEach(function(r){r.amy=Math.max(0,r.amy-4);});st.cognition=Math.min(100,st.cognition+3);}},
+ {id:'vascular',ko:'혈관 질환을 함께 가진 환자군이 합류했어요',d:'뇌혈관이 약해요. 부작용 위험 1.1배, 연구점수 +15',fx:function(st){st.ariaPerm*=1.1;st.rp+=15;}}
 ];
-function isLocked(c) { return !c.quests || c.quests.length === 0; }
+var WAVE_WEEKS=[26,62,100];
+var PHASES=['평시','확산 시작','광범위 확산','위기'];
+function phaseOf(st){var n=st.regions.filter(function(r){return r.tau>=20;}).length;return n>=5?3:n>=3?2:n>=1?1:0;}
+function achievements(st){var o=st.over||{};return [{ko:'부작용 없이 완주',ok:!!o.win&&st.ariaCount===0},{ko:'경쟁사 승인 전에 완주',ok:!!o.win&&!st.rivalWon},{ko:'작용기 3개 장착',ok:st.groups.length>=K.MAX_GROUPS},{ko:'연구점수 100 이상 남김',ok:!!o.win&&st.rp>=100},{ko:'첫 임상 시험 통과',ok:!!st.trialPassed},{ko:'실패 뒤 재설계로 통과',ok:!!st.redesign},{ko:'도감 완성',ok:Object.keys(st.disc||{}).length>=Object.keys(LAB).length}];}
+var ADVISORS={
+ safety:{ko:'안전성 자문위원',d:'부작용 위험 15% 감소',fx:function(st){st.ariaPerm*=.85;}},
+ tau:{ko:'타우 연구 자문위원',d:'타우 확산 10% 감소',fx:function(st){st.tauPerm*=.9;}},
+ fund:{ko:'연구비 자문위원',d:'연구점수가 10% 더 들어와요',fx:function(st){st.rpPerm*=1.1;}},
+ reg:{ko:'규제 자문위원',d:'경쟁사 진행 10% 느려짐',fx:function(st){st.rivalRate*=.9;}},
+ patient:{ko:'환자단체 자문위원',d:'신뢰도 +10으로 시작',fx:function(st){st.trust=Math.min(100,st.trust+10);}}};
+function applyAdvisor(st,id){var a=ADVISORS[id];if(!a||st.adv)return false;a.fx(st);st.adv=id;return true;}
+var DIFF={easy:{ko:'쉬움',aria:.8,spread:.8,rival:190},normal:{ko:'보통',aria:1,spread:1,rival:135},hard:{ko:'어려움',aria:1.25,spread:1.2,rival:105}};
+function amyAvg(st){return st.regions.reduce(function(s,r){return s+r.amy;},0)/8;}
+function rawApoe4(st){return st.profile==='apoe4'&&!st.drug.flags.apoe;}
+var EVENTS=[
+ {id:'aria_case',min:8,max:110,ok:function(st){return st.ariaCount>=1;},
+  title:'첫 부작용 사례',text:'투약 중인 환자 한 명에게서 부작용(뇌 부종·출혈) 소견이 보고됐어요. 임상 현장이 당신의 대응을 기다려요.',
+  ch:[{l:'투약을 잠시 멈추고 MRI로 확인',d:'투여량이 절반이 되고, 신뢰도 +3 (정기 MRI 감시가 있으면 +8)'},{l:'투약을 이어 가며 MRI로 지켜보기',d:'투여량은 그대로, 신뢰도 +2'},{l:'추가 확인 없이 계속 투약',d:'연구점수 +10, 신뢰도 -3 (APOE4 고위험 환자군인데 유전자 검사를 안 했으면 -14)'}],
+  best:function(st){return rawApoe4(st)?0:(st.drug.flags.mri?1:0);},
+  why:function(st,b){return b===0?'APOE4 고위험 환자이거나 정기 MRI 감시가 없으면, 일단 투약을 멈추고 MRI로 확인한 뒤 다시 시작하는 것이 안전해요.':'정기 MRI 감시가 있고 증상이 없는 가벼운 부작용이면, 투약을 이어 가며 MRI로 지켜보는 것이 표준이에요. 실제 약은 용량을 줄이지 않고, 증상이 있거나 심하면 잠시 멈췄다가 다시 시작해요.';},
+  act:function(st,i){
+   if(i===0){st.dose=Math.max(1,st.dose*.5);st.trust+=st.drug.flags.mri?8:3;return '투약을 잠시 멈추고 MRI로 확인했어요. 투여량이 절반이 됐어요.';}
+   if(i===1){st.trust+=2;return st.drug.flags.mri?'투약을 이어 가며 MRI로 지켜봐요.':'정기 MRI 감시 없이 투약을 이어 가요. 부작용을 늦게 알아챌 수 있어요.';}
+   var r=rawApoe4(st);st.trust-=r?14:3;st.rp+=10;return r?'APOE4 환자에게서 추가 사례가 나와 신뢰도가 크게 떨어졌어요.':'큰 문제 없이 지나갔지만 신뢰도가 조금 깎였어요.';}},
+ {id:'rival_data',min:25,max:95,ok:function(){return true;},
+  title:'경쟁사 임상 결과 발표',text:'경쟁사가 3상 중간 결과를 학회에서 공개했어요. 시장의 시선이 쏠려요.',
+  ch:[{l:'우리 데이터를 조기 공개',d:'경쟁사 진척 -12. 데이터가 약하면 역풍'},{l:'안전성 데이터 보강',d:'신뢰도 +5, 경쟁은 그대로'},{l:'연구비 증액·가속',d:'연구점수 +40, 6개월간 부작용 위험 1.25배'}],
+  best:function(st){return st.cognition>=85?0:(st.trust<70?1:2);},
+  why:function(st,b){return b===0?'인지 기능이 잘 유지되고 있어 데이터가 강해요. 먼저 공개하면 유리해요.':b===1?'신뢰도가 낮을 때 서두르면 안전성 우려가 커져요. 안전성 근거부터 쌓으세요.':'데이터도 신뢰도도 어중간하면 자원을 늘려 속도를 내는 편이 나아요.';},
+  act:function(st,i){
+   if(i===0){if(st.cognition>=85){st.rival=Math.max(0,st.rival-12);st.trust+=3;return '선점에 성공해 경쟁사 진척을 늦췄어요.';}st.trust-=10;return '데이터가 약해 역풍을 맞았어요.';}
+   if(i===1){st.trust+=5;return '안전성 근거를 보강했어요.';}
+   st.rp+=40;st.ariaBuff={mul:1.25,until:st.week+26};return '자원을 늘렸지만 6개월간 부작용 위험이 올라가요.';}},
+ {id:'fast_approval',min:55,max:125,ok:function(st){return amyAvg(st)<48;},
+  title:'규제당국 조건부 승인 제안',text:'규제당국이 확증 시험을 조건으로 가속(조건부) 승인을 제안했어요.',
+  ch:[{l:'조건부 승인 수락',d:'연구점수 +30, 신뢰도 +10, 경쟁사 -15, 환자군이 넓어져 부작용 위험 1.15배(영구)'},{l:'정식 승인까지 대기',d:'변화 없음'}],
+  best:function(st){return (st.trust<65||st.rival>60)?0:1;},
+  why:function(st,b){return b===0?'신뢰도가 낮거나 경쟁사가 앞서 가고 있다면 조건부 승인이 시간을 벌어 줘요.':'신뢰도도 여유 있고 경쟁도 느긋하면, 환자군이 넓어져 부작용이 늘어날 위험을 떠안을 이유가 없어요.';},
+  act:function(st,i){if(i===0){st.trust+=10;st.rp+=30;st.ariaPerm*=1.15;st.rival=Math.max(0,st.rival-15);return '조건부 승인으로 자원과 신뢰를 얻었지만 안전성 부담이 커져요.';}return '정식 승인까지 기다려요.';}},
+ {id:'tau_surge',min:30,max:115,ok:function(st){return st.regions[3].tau>25;},
+  title:'타우 PET: 확산 가속',text:'하측두피질까지 타우가 번졌다는 PET 소견이 나왔어요. 연구 방향을 정해야 해요.',
+  ch:[{l:'anti-tau 병용 연구 확대',d:'연구점수 -25, 타우 확산 -12% (영구)'},{l:'아밀로이드 제거 강화',d:'투여량 +1.5, 아밀로이드 -10'},{l:'관찰만 하며 자원 비축',d:'연구점수 +15, 타우 확산 +5%'}],
+  best:function(st){return st.profile==='advanced'?0:1;},
+  why:function(st,b){return b===0?'이미 타우가 퍼진 진행기 환자는 아밀로이드를 걷어도 타우가 계속 진행해요(smoldering disease). 항타우가 답이에요.':'초기·고위험 환자는 아밀로이드가 타우 확산의 씨앗이므로 제거를 강화하는 편이 먼저예요 (단 APOE4는 부작용 감시 필수).';},
+  act:function(st,i){
+   if(i===0){st.rp=Math.max(0,st.rp-25);st.tauPerm*=.88;return '항타우 연구에 투자했어요. 확산 속도가 영구히 줄었어요.';}
+   if(i===1){st.dose=Math.min(10,st.dose+1.5);st.regions.forEach(function(r){r.amy=Math.max(0,r.amy-10);});return st.profile==='advanced'?'아밀로이드는 줄었지만 이미 퍼진 타우에는 효과가 제한적이에요.':'아밀로이드를 걷어내 타우 확산의 씨앗을 줄였어요.';}
+   st.rp+=15;st.tauPerm*=1.05;return '관찰만 한 사이 타우가 조금 더 빨라졌어요.';}},
+ {id:'funding',min:35,max:105,ok:function(){return true;},
+  title:'연구비 위기',text:'투자 라운드가 지연되고 있어요. 어떻게 자금을 확보할까요?',
+  ch:[{l:'대형 제약사와 라이선스',d:'연구점수 +60, 이후 연구점수 수익 -8% (영구)'},{l:'정부 과제 신청',d:'연구점수 +25, 신뢰도 +3'},{l:'현 체제 유지',d:'변화 없음'}],
+  best:function(st){return st.rp<25?0:(st.rp<80?1:2);},
+  why:function(st,b){return b===0?'자원이 바닥이라면 수익을 나눠서라도 큰 자금이 필요해요.':b===1?'급하지는 않으니 조건 없는 정부 과제가 가성비가 좋아요.':'자원이 충분하면 수익을 내줄 이유가 없어요.';},
+  act:function(st,i){if(i===0){st.rp+=60;st.rpPerm*=.92;return '라이선스 계약으로 자금은 확보했지만 수익을 나눠요.';}if(i===1){st.rp+=25;st.trust+=3;return '정부 과제를 받았어요.';}return '현 체제를 유지해요.';}},
+ {id:'dsmb',min:85,max:145,ok:function(){return true;},
+  title:'안전성 감시 위원회 중간 분석',text:'안전성 감시 위원회가 중간 안전성·효능 자료를 검토하고 투여량 방침을 물어요.',
+  ch:[{l:'용량 20% 감량',d:'신뢰도 +4'},{l:'현행 유지',d:'변화 없음'},{l:'용량 +1 증량',d:'제거 속도와 부작용 위험이 함께 올라요'}],
+  best:function(st){return (st.trust<55||rawApoe4(st))?0:(amyAvg(st)>35&&st.trust>=70?2:1);},
+  why:function(st,b){return b===0?'신뢰도가 낮거나 APOE4 고위험 환자가 선별되지 않았다면 안전 마진이 우선이에요.':b===2?'신뢰도가 충분하고 아밀로이드가 아직 높다면 증량으로 목표에 닿아야 해요.':'지금 설정이 안전과 효능의 균형점이에요.';},
+  act:function(st,i){if(i===0){st.dose=Math.max(1,st.dose*.8);st.trust+=4;return '용량을 줄였어요.';}if(i===1)return '용량을 유지해요.';st.dose=Math.min(10,st.dose+1);if(rawApoe4(st)){st.trust-=10;return '증량 후 APOE4 환자에게서 부작용이 늘었어요.';}return '용량을 올렸어요.';}},
+ // ---- 실제 사례·뉴스에서 영감을 받은 시나리오 (수치·결과는 가상) ----
+ {id:'label_warning',real:'FDA는 2023년 레카네맙 정식 승인 때 ApoE4 동형접합자의 부작용(뇌 부종·출혈) 위험을 라벨에 경고로 올렸어요.',min:30,max:120,ok:function(st){return st.ariaCount>=1;},
+  title:'규제당국, 안전성 라벨 강화 요구',text:'당국이 부작용(뇌 부종·출혈) 위험, 특히 APOE4 보인자의 위험을 라벨 경고에 넣고 MRI 감시 일정을 명시하라고 요구했어요.',
+  ch:[{l:'전면 수용 + MRI 일정 강화',d:'연구점수 -10, 신뢰도 +5'},{l:'일부 문구에 이의 제기',d:'받아들여지면 무사, 아니면 신뢰도 하락'}],
+  best:function(st){return (rawApoe4(st)||!st.drug.flags.mri)?0:1;},
+  why:function(st,b){return b===0?'고위험군을 못 가렸거나 MRI 감시 체계가 없으면 이의 제기는 근거가 약해 역풍을 맞아요.':'이미 MRI 감시와 선별 체계를 갖췄다면 불필요한 경고 문구에는 근거를 들어 이의를 제기할 수 있어요.';},
+  act:function(st,i){if(i===0){st.rp=Math.max(0,st.rp-10);st.trust+=5;return '라벨을 수용해 당국과 신뢰를 쌓았어요.';}if(st.drug.flags.mri&&!rawApoe4(st)){st.trust+=2;return '근거 자료가 받아들여졌어요.';}st.trust-=9;return '근거가 부족해 이의가 기각되고 신뢰가 떨어졌어요.';}},
+ {id:'retraction',real:'2022년 아밀로이드 베타 연구 부정 의혹이 불거졌고, 영향력 큰 2006년 Nature 논문은 2024년 철회됐어요. 아밀로이드 가설 전체가 틀렸다는 뜻은 아니지만 논란이 커졌어요.',min:35,max:120,ok:function(){return true;},
+  title:'핵심 논문 철회 스캔들',text:'아밀로이드 연구의 유명 논문 일부가 조작 의혹으로 철회됐다는 보도가 쏟아져요. 투자자와 의료진이 아밀로이드 전략을 다시 물어요.',
+  ch:[{l:'독립 재현 데이터 공개',d:'연구점수 -20, 신뢰도 +6'},{l:'타우 등 다른 표적 강조로 전환',d:'타우 확산 -5% (영구)'},{l:'공식 대응 없이 지켜보기',d:'변화 없음'}],
+  best:function(st){return (st.owned.indexOf('B7')>=0||st.profile==='advanced')?1:0;},
+  why:function(st,b){return b===0?'우리 약이 아밀로이드 제거에 의존한다면 독립 재현 데이터로 신뢰를 지켜야 해요.':'진행기 환자이거나 타우 전략을 병행하고 있다면, 다른 표적을 강조하는 편이 나아요.';},
+  act:function(st,i){if(i===0){st.rp=Math.max(0,st.rp-20);st.trust+=6;return '재현 데이터가 신뢰를 지켰어요.';}if(i===1){st.tauPerm*=.95;st.trust+=(st.owned.indexOf('B7')>=0?3:-3);return st.owned.indexOf('B7')>=0?'다중 표적 전략이 호평을 받았어요.':'항타우 근거가 부족해 설득력이 약했어요.';}st.trust-=4;return '침묵이 길어지며 불안이 커졌어요.';}},
+ {id:'strike',real:'2024년 한국에서는 전공의 집단 사직으로 대형병원 진료·임상시험 운영이 흔들렸어요.',min:30,max:120,ok:function(){return true;},
+  title:'의사 파업으로 임상 현장 마비',text:'의료 파업으로 주요 병원의 영상 촬영·환자 방문이 줄었어요. 환자 모집과 모니터링에 차질이 생겼어요.',
+  ch:[{l:'원격 모니터링 + 지방 센터 확대',d:'연구점수 -15, 피해 최소화'},{l:'모집 중단 후 사태 종료 대기',d:'연구점수 수익 -5% (영구)'},{l:'해외 센터로 일부 이관',d:'연구점수 -30, 신뢰도 +3'}],
+  best:function(st){return st.rp<40?1:(st.drug.flags.mri?0:2);},
+  why:function(st,b){return b===1?'자원이 부족하면 비싼 대응보다 일단 멈추고 비용을 아끼는 것이 나아요.':b===0?'이미 MRI 모니터링 체계가 있다면 원격·지방 센터로 쉽게 이어 갈 수 있어요.':'MRI 체계가 없는데 자원이 있다면 해외 센터로 분산하는 편이 안전해요.';},
+  act:function(st,i){if(i===0){st.rp=Math.max(0,st.rp-15);return '원격 모니터링으로 피해를 줄였어요.';}if(i===1){st.rpPerm*=.95;return '모집을 멈춰 비용은 아꼈지만 속도가 느려졌어요.';}st.rp=Math.max(0,st.rp-30);st.trust+=3;return '해외 센터로 분산해 안정시켰어요.';}},
+ {id:'rival_drug',real:'레카네맙에 이어 도나네맙이 허가되고 피하주사 제형 등이 이어지며 항체 치료제 경쟁이 가열됐어요.',min:40,max:120,ok:function(){return true;},
+  title:'경쟁 항체 허가 확대',text:'경쟁사 약물이 새 제형·적응증으로 허가를 넓혔어요. 병원들이 비교 자료를 요구해요.',
+  ch:[{l:'가격 인하로 맞대응',d:'연구점수 수익 -5% (영구), 경쟁사 -6'},{l:'안전성 차별화 홍보',d:'신뢰도 +4'},{l:'대응 없이 연구에 집중',d:'변화 없음'}],
+  best:function(st){return st.trust<70?1:(st.rival>55?0:2);},
+  why:function(st,b){return b===1?'신뢰도가 낮다면 가격보다 안전성 근거로 차별화해야 해요.':b===0?'경쟁사가 앞서 가고 있다면 가격으로 시간을 벌어야 해요.':'지금 우위가 있다면 불필요한 출혈 대신 연구에 집중하세요.';},
+  act:function(st,i){if(i===0){st.rpPerm*=.95;st.rival=Math.max(0,st.rival-6);return '가격 인하로 경쟁사를 늦췄어요.';}if(i===1){st.trust+=4;return '안전성 근거가 호평을 받았어요.';}return '연구에 집중해요.';}},
+ {id:'congress',min:10,max:150,ok:function(st){return !!(st.lastTrial&&st.lastTrial.pass);},
+  title:'학회 초청: 임상 결과 발표',text:'지난 임상 시험 통과 소식에 국제 학회가 발표를 요청했어요. 어디까지 공개할지 정해야 해요.',
+  ch:[{l:'데이터 전면 공개',d:'신뢰도 +6, 경쟁사 진행 +4'},{l:'핵심만 발표',d:'신뢰도 +2, 연구점수 +10'},{l:'발표 사양',d:'변화 없음'}],
+  best:function(st){return st.trust<70?0:1;},
+  why:function(st,b){return b===0?'신뢰도가 낮을 땐 경쟁사에 정보를 주더라도 투명성으로 신뢰를 쌓는 편이 나아요.':'신뢰도에 여유가 있으니 핵심만 알리고 연구 자원을 챙기는 편이 효율적이에요.';},
+  act:function(st,i){if(i===0){st.trust+=6;st.rival=Math.min(99,st.rival+4);return '전면 공개로 신뢰를 얻었지만 경쟁사도 힌트를 얻었어요.';}if(i===1){st.trust+=2;st.rp+=10;return '핵심 결과만 발표했어요.';}return '발표를 미뤘어요.';}},
+ {id:'trial_press',min:20,max:150,ok:function(st){return (st.failStreak||0)>=2&&!!(st.lastTrial&&!st.lastTrial.pass);},
+  title:'언론: 임상 연속 실패',text:'임상 시험이 연달아 통과하지 못했다는 기사가 나왔어요. 투자자와 환자들이 불안해해요.',
+  ch:[{l:'재설계 계획 공개',d:'연구점수 -10, 신뢰도 +5'},{l:'공식 대응 없음',d:'신뢰도 -5'}],
+  best:function(st){return st.rp>=10?0:1;},
+  why:function(st,b){return b===0?'연구점수 여유가 있다면 다음 설계 계획을 보여 주는 편이 신뢰 하락을 막아요.':'연구점수가 바닥이라면 지금은 버티고 다음 시험에 집중해야 해요.';},
+  act:function(st,i){if(i===0){st.rp=Math.max(0,st.rp-10);st.trust+=5;return '다음 설계 계획을 공개해 불안을 달랬어요.';}st.trust-=5;return '침묵이 불신을 키웠어요.';}},
+ {id:'cms_registry',real:'미국 메디케어는 항아밀로이드 항체를 환자 등록(레지스트리) 조건으로 급여했어요.',min:45,max:125,ok:function(){return true;},
+  title:'보험 급여 조건: 환자 등록 의무',text:'보험당국이 급여 조건으로 모든 투약 환자를 장기 등록(레지스트리)하라고 요구했어요. 행정 부담이 커요.',
+  ch:[{l:'조건 수용',d:'연구점수 -15, 신뢰도 +6'},{l:'조건 완화 협상',d:'연구점수 -5, 신뢰도 +3'},{l:'거부',d:'신뢰도 -6'}],
+  best:function(st){return st.trust<75?0:1;},
+  why:function(st,b){return b===0?'신뢰도가 낮다면 비용이 들어도 조건을 받아들여 안전망을 보여 주는 편이 나아요.':'신뢰도에 여유가 있으니 비용을 줄이는 협상이 효율적이에요.';},
+  act:function(st,i){if(i===0){st.rp=Math.max(0,st.rp-15);st.trust+=6;return '등록 체계를 갖춰 신뢰를 얻었어요.';}if(i===1){st.rp=Math.max(0,st.rp-5);st.trust+=3;return '부담을 줄이는 선에서 합의했어요.';}st.trust-=6;return '거부로 급여 협상이 틀어졌어요.';}},
+ {id:'blood_test',real:'2025년 5월 미국에서 알츠하이머 진단을 돕는 혈액 검사(p-tau217)가 처음 허가됐어요. 증상이 있는 55세 이상이 대상이고, 다른 검사와 함께 판단해야 해서 PET 검사를 줄일 수 있어요.',min:30,max:110,ok:function(){return true;},
+  title:'혈액검사 허가로 진단 확대',text:'혈액 p-tau217 검사가 허가됐어요. 증상이 있는 환자의 진단을 훨씬 싸게 도울 수 있게 됐어요.',
+  ch:[{l:'혈액 검사 즉시 도입',d:'연구점수 +15 (「혈액으로 조기 진단」을 개발했다면 +30, 신뢰도 +3)'},{l:'PET 중심 진단 유지',d:'신뢰도 +2, 연구점수 -5'}],
+  best:function(st){return st.owned.indexOf('C3')>=0?0:1;},
+  why:function(st,b){return b===0?'이미 혈액으로 조기 진단하는 체계(「혈액으로 조기 진단」)가 있어 새 검사를 바로 활용할 수 있어요.':'바이오마커 체계가 없으면 검증 없이 도입하기보다 PET으로 확인하는 것이 안전해요.';},
+  act:function(st,i){if(i===0){if(st.owned.indexOf('C3')>=0){st.rp+=30;st.trust+=3;return '혈액 검사로 환자 모집이 빨라졌어요.';}st.rp+=15;st.trust-=4;return '검증 체계가 없어 오분류가 생겼어요.';}st.rp=Math.max(0,st.rp-5);st.trust+=2;return 'PET으로 확인해 정확도를 지켰어요.';}},
+ {id:'cold_chain',real:'항체 의약품은 냉장 유통이 필수라 물류 장애가 곧 공급 차질로 이어져요.',min:30,max:120,ok:function(st){return st.drug.type==='ab';},
+  title:'냉장 유통망 장애',text:'폭염과 물류 차질로 항체 약물의 냉장 유통망에 문제가 생겼어요. 일부 병원에서 보관 온도가 벗어났어요.',
+  ch:[{l:'비상 재고로 교체 공급',d:'연구점수 -20, 신뢰도 유지'},{l:'해당 물량 폐기 후 재공급 대기',d:'신뢰도 -3'}],
+  best:function(st){return st.rp>=30?0:1;},
+  why:function(st,b){return b===0?'자원에 여유가 있으니 즉시 교체해 환자 공백을 막는 편이 나아요.':'자원이 부족하면 무리한 교체보다 폐기 후 재공급을 기다려 비용을 지키세요.';},
+  act:function(st,i){if(i===0){st.rp=Math.max(0,st.rp-20);return '비상 재고를 풀어 공급 공백을 막았어요.';}st.trust-=3;return '재공급까지 일부 환자의 투약이 밀렸어요.';}},
+ {id:'aria_death',real:'레카네맙·도나네맙 투약 환자의 사망 사례가 언론에 보도되며 안전성 논쟁이 일었어요.',min:50,max:130,ok:function(st){return st.ariaCount>=3;},
+  title:'부작용 관련 사망 사례 보도',text:'뇌출혈로 사망한 환자가 부작용(뇌 부종·출혈)과 연관됐을 수 있다는 보도가 나왔어요. 의료진과 가족이 설명을 요구해요.',
+  ch:[{l:'독립 안전성 위원회 소집 + 투약 감량',d:'용량 30% 감량, 신뢰도 +6'},{l:'개별 사례 조사 결과를 기다림',d:'신뢰도 -5 (고위험군이면 -15)'},{l:'공식 해명 발표',d:'신뢰도 +2, MRI가 있으면 +5'}],
+  best:function(st){return (rawApoe4(st)||!st.drug.flags.mri)?0:2;},
+  why:function(st,b){return b===0?'고위험군을 못 가렸거나 모니터링이 부족하면 해명보다 먼저 안전 조치를 보여 줘야 해요.':'MRI 감시와 선별 체계로 데이터를 보여 줄 수 있다면 투명한 해명이 가장 효과적이에요.';},
+  act:function(st,i){if(i===0){st.dose=Math.max(1,st.dose*.7);st.trust+=6;return '독립 위원회와 감량으로 불안을 가라앉혔어요.';}if(i===1){st.trust-=rawApoe4(st)?15:5;return '기다리는 사이 여론이 악화됐어요.';}st.trust+=st.drug.flags.mri?5:2;return st.drug.flags.mri?'MRI 데이터를 근거로 설득력 있게 해명했어요.':'근거가 부족해 해명 효과가 작았어요.';}}
+];
 
-// ---------- 판정 ----------
-// 입력이 비었거나 형식이 틀리면 메시지를 돌려줘요(시도로 세지 않아요). 괜찮으면 빈 문자열
-function inputError(q, values) {
-  for (var i = 0; i < q.inputs.length; i++) {
-    var inp = q.inputs[i], v = values ? values[inp.key] : undefined;
-    if (inp.type === 'choice') {
-      if (!inp.options.some(function (o) { return String(o[0]) === String(v); })) return '하나를 골라 주세요.';
-    } else {
-      var n = parseNum(v);
-      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
-      if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
-    }
+
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function applyMods(s,m,f){ // 덧셈, 곱셈, 플래그 순서 고정
+  for(var k in (m.add||{})) s[k]=(s[k]||0)+m.add[k];
+  for(var k2 in (m.mul||{})) s[k2]=(s[k2]===undefined?1:s[k2])*m.mul[k2];
+}
+var LAB={
+ ethanol:{ko:'에탄올',f:'C2H6O',atoms:{C:2,H:6,O:1},use:'용매로 쓰면 작은 분자 약은 합성이 30% 빨라지고, 항체(단백질)는 변성돼 40% 느려져요. 하이드록시기(-OH) 작용기로 붙이면 표적에 더 세게 붙어요.'},
+ acetic:{ko:'아세트산',f:'C2H4O2',atoms:{C:2,H:4,O:2},use:'촉매 합성(재료 1개 소모)에 필요해요. 실제 촉매는 반응 뒤에도 그대로 남지만, 이 게임에서는 한 번 쓰면 없어져요. 카복실기(-COOH)로 붙이면 붙는 힘이 늘지만 부작용이 조금 늘어요.'},
+ ammonia:{ko:'암모니아',f:'NH3',atoms:{N:1,H:3},use:'아미노기(-NH2) 작용기로 붙이면 표적에 아주 세게 붙지만 뇌 장벽 통과가 나빠져요.'},
+ amide:{ko:'아세트아마이드',f:'C2H5NO',atoms:{C:2,H:5,N:1,O:1},use:'아마이드기(-CONH2)로 붙이면 잘 끊어지지 않아서 약이 몸속에서 더 오래 버텨요.'}
+};
+var GROUPS={
+ ethanol:{ko:'하이드록시기 (-OH)',mods:{add:{HBD:1},mul:{Kd:.9}}},
+ acetic:{ko:'카복실기 (-COOH)',mods:{add:{TPSA:10},mul:{Kd:.88,aria:1.1}}},
+ ammonia:{ko:'아미노기 (-NH2)',mods:{add:{HBD:1,TPSA:6},mul:{Kd:.8}}},
+ amide:{ko:'아마이드기 (-CONH2)',mods:{add:{TPSA:6},mul:{retention:1.15}}}
+};
+K.GRADE={WIN_COG:50,WIN_AMY:20,S_COG:75,S_TRUST:70,A_COG:60};K.MAX_GROUPS=3;K.DISC_RP=6;K.DISC_RP_MISS=2;
+K.ORDER_BASE=6; K.ORDER_ATOMS=3;
+function orderCost(st){return Math.round(K.ORDER_BASE*(1+.5*st.orders));}
+function labOrder(st,a){var c=orderCost(st);if(!{C:1,H:1,O:1,N:1}[a])return '없는 원소';if(st.rp<c)return '연구점수 부족 (시약 주문 '+c+')';st.rp-=c;st.orders++;st.atoms[a]=Math.min(K.ATOM_CAP,st.atoms[a]+K.ORDER_ATOMS);say(st,'시약 주문: '+{C:'탄소',H:'수소',O:'산소',N:'질소'}[a]+' +'+K.ORDER_ATOMS+' (연구점수 -'+c+')');return true;}
+function labCraft(st,id,correct){var r=LAB[id];if(!r)return '없는 레시피';for(var a in r.atoms)if(st.atoms[a]<r.atoms[a])return '재료 부족';
+ for(var b in r.atoms)st.atoms[b]-=r.atoms[b];st.lab[id]++;st.disc=st.disc||{};if(!st.disc[id]){var bn=correct===false?K.DISC_RP_MISS:K.DISC_RP;st.disc[id]=1;st.rp+=bn;say(st,r.ko+' 첫 합성, 도감에 등록했어요. 연구점수 +'+bn);}else say(st,r.ko+' 합성 완료');return true;}
+function labAttach(st,id){var g=GROUPS[id];if(!g||st.lab[id]<1)return '재고 없음';if(st.groups.length>=K.MAX_GROUPS)return '작용기는 '+K.MAX_GROUPS+'개까지';
+ if(st.groups.indexOf(id)>=0)return '이미 붙였어요';st.lab[id]--;st.groups.push(id);st.drug=computeDrug(st.company,st.owned,st.combos,st.groups);say(st,'약에 '+g.ko.replace(' (','(')+'를 붙였어요');return true;}
+function computeDrug(company, owned, combos, groups){
+  var co=COMPANIES[company]; var s=Object.assign({},co.base==='sm'?BASE_SM:BASE_AB); s.flags={};
+  var list=owned.map(function(i){return NODE[i];});
+  var cm=combos.map(function(i){return COMBOS.filter(function(c){return c.id===i;})[0];});
+  if(combos.indexOf('X3')>=0) Object.assign(s,X3_SM);
+  var gl=(groups||[]).map(function(i){var g=GROUPS[i];return {mods:(s.type==='ab')?{add:{},mul:Object.assign({},g.mods.mul,{aria:(g.mods.mul.aria||1)*1.1})}:g.mods};});
+  var hasG=function(x){return groups&&groups.indexOf(x)>=0;};
+  if(hasG('ethanol')&&hasG('acetic'))gl.push({mods:{add:{},mul:{Kd:.9}}});
+  if(hasG('ammonia')&&hasG('acetic'))gl.push({mods:{add:{},mul:{retention:1.1}}});
+  var src=[{mods:co.mods}].concat(list).concat(cm).concat(gl);
+  src.forEach(function(x){for(var k in (x.mods.add||{})) s[k]=(s[k]||0)+x.mods.add[k];});
+  src.forEach(function(x){for(var k in (x.mods.mul||{})) s[k]=(s[k]===undefined?1:s[k])*x.mods.mul[k];});
+  list.concat(cm).forEach(function(x){var f=x.mods&&x.mods.flag||x.flag||{};for(var k in f) s.flags[k]=f[k];});
+  s.polarity = s.type==='ab' ? K.ANTIBODY_POLARITY : .45*s.HBD+.012*s.TPSA-.35*s.logP;
+  s.size = Math.log10(s.MW)-2.6;
+  s.bbbScore = 6.0-2.0*s.polarity-2.6*s.size+s.bbb;
+  s.uptake = 90/(1+Math.exp(-s.bbbScore));
+  return s;
+}
+function braakNow(st){var b=0;st.regions.forEach(function(r){if(r.tau>K.TAU_THRESHOLD&&r.braak>b)b=r.braak;});return b;}
+function theta(d,dose){var brain=dose*(1-d.plasmaBind)*d.uptake/100*d.retention;return brain/(brain+d.Kd);}
+function derive(st){
+  var d=st.drug, bk=Math.max(0,braakNow(st)-(d.braakShift||0));
+  var th=theta(d,st.dose);
+  var clearMul=d.clear*((d.flags.titration&&st.week<26)?.8:1);
+  var P=PROFILES[st.profile],D=DIFF[st.diff],buff=st.week<st.ariaBuff.until?st.ariaBuff.mul:1;
+  var clear=K.CLEAR_K*th*clearMul*P.clear*(1-K.TAU_PENALTY*bk/6);
+  var aria=K.ARIA_BASE*Math.pow(st.dose/K.C_REF,K.ARIA_EXP)*d.aria*(d.flags.apoe?1:P.risk)*D.aria*st.ariaPerm*buff;
+  return {theta:th,clear:clear,aria:aria,rpRate:K.RP_BASE*d.rp*st.rpPerm*(st.rivalWon?.85:1),tauSpread:K.SPREAD_RATE*d.tau*D.spread*P.spread*st.tauPerm};
+}
+function nodeCost(st,id){
+  var n=NODE[id],c=Object.assign({},n.cost),co=COMPANIES[st.company],f=1;
+  if(co.discount&&((co.discount.tree&&co.discount.tree===n.tree)||co.discount.id===id)) f=co.discount.f;
+  var same=st.owned.filter(function(o){return NODE[o].tree===n.tree;}).length;c={rp:Math.round(c.rp*f*(1+.05*same)*(st.costMul||1))}; return c; // CHON은 합성 실험실 전용
+}
+function newState(company,seed,diff,profile,scn){
+  var rand=rng(seed||1); diff=DIFF[diff]?diff:'normal';
+  if(!PROFILES[profile]) profile=['early','apoe4','advanced'][Math.floor(rand()*3)];
+  var P=PROFILES[profile];
+  var st={week:0,paused:true,speed:1,rp:0,atoms:{C:6,H:10,O:4,N:2},atomAcc:0,orders:0,lab:{ethanol:0,acetic:0,ammonia:0,amide:0},groups:[],owned:[],combos:[],pipeline:[null,null,null],
+    dose:5,regions:REGIONS.map(function(r){return {id:r.id,ko:r.ko,braak:r.braak,w:r.w,to:r.to,xy:r.xy,tau:P.tau[r.id]!==undefined?P.tau[r.id]:r.tau,amy:P.amy};}),
+    cognition:100,trust:100,company:company,pendingAria:[],news:[],bubbles:[],bubbleT:8,nextId:1,
+    earlyUsed:false,over:null,rand:rand,drug:computeDrug(company,[],[]),
+    profile:profile,diff:diff,event:null,fired:{},eventT:10+rand()*8,log:[],ariaCount:0,
+    ariaPerm:1,tauPerm:1,rpPerm:1,ariaBuff:{mul:1,until:0},failStreak:0,rival:0,rivalRate:100/DIFF[diff].rival*(.9+.2*rand()),rivalWon:false,scn:SCN[scn]?scn:'std',ph:0};
+  var S=SCN[st.scn];st.rpPerm*=S.rp;st.ariaPerm*=S.aria;st.rivalRate*=S.rival;st.costMul=S.cost;st.ph=phaseOf(st);st.lastScore=trialEval(st).score;
+  return st;
+}
+function trialReport(st){var d=st.drug,dv=derive(st);
+  if(dv.aria>.03)return {key:'ar',ko:'부작용 위험이 높아요',tip:'투여량을 낮추거나 「천천히 늘려 투여」로 부작용 위험을 줄이세요.'};
+  var s=[['up',Math.log10(d.uptake*10+1)/3,'뇌 장벽 통과율이 낮아요','침투 계열을 개발하거나 작용기를 바꿔 보세요.'],['th',dv.theta,'표적에 붙는 힘이 약해요','표적 계열을 개발하거나 하이드록시기·아미노기 작용기를 붙여 보세요.'],['cl',dv.clear/.1,'찌꺼기 제거가 느려요','투여량을 올리거나, 약이 뇌에 오래 머물게 해 보세요(「퍼내는 펌프 피하기」).']].sort(function(a,b){return a[1]-b[1];});
+  if(s[0][1]>=.6)return {key:'ok',ko:'약 성능이 균형 잡혔어요',tip:'약은 충분히 좋아요. 투여량을 조절하며 사건에 대비하세요.'};
+  return {key:s[0][0],ko:s[0][2],tip:s[0][3]};}
+K.TRIAL_RP=10;K.TRIAL_CD=28;K.TRIAL_NEED=.25;K.TRIAL_OK=.6;K.TRIAL_REWARD=2;K.TRIAL_RIVAL=1.02;K.TRIAL_CONSOL=4;
+function trialEval(st){var d=st.drug,dv=derive(st),sc=Math.min(Math.log10(d.uptake*10+1)/3,dv.theta,dv.clear/.1);if(dv.aria>.03)sc*=.5;return {rep:trialReport(st),score:sc};}
+// 예상과 실제 판정이 어긋나지 않도록 시험 판정은 이 함수 하나만 쓴다. 점수가 좋아도 지난 시험보다 나아진 게 없으면(gain<=0) 통과로 치지 않는다
+function trialForecast(st){var ev=trialEval(st),base=st.lastScore||0,gain=(ev.score-base)/Math.max(.001,base);
+  return {pass:(ev.score>=K.TRIAL_OK&&gain>0)||gain>=K.TRIAL_NEED,gain:gain,need:K.TRIAL_NEED,first:!st.trials,score:ev.score,rep:ev.rep};}
+function trialCost(st){return Math.round(K.TRIAL_RP*(1+.5*(st.trials||0)));}
+function trialBlock(st){
+  if(!st.owned.length&&!st.groups.length)return '먼저 약을 개발하거나 작용기를 붙여 주세요. 지금 약으로는 시험해도 달라질 게 없어요';
+  if(st.week<(st.trialNext||0))return '다음 시험까지 '+Math.ceil(st.trialNext-st.week)+'주 남았어요';
+  var c=trialCost(st);if(st.rp<c)return '연구점수가 모자라요 (시험 '+c+')';
+  return null;}
+function runTrial(st){
+  var blk=trialBlock(st);if(blk)return {ok:false,msg:blk};
+  var c=trialCost(st),fc=trialForecast(st);
+  st.rp-=c;st.trials=(st.trials||0)+1;st.trialNext=st.week+K.TRIAL_CD;
+  var ev={score:fc.score,rep:fc.rep},gain=fc.gain,pass=fc.pass;
+  var rep={pass:pass,num:st.trials,cost:c,score:ev.score,gain:gain,first:fc.first,need:fc.need,key:ev.rep.key,ko:ev.rep.ko,tip:ev.rep.tip,reward:0};
+  if(pass){st.trust=Math.min(100,st.trust+8);rep.reward=c*K.TRIAL_REWARD;st.rp+=rep.reward;st.trialPassed=(st.trialPassed||0)+1;st.rivalRate*=K.TRIAL_RIVAL;st.failStreak=0;if(st.trialFails)st.redesign=1;}else{st.rp+=K.TRIAL_CONSOL;st.trialFails=(st.trialFails||0)+1;st.failStreak=(st.failStreak||0)+1;}
+  st.lastScore=Math.max(st.lastScore||0,ev.score);st.lastTrial=rep;
+  say(st,'임상 시험 '+rep.num+'차 '+(pass?'통과. 신뢰도 +8, 연구점수 +'+rep.reward+'. 결과가 알려져 경쟁사 투자가 늘었어요':'미통과. '+rep.ko));
+  return {ok:true,rep:rep};}
+function say(st,t){st.news.unshift(t);if(st.news.length>30)st.news.pop();}
+// 같은 선택의 정답은 상황(ΔH, 약물 종류, 장비 포화)에 따라 바뀐다
+function isProtein(st,n){return st.drug.type==='ab'&&n.tree==='B';}
+function condMult(st,n,cond){
+  var prot=isProtein(st,n),m;
+  if(cond==='catalyst') m=prot?1.3:1.5;
+  else if(prot) m=cond==='cool'?1.4:.5;
+  else if(n.dH===0) m=1;
+  else m=((n.dH<0)===(cond==='cool'))?1.4:.7;
+  if(cond!=='catalyst'&&st.pipeline.filter(function(p){return p&&p.cond===cond;}).length>=2) m*=.75;
+  return m;
+}
+function bestCond(st,n,hasN){var b=null,bm=-1;['cool','heat','catalyst'].forEach(function(k){if(k==='catalyst'&&!hasN)return;var m=condMult(st,n,k);if(m>bm+1e-9){bm=m;b=k;}});return {cond:b,mult:bm};}
+function worstCond(st,n){var w=null,wm=9;['cool','heat'].forEach(function(k){var m=condMult(st,n,k);if(m<wm){wm=m;w=k;}});return w;}
+function whyWrong(st,n,cond){
+  if(cond==='catalyst') return '촉매는 활성화 에너지를 낮춰 속도만 올릴 뿐 평형 위치는 바꾸지 못해요 (아세트산 1개 소모).';
+  if(isProtein(st,n)&&cond==='heat') return '항체 같은 단백질은 가열하면 변성되어 활성을 잃어요. 발열인지 흡열인지와 상관없이 저온이 원칙이에요.';
+  var busy=st.pipeline.filter(function(p){return p&&p.cond===cond;}).length>=2;
+  if(busy) return (cond==='cool'?'냉각기':'가열기')+' 2대가 이미 가동 중이라 용량이 포화됐어요. 다른 조건이나 촉매가 나아요.';
+  return n.dH<0?'발열 반응은 가열하면 평형이 반응물 쪽으로 이동해 수율이 떨어져요 (르샤틀리에).':'흡열 반응은 냉각하면 평형이 반응물 쪽으로 이동해 수율이 떨어져요 (르샤틀리에).';
+}
+function canBuy(st,id){
+  var n=NODE[id],co=COMPANIES[st.company],why=[];
+  if(st.owned.indexOf(id)>=0) return {ok:false,why:['보유 중']};
+  n.req.forEach(function(r){if(!(co.exempt&&co.exempt[id]===r)&&st.owned.indexOf(r)<0)why.push('선행: '+r);});
+  if(n.reqAny.length&&!n.reqAny.some(function(r){return st.owned.indexOf(r)>=0;}))why.push('선행(택1): '+n.reqAny.join(' 또는 '));
+  n.excl.forEach(function(e){if(st.owned.indexOf(e)>=0)why.push('배타: '+e);});
+  st.pipeline.forEach(function(p){if(p&&p.nodeId===id)why.push('합성 중');});
+  return {ok:why.length===0,why:why};
+}
+var SOLV_WHY='에탄올 용매는 항체(단백질)를 변성시켜 합성이 느려져요.';
+function buy(st,id,cond,solv){ // 성공 시 true, 실패 시 사유 문자열
+  var cb=canBuy(st,id); if(!cb.ok) return cb.why.join(', ');
+  var n=NODE[id],c=nodeCost(st,id),inst=n.dH===0;
+  var useCat=(!inst&&cond==='catalyst'),useSol=(!inst&&!!solv);
+  if(!inst){ if(st.pipeline.indexOf(null)<0) return '파이프라인이 가득 찼어요'; }
+  if(st.rp<c.rp) return '연구점수 부족';
+  if(useCat&&st.lab.acetic<1) return '촉매에는 아세트산이 필요해요 (실험실에서 합성)';
+  if(useSol&&st.lab.ethanol<1) return '용매에는 에탄올이 필요해요 (실험실에서 합성)';
+  st.rp-=c.rp; if(useCat)st.lab.acetic--; if(useSol)st.lab.ethanol--;
+  if(inst){complete(st,id);return true;}
+  var solvAb=useSol&&st.drug.type==='ab',mult=condMult(st,n,cond)*(useSol?(solvAb?.6:1.3):1),good=condMult(st,n,cond)>=bestCond(st,n,false).mult-1e-9; // 촉매는 항상 허용(빠름), 온도 선택만 정오 판정
+  st.pipeline[st.pipeline.indexOf(null)]={nodeId:id,cond:cond,progress:0,total:c.rp*K.SYNTH_SEC_PER_RP/mult,mult:mult,paid:{rp:c.rp,atoms:{}}};
+  if(good&&n.dH!==0){var bonus=Math.round(c.rp*.2);st.rp+=bonus;say(st,solvAb?'온도 선택은 알맞아 연구점수 +'+bonus:'알맞은 조건, 수율이 좋아 연구점수 +'+bonus);}
+  if(solvAb)say(st,SOLV_WHY);
+  if(n.dH!==0) st.log.push({week:st.week,kind:'chem',title:id+' '+n.name,pick:({cool:'냉각',heat:'가열',catalyst:'촉매'})[cond],good:good,why:good?(solvAb?SOLV_WHY:''):whyWrong(st,n,cond)});
+  if(!good) say(st,'수율 저하 · '+id+': '+whyWrong(st,n,cond));
+  return true;
+}
+function cancel(st,slot){
+  var p=st.pipeline[slot]; if(!p) return;
+  st.rp+=p.paid.rp*.5; for(var a in p.paid.atoms) if(a!=='rp') st.atoms[a]=Math.min(K.ATOM_CAP,st.atoms[a]+Math.floor(p.paid.atoms[a]*.5));
+  st.pipeline[slot]=null; say(st,'합성 취소, 투입 자원의 50% 회수');
+}
+function complete(st,id){
+  st.owned.push(id); var n=NODE[id];
+  if(id==='C6') st.rival=Math.max(0,st.rival-8);
+  if(id==='C3'){var b=braakNow(st);st.regions.forEach(function(r){if(r.braak===b&&r.tau>K.TAU_THRESHOLD)r.tau*=.6;});}
+  COMBOS.forEach(function(c){if(st.combos.indexOf(c.id)<0&&c.req.every(function(r){return st.owned.indexOf(r)>=0;})){st.combos.push(c.id);st.lastCombo=c;say(st,'조합 해금 '+c.name);}});
+  st.drug=computeDrug(st.company,st.owned,st.combos,st.groups);
+  say(st,id+' 개발 완료');
+}
+function useEarly(st){
+  if(st.combos.indexOf('X4')<0||st.earlyUsed) return false;
+  var b=braakNow(st); st.regions.forEach(function(r){if(r.braak===b)r.tau=Math.min(r.tau,K.TAU_THRESHOLD*.8);});
+  st.earlyUsed=true; say(st,'조기 개입: Braak '+b+'단계 진행을 되돌렸어요'); return true;
+}
+K.RIVAL_BUB=3;K.RIVAL_BUB_P=.3;K.RIVAL_BUB_TTL=6;
+function collectBubble(st,id){var i=st.bubbles.findIndex(function(b){return b.id===id;});if(i<0)return;var b=st.bubbles.splice(i,1)[0];if(b.rv){st.rival=Math.max(0,st.rival-K.RIVAL_BUB);say(st,'경쟁사 임상 지연 정보를 잡았어요. 경쟁사 진행 -'+K.RIVAL_BUB+'%');}else st.rp+=K.BUBBLE_RP;}
+function ariaHit(st){
+  var d=st.drug,f=d.flags,dmgK=d.trustDmg*(f.autoReduce?.5:1); st.ariaCount++;
+  if(st.rand()<.7){
+    if(f.mri){st.trust-=15*dmgK;say(st,'뇌 부종(부작용)을 MRI로 일찍 찾았어요. 용량을 조정해야 해요');}
+    else{st.pendingAria.push({due:st.week+13,dmg:15*dmgK});say(st,'환자 일부에서 이상 소견 의심… (MRI 없음, 원인 불명)');}
+  }else{st.trust-=8*dmgK;say(st,'뇌 미세출혈(부작용) 보고');}
+  if(f.autoReduce) st.dose=Math.max(1,st.dose*.8);
+}
+function resolveEvent(st,i){
+  var ev=EVENTS.filter(function(e){return e.id===st.event.id;})[0],b=st.event.best,why=ev.why(st,b);
+  var t=ev.act(st,i);st.trust=Math.min(100,st.trust);
+  st.log.push({week:st.week,kind:'event',title:ev.title,pick:ev.ch[i].l,best:ev.ch[b].l,good:i===b,why:i===b?'':why});
+  if(i===b){st.rp+=10;t+=' (적절한 판단, 연구점수 +10)';}
+  say(st,ev.title+', '+t); st.event=null;
+}
+function step(st,dt){
+  if(st.over||st.event) return;
+  st.week+=dt; var dv=derive(st),d=st.drug;
+  st.rp+=dv.rpRate*dt;
+  st.atomAcc+=K.ATOM_RATE*dt;
+  while(st.atomAcc>=1){st.atomAcc-=1;var r=st.rand(),acc=0,pick='N';for(var a in K.ATOM_W){acc+=K.ATOM_W[a];if(r<acc){pick=a;break;}}if(st.atoms[pick]<K.ATOM_CAP)st.atoms[pick]++;}
+  st.bubbles=st.bubbles.filter(function(b){b.ttl-=dt;return b.ttl>0;});
+  st.bubbleT-=dt; if(st.bubbleT<=0){var rvB=st.rival>=20&&!st.rivalWon&&st.rand()<K.RIVAL_BUB_P; // 연구점수 거품은 K.BUBBLES가 켜져 있을 때만, 경쟁사 거품은 항상
+    if(rvB||K.BUBBLES){var rg=st.regions[Math.floor(st.rand()*8)];st.bubbles.push({id:st.nextId++,x:rg.xy[0]+(st.rand()-.5)*50,y:rg.xy[1]+(st.rand()-.5)*40,ttl:rvB?K.RIVAL_BUB_TTL:K.BUBBLE_TTL,rv:rvB});if(rvB)say(st,'경쟁사 소식이 떴어요. 뇌 지도의 파란 거품을 누르면 경쟁사 진행이 '+K.RIVAL_BUB+'% 줄어요');}
+    st.bubbleT=K.BUBBLE_EVERY[0]+st.rand()*(K.BUBBLE_EVERY[1]-K.BUBBLE_EVERY[0]);}
+  for(var i=0;i<3;i++){var p=st.pipeline[i];if(p){p.progress+=dt/p.total;if(p.progress>=1){st.pipeline[i]=null;complete(st,p.nodeId);d=st.drug;}}}
+  var dt0=st.regions.map(function(){return 0;});
+  // 아밀로이드가 먼저 깔린 영역일수록 타우가 잘 번진다 (아밀로이드가 먼저, 타우가 나중)
+  st.regions.forEach(function(ri){if(ri.tau>K.TAU_THRESHOLD)ri.to.forEach(function(t){var j=st.regions.findIndex(function(x){return x.id===t;});dt0[j]+=dv.tauSpread*ri.tau*(.35+.65*st.regions[j].amy/100);});});
+  st.rival=Math.min(100,st.rival+st.rivalRate*dt);
+  st.rn=st.rn||{};[25,50,75,95].forEach(function(t){if(st.rival>=t&&!st.rn[t]){st.rn[t]=1;say(st,'경쟁사 약물 임상 '+t+'% 진행'+(t>=95?', 곧 허가를 신청해요':''));}});
+  if(st.rival>=100&&!st.rivalWon){st.rivalWon=true;say(st,'경쟁사 약물이 먼저 승인됐어요. 최고 등급은 B예요. 연구점수가 15% 덜 들어와요.');}
+  st.rg=st.rg||{};st.regions.forEach(function(r){[[50,'기능이 절반으로 떨어졌어요'],[95,'기능을 잃었어요']].forEach(function(t){var k=r.id+t[0];if(r.tau>=t[0]&&!st.rg[k]){st.rg[k]=1;say(st,r.ko+' '+t[1]+' (타우 '+t[0]+')');}});});
+  var ph=phaseOf(st);if(ph>st.ph){st.ph=ph;say(st,['','타우가 퍼지기 시작했어요. 20을 넘은 영역이 생겼어요.','타우가 여러 영역으로 퍼졌어요. 항타우 약을 서두르세요.','위기예요. 타우가 5곳 이상으로 퍼졌어요.'][ph]);}
+  st.waves=st.waves||[];if(st.waves.length<WAVE_WEEKS.length&&st.week>=WAVE_WEEKS[st.waves.length]){var wv=WAVES[Math.floor(st.rand()*WAVES.length)];st.waves.push(wv.id);wv.fx(st);say(st,wv.ko+'. '+wv.d+'.');}
+  st.eventT-=dt;
+  if(st.eventT<=0){var el=EVENTS.filter(function(e){return !st.fired[e.id]&&st.week>=e.min&&st.week<=e.max&&e.ok(st);});
+    if(el.length){var e=el[Math.floor(st.rand()*el.length)];st.fired[e.id]=1;st.event={id:e.id,best:e.best(st)};st.eventT=K.EVENT_GAP[0]+st.rand()*(K.EVENT_GAP[1]-K.EVENT_GAP[0]);}else st.eventT=4;}
+  st.regions.forEach(function(rj,j){rj.tau=Math.min(100,rj.tau+dt0[j]*(1-rj.tau/100)*dt);
+    rj.amy=Math.max(0,Math.min(100,rj.amy+(K.AMY_GROWTH*100*(1-rj.amy/100)-dv.clear*rj.amy)*dt));});
+  var sum=0;st.regions.forEach(function(r){sum+=r.w*r.tau;}); st.cognition-=K.COG_K*sum*dt;
+  var pm=1-Math.pow(1-Math.min(.999,dv.aria),K.COHORT); // 월간, 환자군 K.COHORT명
+  if(st.rand()<pm/4.33*dt) ariaHit(st);
+  st.pendingAria=st.pendingAria.filter(function(a){if(st.week>=a.due){st.trust-=a.dmg;say(st,'늦게 나타난 뇌 부종(부작용) 증상, 신뢰도 하락');return false;}return true;});
+  var amy=st.regions.reduce(function(s,r){return s+r.amy;},0)/8;
+  if(st.regions[7].tau>K.LOSE_TAU) st.over={win:false,why:'타우가 감각운동피질에 닿았어요'};
+  else if(st.trust<=0) st.over={win:false,why:'신뢰도 0, 임상 중단'};
+  else if(st.cognition<25) st.over={win:false,why:'인지 기능 25% 미만'};
+  else if(st.week>=K.TOTAL_WEEKS){
+    if(st.cognition>=K.GRADE.WIN_COG&&amy<K.GRADE.WIN_AMY){var g=(st.cognition>=K.GRADE.S_COG&&st.trust>=K.GRADE.S_TRUST&&st.combos.indexOf('X5')>=0)?'S':st.cognition>=K.GRADE.A_COG?'A':'B';if(st.rivalWon&&g!=='B')g='B';st.over={win:true,grade:g,why:'36개월 완주'};}
+    else st.over={win:false,why:'36개월이 끝났지만 목표(인지 기능 50% 이상, 아밀로이드 20 미만)에 못 미쳤어요'};
   }
-  return '';
+  if(st.over){st.over.amy=amy;st.over.cognition=st.cognition;st.over.trust=st.trust;st.over.week=st.week;}
 }
-function evalQuest(q, values) {
-  var bad = inputError(q, values);
-  if (bad) return { invalid: true, msg: bad, pass: false, rows: [] };
-  var rows = q.check(values);
-  return { invalid: false, pass: rows.every(function (r) { return r.ok; }), rows: rows };
-}
-
-// ---------- 진행 상태 ----------
-function newRun(c) {
-  if (!c || isLocked(c)) return null;
-  return { comm: c, idx: 0, tries: 0, pts: [], settled: false, over: null };
-}
-function curQuest(run) { return run.comm.quests[run.idx]; }
-function scoreOf(run) { var s = 0; for (var i = 0; i < run.comm.quests.length; i++) s += run.pts[i] || 0; return s; }
-// 시제품 제출. 통과면 10점, 첫 미달이면 한 번 더, 두 번째 미달이면 0점과 해설
-function submitRun(run, values) {
-  if (run.over || run.settled) return { invalid: true, msg: '이미 끝난 퀘스트예요.', pass: false, rows: [] };
-  var q = curQuest(run), e = evalQuest(q, values);
-  if (e.invalid) return e;
-  run.tries++;
-  var out = { invalid: false, pass: e.pass, rows: e.rows, tries: run.tries, retry: false };
-  if (e.pass) { run.pts[run.idx] = K.PTS; run.settled = true; out.pts = K.PTS; }
-  else if (run.tries < K.TRIES) out.retry = true;
-  else { run.pts[run.idx] = 0; run.settled = true; out.pts = 0; out.explain = q.explain; }
-  return out;
-}
-// 끝난 퀘스트에서 다음으로. 마지막이었으면 심사 결과를 만들고 true
-function nextRun(run) {
-  if (!run.settled || run.over) return false;
-  if (run.idx + 1 >= run.comm.quests.length) { run.over = finish(run); return true; }
-  run.idx++; run.tries = 0; run.settled = false; return false;
-}
-function jumpTo(run, i) { run.idx = Math.max(0, Math.min(run.comm.quests.length - 1, i)); run.tries = 0; run.settled = false; run.over = null; }
-
-// ---------- 점수, 등급, 엔딩 ----------
-var GRADES = [
-  { g: 'S', min: 100, range: '100점', ok: true, line: '모든 기준을 통과했어요. 심사위원회가 이 치료제의 임상 시험 진입을 승인했어요.' },
-  { g: 'A', min: 80, range: '80점에서 90점', ok: true, line: '거의 모든 기준을 통과했어요. 작은 보완만 하면 임상 시험에 들어가요. 승인이에요.' },
-  { g: 'B', min: 60, range: '60점에서 70점', ok: true, line: '기준선 60점을 넘었어요. 약점은 있지만 임상 시험 진입을 승인해요.' },
-  { g: 'C', min: 40, range: '40점에서 50점', ok: false, line: '아직 기준선에 못 미쳐요. 임상 시험 진입은 불승인이에요. 해설을 복습하고 다시 도전해요.' },
-  { g: 'D', min: 20, range: '20점에서 30점', ok: false, line: '품질 기준을 많이 놓쳤어요. 불승인이에요. 계산 과정을 다시 살펴보고 도전해요.' },
-  { g: 'F', min: 0, range: '0점에서 10점', ok: false, line: '거의 통과하지 못했어요. 불승인이에요. 퀘스트마다 해설을 읽고 처음부터 다시 해 봐요.' }
-];
-var DISCLAIMER = '이 결과는 게임 속 품질 심사예요. 실제 치료 효과나 안전성을 뜻하지 않아요.';
-function gradeOf(score) {
-  for (var i = 0; i < GRADES.length; i++) if (score >= GRADES[i].min) return GRADES[i];
-  return GRADES[GRADES.length - 1];
-}
-function finish(run) {
-  var s = scoreOf(run), g = gradeOf(s);
-  return { score: s, grade: g.g, approved: g.ok, line: g.line, title: g.ok ? '임상 진입 승인' : '임상 진입 불승인' };
+// strategy: {company, order:[ids], cond:'right'|'wrong'|'catalyst', dose:function(drug,state)}
+function simulate(S,seed){
+  var st=newState(S.company||'antibody_house',seed,S.diff||'normal',S.profile),idx=0,tr={n:0,pass:0,net:0,earn:0,inc:0,mark:0};
+  while(!st.over){
+    if(st.event){resolveEvent(st,S.event==='wrong'?(st.event.best+1)%EVENTS.filter(function(e){return e.id===st.event.id;})[0].ch.length:st.event.best);continue;}
+    if(S.dose) st.dose=S.dose(st.drug,st);
+    if(idx<S.order.length){var id=S.order[idx],n=NODE[id];
+      var cond=S.cond==='wrong'?worstCond(st,n):S.cond==='catalyst'?'catalyst':bestCond(st,n,false).cond;
+      if(canBuy(st,id).ok&&buy(st,id,cond)===true) idx++;}
+    st.bubbles.forEach(function(b){if(st.rand()<.8)collectBubble(st,b.id);});
+    // 임상 시험 정책: smart는 새 노드나 작용기가 생겼을 때만, spam은 쿨다운마다
+    var prog=st.owned.length+st.groups.length;
+    if((S.trial==='spam'||(S.trial==='smart'&&prog>tr.mark))&&st.week>=(st.trialNext||0)&&st.rp>=trialCost(st)){
+      var rp0=st.rp,r=runTrial(st);if(r.ok){tr.n++;tr.mark=prog;tr.net+=st.rp-rp0;tr.earn+=st.rp-rp0+r.rep.cost;if(r.rep.pass)tr.pass++;}}
+    tr.inc+=derive(st).rpRate*.1;
+    step(st,.1);
+  }
+  st.over.trials=tr.n;st.over.trialPass=tr.pass;st.over.trialNet=tr.net;st.over.trialEarn=tr.earn;st.over.income=tr.inc;
+  return st.over;
 }
 // ===================== ENGINE END =====================
 </script>
@@ -507,10 +745,10 @@ win:'//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAgAAAoaAAPDw8XFxcfHx8mJiYuLi42NjY
 lose:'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oap18CNbEJNpSXK+IV+VfVTF6uWIkMeOvGD1bm05XtuuRj3I6SFHs7NsPZXqbs+kHRGrZEigwvmhwzovIkEouWsWECXpgMIGcpwYLLIsTR4IaNQBMTphDM1Q//tyxPQCFIGg/E9tBcIiMWCd3SC4mDTpIkIw79hEmGGuQZ+4lAHNT1fjtrx22IZHZbXknF2rghngv0JbNiNU3dJmd11O6uzyPmeGK2ujGKEIFY+k1nOe6C2kIe+p1IiMYUuGUZ0CuCdA9E757j0w2gAhGBiFgzjC9tOMlNMUwywIzAWAkMBcMIQgjmAEAamCDRMTDbimMbOUeWq+g+CJByIJZsxYUdNFA9C+Xl3HmtL/ZtR0MFqaxqjyeSj+7Sc8rSNl49aqAxxMzcXgQ2iWqc5QrDiCE5M5Tc4W0xUpZapIyvWtUxBmMfNdAoppF/qynqRASrmdXIZ0o9h06Wjm+cGclKVtY58NWX1HkdRIYQnnVlO0nLN1Oq1tjrSVUpkrKaHFXAMYXE5gAlAZunb7EY3CRQ7zwSMNkSP/+3DE8AITyYr6T20FwdWxYaXMiLwTELViO4FdBDQCZBoSRacib0Lgt3WYNTiUhC3TKUFgSIV1kElw7xkXUdZjeC7IyQ9W2quyNpK3Fv2o/7uO/3a+n/9X9VS2dfdu4Ps1q/65V/7qZCBzlcU3q2aVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVBKZbcNVjN8UOqmNVDIHBnSI1FARpmKgxeVTBJJOVpDfP7UJREThkaNhks21bKJdlFNmMGlcRJsokmlYSjCSs2aer//tyxPgDlr2K8g9pK4HBjOBJzJixBpVLJXFbY1JabK02VtQ0mpNSaNSakwM1hrD9Yaw1Joaw1hrVZ1Z1ZGpNSasqMpNSWGsNSaGsNYy0SFgwaMKoppSqKYqTRTFUUqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+3DEs4PRZVrybSRvyAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq'};
 </script>
 <script id="ui">
-// ===================== UI (파트 선택, 퀘스트 10개, 모의 임상 심사) =====================
+// ===================== UI (전염병 주식회사 스타일 · 비전공자용 쉬운말) =====================
 if (typeof document !== 'undefined') (function(){
 var $=function(s){return document.querySelector(s);},$$=function(s){return document.querySelectorAll(s);};
-var muted=false,AC=null;
+var st=null,diff='normal',tab='A',selId=null,prev={},acc=0,last=0,resumeAfter=false,muted=false,AC=null,bubKey='',evOpen=false,seenOwned=0,seenAria=0,prevPipe=[],menuWas=false,bannerT=0,spaceDown=false,smallShown=false;
 var PORT=matchMedia('(orientation:portrait) and (max-width:900px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
 function calm(){return RM.matches;}
 // 조사: 마지막 글자의 받침으로 고른다. 숫자는 읽는 소리(영 일 이 삼 사 오 육 칠 팔 구)의 받침으로 본다. 0 없음, 1 받침, 2 ㄹ받침
@@ -520,6 +758,7 @@ function qeul(w){return '「'+w+'」'+(jong(w)?'을':'를');}
 function ro(w){return w+(jong(w)===1?'으로':'로');}
 function fm(f){return String(f).replace(/\d+/g,'<sub>$&</sub>');} // 분자식의 숫자는 아래 첨자로 (HTML에만 씀)
 try{muted=localStorage.getItem('neuroinc.mute')==='1';}catch(e){}
+var ATOM={C:'탄소',H:'수소',O:'산소',N:'질소'},ATOMTIP='실험실에서 화합물을 만드는 원료예요. 자동으로 쌓이지 않아요. 실험실에서 연구점수로 주문해야 하고, 주문할수록 비싸져요.',CONDK={cool:'냉각',heat:'가열',catalyst:'촉매'};
 // ---------- 소리 (Kenney 표본을 재생하고, 표본을 풀지 못하면 직접 합성한 소리로 대신해요. 한 소리 1초 이하, 크기는 make-sfx.js 의 목표값) ----------
 var SFXLOG=[],lastSfx=0,SFXVIA=[],SBUF={},SFXGAIN=.7071,VC=null,redec=true; // SFXGAIN: 표본 전체의 크기 손잡이. 표본은 한 채널로 재서 맞췄는데 재생은 양쪽 스피커로 같은 소리가 나가 3 LU 커지므로 .7071(-3 dB)로 되돌려요. VC: 합성 소리를 낼 컨텍스트(play 가 정해요)
 function vo(t,f,d,ty,pk,f2,lp){var o=VC.createOscillator(),g=VC.createGain(),x=o;o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk||.06,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -555,190 +794,503 @@ function dlg(title,body,btns){dropTa();$('#dlgT').textContent=title;$('#dlgB').t
   btns.forEach(function(b,i){var e=document.createElement('button');e.className='btn'+(b[2]?' gh':'');e.textContent=b[0];e.onclick=function(){dlgClose(i);};box.appendChild(e);});
   $('#dlg').classList.add('show');box.firstChild.focus();}
 function dlgClose(i){$('#dlg').classList.remove('show');dropTa();var b=dlgB[i];dlgB=[];if(b&&b[1])b[1]();}
+function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||$('#quizOv').classList.contains('show');}
 function smallOpen(){return $('#small').classList.contains('show');}
-// ---------- 상태와 기록 ----------
-var st=null,qBusy=false,smallShown=false,noteT=0;
-var BK='neuroinc.best2';
-function bestGet(){try{var b=JSON.parse(localStorage.getItem(BK)||'{}');return b&&typeof b==='object'?b:{};}catch(e){return {};}}
-function bestSet(id,score,grade){var b=bestGet(),old=b[id],imp=!old||score>old.score;if(imp){b[id]={score:score,grade:grade};try{localStorage.setItem(BK,JSON.stringify(b));}catch(e){}}return {prev:old||null,improved:imp};}
-function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-function note(t){var n=$('#note');n.textContent=t;n.style.display='block';clearTimeout(noteT);noteT=setTimeout(function(){n.style.display='none';},2500);}
-function burst(el){if(calm())return;try{var r=el.getBoundingClientRect(),n=10;for(var i=0;i<n;i++){var p=document.createElement('i');p.className='spk';var a=i/n*6.283,d=30+Math.random()*30;p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(p);setTimeout((function(q){return function(){if(q.parentNode)q.parentNode.removeChild(q);};})(p),700);}}catch(e){}}
-var IC_HELIX='<path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M8 6h8M8 18h8"/>',IC_LOCK='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
-function svgIc(p,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
-function show(id){$(id).classList.add('show');}
-function hide(id){$(id).classList.remove('show');}
-function blocked(){return !st||$$('.ov.show').length>0;} // 판이 없거나 창이 열려 있으면 위쪽 버튼은 아무 일도 안 해요
+function blocked(){return !st||$$('.ov.show').length>0;} // 게임이 없거나 창이 열려 있으면 HUD 버튼은 아무 일도 안 해요
+// [쉬운 이름, 무슨 일을 하나, 좋은 점, 대가]
+var EASY={
+A1:['기름과 친해지기','뇌 혈관벽은 기름막이에요. 약을 기름과 친하게 바꾸면 장벽을 더 쉽게 통과해요.','뇌 장벽 통과율 조금 올라요','물에 덜 녹아요'],
+A2:['수소 손잡이 줄이기','약 표면의 물과 붙는 "손잡이"를 줄이면 막을 슥 지나가요.','뇌 장벽 통과율 조금 올라요','표적에 붙는 힘이 약간 내려가요'],
+A3:['표면 전기끌림 줄이기','약 표면의 전기적 끌림(극성)이 작을수록 기름막을 잘 넘어요.','뇌 장벽 통과율 올라요','혈액 단백질에 붙어 쓸 수 있는 약이 줄어요'],
+A4:['약 크기 줄이기','작을수록 좁은 틈을 통과해요.','뇌 장벽 통과율 조금 올라요','표적에 붙는 힘이 내려가요'],
+A5:['퍼내는 펌프 피하기','뇌 혈관벽의 "약 퍼내는 펌프"에 안 걸리면 들어간 약이 오래 머물러요.','뇌 안에 머무는 약 +35%','없음'],
+A6:['택배 셔틀 붙이기','뇌 혈관벽의 철분 수송 문을 열쇠처럼 써서 약을 통째로 들여보내요. 가장 강력한 방법!','뇌 장벽 통과율 크게 올라요, 부작용 줄어요','연구점수가 많이 들어요 · 주입 반응·빈혈 위험'],
+A7:['피하주사로 바꾸기','병원 정맥주사 대신 간단한 피하주사로 바꿔요.','연구점수 획득 +25%','없음'],
+B1:['떠다니는 응집체 노리기','아밀로이드가 굳기 전 떠다니는 덩어리를 먼저 잡아요. 타우가 덜 번지고 부작용이 비교적 적어요.','타우 번짐 -20%','찌꺼기 제거는 약간 느려져요'],
+B2:['굳은 찌꺼기 직접 제거','이미 쌓여 굳은 아밀로이드 찌꺼기를 강하게 지워요.','아밀로이드 제거 +35%','뇌 부종·출혈 위험이 올라요'],
+B3:['접착력 두 배','약이 표적에 두 배 세게 붙어요. 같은 양으로 효과가 올라요.','표적 결합 올라요','없음'],
+B4:['변형된 찌꺼기 노리기','변형돼 더 독한 찌꺼기를 골라 지워요.','아밀로이드 제거 +25%','없음'],
+B5:['청소 세포 호출','뇌 청소 세포를 불러 빨리 치워요. (‘면역 반응 낮추기’와 둘 중 하나만)','아밀로이드 제거 +30%','혈관 염증으로 부작용이 늘어요'],
+B6:['면역 반응 낮추기','청소 세포를 덜 자극해 안전해져요. (‘청소 세포 호출’과 둘 중 하나만)','부작용 위험 -30%','제거 속도 -15%'],
+B7:['타우 막는 약 추가','아밀로이드를 지워도 타우는 계속 번져요. 타우를 따로 막는 약을 함께 써요.','타우 번짐 -45%','연구점수가 매우 많이 들어요'],
+C1:['정기 MRI 촬영','뇌 부종은 겉으로 안 보여요. MRI로 일찍 찾으면 신뢰도 피해가 줄어요.','부작용 조기 발견, 피해 -60%','연구점수 소모'],
+C2:['APOE4 유전자 검사','APOE4 유전자가 있으면 부작용 위험이 훨씬 높아요. 미리 가려내 위험을 줄여요.','고위험 환자 위험 제거','연구점수 소모'],
+C3:['혈액으로 조기 진단','혈액 검사(p-tau217)로 환자를 일찍 찾아 덜 진행된 상태로 시작해요.','병 진행 단계 -1, 연구점수 +10%','없음'],
+C4:['천천히 늘려 투여','용량을 서서히 올려 혈관이 적응하게 해요.','부작용 위험 -35%','첫 6개월은 효과 -20%'],
+C5:['이상 시 자동 감량','부작용이 나오면 자동으로 약을 줄이고 피해도 반으로 줄여요.','부작용 피해 -50%','없음'],
+C6:['규제 패스트트랙','허가 심사를 앞당겨요. 경쟁사 진척도 늦춰요.','연구점수 +20%, 경쟁사 -8','없음'],
+C7:['환자 모집 확대','환자를 많이 모아요. 연구는 빨라지지만 드문 부작용도 더 드러나요.','연구점수 +30%','부작용 위험 +15%']};
+var REC={
+early:[['C1','부작용은 눈에 안 보여요. MRI부터 갖추세요.'],['B2','초기 환자는 반응이 좋아요. 굳은 찌꺼기를 강하게 지우세요.'],['B3','약이 더 세게 붙으면 같은 양으로 효과가 올라요.'],['C4','천천히 올려 부작용을 줄이세요.'],['A1','이제 약이 뇌에 들어가게 만들 차례예요.'],['A3','뇌 장벽 통과율을 더 올려요.'],['C3','혈액 진단으로 더 일찍 시작해요.'],['A6','셔틀로 뇌 장벽을 통째로 돌파!'],['C5','부작용이 나와도 자동으로 줄여요.']],
+apoe4:[['C1','이 환자들은 부작용에 약해요. MRI부터!'],['C2','APOE4 환자가 많아요, 유전자 검사로 위험을 먼저 줄이세요.'],['C4','천천히 늘려 투여하면 혈관이 적응해요.'],['A1','뇌 장벽 통과를 개선해요.'],['A3','뇌 장벽 통과율을 더 올려요.'],['C3','혈액 진단으로 환자를 일찍 찾아요.'],['A6','셔틀은 부작용도 줄여 줘요.'],['B1','굳은 찌꺼기보다 안전한 응집체 표적이 이 환자들에겐 맞아요.'],['B3','접착력으로 낮은 용량의 효과를 보완해요.'],['C5','부작용이 나오면 자동 감량.']],
+advanced:[['C1','MRI부터 갖추세요.'],['A1','일단 약이 뇌에 들어가게 해요.'],['A3','뇌 장벽 통과율을 올려요.'],['C3','혈액 진단으로 진행 단계를 낮춰요.'],['A6','셔틀로 뇌 장벽 돌파.'],['B1','타우가 이미 퍼진 환자는 타우를 덜 번지게 하는 약이 중요해요.'],['B3','접착력 강화.'],['C4','부작용 줄이기.'],['B7','이미 퍼진 타우는 항타우 약이 필요해요, 가장 중요!']]};
+var P_={
+A1:'<path d="M12 3C12 3 5 11 5 15a7 7 0 0014 0C19 11 12 3 12 3z"/>',
+A2:'<circle cx="12" cy="12" r="3"/><path d="M3 12h4M17 12h4M12 3v3"/>',
+A3:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+A4:'<path d="M4 4l6 6M10 6v4H6M20 20l-6-6M14 18v-4h4"/>',
+A5:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8 12h8"/>',
+A6:'<path d="M12 2c4 3 5 8 3 13H9c-2-5-1-10 3-13z"/><path d="M9 15l-3 4M15 15l3 4"/><circle cx="12" cy="9" r="1.2"/>',
+A7:'<path d="M18 3l3 3M16 5l3 3M15 6L6 15l-2 5 5-2 9-9"/><path d="M9 12l3 3"/>',
+B1:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="8" r="2"/><circle cx="14" cy="16" r="4"/>',
+B2:'<path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M12 8v8"/>',
+B3:'<path d="M5 4v8a7 7 0 0014 0V4h-4v8a3 3 0 01-6 0V4z"/>',
+B4:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+B5:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+B6:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/>',
+B7:'<path d="M3 18c4-10 6 4 8-6s4 6 8-6"/><path d="M3 6c4 4 6-2 9 2"/>',
+C1:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="4"/>',
+C2:'<path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M8 6h8M8 18h8"/>',
+C3:'<path d="M12 4C12 4 6 11 6 15a6 6 0 0012 0C18 11 12 4 12 4z"/><path d="M12 12v5M9.5 14.5h5"/>',
+C4:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',
+C5:'<path d="M8 5v14M16 5v14"/>',
+C6:'<path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/>',
+C7:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14 20c0-3 2-5 5-5s3 2 3 5"/>'};
+var IC={x:'<path d="M6 6l12 12M18 6L6 18"/>',pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>'};
+function gl(k,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';}
+function ico(id,s){return '<svg viewBox="0 0 24 24" width="'+(s||30)+'" height="'+(s||30)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P_[id]+'</svg>';}
+var CAT={A:['침투','뇌 장벽 돌파','A6'],B:['표적','병의 원인 공략','B4'],C:['임상','안전·운영','C1']};
+var COCO={antibody_house:['A','Antibody House','결합력이 강한 항체 약물. ‘표적’ 계열 연구가 20% 싸요. 무난한 시작.'],shuttle_lab:['S','Shuttle Lab','뇌 장벽 통과 기술이 좋아요. 핵심 연구 「택배 셔틀 붙이기」가 싸고 바로 개발할 수 있어요.'],small_lab:['M','Small-Molecule Lab','처음부터 작은 분자 약. 뇌엔 잘 들어가지만 병을 늦추는 힘이 약해요.']};
 
-// ---------- 시작, 파트 고르기, 브리핑 ----------
-$('#goBtn').onclick=function(){showSel();};
-function showSel(){
-  var b=bestGet();
-  $('#cos').innerHTML=COMMISSIONS.map(function(c,i){var lk=isLocked(c),bs=b[c.id];
-    return '<button class="co'+(lk?' lock':'')+'" data-i="'+i+'"'+(lk?' aria-disabled="true"':'')+'><span class="ic">'+svgIc(lk?IC_LOCK:IC_HELIX,40)+'</span><b>'+h(c.name)+'</b><small>'+h(c.blurb)+'</small><i class="tg">'+(lk?'준비 중이에요':(bs?'최고 기록 '+bs.score+'점, '+bs.grade:'열려 있어요'))+'</i></button>';}).join('');
-  $$('#cos .co').forEach(function(e){e.onclick=function(){var c=COMMISSIONS[+e.dataset.i];if(isLocked(c)){note('준비 중이에요');return;}showBrief(c);};});
-  hide('#start');hide('#brief');show('#sel');}
-$('#selBack').onclick=goHome;
-function showBrief(c){
-  var n=c.quests.length;
-  $('#briefBox').innerHTML='<div class="logo" style="font-size:26px">의뢰 브리핑</div><h2>'+h(c.name)+'</h2><p>'+h(c.brief)+'</p>'+
-   '<div class="rule"><b>퀘스트 '+n+'개, 퀘스트마다 '+K.PTS+'점이에요.</b> 퀘스트는 개발, 품질 검증, 한 번 수정 순서로 풀어요. <b>'+K.PASS_LINE+'점 이상이면 임상 진입 승인</b>이에요.</div>'+
-   '<div class="bt"><button class="btn gh" id="briefBack">파트 고르기로</button><button class="btn" id="briefGo">시작하기</button></div>';
-  show('#brief');
-  $('#briefBack').onclick=function(){hide('#brief');};
-  $('#briefGo').onclick=function(){sfx('done');hide('#brief');hide('#sel');beginRun(c);var seen=false;try{seen=localStorage.getItem('neuroinc.tut')==='1';}catch(e){}if(!seen)coach(0);};}
-function beginRun(c){st=newRun(c);initQuest();}
+// 화면에는 A1·X3 같은 코드 대신 항상 이름만 보여준다
+function clean(t){return String(t).replace(/\b([ABC][1-7])\b/g,function(m,id){return EASY[id]?'「'+EASY[id][0]+'」':m;}).replace(/\bX[1-5]\b/g,function(m){var c=COMBOS.filter(function(x){return x.id===m;})[0];return c?'「'+c.name+'」':m;});}
+// 거절 사유는 하단 뉴스에도 남기고, 화면 위쪽에도 잠깐 띄워요 (창이 열려 있어도 보여요)
+var noteT=0;
+function note(t){var n=$('#note');n.textContent=clean(t);n.style.display='block';clearTimeout(noteT);noteT=setTimeout(function(){n.style.display='none';},2500);}
+function refuse(t){say(st,t);note(t);}
+function ownedOrRun(id){return st.owned.indexOf(id)>=0||st.pipeline.some(function(p){return p&&p.nodeId===id;});}
+function costStr(c){return '연구점수 '+c.rp;}
+function nextRec(){var l=REC[st.profile];for(var i=0;i<l.length;i++)if(!ownedOrRun(l[i][0])&&canBuy(st,l[i][0]).ok)return l[i];return null;}
+function reqText(n){var t=[];n.req.forEach(function(r){t.push(r+' '+EASY[r][0]);});if(n.reqAny.length)t.push('다음 중 하나: '+n.reqAny.map(function(r){return r+' '+EASY[r][0];}).join(' / '));return t.join(', ');}
 
-// ---------- 퀘스트 화면 ----------
-function initQuest(){
-  var q=curQuest(st);st.vals={};st.phase='edit';st.shown=null;
-  q.inputs.forEach(function(i){if(i.type==='slider')st.vals[i.key]=String(i.def);});
-  paintTop();paintLeft(q);paintMid(q);paintRight();
-  ['#qLeft','#qMid','#qRight'].forEach(function(s){$(s).scrollTop=0;});}
-function paintTop(){
-  var n=st.comm.quests.length;
-  $('#qNo').textContent='퀘스트 '+(st.idx+1)+'/'+n;
-  var d='';for(var i=0;i<n;i++){var p=st.pts[i],c=(i<st.idx||(i===st.idx&&st.settled))&&p!==undefined?(p>0?'p':'f'):(i===st.idx?'c':'');d+='<i class="'+c+'"></i>';}
-  $('#qDots').innerHTML=d;
-  $('#qScore').textContent='지금 점수 '+scoreOf(st)+'점';}
-function paintLeft(q){
-  $('#qLeft').innerHTML='<h2>'+h(q.title)+'</h2><div class="goal">'+h(q.goal)+'</div>'+
-   '<h4>요구 조건</h4><ul>'+q.req.map(function(r){return '<li>'+h(r)+'</li>';}).join('')+'</ul>'+
-   (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(h).join('<br>')+'</div>':'')+
-   '<h4>이 퀘스트에 쓰는 시스템</h4><div class="sys"><div class="sn">'+h(q.system.name)+'</div>'+
-   q.system.evos.map(function(e){return '<div class="ev"><b>'+h(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+h(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>';}
-function graphSvg(pts){
-  var W=420,H=170,x=function(t){return 46+t/20*340;},y=function(c){return 16+(1-c)*110;},g='',i;
-  for(i=0;i<=4;i++){var c=i*.25;g+='<line x1="46" x2="396" y1="'+y(c)+'" y2="'+y(c)+'" stroke="#2b3d55"/><text x="40" y="'+(y(c)+4)+'" font-size="11" fill="#8da2ba" text-anchor="end">'+c.toFixed(2)+'</text>';}
-  var d=pts.map(function(p,k){return (k?'L':'M')+x(p[0])+' '+y(p[1]);}).join('');
-  g+='<path d="'+d+'" fill="none" stroke="#3da5ff" stroke-width="3"/>';
-  pts.forEach(function(p){g+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="5" fill="#3da5ff"/><text x="'+x(p[0])+'" y="150" font-size="12" fill="#eef4fb" text-anchor="middle">'+p[0]+'분</text>';});
-  return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="시간에 따른 농도 그래프(M)">'+g+'</svg></div>';}
-function inputHtml(i){
-  var v=st.vals[i.key],k=h(i.key);
-  if(i.type==='num')return '<div class="in"><label for="i_'+k+'">'+h(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="i_'+k+'" data-k="'+k+'" value="'+h(v==null?'':v)+'" placeholder="쉼표 없이 숫자"><span class="u">'+h(i.unit)+'</span></div></div>';
-  if(i.type==='slider')return '<div class="in"><label for="i_'+k+'">'+h(i.label)+'<b class="sv" id="sv_'+k+'">'+h(v)+' '+h(i.unit)+'</b></label><input type="range" id="i_'+k+'" data-k="'+k+'" min="'+i.min+'" max="'+i.max+'" step="'+i.step+'" value="'+h(v)+'"></div>';
-  return '<div class="in"><div class="lb">'+h(i.label)+'</div><div class="opts">'+i.options.map(function(o){return '<button class="pill'+(String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+h(o[0])+'">'+h(o[1])+'</button>';}).join('')+'</div></div>';}
-function paintMid(q){
-  var lock=st.phase!=='edit';
-  $('#qMid').innerHTML='<h3>개발</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(h).join('<br>')+'</div>':'')+(q.graph?graphSvg(q.graph):'')+q.inputs.map(inputHtml).join('')+
-   (lock?'':'<button class="btn mkb" id="mk">'+(st.tries?'고친 시제품 만들기':'시제품 만들기')+'</button>');
-  $$('#qMid [data-k]').forEach(function(e){
-    if(lock){e.disabled=true;return;}
-    var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
-    if(e.tagName==='BUTTON')e.onclick=function(){st.vals[inp.key]=e.dataset.v;$$('#qMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});};
-    else{e.oninput=function(){st.vals[inp.key]=e.value;if(inp.type==='slider')$('#sv_'+inp.key).textContent=e.value+' '+inp.unit;};
-      if(inp.type==='num')e.onkeydown=function(ev){if(ev.key==='Enter')onMake();};}});
-  var mk=$('#mk');if(mk)mk.onclick=onMake;}
-function paintRight(){
-  var r=st.shown,o='<h3>품질 검증</h3>',last=st.idx+1>=st.comm.quests.length;
-  if(!r){
-    o+='<p class="dim">'+(st.tries?'한 번 더 고치는 중이에요. 다시 만들면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 통과하면 '+K.PTS+'점이고, 미달이면 한 번 더 고칠 수 있어요.')+'</p>';
-  }else{
-    o+=r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+h(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+h(x.hint)+'</div>':'')+'</div></div>';}).join('');
-    if(r.pass)o+='<div class="res ok"><b>'+K.PTS+'점</b>을 얻었어요.</div><button class="btn nxb" id="nx">'+(last?'모의 임상 심사 보기':'다음 퀘스트')+'</button>';
-    else if(r.retry)o+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="rt">한 번 더 고치기</button>';
-    else o+='<div class="res no">이번에도 미달이라 <b>0점</b>이에요.</div><div class="ex"><b>해설</b><br>'+h(r.explain)+'</div><button class="btn nxb" id="nx">'+(last?'모의 임상 심사 보기':'다음 퀘스트')+'</button>';}
-  $('#qRight').innerHTML=o;
-  var nx=$('#nx'),rt=$('#rt');
-  if(nx)nx.onclick=onNext;
-  if(rt)rt.onclick=function(){st.phase='edit';st.shown=null;paintMid(curQuest(st));paintRight();var f=$('#qMid [data-k]');if(f)f.focus();};}
-function onMake(){
-  if(!st||qBusy||st.phase!=='edit'||blocked())return;
-  var q=curQuest(st),bad=inputError(q,st.vals);if(bad){note(bad);return;}
-  sfx('start');qBusy=true;var mk=$('#mk');if(mk)mk.disabled=true;
-  $('#qRight').innerHTML='<h3>품질 검증</h3><p class="dim">시제품을 검증하는 중이에요.</p>';
-  var run=st;setTimeout(function(){qBusy=false;if(st!==run)return;applyResult(submitRun(st,st.vals));},calm()?0:600);}
-function applyResult(r){
-  if(r.invalid){note(r.msg);paintRight();return r;}
-  st.shown=r;st.phase=r.pass?'passed':(r.retry?'fail1':'fail2');
-  sfx(r.pass?'good':(r.retry?'bad':'fail'));
-  paintTop();paintMid(curQuest(st));paintRight();
-  if(r.pass){var b=$('#qScore');burst(b);}
-  return r;}
-function onNext(){
-  if(!st||!st.settled)return;
-  var last=st.idx+1>=st.comm.quests.length;
-  if(st.phase==='passed'&&!last)sfx('pass');
-  if(nextRun(st))showEnd();else initQuest();}
-
-// ---------- 모의 임상 심사(끝) ----------
-function resultText(){var o=st.over,c=st.comm,L=['NEURO INC. 모의 임상 심사','파트: '+c.name,'합계 '+o.score+'점, 등급 '+o.grade+', '+o.title];
-  c.quests.forEach(function(q,i){L.push((i+1)+'. '+q.title+': '+(st.pts[i]>0?'통과':'미달'));});
-  L.push('https://jaeho9158.github.io/neuro-inc/');return L.join('\n');}
-function copyResult(btn){var tx=resultText(),old=btn.textContent;
-  function fb(){dlg('결과 복사','아래 글을 모두 골라 복사해 주세요.',[['닫기']]);var ta=document.createElement('textarea');ta.id='dlgTa';ta.className='cp';ta.readOnly=true;ta.value=tx;$('#dlgB').parentNode.insertBefore(ta,$('#dlgBtns'));ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}
-  try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
-function showEnd(){
-  var o=st.over,c=st.comm,bs=bestSet(c.id,o.score,o.grade),pb=bs.prev;
-  var rows=c.quests.map(function(q,i){var ok=st.pts[i]>0;return '<div class="qrow '+(ok?'ok':'no')+'"><span class="n">'+(i+1)+'</span><span class="t">'+h(q.title)+'</span><span class="tag">'+(ok?'통과':'미달')+'</span><span class="p">'+(st.pts[i]||0)+'점</span></div>';}).join('');
-  var best=bs.improved?(pb?'새 최고 기록이에요(지난 최고 '+pb.score+'점, '+pb.grade+')':'첫 기록이에요'):'최고 기록 '+pb.score+'점, '+pb.grade;
-  $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.approved?'':' l')+'" id="endGrade">'+o.grade+'</div><div><div class="ttl">'+o.title+'</div><div class="why">'+h(o.line)+'</div><div class="sub">'+h(c.name)+'</div>'+
-   '<div class="prow"><span class="pill m on">합계 '+o.score+'점</span><span class="pill m">'+best+'</span></div></div></div>'+
-   '<div class="rule">'+DISCLAIMER+'</div><h3>퀘스트별 결과</h3><div class="tbl">'+rows+'</div>'+
-   '<details><summary>등급 기준</summary><div class="gt">'+GRADES.map(function(g){return '<b>'+g.g+'</b> '+g.range+', '+(g.ok?'승인':'불승인');}).join('<br>')+'</div></details>'+
-   '<div class="ft"><div class="note">모든 수치는 교육용으로 단순화한 값이에요.</div><button class="btn gh" id="endCopy">결과 복사</button><button class="btn gh" id="endSel">파트 고르기로</button><button class="btn big" id="endAgain">같은 의뢰 다시</button></div>';
-  $('#endCopy').onclick=function(){copyResult(this);};$('#endSel').onclick=goSel;$('#endAgain').onclick=again;
-  if($('#coach').style.display==='block')coach(-1);
-  show('#end');sfx(o.approved?'win':'lose');if(o.approved)burst($('#endGrade'));}
-
-// ---------- 도움말 (새 흐름 설명 3장) ----------
+// ---------- 시작 ----------
+var DL={easy:['쉬움','부작용·타우가 느리고 경쟁사가 늦어요'],normal:['보통','기본 난이도'],hard:['어려움','부작용·타우가 빠르고 경쟁사가 일찍 승인받아요']};
+Object.keys(DIFF).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===diff?' on':'');b.textContent=DL[k][0];b.title=DL[k][1];b.dataset.d=k;b.onclick=function(){diff=k;$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===k);});dsc();};$('#diffs').appendChild(b);});
+var scn='std';Object.keys(SCN).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===scn?' on':'');b.textContent=SCN[k].ko;b.title=SCN[k].d;b.dataset.s=k;b.onclick=function(){scn=k;$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===k);});dsc();};$('#scns').appendChild(b);});
+function dsc(){$('#diffD').textContent=DL[diff][1];$('#scnD').textContent=SCN[scn].d;}dsc();
+var selCo=Object.keys(COMPANIES)[0],TAG=['추천 · 첫 플레이','','고난도'];Object.keys(COMPANIES).forEach(function(k,i){var c=COCO[k],b=document.createElement('button');b.className='co'+(i===0?' on':'');b.dataset.k=k;b.innerHTML='<span class="ic">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small>'+(TAG[i]?'<em class="tg'+(i===2?' hd':'')+'">'+TAG[i]+'</em>':'')+'</span>';b.onclick=function(){selCo=k;$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===k);});};$('#cos').appendChild(b);});
+function syncStart(){$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===diff);});$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===scn);});$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===selCo);});dsc();}
+$('#goBtn').onclick=function(){start(selCo);};
+var AK='neuroinc.adv',selAdv=null;function advGet(){try{return JSON.parse(localStorage.getItem(AK)||'[]');}catch(e){return [];}}
+function advBox(){var a=advGet();selAdv=null;if(!a.length)return '<div class="rule dim">자문위원: 아직 없어요. 승리할 때마다 한 명이 합류해요.</div>';return '<div class="rule"><b>자문위원 선임</b> <span class="dim">한 명만 고를 수 있어요</span><div id="advs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+a.map(function(id){return ADVISORS[id]?'<button class="pill" data-a="'+id+'" title="'+ADVISORS[id].d+'">'+ADVISORS[id].ko+' · '+ADVISORS[id].d+'</button>':'';}).join('')+'</div></div>';}
+function advUnlock(){var a=advGet(),left=Object.keys(ADVISORS).filter(function(k){return a.indexOf(k)<0;});if(!left.length)return null;var k=left[Math.floor(Math.random()*left.length)];a.push(k);try{localStorage.setItem(AK,JSON.stringify(a));}catch(e){}return k;}
+function start(c,profile){
+  st=newState(c,Date.now()&0xffff,diff,profile,scn);st.paused=true;$('#start').classList.remove('show');build(); // 브리핑 뒤 HUD에 빈 값이 비치지 않게 먼저 그려요
+  var P=PROFILES[st.profile],r=REC[st.profile][0];
+  $('#briefBox').innerHTML='<div class="logo" style="font-size:26px">이번 임상 환자들</div><h2 style="margin-top:12px" class="warn">'+P.ko+'</h2><p>'+P.brief+(profile?'':' <span class="dim">환자군은 판마다 바뀌어요.</span>')+'</p>'+
+   '<div class="rule">처음 할 일: <b>「'+EASY[r[0]][0]+'」</b> 개발. '+r[1]+'</div>'+
+   advBox()+'<div class="rule"><b>목표</b> 3년 안에 인지 기능(기억하고 판단하는 힘) 50% 이상, 아밀로이드 20 미만.<br><b>패배</b> 타우가 맨 위 감각운동피질에 닿거나, 신뢰도 0, 인지 기능 25% 미만.<br><span class="dim">스페이스바로 시작하고 멈춰요(태블릿은 오른쪽 아래 재생 버튼). 멈춘 동안 천천히 생각해도 돼요.</span></div><div style="text-align:right"><button class="btn" id="briefGo">시작하기</button></div>';
+  $('#brief').classList.add('show');$$('#advs .pill').forEach(function(b){b.onclick=function(){selAdv=selAdv===b.dataset.a?null:b.dataset.a;$$('#advs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.a===selAdv);});};});$('#briefGo').onclick=function(){if(selAdv&&applyAdvisor(st,selAdv))say(st,ADVISORS[selAdv].ko+' 선임: '+ADVISORS[selAdv].d);$('#brief').classList.remove('show');paint();var seen=false;try{seen=localStorage.getItem('neuroinc.tut')==='1';}catch(e){}if(!seen)coach(0);};
+}
+// ---------- 튜토리얼 ----------
 var STEPS=[
- {t:'#qLeft',h:'퀘스트 정보',b:'왼쪽에는 퀘스트 이름, 목표, 요구 조건, 계산에 쓰는 값이 있어요. 아래 <b>시스템 카드</b>는 이 퀘스트에 쓰는 시스템과 그 안의 진화형, 케미몬 이름이에요.'},
- {t:'#qMid',h:'개발과 시제품',b:'가운데에서 값을 정하거나 골라요. 숫자는 쉼표 없이 적고, 소수도 돼요. 다 정했으면 <b>시제품 만들기</b>를 눌러요.'},
- {t:'#qRight,#qTop',h:'품질 검증과 점수',b:'오른쪽에서 기준마다 <b class="good">통과</b>와 <b class="bad">미달</b>을 알려 줘요. 통과하면 10점이에요. 미달이면 힌트를 보고 <b>한 번 더</b> 고칠 수 있고, 또 미달이면 0점과 해설이 나와요. 열 개를 마치면 모의 임상 심사에서 등급이 나와요.'}];
+ {t:'#brain',h:'뇌 지도, 시간과의 싸움',b:'<b class="bad">빨간 원</b>은 나쁜 단백질 <b>타우</b>예요(숫자는 농도). 점선을 따라 시간이 지나면 다음 영역으로 번지고, <b>감각운동피질</b>이 빨개지면 져요. 주황 점은 아밀로이드 찌꺼기고, 약으로 지울 수 있어요.'},
+ {t:'#goal,#bEvo',h:'지금 할 일과 개발 버튼',b:'위쪽 초록 상자 <b class="good">지금 할 일</b>이 다음에 할 일을 알려 줘요. 왼쪽 아래 <b class="good">개발</b> 버튼을 누르면 약을 강화하는 트리가 열려요. 비용은 왼쪽 위 <b>연구점수</b>이고, 시간이 지나면 쌓여요.'},
+ {t:'#hudR',h:'약 성능과 투여량',b:'오른쪽은 지금 약의 성능이에요. 줄을 누르면 설명이 열리고, 개발할 때마다 <b class="good">초록</b>(좋아짐)이나 <b class="warn">주황</b>(나빠짐)으로 깜빡여요. <b>투여량</b>을 올리면 찌꺼기가 빨리 지워지지만 <b class="warn">부작용</b>(뇌 부종·출혈) 위험이 커져 신뢰도가 깎여요.'},
+ {t:'#speed',h:'시작과 경쟁사',b:'게임은 멈춘 채로 시작해요. 오른쪽 아래 재생 버튼이나 스페이스바를 누르면 흘러가요. 위쪽 <b>경쟁사 승인까지</b> 막대가 100%가 되면 경쟁사가 먼저 허가를 받아 최고 등급이 제한돼요.'}];
 function coach(i){$$('.hl').forEach(function(e){e.classList.remove('hl');});var c=$('#coach');if(i<0||i>=STEPS.length){c.style.display='none';try{localStorage.setItem('neuroinc.tut','1');}catch(e){}return;}
   var s=STEPS[i];$$(s.t).forEach(function(e){e.classList.add('hl');});
   c.innerHTML='<b>'+s.h+'</b><p>'+s.b+'</p><div class="nav"><button class="btn gh" id="cSkip">닫기</button><span class="dim">'+(i+1)+' / '+STEPS.length+'</span><span>'+(i?'<button class="btn gh" id="cPrev">이전</button> ':'')+'<button class="btn" id="cNext">'+(i===STEPS.length-1?'알겠어요':'다음')+'</button></span></div>';
   c.style.display='block';$('#cSkip').onclick=function(){coach(-1);};$('#cNext').onclick=function(){coach(i+1);};if(i)$('#cPrev').onclick=function(){coach(i-1);};}
-$('#bHelp').onclick=function(){if(!blocked())coach(0);};
+$('#bHelp').onclick=function(){if(!blocked()){st.paused=true;coach(0);}};
+$('#hintX').onclick=function(){$('#hint').dataset.off='1';};
 
-// ---------- 메뉴 ----------
+// ---------- 뇌 지도 ----------
+var svg=$('#brain'),NS='http://www.w3.org/2000/svg',regEl={},bubG;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+function buildMap(){
+  svg.innerHTML='';
+  // 뇌 옆모습(오른쪽이 앞). 소뇌·뇌간, 대뇌 외곽, 엽(lobe), 깊은 구조(해마·편도체·내후각피질) 순서로 그린다
+  el('path',{d:'M70 214 C84 250 136 268 176 246 C150 242 112 238 92 214Z',fill:'#16222f',stroke:'#2b3d55','stroke-width':2.5});
+  [0,1,2,3].forEach(function(i){el('path',{d:'M'+(84+i*14)+' '+(222+i*5)+' C'+(110+i*10)+' '+(236+i*3)+' '+(140+i*8)+' '+(240+i*1)+' '+(160+i*4)+' '+(240-i*0),fill:'none',stroke:'#2b3d55','stroke-width':1.2});});
+  el('path',{d:'M176 244 C182 262 184 280 190 292 L212 292 C212 276 214 256 222 246Z',fill:'#16222f',stroke:'#2b3d55','stroke-width':2.5});
+  el('path',{d:'M55 150 C50 95 95 48 165 40 C235 30 310 52 348 98 C376 132 372 172 346 192 C332 203 304 202 288 210 C270 222 258 246 222 246 C198 246 186 236 166 240 C138 246 108 236 90 212 C68 194 57 174 55 150Z',fill:'#1c2a3a',stroke:'#3a4a5e','stroke-width':3});
+  var LOBE={occ:'M55 150 C50 98 90 56 150 44 C152 80 158 130 166 166 C140 172 110 176 90 200 C68 190 57 172 55 150Z',
+   assoc:'M150 44 C185 38 220 36 250 40 C252 80 256 130 262 178 C230 176 196 170 166 166 C158 130 152 80 150 44Z',
+   sm:'M250 40 C260 42 270 44 278 46 C280 100 284 170 292 208 C282 204 270 190 262 178 C256 130 252 80 250 40Z',
+   pfc:'M278 46 C322 54 362 96 372 140 C376 170 354 192 340 198 C322 204 304 202 292 208 C284 170 280 100 278 46Z',
+   itc:'M90 206 C110 178 140 172 166 168 C200 174 240 180 262 182 C272 190 282 200 292 208 C274 220 262 244 224 246 C198 246 186 236 166 240 C138 246 108 236 90 206Z',
+   hippo:'M168 218 C180 200 214 198 232 214 C236 218 230 222 226 218 C212 208 190 208 178 224 C172 228 164 224 168 218Z',
+   amyg:'M243 213 a12 9 0 1 0 24 0 a12 9 0 1 0 -24 0Z',ento:'M221 232 a11 7 0 1 0 22 0 a11 7 0 1 0 -22 0Z'};
+  var BASE={occ:'#1f2f40',assoc:'#223445',sm:'#26394c',pfc:'#1f2f40',itc:'#1c2d3d',hippo:'#2d4660',amyg:'#2d4660',ento:'#2d4660'};
+  var ORDER=['occ','assoc','sm','pfc','itc','ento','hippo','amyg'],R={};REGIONS.forEach(function(r){R[r.id]=r;});
+  var SZ={occ:30,assoc:34,sm:20,pfc:36,itc:30,hippo:14,amyg:10,ento:9};
+  // 시냅스 경로(점선)
+  REGIONS.forEach(function(r){r.to.forEach(function(t){var o=R[t];el('line',{x1:r.xy[0],y1:r.xy[1],x2:o.xy[0],y2:o.xy[1],stroke:'#5d7390','stroke-width':1.6,'stroke-dasharray':'4 4',opacity:.7});});});
+  // 대뇌 주름(장식)
+  ['M110 90 C130 80 150 96 170 84','M180 70 C200 60 224 76 240 62','M290 80 C310 70 330 86 350 100','M300 150 C320 140 340 152 358 150','M96 160 C112 150 128 160 146 152','M190 150 C210 140 232 152 250 146','M120 196 C150 188 180 196 210 190'].forEach(function(d){el('path',{d:d,fill:'none',stroke:'#2b3d55','stroke-width':1.4,'stroke-linecap':'round'});});
+  ORDER.forEach(function(id){var r=R[id],deep=SZ[id]<15;
+    el('path',{d:LOBE[id],fill:BASE[id],'fill-opacity':deep?1:.55,stroke:deep?'#4a6a8a':'#3a4a5e','stroke-width':deep?1.8:1.4});});
+  // 위에 덮는 타우 층 + 아밀로이드 점 + 숫자
+  ORDER.forEach(function(id){var r=R[id],g=el('g',{}),deep=SZ[id]<15;
+    var c=el('path',{d:LOBE[id],fill:'#e0242b','fill-opacity':0,stroke:'#e0242b','stroke-width':deep?2:2.4,'stroke-opacity':0},g);
+    var amy=el('g',{},g);
+    var t=el('text',{x:r.xy[0],y:r.xy[1]+4,'text-anchor':'middle',fill:'#fff','font-size':deep?10:13,'font-weight':900,'pointer-events':'none','paint-order':'stroke',stroke:'#0a1220','stroke-width':3},g);
+    regEl[id]={c:c,t:t,ring:c,amy:amy,n:-1,sz:SZ[id]};});
+  // 이름표
+  var LAB={occ:[88,150,'후두엽'],assoc:[205,128,'두정 연합'],sm:[264,122,'감각운동'],pfc:[325,158,'전두엽'],itc:[130,226,'하측두엽'],hippo:[196,194,'해마'],amyg:[262,196,'편도체'],ento:[232,244,'내후각']};
+  Object.keys(LAB).forEach(function(k){el('text',{x:LAB[k][0],y:LAB[k][1],'text-anchor':'middle',fill:'#9db3c9','font-size':8.5,'font-weight':700,'pointer-events':'none','paint-order':'stroke',stroke:'#0a1220','stroke-width':2.5},svg).textContent=LAB[k][2];});
+  bubG=el('g',{});
+}
+buildMap();
+
+// ---------- 개발 트리 ----------
+function depth(id,tr,memo){if(memo[id]!==undefined)return memo[id];var n=NODE[id],d=0;n.req.concat(n.reqAny).forEach(function(r){if(NODE[r].tree===tr)d=Math.max(d,depth(r,tr,memo)+1);});return memo[id]=d;}
+function nState(n){if(st.owned.indexOf(n.id)>=0)return 'own';if(st.pipeline.some(function(p){return p&&p.nodeId===n.id;}))return 'run';var cb=canBuy(st,n.id);if(cb.ok)return 'buy';if(cb.why.some(function(w){return w.indexOf('배타')===0;}))return 'x';return 'lock';}
+function renderTree(){
+  $$('#evoTabs .pill').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab);});
+  $$('#cats .rbtn').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab&&$('#evoOv').classList.contains('show'));});
+  $('#evoRp').textContent='연구점수 '+Math.floor(st.rp)+'';
+  var list=NODES.filter(function(n){return n.tree===tab;}),memo={},cols={},pos={},maxC=0,maxR=0;
+  list.forEach(function(n){var d=depth(n.id,tab,memo);cols[d]=(cols[d]||0)+1;pos[n.id]=[d,cols[d]-1];maxC=Math.max(maxC,d);maxR=Math.max(maxR,cols[d]);});
+  var W=70+(maxC+1)*130,H=60+maxR*105,h='<svg width="'+W+'" height="'+H+'">';
+  list.forEach(function(n){n.req.concat(n.reqAny).forEach(function(r){if(!pos[r])return;var a=pos[r],b=pos[n.id];h+='<line x1="'+(50+a[0]*130+32)+'" y1="'+(30+a[1]*105+32)+'" x2="'+(50+b[0]*130+32)+'" y2="'+(30+b[1]*105+32)+'" stroke="'+(st.owned.indexOf(r)>=0?'#3fe08a':'#3a4a5e')+'" stroke-width="4"/>';});});
+  h+='</svg>';
+  list.forEach(function(n){var s=nState(n),p=pos[n.id],c=nodeCost(st,n.id);
+    h+='<button class="nd '+s+(n.id===selId?' sel':'')+'" data-id="'+n.id+'" style="left:'+(50+p[0]*130)+'px;top:'+(30+p[1]*105)+'px">'+ico(n.id,30)+(s==='own'?'':'<span class="cost">'+c.rp+'</span>')+'<span class="nm">'+EASY[n.id][0]+'</span></button>';});
+  $('#tree').style.width=W+'px';$('#tree').style.height=H+'px';$('#tree').innerHTML=h;
+  $$('#tree .nd').forEach(function(b){b.onclick=function(){selId=b.dataset.id;renderTree();renderDesc();};});
+  renderDesc();
+}
+function leadsTo(id,t){var n=NODE[t];return n.req.concat(n.reqAny).some(function(r){return r===id||leadsTo(id,r);});}
+// 개발하면 약이 어떻게 달라지는지 계산해 보여 줘요(실험실 groupPreview와 같은 방식). 연구점수 수입처럼 이 네 수치에 안 잡히는 효과는 위 설명에 있어요
+function nodePreview(id){var cur=derive(st),o2=st.owned.concat([id]),c2=st.combos.slice();
+  COMBOS.forEach(function(c){if(c2.indexOf(c.id)<0&&c.req.every(function(r){return o2.indexOf(r)>=0;}))c2.push(c.id);});
+  var nd=computeDrug(st.company,o2,c2,st.groups),nv=derive(Object.assign({},st,{drug:nd}));
+  return '<div class="pv">개발하면: 뇌 장벽 통과 '+pvTxt(st.drug.uptake,nd.uptake,'%p',true)+' · 표적에 붙는 정도 '+pvTxt(cur.theta*100,nv.theta*100,'%p',true)+' · 찌꺼기 제거 '+pvTxt(cur.clear*100,nv.clear*100,'%p/주',true)+' · 부작용 위험 '+pvTxt(cur.aria*100,nv.aria*100,'%p',false)+'</div>'+
+   (st.drug.type==='ab'&&(id==='A1'||id==='A2'||id==='A3')?'<div class="pv dim">항체 약에는 이 단계만으로는 효과가 거의 없어요.'+(leadsTo(id,'A6')?' 「'+EASY.A6[0]+'」로 가는 길을 열어 줘요.':'')+'</div>':'');}
+function whyTxt(w){var m=w.match(/^선행: (\w+)$/),x;if(m)return '먼저 「'+EASY[m[1]][0]+'」 필요';
+  m=w.match(/^선행\(택1\): (.*)$/);if(m)return '다음 중 하나 필요: '+m[1].split(' 또는 ').map(function(x){return '「'+EASY[x][0]+'」';}).join(', ');
+  m=w.match(/^배타: (\w+)$/);if(m)return qeul(EASY[m[1]][0])+' 이미 골라서 고를 수 없어요';return w;}
+function renderDesc(){
+  if(!selId){return;}
+  var n=NODE[selId],e=EASY[selId],s=nState(n),cb=canBuy(st,selId),c=nodeCost(st,selId);
+  var why='';if(s==='lock'||s==='x'){why='<div class="rule" style="margin:6px 0 0"><b class="warn">아직 못 사요</b> '+cb.why.map(whyTxt).join(' / ')+'</div>';}
+  $('#desc').innerHTML='<h3>'+ico(n.id,20)+' '+e[0]+' <span class="dim" style="font-size:12px">['+CAT[n.tree][0]+']</span>'+(n.dH?' <span class="dim" style="font-size:12px">합성 필요(시간 걸림)</span>':' <span class="dim" style="font-size:12px">즉시 적용</span>')+'</h3>'+e[1]+
+   '<div><span class="g">좋은 점 '+e[2]+'</span> &nbsp; <span class="r">대가 '+e[3]+'</span></div><div class="dim" style="margin-top:3px">비용: '+costStr(c)+'</div>'+(s==='buy'||s==='lock'?nodePreview(selId):'')+why+
+   '<details><summary>전문 용어로 / 실제 사례</summary><div>'+n.gain+' · '+n.tradeoff+'<br>'+n.concept+'</div></details>';
+  var aff=st.rp>=c.rp;$('#evoGo').disabled=!(s==='buy'&&aff);$('#evoGo').textContent=s==='own'?'보유 중':s==='run'?'합성 중':s==='buy'&&!aff?'연구점수 부족':'개발하기';
+}
+$('#evoGo').onclick=function(){if(selId)onNode(selId);};
+['A','B','C'].forEach(function(t){var b=document.createElement('button');b.className='pill';b.dataset.t=t;b.innerHTML=ico(CAT[t][2],18)+' '+CAT[t][0]+' <span style="font-weight:600;font-size:12px">'+CAT[t][1]+'</span>';b.style.display='inline-flex';b.style.gap='6px';b.style.alignItems='center';b.onclick=function(){tab=t;selId=null;renderTree();$('#desc').innerHTML=DESC0;$('#evoGo').disabled=true;$('#evoGo').textContent='개발하기';};$('#evoTabs').appendChild(b);});
+function openEvo(t){if(blocked())return;if(t)tab=t;$('#evoOv').classList.add('show');renderTree();}
+function closeEvo(){$('#evoOv').classList.remove('show');$$('#cats .rbtn').forEach(function(b){b.classList.remove('on');});}
+$('#bEvo').onclick=function(){var r=st&&nextRec();openEvo(r?NODE[r[0]].tree:undefined);}; /* 추천 항목이 있는 갈래를 열어요 */ $('#evoX').onclick=closeEvo;
+$$('#cats .rbtn').forEach(function(b){b.innerHTML=ico(CAT[b.dataset.t][2],26)+'<small>'+CAT[b.dataset.t][0]+'</small>';b.onclick=function(){openEvo(b.dataset.t);};});
+
+// ---------- 합성 조건 선택 ----------
+function onNode(id){
+  var n=NODE[id],cb=canBuy(st,id);if(!cb.ok){refuse(EASY[id][0]+' 개발 불가: '+cb.why.map(whyTxt).join(', '));return;}
+  if(n.dH===0){var r=buy(st,id);if(r!==true)refuse(r);renderTree();return;}
+  var c=nodeCost(st,id),prot=isProtein(st,n);
+  var cu=st.pipeline.filter(function(p){return p&&p.cond==='cool';}).length,hu=st.pipeline.filter(function(p){return p&&p.cond==='heat';}).length;
+  $('#pickBox').innerHTML='<h2>'+EASY[id][0]+', 어떻게 만들까요?</h2><p>알맞게 고르면 평형이 생성물 쪽으로 기울어 같은 시간에 더 많이 얻어요. 그래서 개발이 빨리 끝나요. 틀리면 느려져요.</p>'+
+   '<div class="rule"><b>지금 상황</b><br>· 이 반응은 <b>'+(n.dH<0?'열을 내는(발열)':'열을 먹는(흡열)')+'</b> 반응이에요<br>· <b>'+(st.drug.type!=='ab'?'지금 만드는 약은 작은 분자예요. 데워도 괜찮아요.':prot?'항체(단백질) 부분이에요. 데우면 망가져요.':'이 단계는 단백질이 아닌 부분을 만들어요. 데워도 괜찮아요.')+'</b><br>· 냉각기 '+cu+'/2 사용 중 · 가열기 '+hu+'/2 사용 중</div>'+
+   '<div class="rule"><b>고르는 법</b> 첫째, 열을 내는 반응은 식히고, 열을 먹는 반응은 데우면 잘 돼요 (르샤틀리에 원리). 둘째, 단백질(항체) 부분을 만드는 단계는 데우면 망가지니 항상 식히세요. 셋째, 냉각기·가열기는 2대뿐이라 꽉 차면 효율이 떨어져요. 이럴 땐 실험실에서 만든 아세트산(촉매)이 도움이 돼요. 넷째, 에탄올 용매는 작은 분자 약엔 득, 항체엔 독이에요.</div>'+
+   ['cool','heat','catalyst'].map(function(k){var no=k==='catalyst'&&st.lab.acetic<1;return '<button class="ch" data-c="'+k+'"'+(no?' disabled':'')+'>'+CONDK[k]+'<small>'+({cool:'식혀서 반응시키기',heat:'데워서 반응시키기',catalyst:'아세트산 1개로 속도 올리기 ('+(no?'아세트산이 없어요':'보유 '+st.lab.acetic)+')<br>실제 촉매는 반응 뒤에도 그대로 남지만, 이 게임에서는 한 번 쓰면 없어져요.'})[k]+'</small></button>';}).join('')+
+   '<label class="rule" style="display:flex;gap:8px;align-items:center;margin-top:8px;min-height:54px"><input type="checkbox" id="solv"> 에탄올 용매 쓰기 (보유 '+st.lab.ethanol+')</label><button class="btn gh" data-c="" style="margin-top:6px">취소</button> <span class="dim" style="font-size:12px">'+costStr(c)+'</span>';
+  $('#pick').classList.add('show');
+  $$('#pickBox [data-c]').forEach(function(b){b.onclick=function(){$('#pick').classList.remove('show');if(!b.dataset.c)return;var sv=$('#solv')&&$('#solv').checked;var r=buy(st,id,b.dataset.c,sv);if(r!==true)refuse(r);else sfx('start');renderTree();};});
+}
+
+// ---------- 합성 실험실 ----------
+var DESC0=$('#desc').innerHTML;
+var labEl=document.createElement('div');labEl.className='ov';labEl.id='labOv';labEl.innerHTML='<div class="card"><div class="in" id="labBox"></div></div>';$('#stage').insertBefore(labEl,$('#event'));function closeLab(){labEl.classList.remove('show');}
+function pvTxt(a,b,unit,goodUp){var d=b-a;if(Math.abs(d)<.005)return '변화 없음';var s=(d>0?'+':'')+d.toFixed(2)+unit;return '<span class="'+((d>0)===goodUp?'u':'d')+'">'+s+'</span>';}
+function groupPreview(id){if(!GROUPS[id]||st.groups.indexOf(id)>=0||st.groups.length>=K.MAX_GROUPS)return '';var cur=derive(st),nd=computeDrug(st.company,st.owned,st.combos,st.groups.concat([id])),nv=derive(Object.assign({},st,{drug:nd}));
+  return '<div class="pv">붙이면: 뇌 장벽 통과 '+pvTxt(st.drug.uptake,nd.uptake,'%p',true)+' · 표적에 붙는 정도 '+pvTxt(cur.theta*100,nv.theta*100,'%p',true)+' · 부작용 위험 '+pvTxt(cur.aria*100,nv.aria*100,'%p',false)+'</div>';}
+// 구조식: 격자 위에 원자 글자와 결합선. 원자 [원소,열,행,작용기여부], 결합 [원자a,원자b,차수]. 작용기 원자는 호박색, 이름표는 글자로도 알려 줘요.
+var STRUCT={
+ ethanol:{a:[['C',1,1],['C',2,1],['O',3,1,1],['H',4,1,1],['H',0,1],['H',1,0],['H',1,2],['H',2,0],['H',2,2]],b:[[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]]},
+ acetic:{a:[['C',1,1],['C',2,1,1],['O',2,0,1],['O',3,1,1],['H',4,1,1],['H',0,1],['H',1,0],['H',1,2]],b:[[0,1],[1,2,2],[1,3],[3,4],[0,5],[0,6],[0,7]]},
+ ammonia:{a:[['N',1,1,1],['H',0,1],['H',2,1,1],['H',1,2,1]],b:[[0,1],[0,2],[0,3]]},
+ amide:{a:[['C',1,1],['C',2,1,1],['O',2,0,1],['N',3,1,1],['H',4,1,1],['H',3,2,1],['H',0,1],['H',1,0],['H',1,2]],b:[[0,1],[1,2,2],[1,3],[3,4],[3,5],[0,6],[0,7],[0,8]]}};
+function structSVG(id,size,label){
+  var S=STRUCT[id],CL=44,W=216,H=132,x0=9,x1=0,y0=9,y1=0,i;
+  S.a.forEach(function(p){x0=Math.min(x0,p[1]);x1=Math.max(x1,p[1]);y0=Math.min(y0,p[2]);y1=Math.max(y1,p[2]);});
+  var ox=(W-(x1-x0)*CL)/2-x0*CL,oy=(H-(y1-y0)*CL)/2-y0*CL,P=S.a.map(function(p){return [p[1]*CL+ox,p[2]*CL+oy];}),AM='var(--amber)',TX='var(--txt)',s='';
+  S.b.forEach(function(b){var A=P[b[0]],B=P[b[1]],dx=B[0]-A[0],dy=B[1]-A[1],d=Math.sqrt(dx*dx+dy*dy),ux=dx/d,uy=dy/d,r=12,n=b[2]||1,g=S.a[b[0]][3]&&S.a[b[1]][3];
+    for(i=0;i<n;i++){var o=n===1?0:(i?3.5:-3.5);s+='<line x1="'+(A[0]+ux*r-uy*o).toFixed(1)+'" y1="'+(A[1]+uy*r+ux*o).toFixed(1)+'" x2="'+(B[0]-ux*r-uy*o).toFixed(1)+'" y2="'+(B[1]-uy*r+ux*o).toFixed(1)+'" style="stroke:'+(g?AM:TX)+'" stroke-width="2.6" stroke-linecap="round"/>';}});
+  S.a.forEach(function(p,k){s+='<text x="'+P[k][0].toFixed(1)+'" y="'+P[k][1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-size="21" font-weight="800" style="fill:'+(p[3]?AM:TX)+'">'+p[0]+'</text>';});
+  var h=H+(label?22:0);
+  if(label)s+='<text x="'+W/2+'" y="'+(H+11)+'" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" style="fill:'+AM+'">'+GROUPS[id].ko+'</text>';
+  return '<svg role="img" aria-label="'+(label?LAB[id].ko+'의 구조식, 작용기는 '+GROUPS[id].ko:'이름을 맞힐 화합물의 구조식, 분자식 '+LAB[id].f)+'" width="'+size+'" height="'+Math.round(size*h/W)+'" viewBox="0 0 '+W+' '+h+'" style="flex:none">'+s+'</svg>';}
+// 처음 합성할 때 이름 맞히기 (열려 있는 동안 게임 시간이 멈춰요)
+var QZ={
+ ethanol:{o:['에탄올','메탄올','아세트산','다이메틸 에터'],y:'탄소 2개 사슬 끝에 하이드록시기(-OH)가 붙은 알코올이에요. 탄소가 1개면 메탄올이에요.'},
+ acetic:{o:['아세트산','폼산','에탄올','아세톤'],y:'메틸기(-CH3)에 카복실기(-COOH)가 붙은, 탄소 2개짜리 산이에요. 식초의 신맛을 내요.'},
+ ammonia:{o:['암모니아','메테인','물','하이드라진'],y:'질소 1개에 수소 3개가 붙었어요. 수소 하나가 빠진 자리(-NH2, 아미노기)로 다른 분자와 이어져요.'},
+ amide:{o:['아세트아마이드','아세트산','요소','메틸아민'],y:'카보닐기(C=O) 바로 옆에 질소가 붙은 아마이드 결합이 있어요. 단백질의 펩타이드 결합과 같은 종류예요.'}};
+var quizEl=document.createElement('div');quizEl.className='ov';quizEl.id='quizOv';quizEl.innerHTML='<div class="card"><div class="in" id="quizBox"></div></div>';$('#stage').insertBefore(quizEl,$('#event'));
+function iyo(n){var c=n.charCodeAt(n.length-1)-44032;return n+((c%28)?'이에요':'예요');}
+function closeQuiz(){quizEl.classList.remove('show');if(st)renderLab();}
+function openQuiz(id){var q=QZ[id],o=q.o.slice(),i,j,t;for(i=o.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=o[i];o[i]=o[j];o[j]=t;}
+  $('#quizBox').innerHTML='<h2 style="margin-top:0">이 구조의 이름은?</h2><div style="display:flex;gap:20px;align-items:center;margin-bottom:6px">'+structSVG(id,300,false)+'<div class="dim" style="font-size:16px">분자식 <b style="color:var(--txt);font-size:22px">'+fm(LAB[id].f)+'</b></div></div>'+
+   o.map(function(n){return '<button class="ch" data-n="'+n+'" style="min-height:54px;font-size:16px;font-weight:800">'+n+'</button>';}).join('')+'<div style="text-align:right;margin-top:8px"><button class="btn gh" id="quizX">그만두기</button></div>';
+  $$('#quizBox [data-n]').forEach(function(b){b.onclick=function(){var ok=b.dataset.n===LAB[id].ko,res=labCraft(st,id,ok);if(res!==true){refuse(res);closeQuiz();return;}sfx(ok?'good':'bad');
+    $('#quizBox').innerHTML='<h2 style="margin-top:0" class="'+(ok?'good':'warn')+'">'+(ok?'맞아요! '+iyo(LAB[id].ko)+'.':'아쉬워요. 정답은 '+iyo(LAB[id].ko)+'.')+'</h2><div style="display:flex;gap:20px;align-items:center">'+structSVG(id,300,true)+'<div><b style="font-size:20px">'+LAB[id].ko+'</b> <span class="dim">'+fm(LAB[id].f)+'</span><p style="margin:8px 0">'+q.y+'</p><p style="margin:0"><b class="'+(ok?'good':'warn')+'">도감에 올리고 연구점수 '+(ok?K.DISC_RP+'을':K.DISC_RP_MISS+'를')+' 받았어요</b></p></div></div><div style="text-align:right;margin-top:10px"><button class="btn" id="quizOk">확인</button></div>';
+    $('#quizOk').onclick=closeQuiz;$('#quizOk').focus();};});
+  $('#quizX').onclick=closeQuiz;quizEl.classList.add('show');var qc=quizEl.querySelector('.card');qc.setAttribute('tabindex','-1');qc.focus();} // 포커스는 카드에 둬서 창이 뜬 직후 스페이스나 엔터로 답이 골라지지 않아요
+function renderLab(){
+  var nd=Object.keys(st.disc||{}).length,nl=Object.keys(LAB).length;
+  var h='<h2 style="margin-top:0">합성 실험실</h2><p class="dim" style="margin:0 0 4px">원료(탄소·수소·산소·질소)로 화합물을 만들어요. 만든 화합물은 <b>합성할 때 재료</b>로 쓰거나, <b>약에 작용기로 붙여</b> 성능을 바꿀 수 있어요. 작용기는 '+K.MAX_GROUPS+'개까지, 한 번 붙이면 떼지 못해요.</p><p class="dim" style="margin:0 0 4px">조합 효과(게임 규칙): 하이드록시기와 카복실기를 함께 붙이면 에스터 결합으로 보고 붙는 힘이 늘어요. 아미노기와 카복실기를 함께 붙이면 아마이드 결합으로 보고 머무는 시간이 늘어요. 처음 합성할 때는 구조를 보고 이름을 맞혀요. 맞히면 연구점수 '+K.DISC_RP+', 틀려도 '+K.DISC_RP_MISS+'를 받고 도감에 올라요. 도감 <b>'+nd+'/'+nl+'</b></p>'+
+   '<div class="rule" style="margin:4px 0">시약 주문: 연구점수 '+ro(orderCost(st))+' 원료 '+K.ORDER_ATOMS+'개 (주문할수록 비싸져요) '+['C','H','O','N'].map(function(a){return '<button class="btn gh" data-o="'+a+'" style="padding:8px 14px;font-size:13px">'+ATOM[a]+'</button>';}).join(' ')+'</div><div class="stock" style="margin:4px 0 6px">내 원료 '+['C','H','O','N'].map(function(a){return '<span class="sk">'+ATOM[a]+' <b>'+st.atoms[a]+'</b></span>';}).join('')+' <span style="margin-left:auto">붙인 작용기 <b>'+st.groups.length+'/'+K.MAX_GROUPS+'</b></span></div>';
+  h+='<div class="labgrid">';
+  Object.keys(LAB).forEach(function(id){var x=LAB[id],can=true,known=!!(st.disc||{})[id],att=st.groups.indexOf(id)>=0,rows=Object.keys(x.atoms).map(function(a){var have=st.atoms[a],need=x.atoms[a],ok=have>=need;if(!ok)can=false;return '<tr><td>'+ATOM[a]+'</td><td>'+need+'</td><td>'+have+'</td>'+(ok?'<td>'+(have-need)+'</td>':'<td class="no">'+(need-have)+'개 부족</td>')+'</tr>';}).join('');
+    h+='<div class="rule lab" data-id="'+id+'"><div class="t1"><b>'+(known?x.ko:fm(x.f))+'</b>'+(known?' <span class="dim">'+fm(x.f)+'</span>':'')+'<span class="good">보유 '+st.lab[id]+'개</span></div>'+
+     '<div class="r1">'+structSVG(id,165,known)+'<div><div style="margin:0 0 3px">'+x.use+'</div>'+(known?'':'<div class="dim" style="margin:0 0 3px">처음 합성하면 이름을 맞혀 도감에 올려요</div>')+groupPreview(id)+'</div></div>'+
+     '<div class="r2"><table class="lt"><tr><th></th><th>필요</th><th>보유</th><th>합성 후</th></tr>'+rows+'</table><div class="lbtn"><button class="btn" data-a="mk" '+(can?'':'disabled')+'>합성하기</button><button class="btn gh" data-a="at" '+((st.lab[id]<1||att||st.groups.length>=K.MAX_GROUPS)?'disabled':'')+'>'+(att?'이미 붙였어요':'약에 붙이기: '+GROUPS[id].ko)+'</button></div></div></div>';});
+  h+='</div><div style="text-align:right;margin-top:6px"><button class="btn" id="labX">닫기</button></div>';
+  $('#labBox').innerHTML=h;$('#labX').onclick=closeLab;
+  $$('#labBox [data-o]').forEach(function(b){b.onclick=function(){var res=labOrder(st,b.dataset.o);if(res!==true)refuse(res);else sfx('tap');renderLab();};});
+  $$('#labBox .lab').forEach(function(d){d.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=function(){var id=d.dataset.id;
+    if(b.dataset.a==='mk'&&!(st.disc||{})[id]){openQuiz(id);return;}
+    var res=b.dataset.a==='mk'?labCraft(st,id):labAttach(st,id);if(res!==true)refuse(res);else sfx(b.dataset.a==='mk'?'done':'start');renderLab();};});});
+}
+function openLab(){if(blocked())return;labEl.classList.add('show');renderLab();}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='bLab')openLab();});
+function burst(el){if(calm())return;try{var r=el.getBoundingClientRect(),n=10;for(var i=0;i<n;i++){var p=document.createElement('i');p.className='spk';var a=i/n*6.283,d=30+Math.random()*30;p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(p);setTimeout((function(q){return function(){if(q.parentNode)q.parentNode.removeChild(q);};})(p),700);}}catch(e){}}
+// ---------- 임상 시험 ----------
+var trEl=document.createElement('div');trEl.className='ov';trEl.id='trOv';trEl.innerHTML='<div class="card"><div class="in" id="trBox"></div></div>';$('#stage').insertBefore(trEl,$('#event'));function closeTr(){trEl.classList.remove('show');}
+function pc(x){return (x>=0?'+':'')+Math.round(x*100)+'%';}
+// 시험 예상 한 줄. 판정은 엔진의 trialForecast 하나만 써서 예상과 실제 결과가 어긋나지 않아요
+function trialLine(fc){var need=Math.round(fc.need*100),from=fc.first?'시작할 때보다':'지난 시험보다';
+  if(fc.pass)return '지금 시험하면 통과할 수 있어요.';
+  if(fc.score>=K.TRIAL_OK)return from+' 나아진 게 없어요. 약은 충분히 좋으니 조금이라도 더 좋아지면 통과해요.';
+  return from+' '+(fc.gain>0?pc(fc.gain)+' 좋아졌어요.':'나아진 게 없어요.')+' 통과하려면 +'+need+'%가 필요해요.';}
+function ariaLv(a){var p=a*400;return p<=25?2:p<=60?1:0;} // HUD의 부작용 위험 판정과 같은 기준
+function rivPc(){return Math.round((K.TRIAL_RIVAL-1)*100);}
+function showTrial(rep){var d=st.drug,dv=derive(st);
+  function row(n,v,lv,lab){return '<div class="tr-row"><span>'+n+'</span><b class="'+['v-b','v-w','v-g'][lv]+'">'+v+' · '+(lab||['부족','보통','좋음'])[lv]+'</b></div>';}
+  var up=Math.log10(d.uptake*10+1)/3*100,th=dv.theta*100,cl=dv.clear/.1*100,L=function(p){return p>=40?2:p>=15?1:0;};
+  $('#trBox').innerHTML='<h2 style="margin-top:0">임상 시험 '+rep.num+'차 결과 <span class="'+(rep.pass?'tr-pass':'tr-fail')+'">'+(rep.pass?'통과':'미통과')+'</span></h2>'+
+   row('뇌 장벽 통과율',d.uptake.toFixed(2)+'%',L(up))+row('표적에 붙는 정도',(dv.theta*100).toFixed(0)+'%',L(th))+row('찌꺼기 제거 속도',(dv.clear*100).toFixed(2)+'%/주',L(cl))+row('부작용 위험(월)',(dv.aria*100).toFixed(1)+'%',ariaLv(dv.aria),['높음','보통','낮음'])+
+   '<div class="rule">'+(rep.pass?'<b>'+(rep.first?'시작할 때보다':'지난 시험보다')+' 나아졌어요</b> (종합 점수 '+pc(rep.gain)+'). 신뢰도 +8, 연구점수 +'+rep.reward+'. 경쟁사 속도 '+rivPc()+'% 증가.':'<b>이유</b> '+(rep.first?'시작할 때 약보다 '+Math.round(rep.need*100)+'% 이상 좋아져야 해요.':rep.gain<=0?'지난 시험보다 나아진 게 없어요.':pc(rep.gain)+' 좋아졌지만 통과하려면 +'+Math.round(rep.need*100)+'%가 필요해요.')+(rep.key==='ok'?'':' 가장 약한 곳: '+rep.ko+'.'))+'<br><b>다음 설계</b> '+rep.tip+'</div>'+
+   '<p class="dim">다음 시험은 '+K.TRIAL_CD+'주 뒤에 할 수 있고, 비용은 연구점수 '+trialCost(st)+'점이에요. '+(rep.pass?'약을 더 좋게 만들면 다음 시험도 통과할 수 있어요.':'약을 바꾸고 다시 도전하세요.')+'</p><div style="text-align:right"><button class="btn" id="trX">닫기</button></div>';
+  trEl.classList.add('show');$('#trX').onclick=closeTr;}
+function doTrial(){var r=runTrial(st);if(!r.ok)refuse(r.msg);else{sfx(r.rep.pass?'pass':'fail');showTrial(r.rep);if(r.rep.pass)burst($('#trOv .card'));}}
+document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#bTrial')&&!blocked()){
+  var m=trialBlock(st);if(m){refuse(m);return;}
+  var fc=trialForecast(st);if(fc.pass){doTrial();return;}
+  dlg('지금 시험하면 통과하기 어려워요',(fc.first?'시작할 때와 비교해 ':'지난 시험과 비교해 ')+(fc.gain<=0?'나아진 게 없어요. 통과하려면 +'+Math.round(fc.need*100)+'%가 필요해요.':'지금 개선 폭은 '+pc(fc.gain)+'예요. 통과하려면 +'+Math.round(fc.need*100)+'%가 필요해요.')+(fc.rep.key==='ok'?'':'\n가장 약한 곳: '+fc.rep.ko+'.')+'\n미통과여도 연구점수 '+eul(K.TRIAL_CONSOL)+' 받지만 다음 시험까지 '+eul(K.TRIAL_CD+'주')+' 기다려야 해요.',[['그만두기',null,1],['그래도 시험하기',doTrial]]);}});
+// ---------- 이벤트 ----------
+function showEvent(){
+  var ev=EVENTS.filter(function(e){return e.id===st.event.id;})[0];resumeAfter=!st.paused;st.paused=true;evOpen=true;sfx('alert');
+  $('#evHd').textContent='속보 · '+ev.title;
+  $('#evBox').innerHTML='<p style="font-size:16px;margin-top:0">'+ev.text+'</p>'+(ev.real?'<div class="rule"><b>실제 배경</b> '+ev.real+' <span class="dim">(이 게임의 수치·결과는 가상)</span></div>':'')+
+   ev.ch.map(function(c,i){return '<button class="ch" data-i="'+i+'">'+c.l+'<small>'+c.d+'</small></button>';}).join('');
+  
+  $('#event').classList.add('show');
+  $$('#evBox [data-i]').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i,best=st.event.best;resolveEvent(st,i);var lg=st.log[st.log.length-1];
+    $('#evBox').innerHTML='<h2 class="'+(lg.good?'good':'bad')+'">'+(lg.good?'좋은 선택이었어요':'아쉬운 선택이었어요')+'</h2><p>'+clean(st.news[0])+'</p>'+
+      (lg.good?'':'<div class="rule"><b>이번 상황의 정답</b> '+lg.best+'<br>'+lg.why+'</div>')+'<div style="text-align:right"><button class="btn" id="evOk">계속</button></div>';
+    $('#evOk').onclick=function(){$('#event').classList.remove('show');evOpen=false;st.paused=!resumeAfter;if(resumeAfter)st.paused=false;};
+    sfx(lg.good?'good':'bad');};});
+}
+
+// ---------- 컨트롤 ----------
+$('#dose').oninput=function(){if(blocked()){this.value=st?st.dose:5;return;}st.dose=+this.value;};
+function toggle(){if(blocked()||evOpen)return;st.paused=!st.paused;}
+function setSpeed(n){if(blocked()||evOpen)return;st.speed=n;st.paused=false;}
+$('#bPause').onclick=toggle;
+$$('[data-sp]').forEach(function(b){b.onclick=function(){setSpeed(+b.dataset.sp);};});
+$('#x4').onclick=function(){if(!blocked())useEarly(st);};
+// ---------- 메뉴(잠시 멈춤), 처음 화면, 다시 하기 ----------
 function menuOpen(){return $('#menu').classList.contains('show');}
-function openMenu(){if(!st||st.over||$$('.ov.show').length)return;renderMenu();show('#menu');var f=$('#menuBox .ch');if(f)f.focus();}
-function closeMenu(){if(menuOpen())hide('#menu');}
-function renderMenu(){var M=[['go','이어 하기',''],['again','같은 의뢰 다시','이 파트를 처음 퀘스트부터 새로 시작해요'],['home','처음 화면으로','파트 고르기부터 다시 해요'],['snd',muted?'소리 끔':'소리 켬',muted?'누르면 소리가 켜져요':'누르면 소리가 꺼져요'],['help','도움말','사용법 안내를 다시 봐요'],['about','출처와 안내','']];
-  $('#menuBox').innerHTML='<h2 style="margin:0">메뉴</h2>'+M.map(function(m){return '<button class="ch" data-m="'+m[0]+'">'+m[1]+(m[2]?'<small>'+m[2]+'</small>':'')+'</button>';}).join('');
+function openMenu(){if(!st||st.over||evOpen||st.event||$$('.ov.show').length)return;menuWas=!st.paused;st.paused=true;renderMenu();$('#menu').classList.add('show');var f=$('#menuBox .ch');if(f)f.focus();}
+function closeMenu(keep){if(!menuOpen())return;$('#menu').classList.remove('show');if(st&&!keep)st.paused=!menuWas;menuWas=false;}
+function renderMenu(){var M=[['go','이어 하기',''],['again','처음부터 다시','같은 설정으로 새로 시작해요'],['home','처음 화면으로','난이도와 회사를 다시 골라요'],['snd',muted?'소리 끔':'소리 켬',muted?'누르면 소리가 켜져요':'누르면 소리가 꺼져요'],['help','도움말','사용법 안내를 다시 봐요'],['about','출처와 안내','']];
+  $('#menuBox').innerHTML='<h2 style="margin:0">잠시 멈춤</h2>'+M.map(function(m){return '<button class="ch" data-m="'+m[0]+'">'+m[1]+(m[2]?'<small>'+m[2]+'</small>':'')+'</button>';}).join('');
   $$('#menuBox [data-m]').forEach(function(b){b.onclick=function(){menuDo(b.dataset.m);};});}
 function menuDo(k){
   if(k==='go')closeMenu();
-  else if(k==='again')dlg('같은 의뢰를 다시 할까요?','지금까지의 진행은 사라져요. 같은 파트를 첫 퀘스트부터 새로 시작해요.',[['취소',null,1],['같은 의뢰 다시',again]]);
-  else if(k==='home')dlg('처음 화면으로 갈까요?','지금까지의 진행은 사라져요.',[['취소',null,1],['처음 화면으로',goHome]]);
+  else if(k==='again')dlg('처음부터 다시 할까요?','지금 판은 끝나요. 같은 회사, 난이도, 시나리오로 새로 시작해요.',[['취소',null,1],['처음부터 다시',again]]);
+  else if(k==='home')dlg('처음 화면으로 갈까요?','지금 판은 끝나요. 난이도와 회사를 다시 골라요.',[['취소',null,1],['처음 화면으로',goHome]]);
   else if(k==='snd'){muted=!muted;try{localStorage.setItem('neuroinc.mute',muted?'1':'0');}catch(e){}renderMenu();var s=$('#menuBox [data-m=snd]');if(s)s.focus();}
-  else if(k==='help'){closeMenu();coach(0);}
-  else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n수치는 교육용으로 단순화한 값이에요. 실제 치료 판단에 쓰면 안 돼요.',[['닫기']]);}
+  else if(k==='help'){closeMenu(true);coach(0);}
+  else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n게임의 틀은 Plague Inc.(Ndemic Creations)를 참고했어요. 그 회사와는 관련이 없어요.\n수치는 교육용으로 단순화한 값이에요. 실제 치료 판단에 쓰면 안 돼요.\n사건 카드는 실제 사례에서 영감을 받은 가상 이야기예요.',[['닫기']]);}
 $('#bMenu').onclick=openMenu;
-// 화면 상태를 처음 값으로 되돌려요. 영구 설정(소리 끔, 한 번 본 안내 기록)과 디버그 소리 기록은 그대로 둬요
+// 판이 바뀔 때 모든 화면 상태를 처음 값으로 되돌려요. 영구 설정(소리 끔, 한 번 본 안내 기록)과 디버그 소리 기록은 그대로 둬요
 function resetUi(){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  st=null;qBusy=false;
+  st=null;acc=0;prev={};selId=null;tab='A';resumeAfter=false;evOpen=false;bubKey='';seenOwned=0;seenAria=0;prevPipe=[];lastOwned=0;tipCur=null;selAdv=null;menuWas=false;
+  diff='normal';scn='std';selCo=Object.keys(COMPANIES)[0];syncStart();
   $$('.ov').forEach(function(e){e.classList.remove('show');});dlgB=[];dropTa();
-  clearTimeout(noteT);var nt=$('#note');nt.style.display='none';nt.textContent='';
-  $('#coach').style.display='none';$('#coach').innerHTML='';
+  clearTimeout(noteT);var nt=$('#note');nt.style.display='none';nt.textContent='';clearTimeout(bannerT);var bn=$('#banner');bn.style.display='none';bn.textContent='';
+  $('#coach').style.display='none';$('#coach').innerHTML='';var t=$('#tip');t.style.display='none';t.innerHTML='';
   $$('.hl').forEach(function(e){e.classList.remove('hl');});$$('.spk').forEach(function(e){e.parentNode.removeChild(e);});
-  ['#qDots','#qLeft','#qMid','#qRight','#endBox','#menuBox','#briefBox'].forEach(function(s){$(s).innerHTML='';});$('#qNo').textContent='';$('#qScore').textContent='';}
-function again(){var c=st.comm;resetUi();beginRun(c);}
-function goHome(){resetUi();show('#start');}
-function goSel(){resetUi();showSel();}
-// Esc: 위에 있는 닫을 수 있는 창부터 닫아요. 끝 화면은 닫지 않아요. [창 id, 닫는 함수]
-var CLOSERS=[['small',function(){hide('#small');}],['dlg',function(){dlgClose(-1);}],['brief',function(){hide('#brief');}],['menu',closeMenu],['coach',function(){coach(-1);}]];
-addEventListener('keydown',function(e){if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.key!=='Escape')return;
-  for(var i=0;i<CLOSERS.length;i++){var el=document.getElementById(CLOSERS[i][0]);if(el&&(el.classList.contains('show')||el.style.display==='block')){CLOSERS[i][1]();return;}}});
+  $('#danger').classList.remove('on');$('#game').classList.remove('shake');$$('.tflash,.pop').forEach(function(e){e.classList.remove('tflash','pop');});
+  ['#hudTop','#mats','#stats','#raw','#goal','#pipe','#trial','#news','#date','#endBox','#evBox','#menuBox','#labBox','#quizBox','#trBox','#pickBox','#tree','#hintT'].forEach(function(s){$(s).innerHTML='';});
+  ['#pipe','#trial','#bPause'].forEach(function(s){delete $(s).dataset.h;delete $(s).dataset.k;});delete $('#hint').dataset.off;$('#hint').style.display='none';
+  $('#bPause').classList.remove('pulse');$('#bPause').innerHTML='';$('#rp').textContent='0';$('#x4').style.display='none';
+  $('#desc').innerHTML=DESC0;$('#evoGo').disabled=true;$('#evoGo').textContent='개발하기';$('#evoRp').textContent='';$$('#cats .rbtn').forEach(function(b){b.classList.remove('on');});
+  buildMap();}
+function again(){var c=st.company,d=st.diff,s=st.scn,p=st.profile;resetUi();diff=d;scn=s;selCo=c;syncStart();start(c,p);} // 환자군도 같게
+function goHome(){resetUi();$('#start').classList.add('show');}
+// Esc: 위에 있는 닫을 수 있는 창부터 닫아요. 사건 카드와 끝 화면은 닫지 않아요. [창 id, 닫는 함수]
+var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
+function escClose(){if(!$('#dlg').classList.contains('show')&&($('#event').classList.contains('show')||$('#end').classList.contains('show')))return;
+  for(var i=0;i<CLOSERS.length;i++){var e=document.getElementById(CLOSERS[i][0]);if(e&&(e.classList.contains('show')||e.style.display==='block')){CLOSERS[i][1]();return;}}}
+addEventListener('keydown',function(e){if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Escape'){escClose();return;}
+  if(!st||$$('.ov.show').length||smallOpen())return;
+  if(e.code==='Space'){var a=document.activeElement; // 입력 칸, 글 상자, 요약 줄, 약 성능 줄에서만 스페이스를 그 요소에 맡겨요. 버튼에 포커스가 있어도 멈춤과 계속만 해요
+    if(a&&a.matches&&a.matches('input,textarea,summary,.st'))return;e.preventDefault();spaceDown=true;if(!e.repeat)toggle();}
+  else if(e.key==='1'||e.key==='2')setSpeed(+e.key);});
+addEventListener('keyup',function(e){if(e.code==='Space'&&spaceDown){spaceDown=false;e.preventDefault();}}); // 포커스된 버튼이 스페이스를 떼는 순간 눌리지 않게 해요
 
-// ---------- 디버그 (테스트용) ----------
-// begin(id) 파트 시작, go(n) n번 퀘스트로 이동, submit(values) 값 제출, solve() 정답 제출, next() 다음으로, end(pts) 점수 배열로 끝 화면
-window.__dbg={get st(){return st;},
-  begin:function(id){resetUi();var c=COMMISSIONS.filter(function(x){return x.id===(id||'alz');})[0];if(!c||isLocked(c))return null;beginRun(c);return st;},
-  go:function(n){jumpTo(st,n-1);hide('#end');initQuest();return st.idx+1;},
-  submit:function(v){return applyResult(submitRun(st,v));},
-  solve:function(){return applyResult(submitRun(st,curQuest(st).ans));},
-  next:function(){onNext();return st&&st.idx+1;},
-  end:function(pts){if(!st)this.begin();st.pts=pts.slice();st.settled=true;st.over=finish(st);showEnd();return st.over;},
-  get sfxLog(){return SFXLOG.slice();},get ac(){return AC;},get sfxVia(){return SFXVIA.slice();},sbuf:SBUF,
+// ---------- HUD ----------
+function build(){
+  $('#hudTop').innerHTML='<div class="gz"><div class="l">인지 기능 <b id="vCog"></b></div><div class="bar"><i id="bCog" style="background:var(--blue)"></i></div></div>'+
+   '<div class="gz"><div class="l">신뢰도 <b id="vTr"></b></div><div class="bar"><i id="bTr" style="background:var(--green)"></i></div></div>'+
+   '<div class="gz" title="뇌 전체 아밀로이드 평균. 20 미만이 목표"><div class="l">아밀로이드 <b id="vAmy"></b></div><div class="bar"><i id="bAmy" style="background:var(--amber)"></i></div></div>'+
+   '<div class="gz" title="100%가 되면 경쟁사가 먼저 허가를 받아요"><div class="l">경쟁사 승인까지 <b id="vRv"></b></div><div class="bar"><i id="bRv" style="background:var(--red)"></i></div></div>';
+  $('#mats').innerHTML='<div class="matH">실험실 원료<br><small>화합물 합성에 써요<br>(한정 재고)</small></div>'+['C','H','O','N'].map(function(a){return '<div class="mat" title="'+ATOMTIP+'" id="m'+a+'"><b>'+a+'</b><i>'+ATOM[a]+'</i><span></span></div>';}).join('')+'<button class="btn" id="bLab" style="padding:6px 12px;font-size:13px">실험실 열기</button>';
+  
+  var rows=[['up','뇌 장벽 통과율','약이 뇌 혈관벽을 넘어 뇌에 들어가는 비율. 높을수록 좋아요.'],['th','표적에 붙는 정도','뇌 속 약 중 병의 원인(아밀로이드)에 실제로 붙는 비율.'],['cl','찌꺼기 제거 속도','아밀로이드를 주당 얼마나 지우나.'],['ts','타우 번짐 속도','1.00이 기본. 낮을수록 타우가 천천히 번져요.'],['ar','부작용 위험 (월)','뇌 부종·출혈 부작용이 생길 위험(월 기준). 높으면 신뢰도가 깎여요.']];
+  $('#stats').innerHTML=rows.map(function(r){return '<div class="st" role="button" tabindex="0" aria-expanded="false" id="s_'+r[0]+'"><div class="l"><span>'+r[1]+'</span><b></b></div><div class="bar"><i></i></div><small>'+r[2]+'</small></div>';}).join('');
+  $$('#stats .st').forEach(function(e){function tg(){e.setAttribute('aria-expanded',e.classList.toggle('open'));}e.onclick=tg;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tg();}};});
+  seenOwned=st.owned.length;seenAria=st.ariaCount;
+  paint();
+}
+function setS(k,txt,pct,val,goodUp){var e=$('#s_'+k),lv=goodUp?(pct>=40?2:pct>=15?1:0):(pct<=25?2:pct<=60?1:0);var bb=e.querySelector('b');bb.className=['v-b','v-w','v-g'][lv];bb.textContent=txt+' · '+(goodUp?['부족','보통','좋음']:['높음','보통','낮음'])[lv];e.querySelector('i').style.width=Math.max(2,Math.min(100,pct))+'%';var p=prev[k];prev[k]=val;if(p!==undefined&&Math.abs(p-val)>1e-9){var up=val>p;e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(up===goodUp?'fu':'fd');}}
+function shake(){if(calm())return;var g=$('#game');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');setTimeout(function(){g.classList.remove('shake');},300);}
+function paint(){
+  if(!$("#vCog"))return;
+  if(st.owned.length>seenOwned){var si=-1;prevPipe.forEach(function(id,i){if(id&&!(st.pipeline[i]&&st.pipeline[i].nodeId===id))si=i;});sfx('done');burst($$('#pipe .slot')[si]||$('#bEvo'));if($('#evoOv').classList.contains('show'))renderTree();}
+  seenOwned=st.owned.length;
+  if(st.ariaCount>seenAria){sfx('aria');shake();var tv=$('#vTr');tv.classList.remove('tflash');void tv.offsetWidth;tv.classList.add('tflash');}
+  seenAria=st.ariaCount;
+  var d=st.drug,dv=derive(st),am=amyAvg(st);
+  var rv=String(Math.floor(st.rp));if($('#rp').textContent!==rv){$('#rp').textContent=rv;var rb=$('#rp');rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop');}
+  $('#date').innerHTML='<b>'+(st.week/4.33).toFixed(1)+'개월</b> / 36개월';
+  $('#vCog').textContent=Math.max(0,st.cognition).toFixed(0)+'%';$('#bCog').style.width=Math.max(0,st.cognition)+'%';
+  $('#vTr').textContent=Math.max(0,st.trust).toFixed(0);$('#bTr').style.width=Math.max(0,Math.min(100,st.trust))+'%';
+  $('#vAmy').textContent=am.toFixed(0)+' (목표 20 미만)';$('#bAmy').style.width=am+'%';
+  $('#vRv').textContent=st.rival.toFixed(0)+'%'+(st.rivalWon?' 승인됨':'');$('#bRv').style.width=st.rival+'%';
+  ['C','H','O','N'].forEach(function(a){$('#m'+a+' span').textContent=st.atoms[a];});
+  setS('up',d.uptake.toFixed(d.uptake<1?2:1)+'%',Math.log10(d.uptake*10+1)/3*100,d.uptake,true);
+  setS('th',(dv.theta*100).toFixed(0)+'%',dv.theta*100,dv.theta,true);
+  setS('cl',(dv.clear*100).toFixed(2)+'%/주',dv.clear/.1*100,dv.clear,true);
+  setS('ts',(dv.tauSpread/K.SPREAD_RATE).toFixed(2)+'배',dv.tauSpread/K.SPREAD_RATE*50,dv.tauSpread,false);
+  setS('ar',(dv.aria*100).toFixed(1)+'%',dv.aria*100*4,dv.aria,false);
+  var tr=trialReport(st),fc=trialForecast(st),th2='<b>시험 보고서</b> '+tr.ko+'<br><span class="dim">'+tr.tip+'</span><br><span class="'+(fc.pass?'good':'warn')+'">'+trialLine(fc)+'</span>';if($('#trial').dataset.h!==th2){$('#trial').dataset.h=th2;$('#trial').innerHTML=th2;}
+  var tb=$('#bTrial');if(tb){var cd=Math.ceil((st.trialNext||0)-st.week);tb.innerHTML=cd>0?'시험<br>'+cd+'주':'임상<br>시험 '+trialCost(st);}
+  $('#doseV').textContent=st.dose.toFixed(1);$('#dose').value=st.dose;
+  $('#raw').innerHTML='분자량 '+(d.MW>1e4?(d.MW/1000).toFixed(0)+' kDa':d.MW.toFixed(0)+' Da')+(d.type==='ab'?' (항체)':' (소분자)')+' · Kd '+d.Kd.toFixed(2)+' · BBB점수 '+d.bbbScore.toFixed(2)+(d.type==='ab'?'':' · logP '+d.logP.toFixed(1)+' · HBD '+d.HBD+' · TPSA '+d.TPSA.toFixed(0));
+  st.regions.forEach(function(r){var e=regEl[r.id],hot=r.tau>K.TAU_THRESHOLD;e.c.setAttribute('fill-opacity',(r.tau/100*.85).toFixed(2));
+    e.c.setAttribute('stroke-opacity',hot?(.35+.55*Math.abs(Math.sin(st.week*.25))).toFixed(2):0);e.t.textContent=r.tau.toFixed(0);
+    var n=Math.round(r.amy/100*7);if(n!==e.n){e.n=n;e.amy.innerHTML='';var s=e.sz;for(var i=0;i<n;i++){var a=i*2.399+r.xy[0],rad=s*(.35+.65*((i*37%10)/10));el('circle',{cx:r.xy[0]+Math.cos(a)*rad*.9,cy:r.xy[1]+Math.sin(a)*rad*.6,r:s<15?1.6:2.3,fill:'#ffb454','pointer-events':'none'},e.amy);}}});
+  var key=st.bubbles.map(function(b){return b.id;}).join(',');
+  if(key!==bubKey){bubKey=key;bubG.innerHTML='';st.bubbles.forEach(function(b){var g=el('g',{class:'bub'},bubG);el('circle',{cx:b.x,cy:b.y,r:26,fill:'#000','fill-opacity':0},g);el('circle',{cx:b.x,cy:b.y,r:13,fill:b.rv?'#3da5ff':'#3fe08a',stroke:b.rv?'#c4e4ff':'#b9ffd5','stroke-width':2},g);var t=el('text',{x:b.x,y:b.y+3.5,'text-anchor':'middle','font-size':8.5,'font-weight':900,fill:'#05301a','pointer-events':'none'},g);t.textContent=b.rv?'경쟁사':'논문';if(b.rv)t.setAttribute('font-size',7);g.onclick=function(){collectBubble(st,b.id);sfx('bubble');};});}
+  var ph='';st.pipeline.forEach(function(p,i){ph+=p?'<div class="slot run" data-i="'+i+'">'+ico(p.nodeId,16)+' <b>'+EASY[p.nodeId][0]+'</b><div class="pb"><i></i></div><div class="sr"><span>'+CONDK[p.cond]+(p.mult<1?' <span class="w">수율 저하</span>':'')+'</span><button class="sc" data-c="'+i+'" aria-label="'+EASY[p.nodeId][0]+' 합성 취소">취소</button></div></div>':'<div class="slot empty">'+(i===0?'개발 버튼으로 시작':'빈 칸 '+(i+1))+'</div>';});
+  if($('#pipe').dataset.h!==ph){$('#pipe').dataset.h=ph;$('#pipe').innerHTML=ph;}
+  st.pipeline.forEach(function(p,i){if(p){var pe=$('#pipe [data-i="'+i+'"] .pb i');if(pe)pe.style.width=(p.progress*100).toFixed(0)+'%';}});
+  prevPipe=st.pipeline.map(function(p){return p&&p.nodeId;});
+  var nx0=nextRec(),sm=st.regions.filter(function(r){return r.id==='sm';})[0],hot=sm.tau>=25||st.cognition<60||st.trust<40||st.rival>=80;
+  $('#danger').classList.toggle('on',hot&&!st.over);
+  var g=$('#goal'),run=st.pipeline.filter(Boolean)[0],gt='';
+  if(!st.owned.length&&!run&&nx0){var cc=nodeCost(st,nx0[0]).rp;gt='<b>지금 할 일</b> 왼쪽 아래 <b>개발</b> 버튼을 눌러 「'+EASY[nx0[0]][0]+'」부터 만드세요. 필요한 연구점수는 '+cc+'점이에요'+(st.rp>=cc?'.':' (지금 '+Math.floor(st.rp)+'점, 조금 모아야 해요).');}
+  else if(run&&!nx0){gt='<b>지금 할 일</b> 합성이 끝나길 기다리세요.';}
+  else if(nx0){var c2=nodeCost(st,nx0[0]).rp;gt=st.rp>=c2?'<b>지금 할 일</b> 연구점수가 '+Math.floor(st.rp)+'점이에요. 「'+EASY[nx0[0]][0]+'」부터 개발하세요 (필요 '+c2+'점).':'<b>지금 할 일</b> 연구점수를 모으는 중이에요. 「'+EASY[nx0[0]][0]+'」까지 '+Math.ceil(c2-st.rp)+'점 남았어요.';}
+  else gt='<b>지금 할 일</b> 투여량을 조절하며 사건에 대비하세요.';
+  if(run)gt+=' <span class="dim">합성 중: '+EASY[run.nodeId][0]+' (약 '+Math.ceil(run.total*(1-run.progress)/(st.speed*K.WEEKS_PER_SEC))+'초)</span>';
+  gt+='<br><span class="dim">'+PROFILES[st.profile].ko+(st.waves&&st.waves.length?' +'+st.waves.length:'')+' · </span>'+(sm.tau>=25?'<span class="w">감각운동 타우 '+sm.tau.toFixed(0)+'/50</span>':'감각운동 타우 '+sm.tau.toFixed(0)+'/50')+'<span class="dim"> · 경쟁사 '+st.rival.toFixed(0)+'%</span>';
+  g.innerHTML=gt;
+  var nx=nx0,h=$('#hint');
+  if(nx&&!h.dataset.off){$('#hintT').innerHTML='<b>추천</b> '+ico(nx[0],16)+' '+EASY[nx[0]][0]+'<br><span class="dim">'+nx[1]+'</span>';h.style.display='block';}else h.style.display='none';
+  $('#bEvo').classList.toggle('pulse',!!nx);
+  $('#news').textContent=clean(st.week===0?(st.paused?'오른쪽 아래 재생 버튼이나 스페이스바로 시작해요.':'시작! 타우가 번지기 전에 약을 개발하세요.'):(st.news[0]||''));var pk=st.paused?'play':'pause',bp=$('#bPause');if(bp.dataset.k!==pk){bp.dataset.k=pk;bp.innerHTML=gl(pk,20);bp.setAttribute('aria-label',st.paused?'계속하기':'멈추기');}
+  bp.classList.toggle('pulse',st.paused&&st.week===0&&!tipBusy());
+  $('#x4').style.display=st.combos.indexOf('X4')>=0&&!st.earlyUsed?'block':'none';
+}
+$('#pipe').onclick=function(e){var b=e.target.closest('.sc');if(!b||blocked())return;var i=+b.dataset.c;dlg('합성을 취소할까요?','합성을 취소하면 투입한 자원의 50%만 돌려받아요.',[['계속 만들기',null,1],['합성 취소하기',function(){cancel(st,i);renderTree();}]]);};
+
+// ---------- 결과 화면 ----------
+var BK='neuroinc.best',SK='neuroinc.seen';
+function seenGet(){var x=null;try{x=JSON.parse(localStorage.getItem(SK)||'null');}catch(e){}x=x&&typeof x==='object'?x:{};x.played=x.played||{};x.won=x.won||{};return x;}
+function seenMark(win){var x=seenGet();x.played[st.company]=1;if(win)x.won[st.diff]=1;try{localStorage.setItem(SK,JSON.stringify(x));}catch(e){}return x;}
+// 다음 판 권유: 안 해 본 회사, 아직 못 이긴 난이도, 못 한 도전 하나 순서
+function nextRun(sn,ach){var cs=Object.keys(COMPANIES).filter(function(k){return !sn.played[k];});
+  if(cs.length)return '아직 안 해 본 회사 「'+COCO[cs[0]][1]+'」에 도전해 보세요. '+COCO[cs[0]][2];
+  var ds=['normal','hard','easy'].filter(function(k){return !sn.won[k];});
+  if(ds.length)return '아직 이기지 못한 난이도 「'+DIFF[ds[0]].ko+'」에 도전해 보세요.';
+  var a=ach.filter(function(x){return !x.ok;})[0];return a?'도전 과제 「'+a.ko+'」에 도전해 보세요.':'';}
+function monthsOf(l){return Math.max(1,Math.round(l.week/4.33));}
+function decName(l){return l.kind==='chem'?(EASY[l.title.split(' ')[0]]||[l.title])[0]+' 합성':clean(l.title);}
+function decList(){var b=st.log.filter(function(l){return !l.good;}),g=st.log.filter(function(l){return l.good;});return {bad:b,all:b.concat(g)};}
+function resultText(){var o=st.over,d=decList(),n=Math.max(0,st.log.length-d.bad.length),L=['NEURO INC. 결과',
+  o.win?'등급 '+o.grade+', 승리 ('+o.why+')':'패배, '+o.why,
+  '환자군 '+PROFILES[st.profile].ko+', 난이도 '+DIFF[st.diff].ko+', 회사 '+COMPANIES[st.company].name+', 시나리오 '+SCN[st.scn].ko,
+  '인지 '+Math.max(0,o.cognition).toFixed(0)+'%, 신뢰도 '+Math.max(0,o.trust).toFixed(0)+', 아밀로이드 '+o.amy.toFixed(0)+', 경쟁사 진행 '+Math.min(100,st.rival).toFixed(0)+'%',
+  (st.trials?'임상 시험 '+st.trials+'번 중 '+(st.trialPassed||0)+'번 통과':'임상 시험 안 함')+', 좋은 선택 '+n+'개, 아쉬운 선택 '+d.bad.length+'개'];
+  if(d.bad.length)L.push('아쉬웠던 선택: '+d.bad.slice(0,5).map(function(l){return decName(l)+'('+clean(l.pick)+')';}).join(', '));
+  L.push('https://jaeho9158.github.io/neuro-inc/');return L.join('\n');}
+function copyResult(btn){var tx=resultText(),old=btn.textContent;
+  function fb(){dlg('결과 복사','아래 글을 모두 골라 복사해 주세요.',[['닫기']]);var ta=document.createElement('textarea');ta.id='dlgTa';ta.className='cp';ta.readOnly=true;ta.value=tx;$('#dlgB').parentNode.insertBefore(ta,$('#dlgBtns'));ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}
+  try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
+function rivalPill(o){var c,t;if(st.rivalWon){c=' rd';t='경쟁사가 먼저 승인';}else if(o.win){c=' bl';t='경쟁사보다 먼저 승인';}else{c='';t='경쟁사 진행 '+Math.min(100,Math.round(st.rival))+'%';}return '<span class="pill m'+c+'">'+t+'</span>';}
+function gradeText(){var g=K.GRADE,x5=COMBOS.filter(function(c){return c.id==='X5';})[0].name;
+  return '승리하려면 36개월을 채우고 인지 기능 '+g.WIN_COG+'% 이상, 아밀로이드 '+g.WIN_AMY+' 미만이어야 해요. S는 인지 기능 '+g.S_COG+'% 이상, 신뢰도 '+g.S_TRUST+' 이상에 「'+x5+'」 조합까지 만든 경우예요. A는 인지 기능 '+g.A_COG+'% 이상이에요. 그 밖의 승리는 B예요. 경쟁사가 먼저 승인받으면 최고 B예요.';}
+function showEnd(){
+  var o=st.over,best=null;if(o.shown)return;o.shown=1;try{best=JSON.parse(localStorage.getItem(BK)||'null');}catch(e){}
+  var rank={S:4,A:3,B:2},sc=o.win?rank[o.grade]*1000+Math.round(o.cognition):0,nb=best&&best.sc>=sc?best:{sc:sc,grade:o.win?o.grade:'-',cog:Math.round(o.cognition)};
+  if(sc>0&&(!best||sc>best.sc))try{localStorage.setItem(BK,JSON.stringify(nb));}catch(e){}
+  var sn=seenMark(o.win),ach=achievements(st),done=ach.filter(function(x){return x.ok;}),left=ach.filter(function(x){return !x.ok;}),nr=nextRun(sn,ach),d=decList();
+  var cards=d.all.map(function(l){var g=l.good;return '<div class="card dc '+(g?'g':'b')+'"><div class="rbtn sm">'+(g?'맞음':'아쉬움')+'</div><div><b>'+monthsOf(l)+'개월 · '+decName(l)+', '+clean(l.pick)+'</b><div>'+(g?'상황에 맞는 선택이었어요.':(l.best?'정답은 '+clean(l.best)+'. ':'')+clean(l.why))+'</div></div></div>';}).join('');
+  var nk=o.win?advUnlock():null,second=o.win?(nk?'<div class="card adv"><b class="warn">'+ADVISORS[nk].ko+'</b>이 합류했어요. 다음 판 시작할 때 선임할 수 있어요 ('+ADVISORS[nk].d+').</div>':''):'<div class="card"><b class="warn">다음엔?</b> '+(st.profile==='advanced'?'이 환자들은 타우가 이미 퍼져 있어요. 항타우 약을 일찍 준비하세요.':st.profile==='apoe4'?'이 환자들은 부작용에 약해요. 유전자 검사와 낮은 투여량이 핵심이에요.':'이 환자들은 반응이 좋아요. 찌꺼기를 강하게 지우되 MRI는 꼭 두세요.')+'</div>';
+  var cog=Math.max(0,o.cognition).toFixed(0)+'%';
+  $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'36개월 완주, 승리':'패배')+'</div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
+   '<div class="sub">'+PROFILES[st.profile].ko+' · '+DIFF[st.diff].ko+' · '+COMPANIES[st.company].name+' · '+SCN[st.scn].ko+'</div>'+
+   '<div class="prow"><span class="pill m on">인지 '+cog+'</span><span class="pill m">신뢰도 '+Math.max(0,o.trust).toFixed(0)+'</span><span class="pill m">아밀로이드 '+o.amy.toFixed(0)+'</span>'+rivalPill(o)+'</div></div></div>'+second+
+   '<div class="prow"><span class="dim" style="font-size:14px">달성한 도전</span>'+(done.length?done.map(function(a){return '<span class="pill s on">'+a.ko+'</span>';}).join(''):'<span class="dim" style="font-size:14px">아직 없어요</span>')+'</div>'+
+   (left.length?'<details><summary>남은 도전 '+left.length+'개</summary><div style="margin-top:6px">'+left.map(function(a){return a.ko;}).join(' · ')+'</div></details>':'')+'<details><summary>등급 기준</summary><div style="margin-top:6px">'+gradeText()+'</div></details>'+(nr?'<div class="rule"><b>다음 판은?</b> '+nr+'</div>':'')+
+   '<h3>결정 기록 · 정답과 비교</h3><div class="list">'+(cards||'<div class="rule">이번 판에는 결정 기록이 없어요.</div>')+'</div>'+
+   '<div class="ft"><div class="note">모든 수치는 교육용 단순화값이에요. 사건 카드는 실제 사례에서 영감을 받은 가상 이야기예요.<br>'+(nb.grade==='-'?'최고 기록 아직 없음':'최고 기록 '+nb.grade+' (인지 '+nb.cog+'%)')+'</div><button class="btn gh" id="endCopy">결과 복사</button><button class="btn gh" id="endHome">처음 화면으로</button><button class="btn big" id="endAgain">같은 조건으로 다시</button></div>';
+  $('#endCopy').onclick=function(){copyResult(this);};$('#endHome').onclick=goHome;$('#endAgain').onclick=again;
+  if($('#coach').style.display==='block')coach(-1);tipHide();
+  $('#end').classList.add('show');sfx(o.win?'win':'lose');if(o.win)burst($('#endGrade'));
+}
+// ---------- 한 번만 보이는 안내 (실험실, 임상 시험). 튜토리얼이나 창이 열려 있으면 숨고, 게임은 멈추지 않아요 ----------
+var TIPS={tipLab:{h:'실험실',t:'#bLab',b:'실험실은 연구점수로 주문한 원료를 화합물로 만들어요. 그 화합물을 작용기로 약에 붙이면 약의 성능이 달라져요.',
+   ok:function(){return st.week>4&&st.owned.length>=1&&st.rp>=orderCost(st);}},
+ tipTrial:{h:'임상 시험',t:'#bTrial',b:'임상 시험은 지난 시험보다 눈에 띄게 나아졌을 때 통과하고, '+K.TRIAL_CD+'주에 한 번만 할 수 있어요. 통과하면 신뢰도와 연구점수를 받지만 경쟁사 속도도 '+rivPc()+'% 늘어요.',
+   ok:function(){return st.owned.length>=1&&st.week>=(st.trialNext||0)&&st.rp>=trialCost(st)&&trialForecast(st).pass;}}},tipCur=null;
+function tipSeen(k){try{return localStorage.getItem('neuroinc.'+k)==='1';}catch(e){return false;}}
+function tipDone(k){try{localStorage.setItem('neuroinc.'+k,'1');}catch(e){}}
+function tipBusy(){return $$('.ov.show').length>0||$('#coach').style.display==='block';}
+function tipHide(){var t=$('#tip');t.style.display='none';$$('#bLab.hl,#bTrial.hl').forEach(function(e){e.classList.remove('hl');});}
+function tipCheck(){
+  if(!st||st.over)return;var t=$('#tip');
+  if(tipCur){if(tipBusy())tipHide();else if(t.style.display!=='block'){t.style.display='block';$(TIPS[tipCur].t).classList.add('hl');}return;}
+  if(tipBusy())return;
+  Object.keys(TIPS).some(function(k){if(tipSeen(k)||!TIPS[k].ok())return false;tipCur=k;
+    t.innerHTML='<b>'+TIPS[k].h+'</b><p>'+TIPS[k].b+'</p><div class="nav"><button class="btn" id="tipOk">알겠어요</button></div>';
+    $('#tipOk').onclick=function(){tipDone(k);tipCur=null;tipHide();};
+    t.style.display='block';$(TIPS[k].t).classList.add('hl');return true;});
+}
+var lastOwned=0;
+function frame(t){
+  if(st&&!st.over){var dt=Math.min(.25,(t-last)/1000);if(halted())acc=0;else acc+=dt;
+    while(acc>=.1&&!halted()){acc-=.1;if(!st.paused&&!st.event){step(st,.1*st.speed*K.WEEKS_PER_SEC);
+      if(st.lastCombo){var c=st.lastCombo;st.lastCombo=null;
+        if(c.warn){sfx('alert');dlg('소분자로 바뀌었어요','뇌 장벽은 쉬워지지만 질병을 늦추는 힘(제거 속도)이 절반으로 줄었어요. 도네페질 같은 소분자 약이 증상은 완화해도 병의 진행은 못 막는 것과 같은 구도예요.',[['알겠어요']]);}
+        var b=$('#banner');b.textContent='조합 보너스 해금 · '+c.name;b.style.display='block';clearTimeout(bannerT);bannerT=setTimeout(function(){b.style.display='none';},3000);}
+      }}
+    if(st.event&&!evOpen)showEvent();
+    paint();tipCheck();if($('#evoOv').classList.contains('show')&&Math.floor(t/500)!==lastOwned){lastOwned=Math.floor(t/500);renderTree();}
+    if(st.over)showEnd();
+  }
+  last=t;requestAnimationFrame(frame);
+}
+requestAnimationFrame(function(t){last=t;frame(t);});
+window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.slice();},get ac(){return AC;},get sfxVia(){return SFXVIA.slice();},sbuf:SBUF,
   render:function(n){return new Promise(function(ok,no){var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new OC(1,88200,44100),p=play(c,n,0);c.startRendering().then(function(buf){var x=buf.getChannelData(0),pk=0,a=0,b,i,sq=0;for(i=0;i<x.length;i++)if(Math.abs(x[i])>pk)pk=Math.abs(x[i]);
     if(!pk)return ok({path:p,lead:0,dur:0,peak:-99,rms:-99});while(Math.abs(x[a])<pk*.01)a++;b=x.length-1;while(Math.abs(x[b])<pk*.01)b--;for(i=a;i<=b;i++)sq+=x[i]*x[i];
     ok({path:p,lead:Math.round(a/441*10),dur:+((b+1)/44100).toFixed(3),peak:+(20*Math.log10(pk)).toFixed(1),rms:+(10*Math.log10(sq/(b-a+1))).toFixed(1)});},no);});},
-  _:0};
+  advance:function(w){var end=st.week+w,dt=.1*K.WEEKS_PER_SEC;while(st.week<end&&!st.event&&!st.over)step(st,Math.min(dt,end-st.week));return st.week;},
+  paint:function(){if(st.event&&!evOpen)showEvent();paint();tipCheck();if(st.over)showEnd();}};
 function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
