@@ -6,7 +6,7 @@ const FILES = ['_head.html', '_engine.js', '_ui.js'];
 const BANNED = /[—–▶◀→←↑↓×✔✖①②③④⑤−]/;
 const BANNED_G = new RegExp(BANNED.source, 'g');
 const HANGUL = /[가-힣]/;
-const TOKENS = [[/\b(RP|ARIA|DSMB|EVOLVE)\b/, '약어'], [/\b[ABC][1-7]\b/, '노드 코드'], [/\bX[1-5]\b/, '조합 코드']];
+const TOKENS = [[/\b(RP|ARIA|DSMB|EVOLVE)\b/, '약어'], [/\b[ABC][1-7]\b/, '노드 코드'], [/\bX[1-5]\b/, '조합 코드'], [/\bQ\d{1,2}\b/i, '퀘스트 코드'], [/\b(DLC|QC)\b/, '약어']];
 const STR = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
 let bad = 0;
 const out = (f, n, rule, s) => { bad++; console.log(f + ':' + n + ': ' + rule + ': ' + s.trim().slice(0, 90)); };
