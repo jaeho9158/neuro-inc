@@ -328,4 +328,28 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
   const ids=new Set();for(let k=0;k<4;k++){const q=MI.newRun(P('p4'),()=>(k+0.5)/4);MI.jumpTo(q,7);ids.add(q.ev.id);}ok('M5 난수에 따라 이벤트 4개가 모두 나올 수 있음',ids.size===4);}
 }
 
+// 미리보기(live): 20개 미션 모두 있고, 판정(check)이 이미 보여 주는 수치와 같고, 통과나 미달을 말하지 않음
+{const MI=E.MISSION,PP=id=>MI.partById(id);
+ const all=[];MI.parts.forEach(p=>p.quests.forEach(q=>all.push([p.id,q.id])));
+ const NONE=['p2.3','p2.6','p3.3','p3.4','p4.2','p4.5'];
+ ok('L1 미리보기가 20개 미션마다 있고, 아무것도 안 정했을 때도 오류 없이 빈 글',all.length===20&&all.every(a=>{const r=MI.live(a[0],a[1],{},null);return r&&r.m&&r.line===''&&r.nums.length===0;}));
+ const cases=[['p2',1,{a:0.04,b:0.02}],['p2',1,{a:'0.1'}],['p2',2,{t:50}],['p2',2,{t:30}],['p2',2,{t:70}],['p2',4,{a:'neg',t:20}],['p2',4,{a:'none',t:30}],['p2',5,{t:6,d:'fwd'}],['p2',5,{t:5.55}],['p2',7,{t:450,c:'yes',k:'no'}],['p2',7,{t:300,c:'no',k:'yes'}],['p2',7,{t:600,c:'yes',k:'no'}],
+  ['p3',1,{g:85.5}],['p3',1,{g:'10'}],['p3',2,{a:100.26,b:100.52}],['p3',2,{a:99}],['p4',1,{g:171}],['p4',1,{g:'0'}],['p4',3,{g:60}],['p4',3,{g:130}],['p4',4,{a:2,b:0}],['p4',4,{a:1.5}],['p4',6,{c:1.5}],['p4',6,{c:0.5}],['p4',6,{c:'3'}],['p4',7,{a:4,b:1}],['p4',7,{a:3.333}]];
+ for(const pr of [1,2,3]) for(const t of [300,450,600]) for(const c of ['yes','no']) for(const s of ['on','off']) for(const ev of [null].concat(PP('p2').events)){cases.push(['p2',8,{p:pr,t,c,s},ev]);}
+ for(const ev of [null].concat(PP('p4').events)) for(const g of [0,40,60,65.6,117,130]) for(const x of [0.7,0.8]) for(const h of ['on','off']) cases.push(['p4',8,{g,p:'yes',h,x},ev]);
+ let bad=[];
+ for(const c of cases){const pid=c[0],qid=c[1],ev=c[3]||null,r=MI.live(pid,qid,c[2],ev),e=MI.evalQ(PP(pid).quests[qid-1],c[2],ev);
+  if(e.invalid)continue;
+  if(r.nums.length===0||!r.nums.every(n=>r.line.indexOf(n)>=0&&e.rows.some(x=>x.label.indexOf(n)>=0)))bad.push(pid+qid+JSON.stringify(c[2])+' '+r.nums+' | '+e.rows.map(x=>x.label).join(' / '));}
+ ok('L2 한 줄 글의 수치(분해 시간, 유통기한, 시간당 생산, 점수, 농도, 끓는점, 어는점, 시간, 부분압력 등)가 check 의 글에 나온 수치와 같음 ('+cases.length+'개 값)',bad.length===0,bad.slice(0,3).join(' | '));
+ ok('L3 선택만 하는 미션 6개는 어떤 값이어도 읽을 글이 없음',NONE.every(k=>{const a=k.slice(0,2),n=Number(k.slice(3)),ins=PP(a).quests[n-1].inputs,v={};ins.forEach(i=>{v[i.key]=i.options[0][0];});return MI.live(a,n,v,null).line==='';}));
+ ok('L4 도우미 값: 분해 시간 80, 40, 20, 10, 5, 2.5, 시간당 생산 50, 설탕물 0.5 M, 시럽 100.26, 어는점 -3.72, 시간 20초',[20,30,40,50,60,70].map(MI.decayTime).join()==='80,40,20,10,5,2.5'&&MI.prodRate(450,'yes')===50&&MI.prodRate(300,'no')===6&&Math.abs(MI.sugarConc(85.5)-0.5)<1e-9&&Math.abs(MI.syrupBp(171)-100.26)<1e-9&&Math.abs(MI.saltFp(58.5)+3.72)<1e-9&&Math.abs(MI.clotTime(1.5)-20)<1e-9);
+ const words=/통과|미달|정답|맞았|틀렸|오답|합격|승인/;
+ const some=[];for(const a of all){const q=PP(a[0]).quests[a[1]-1],ev=q.final?(PP(a[0]).events||[])[0]:null,vw=MI.view(q,ev),v={};vw.inputs.forEach(i=>{v[i.key]=i.type==='choice'?i.options[0][0]:(i.min+i.max)/4;});some.push(MI.live(a[0],a[1],v,ev).line);}
+ ok('L5 읽을 글에 통과나 미달, 정답, 승인 같은 말이 없고 화살표나 가운뎃줄 글자가 없음',some.every(t=>!words.test(t)&&!/[—–→←×−]/.test(t)),some.join(' | ').slice(0,200));
+ ok('L6 파트 2 이름이 반응 속도와 화학 평형이고 아이디는 p2, 옛 이름은 어디에도 없음',PP('p2').name==='반응 속도와 화학 평형'&&['_engine.js','_ui.js','_head.html','balance.test.js'].every(f=>f==='balance.test.js'||fs.readFileSync(path.join(__dirname,f),'utf8').indexOf('빠르게 많이 만들기')<0));
+ const ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8');
+ ok('L7 그림(ART)이 20개 미션마다 있음',all.every(a=>ui.indexOf("T['"+a[0]+'.'+a[1]+"']=")>=0));
+}
+
 console.log(fails ? '\n' + fails + ' FAILED' : '\nALL PASS'); process.exit(fails ? 1 : 0);

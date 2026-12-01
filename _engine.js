@@ -1092,9 +1092,97 @@ var Q4 = [
     } }
 ];
 
+// ---------- 시제품 만들기 전 미리보기. 판정(check)이 이미 계산하는 값만 같은 식으로 보여 주고, 통과와 미달은 말하지 않아요 ----------
+// 돌려주는 값: { m: 그림에 쓰는 값, line: 한 줄 글(없으면 빈 글), nums: 그 글에 든 수치 글자들 }
+function decayTime(T) { return 80 / Math.pow(2, (T - 20) / 10); }
+function prodRate(T, c) { return { 300: 60, 450: 25, 600: 8 }[T] / ({ 300: 10, 450: 1, 600: 0.5 }[T] / (c === 'yes' ? 2 : 1)); }
+function sugarConc(g) { return g / 342 / 0.5; }
+function syrupBp(g) { return 100 + 0.52 * (g / 342); }
+function saltFp(g) { return -1.86 * 2 * g / 58.5; }
+function clotTime(c) { return 30 / c; }
+function pk(v, k) { return v && v[k] != null ? String(v[k]) : ''; }
+function nm(v, k) { return v && v[k] != null ? parseNum(v[k]) : NaN; }
+function ok(n) { return !isNaN(n); }
+function mk(m, parts) { // parts: [[글, 수치 글자]...]
+  return { m: m, line: parts.map(function (p) { return p[0]; }).join(', '), nums: parts.map(function (p) { return p[1]; }) };
+}
+var LIVE = {
+  'p2.1': function (v) {
+    var a = nm(v, 'a'), b = nm(v, 'b'), p = [];
+    if (ok(a)) p.push(['평균 소모 속도 ' + fmt(a, 4) + ' M/분', fmt(a, 4)]);
+    if (ok(b)) p.push(['반응 속도 ' + fmt(b, 4) + ' M/분', fmt(b, 4)]);
+    return mk({ a: ok(a) ? a : null }, p);
+  },
+  'p2.2': function (v) {
+    var T = pk(v, 't') === '' ? NaN : Number(v.t);
+    return mk({ T: ok(T) ? T : null }, ok(T) ? [['분해 시간 ' + fmt(decayTime(T), 2) + '분', fmt(decayTime(T), 2)]] : []);
+  },
+  'p2.3': function (v) { return mk({ a: pk(v, 'a'), b: pk(v, 'b') }, []); },
+  'p2.4': function (v) {
+    var a = pk(v, 'a'), tt = pk(v, 't'), T = tt === '' ? 20 : Number(tt), ad = a || 'none', s = shelfOf(ad, T), both = !!(a && tt);
+    return mk({ hl: s / 3, ready: both }, both ? [['유통기한 ' + fmt(s, 1) + '개월', fmt(s, 1)]] : []);
+  },
+  'p2.5': function (v) {
+    var t = nm(v, 't');
+    return mk({ t: ok(t) && t >= 0 && t <= 10 ? t : null, d: pk(v, 'd') }, ok(t) ? [['평형 도달 시각 ' + fmt(t, 2) + '분', fmt(t, 2)]] : []);
+  },
+  'p2.6': function (v) { return mk({ a: pk(v, 'a'), b: pk(v, 'b') }, []); },
+  'p2.7': function (v) {
+    var T = pk(v, 't') === '' ? NaN : Number(v.t), c = pk(v, 'c'), r = ok(T) && c ? prodRate(T, c) : null;
+    return mk({ T: ok(T) ? T : null, c: c, y: ok(T) ? { 300: 60, 450: 25, 600: 8 }[T] : null, tm: ok(T) ? { 300: 10, 450: 1, 600: 0.5 }[T] / (c === 'yes' ? 2 : 1) : null }, r === null ? [] : [['시간당 생산 ' + fmt(r, 1), fmt(r, 1)]]);
+  },
+  'p2.8': function (v, ev) {
+    var p = pk(v, 'p'), t = pk(v, 't'), c = pk(v, 'c'), s = pk(v, 's'), all = !!(p && t && c && s), sc = all ? plantScore(v, ev) : null;
+    return mk({ p: p ? Number(p) : 0, T: t ? Number(t) : null, c: c, s: s }, all ? [['점수 ' + fmt(sc, 2), fmt(sc, 2)]] : []);
+  },
+  'p3.1': function (v) {
+    var g = nm(v, 'g');
+    return mk({ g: ok(g) ? g : 0, c: ok(g) ? sugarConc(g) : 0 }, ok(g) ? [['지금 농도 ' + fmt(sugarConc(g), 3) + ' M', fmt(sugarConc(g), 3)]] : []);
+  },
+  'p3.2': function (v) {
+    var a = nm(v, 'a'), b = nm(v, 'b'), p = [];
+    if (ok(a)) p.push(['설탕물 A ' + fmt(a, 3) + '℃', fmt(a, 3)]);
+    if (ok(b)) p.push(['설탕물 B ' + fmt(b, 3) + '℃', fmt(b, 3)]);
+    return mk({ a: ok(a) ? a : null, b: ok(b) ? b : null }, p);
+  },
+  'p3.3': function (v) { return mk({ o: [pk(v, 'o1'), pk(v, 'o2'), pk(v, 'o3')], k: pk(v, 'k') }, []); },
+  'p3.4': function (v) { return mk({ d: pk(v, 'd'), s: pk(v, 's') }, []); },
+  'p4.1': function (v) {
+    var g = nm(v, 'g');
+    return mk({ g: ok(g) ? g : 0, bp: ok(g) ? syrupBp(g) : 100 }, ok(g) ? [['끓는점 ' + fmt(syrupBp(g), 3) + '℃', fmt(syrupBp(g), 3)]] : []);
+  },
+  'p4.2': function (v) { return mk({ o: [pk(v, 'o1'), pk(v, 'o2'), pk(v, 'o3')] }, []); },
+  'p4.3': function (v) {
+    var g = nm(v, 'g');
+    return mk({ g: ok(g) ? g : 0, f: ok(g) ? saltFp(g) : 0 }, ok(g) ? [['어는점 ' + fmt(saltFp(g), 2) + '℃', fmt(saltFp(g), 2)]] : []);
+  },
+  'p4.4': function (v) {
+    var a = nm(v, 'a'), b = nm(v, 'b'), p = [];
+    if (ok(a)) p.push(['NO₂ 차수 ' + fmt(a, 2), fmt(a, 2)]);
+    if (ok(b)) p.push(['CO 차수 ' + fmt(b, 2), fmt(b, 2)]);
+    return mk({ a: ok(a) && a >= 0 && a <= 5 ? a : null, b: ok(b) && b >= 0 && b <= 5 ? b : null }, p);
+  },
+  'p4.5': function (v) { return mk({ a: pk(v, 'a'), b: pk(v, 'b') }, []); },
+  'p4.6': function (v) {
+    var c = nm(v, 'c'), good = ok(c) && c > 0;
+    return mk({ c: good ? c : 0, t: good ? clotTime(c) : null }, good ? [['뿌옇게 되는 시간 ' + fmt(clotTime(c), 1) + '초', fmt(clotTime(c), 1)]] : []);
+  },
+  'p4.7': function (v) {
+    var a = nm(v, 'a'), b = nm(v, 'b'), p = [];
+    if (ok(a)) p.push(['아르곤 ' + fmt(a, 2) + ' atm', fmt(a, 2)]);
+    if (ok(b)) p.push(['이산화탄소 ' + fmt(b, 2) + ' atm', fmt(b, 2)]);
+    return mk({ a: ok(a) ? a : 0, b: ok(b) ? b : 0 }, p);
+  },
+  'p4.8': function (v, ev) {
+    var g = nm(v, 'g'), eff = ok(g) ? g * (ev && ev.id === 'purity' ? 0.9 : 1) : 0, x = pk(v, 'x');
+    return mk({ g: ok(g) ? g : 0, f: saltFp(eff), p: pk(v, 'p'), h: pk(v, 'h'), x: x === '' ? null : Number(x) }, ok(g) ? [['용액 라인: 어는점 ' + fmt(saltFp(eff), 2) + '℃', fmt(saltFp(eff), 2)]] : []);
+  }
+};
+function live(pid, qid, v, ev) { var f = LIVE[pid + '.' + qid]; return f ? f(v || {}, ev || null) : null; }
+
 // ---------- 파트 목록 ----------
 var PARTS = [
-  { id: 'p2', name: '빠르게 많이 만들기', sub: '빠르게 만들까, 많이 만들까, 미션 8개에 도전하세요', blurb: '반응 속도와 화학 평형으로 과산화 수소와 암모니아를 만들어요.',
+  { id: 'p2', name: '반응 속도와 화학 평형', sub: '빠르게 만들까, 많이 만들까, 미션 8개에 도전하세요', blurb: '반응 속도와 화학 평형으로 과산화 수소와 암모니아를 만들어요.',
     brief: '소독용 과산화 수소와 산업용 암모니아를 만드는 의뢰예요. 먼저 과산화 수소가 얼마나 빨리 분해되는지 재고 조절해요. 다음으로 암모니아 플랜트에서 평형을 읽고, 빠르게 만들까 많이 만들까를 정해 마지막에 플랜트를 본 가동해요.',
     quests: Q2, events: EV2,
     chapters: [{ n: 1, name: '반응 속도 연구동 (과산화 수소)', from: 0, to: 3, reward: { item: '철 촉매', line: '촉매 스위치가 철 촉매로 진화했어요.' } },
@@ -1195,6 +1283,7 @@ function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, 
 
 return { parts: PARTS, partById: partById, chapterAt: chapterAt, ptsPer: ptsPer, view: view, inputError: inputError, evalQ: evalQ, newRun: newRun, cur: cur, enter: enter, setEvent: setEvent,
   submit: submit, next: next, jumpTo: jumpTo, scoreOf: scoreOf, gradeOf: gradeOf, finish: finish, GRADES: GRADES_M, DISCLAIMER: DISCLAIMER_M, SHELF_TARGET: SHELF_TARGET, shelfOf: shelfOf,
-  plantScore: plantScore, plantGoal: plantGoal };
+  plantScore: plantScore, plantGoal: plantGoal,
+  live: live, decayTime: decayTime, prodRate: prodRate, sugarConc: sugarConc, syrupBp: syrupBp, saltFp: saltFp, clotTime: clotTime };
 })();
 // ===================== ENGINE END =====================
