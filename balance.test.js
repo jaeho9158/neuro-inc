@@ -218,6 +218,7 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  ok('G1 관문 10개가 지정한 개발 항목에 하나씩 붙음',ids.length===10&&ids.every(k=>M[k]===want[k]&&E.NODE[k])&&new Set(ids.map(k=>M[k])).size===10);
  ok('G1 관문 제목이 순서대로 맞음',ids.every(k=>G.questFor(k).title===title[M[k]-1]));
  ok('G1 시스템 카드: 진화형 2~4개, 각 진화형에 케미몬 있음',G.quests.every(q=>q.system.name&&q.system.evos.length>=2&&q.system.evos.length<=4&&q.system.evos.every(e=>e.mons.length>0)));
+ ok('G2 관문 req 에 통과 범위(숫자에서 숫자)가 없음(A7 은 임상 목표라 예외)',ids.every(k=>k==='A7'||!G.questFor(k).req.some(r=>/[0-9] *에서 *[0-9]/.test(r)))&&/[0-9]에서 [0-9]/.test(G.questFor('A7').req.join()));
  ok('G2 10개 모두 정답 예가 통과',ids.every(k=>{const q=G.questFor(k),g=G.open(q),r=G.submit(g,q.ans);return r.pass&&!r.retry&&g.pass&&g.settled;}));
  const bad={A7:{g:5},B1:{v:100},B2:{a:'neg',b:'pos'},B3:{t:20,c:'no'},B4:{r:0.5},C6:{m:6},B5:{m:64},A2:{v:5},C7:{m:0.5},A3:{c:290}};
  ok('G2 대표 오답 10개 모두 미달',ids.every(k=>{const q=G.questFor(k),r=G.evalQuest(q,bad[k]);return !r.invalid&&!r.pass&&r.rows.some(x=>!x.ok&&x.hint);}));
