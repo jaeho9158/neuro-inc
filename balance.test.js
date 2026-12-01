@@ -245,11 +245,13 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
 }
 // ---------- 미션 모드 파트 2~4 (M1 정답과 대표 오답, M2 경계값, M3 이벤트별 통과 조합, M4 점수와 등급, M5 챕터와 보상) ----------
 {const MI=E.MISSION,P=id=>MI.partById(id),Q=(id,n)=>P(id).quests[n-1];
- const pass=(id,n,v,ev)=>MI.evalQ(Q(id,n),v,ev||null),ok1=(id,n,v,ev)=>{const r=pass(id,n,v,ev);return !r.invalid&&r.pass;},no1=(id,n,v,ev)=>{const r=pass(id,n,v,ev);return !r.invalid&&!r.pass&&r.rows.some(x=>!x.ok&&x.hint);};
+  const pass=(id,n,v,ev,cx)=>MI.evalQ(Q(id,n),v,ev||null,cx),ok1=(id,n,v,ev,cx)=>{const r=pass(id,n,v,ev,cx);return !r.invalid&&r.pass;},no1=(id,n,v,ev,cx)=>{const r=pass(id,n,v,ev,cx);return !r.invalid&&!r.pass&&r.rows.some(x=>!x.ok&&x.hint);};
+  const NOFE={items:[]},FE={items:['철 촉매']},NOPT={items:[]};
  ok('M0 파트 3개: 미션 8, 4, 8개, 챕터와 이벤트는 파트 2, 4에만',MI.parts.map(p=>p.id+p.quests.length).join()==='p28,p34,p48'&&!P('p3').chapters&&!P('p3').events&&P('p2').chapters.length===2&&P('p4').chapters.length===3);
  ok('M0 모든 미션에 이름, 목표, 요구 조건, 해설(정답으로 시작)이 있고 시스템 카드는 진화형 2~4개(최종 미션은 카드 없음)',MI.parts.every(p=>p.quests.every(q=>q.title&&q.goal&&q.req.length&&(typeof q.explain==='function'?q.explain(null):q.explain).indexOf('정답')===0&&(q.final?!q.system:(q.system.name&&q.system.evos.length>=2&&q.system.evos.length<=4)))));
  // 파트 2
- ok('M1 파트2-1 정답 통과(0.04, 0.02), 경계 0.039/0.041, 0.019/0.021 통과 바깥 미달',ok1('p2',1,{a:0.04,b:0.02})&&ok1('p2',1,{a:'0.039',b:'0.019'})&&ok1('p2',1,{a:'0.041',b:'0.021'})&&no1('p2',1,{a:'0.0389',b:'0.02'})&&no1('p2',1,{a:'0.0411',b:'0.02'})&&no1('p2',1,{a:'0.04',b:'0.04'})&&no1('p2',1,{a:'0.04',b:'0.0189'}));
+ ok('M1 파트2-1 정답 통과(0.04, 0.02, 어림 0.2), 경계 0.039/0.041, 0.019/0.021, 0.19/0.21 통과 바깥 미달',ok1('p2',1,{a:0.04,b:0.02,c:0.2})&&ok1('p2',1,{a:'0.039',b:'0.019',c:'0.19'})&&ok1('p2',1,{a:'0.041',b:'0.021',c:'0.21'})&&no1('p2',1,{a:'0.0389',b:'0.02',c:'0.2'})&&no1('p2',1,{a:'0.0411',b:'0.02',c:'0.2'})&&no1('p2',1,{a:'0.04',b:'0.04',c:'0.2'})&&no1('p2',1,{a:'0.04',b:'0.0189',c:'0.2'})&&no1('p2',1,{a:'0.04',b:'0.02',c:'0.189'})&&no1('p2',1,{a:'0.04',b:'0.02',c:'0.211'})&&no1('p2',1,{a:'0.04',b:'0.02',c:'0.36'})&&MI.evalQ(Q('p2',1),{a:0.04,b:0.02},null).invalid);
+ ok('M1 파트2-1 어림 20분 농도 = 0.6 - 0.04 x 10 = 0.2, 실제 0.36보다 작고, 통과하면 비교 글(0.36 M)이 나오고 미달이면 안 나옴, 해설에도 있음',Math.abs(0.6-0.04*10-0.2)<1e-12&&0.36>0.2&&(()=>{const r=MI.newRun(P('p2'));const m=MI.submit(r,{a:1,b:1,c:1});const t=MI.newRun(P('p2')),g=MI.submit(t,{a:0.04,b:0.02,c:0.2});return !m.after&&g.pass&&g.after.indexOf('0.36 M')>=0&&g.after.indexOf('0.2 M')>=0&&Q('p2',1).explain.indexOf('0.36 M')>=0;})());
  ok('M1 파트2-1 그래프 값 직접 검산: (1.0-0.6)/10=0.04, 0.04/2=0.02',Math.abs((1.0-0.6)/10-0.04)<1e-12&&Math.abs(0.04/2-0.02)<1e-12&&JSON.stringify(Q('p2',1).graph.series[0].pts)==='[[0,1],[10,0.6],[20,0.36]]');
  ok('M1 파트2-2 온도별 시간 80,40,20,10,5,2.5분: 40, 50, 60만 통과, 20, 30, 70 미달',[20,30,40,50,60,70].map(t=>ok1('p2',2,{t})).join()==='false,false,true,true,true,false'&&[80,40,20,10,5,2.5].every((m,i)=>Math.abs(80/Math.pow(2,i)-m)<1e-12));
  ok('M1 파트2-2 70도는 시간은 맞아도 안전선 때문에 미달',(()=>{const r=pass('p2',2,{t:70});return r.rows[0].ok&&!r.rows[1].ok;})());
@@ -259,25 +261,33 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
   ok('M1 파트2-4 목표 18개월 이상이면 통과 조합은 부촉매 + 20도 하나뿐',sh.neg20&&!sh.none20&&!sh.neg30&&!sh.none30);}
  ok('M1 파트2-5 6분 정답, 5.5와 6.5 통과, 5.4와 6.6 미달, N2를 더 넣으면 정반응만 통과',ok1('p2',5,{t:6,d:'fwd'})&&ok1('p2',5,{t:'5.5',d:'fwd'})&&ok1('p2',5,{t:'6.5',d:'fwd'})&&no1('p2',5,{t:'5.4',d:'fwd'})&&no1('p2',5,{t:'6.6',d:'fwd'})&&no1('p2',5,{t:6,d:'rev'})&&no1('p2',5,{t:6,d:'same'}));
  ok('M1 파트2-5 그래프: 정반응과 역반응 속도가 6분에 처음 같아지고 그 뒤로 같음',(()=>{const g=Q('p2',5).graph.series,f=g[0].pts,r=g[1].pts;const at=t=>[f,r].map(s=>s.filter(p=>p[0]===t)[0][1]);let first=null;for(let t=0;t<=10;t+=2){const a=at(t);if(Math.abs(a[0]-a[1])<0.01&&first===null)first=t;}return first===6&&at(8)[0]===at(8)[1]&&at(10)[0]===at(10)[1]&&f[0][1]>r[0][1]&&f.every((p,i)=>i===0||p[1]<=f[i-1][1])&&r.every((p,i)=>i===0||p[1]>=r[i-1][1]);})());
- ok('M1 파트2-6 정반응, 이동 없음만 통과(계수 합 4 대 2, 2 대 2)',ok1('p2',6,{a:'fwd',b:'same'})&&no1('p2',6,{a:'rev',b:'same'})&&no1('p2',6,{a:'same',b:'same'})&&no1('p2',6,{a:'fwd',b:'fwd'})&&no1('p2',6,{a:'fwd',b:'rev'})&&1+3===4&&2===2&&1+1===2);
- {const rate=(y,t,c)=>y/(t/(c?2:1)),T={300:[60,10],450:[25,1],600:[8,0.5]};
-  ok('M1 파트2-7 시간당 생산 300/450/600도 6, 25, 16, 철 촉매 12, 50, 32',[300,450,600].map(t=>rate(...T[t],0)).join()==='6,25,16'&&[300,450,600].map(t=>rate(...T[t],1)).join()==='12,50,32');
-  const all=[];for(const t of [300,450,600])for(const c of ['yes','no'])all.push([t,c,ok1('p2',7,{t,c,k:'no'})]);
-  ok('M1 파트2-7 450도와 철 촉매만 통과, 철 촉매가 수율을 바꾼다고(예) 하면 미달',all.filter(x=>x[2]).length===1&&all.find(x=>x[2])[0]===450&&all.find(x=>x[2])[1]==='yes'&&no1('p2',7,{t:450,c:'yes',k:'yes'})&&no1('p2',7,{t:450,c:'no',k:'no'})&&no1('p2',7,{t:600,c:'yes',k:'no'}));}
+ ok('M1 파트2-6 정반응, 이동 없음, 압축기 1~2단만 통과(계수 합 4 대 2, 2 대 2), 3단은 경고등이 켜져 미달',ok1('p2',6,{a:'fwd',b:'same',k:1})&&ok1('p2',6,{a:'fwd',b:'same',k:2})&&no1('p2',6,{a:'fwd',b:'same',k:3})&&no1('p2',6,{a:'rev',b:'same',k:1})&&no1('p2',6,{a:'same',b:'same',k:1})&&no1('p2',6,{a:'fwd',b:'fwd',k:1})&&no1('p2',6,{a:'fwd',b:'rev',k:2})&&MI.evalQ(Q('p2',6),{a:'fwd',b:'same'},null).invalid&&1+3===4&&2===2&&1+1===2);
+ ok('M1 파트2-6 압축기 설비 비용 1단 0, 2단 5, 3단 15(2-8의 압력 비용과 같음), 3단 행에 경고등 켜짐이 보이고 1단 행은 꺼짐',(()=>{const w=k=>pass('p2',6,{a:'fwd',b:'same',k}).rows[2].label;return w(1).indexOf('설비 비용 0')>=0&&w(2).indexOf('설비 비용 5')>=0&&w(3).indexOf('설비 비용 15')>=0&&w(3).indexOf('경고등 켜짐')>=0&&w(1).indexOf('경고등 꺼짐')>=0&&[1,2,3].map(p=>MI.plantScore({p,t:450,c:'no',s:'off'},null)-(25+10*p-10-0)*1+0).length===3;})());
+  {const rate=(y,t,c)=>y/(t/(c?2:1)),T={300:[60,10],450:[25,1],600:[8,0.5]};
+   ok('M1 파트2-7 시간당 생산 300/450/600도 6, 25, 16, 철 촉매 12, 50, 32',[300,450,600].map(t=>rate(...T[t],0)).join()==='6,25,16'&&[300,450,600].map(t=>rate(...T[t],1)).join()==='12,50,32');
+   const all=[];for(const t of [300,450,600])for(const c of ['yes','no'])all.push([t,c,ok1('p2',7,{t,c,k:'no'})]);
+   ok('M1 파트2-7 철 촉매가 있으면 450도와 철 촉매만 통과, 철 촉매가 수율을 바꾼다고(예) 하면 미달',all.filter(x=>x[2]).length===1&&all.find(x=>x[2])[0]===450&&all.find(x=>x[2])[1]==='yes'&&no1('p2',7,{t:450,c:'yes',k:'yes'})&&no1('p2',7,{t:450,c:'no',k:'no'})&&no1('p2',7,{t:600,c:'yes',k:'no'}));
+   const al2=[];for(const t of [300,450,600])al2.push([t,ok1('p2',7,{t,c:'no',k:'no'},null,NOFE)]);
+   ok('M1 파트2-7 챕터 1 보상이 없으면 철 촉매는 잠겨서(고를 수 없음) 철 촉매 없는 조합 중 가장 큰 450도 25만 통과, 정답 예도 철 촉매 없이 통과',MI.evalQ(Q('p2',7),{t:450,c:'yes',k:'no'},null,NOFE).invalid&&MI.view(Q('p2',7),null,NOFE).inputs[1].options.find(o=>o[0]==='yes')[2]==='챕터 1 보상이 없어요'&&al2.filter(x=>x[1]).length===1&&al2.find(x=>x[1])[0]===450&&no1('p2',7,{t:300,c:'no',k:'no'},null,NOFE)&&no1('p2',7,{t:600,c:'no',k:'no'},null,NOFE)&&no1('p2',7,{t:450,c:'no',k:'yes'},null,NOFE)&&ok1('p2',7,MI.view(Q('p2',7),null,NOFE).ans,null,NOFE)&&MI.view(Q('p2',7),null,NOFE).ans.c==='no'&&MI.view(Q('p2',7),null,NOFE).explain.indexOf('정답')===0&&MI.view(Q('p2',7),null,FE).inputs[1].options.every(o=>!o[2])&&ok1('p2',7,{t:450,c:'yes',k:'no'},null,FE));}
  // 파트 2 최종 미션: 이벤트
- {const f=Q('p2',8),EV=P('p2').events,base=ev=>MI.view(f,ev);
-  const combos=ev=>{const ins=base(ev).inputs,out=[];const rec=(i,v)=>{if(i===ins.length){out.push(Object.assign({},v));return;}for(const o of ins[i].options){v[ins[i].key]=o[0];rec(i+1,v);}};rec(0,{});return out;};
+ {const f=Q('p2',8),EV=P('p2').events,base=(ev,cx)=>MI.view(f,ev,cx);
+  const combos=(ev,cx)=>{const ins=base(ev,cx).inputs,out=[];const rec=(i,v)=>{if(i===ins.length){out.push(Object.assign({},v));return;}for(const o of ins[i].options){if(o[2])continue;v[ins[i].key]=o[0];rec(i+1,v);}};rec(0,{});return out;};
   ok('M3 파트2-8 이벤트 4개(전기, 냉각기, 철 촉매, 긴급)',EV.map(e=>e.id).join()==='power,cooler,iron,urgent');
-  const sc=(p,t,c,s,ev)=>{const y=[25,35,45][p-1]+(s==='on'?10:0),tm={300:10,450:1,600:0.5}[t]/(c==='yes'?2:1),co=[0,5,15][p-1]*(ev==='power'?1.5:1);return y/tm-co;};
-  ok('M3 파트2-8 점수 직접 검산(1단 450도 철 촉매 냉각 켬 = 35/0.5-0 = 70, 3단 300도 철 촉매 냉각 켬 = 55/5-15 = -4)',sc(1,450,'yes','on')===70&&sc(3,300,'yes','on')===-4&&MI.plantScore({p:1,t:450,c:'yes',s:'on'},null)===70&&MI.plantScore({p:3,t:300,c:'yes',s:'on'},null)===-4);
-  for(const e of [null].concat(EV)){const id=e?e.id:'없음',goal=e&&e.id==='urgent'?70:60,cs=combos(e),pj=cs.filter(v=>ok1('p2',8,v,e));
+  const FT={300:60/25,450:1,600:8/25};
+  const sc=(p,t,c,s,ev)=>{const y=Math.min(100,([25,35,45][p-1]+(s==='on'?10:0))*FT[t]),tm={300:10,450:1,600:0.5}[t]/(c==='yes'?2:1),co=[0,5,15][p-1]*(ev==='power'?1.5:1);return y/tm-co;};
+  ok('M3 파트2-8 온도 배수는 미션 7의 수율 60, 25, 8을 450도 기준으로 나눈 값(300도 2.4, 450도 1, 600도 0.32)',FT[300]===60/25&&FT[600]===8/25&&MI.plantScore({p:1,t:300,c:'no',s:'off'},null)===25*2.4/10&&MI.plantScore({p:1,t:600,c:'no',s:'off'},null)===25*0.32/0.5&&Math.abs(MI.plantScore({p:1,t:300,c:'no',s:'off'},null)-6)<1e-9&&Math.abs(MI.plantScore({p:1,t:600,c:'no',s:'off'},null)-16)<1e-9);
+  ok('M3 파트2-8 점수 직접 검산(1단 450도 철 촉매 냉각 켬 = 35 x 1 / 0.5 - 0 = 70, 3단 450도 철 촉매 냉각 끔 = 45 / 0.5 - 15 = 75, 3단 300도 철 촉매 냉각 켬 = 55 x 2.4 / 5 - 15)',sc(1,450,'yes','on')===70&&sc(3,450,'yes','off')===75&&Math.abs(sc(3,300,'yes','on')-(100/5-15))<1e-9&&MI.plantScore({p:3,t:300,c:'yes',s:'on'},null)===100/5-15&&MI.plantScore({p:1,t:450,c:'yes',s:'on'},null)===70&&MI.plantScore({p:3,t:450,c:'yes',s:'off'},null)===75);
+  const goalOf=(e,noFe)=>(noFe?30:60)+(e&&e.id==='urgent'?10:0);
+  for(const cxn of [['철 촉매 보유',FE],['철 촉매 없음(보상 못 받음)',NOFE]])for(const e of [null].concat(EV)){const id=e?e.id:'없음',cx=cxn[1],noFe=cx===NOFE||id==='iron',goal=goalOf(e,noFe),cs=combos(e,cx),pj=cs.filter(v=>ok1('p2',8,v,e,cx));
    const ref=cs.filter(v=>sc(+v.p,+v.t,v.c,v.s,e&&e.id)>=goal-1e-9);
-   ok('M3 파트2-8 이벤트 '+id+': 통과 조합이 있고(개수 '+pj.length+'), 직접 계산과 같음',pj.length>0&&pj.length===ref.length,pj.length+'/'+cs.length);
-   ok('M3 파트2-8 이벤트 '+id+': 정답 예가 통과하고 해설이 정답으로 시작',ok1('p2',8,base(e).ans,e)&&MI.view(f,e).explain.indexOf('정답')===0);}
-  ok('M3 파트2-8 냉각기 고장이면 냉각 분리기는 끔만, 철 촉매 품절이면 철 촉매는 안 씀만 고를 수 있음',base(EV[1]).inputs[3].options.length===1&&base(EV[1]).inputs[3].options[0][0]==='off'&&base(EV[2]).inputs[2].options.length===1&&base(EV[2]).inputs[2].options[0][0]==='no'&&MI.evalQ(f,{p:1,t:600,c:'yes',s:'on'},EV[1]).invalid&&MI.evalQ(f,{p:1,t:600,c:'yes',s:'off'},EV[2]).invalid);
-  ok('M3 파트2-8 긴급 주문은 목표 70(70은 통과, 65는 미달), 전기 요금은 압력 비용 1.5배(2단 5가 7.5, 3단 15가 22.5)',ok1('p2',8,{p:1,t:450,c:'yes',s:'on'},EV[3])&&no1('p2',8,{p:2,t:450,c:'yes',s:'off'},EV[3])&&MI.plantScore({p:2,t:450,c:'yes',s:'off'},null)===65&&MI.plantScore({p:2,t:450,c:'yes',s:'off'},EV[0])===62.5&&MI.plantScore({p:3,t:450,c:'yes',s:'off'},EV[0])===90-22.5);
-  ok('M3 파트2-8 대표 오답 미달(300도 철 촉매 없음, 600도 철 촉매 없음 1단 냉각 끔 = 50)',no1('p2',8,{p:1,t:300,c:'no',s:'off'})&&no1('p2',8,{p:1,t:600,c:'no',s:'off'})&&sc(1,600,'no','off')===50);
-  console.log('INFO 파트2-8: 수율이 온도와 상관없이 압력과 냉각만으로 정해져요. 파트2-7(발열이라 온도가 높을수록 수율이 떨어짐)과 달라서 600도와 철 촉매가 늘 가장 유리해요.');}
+   ok('M3 파트2-8 '+cxn[0]+' 이벤트 '+id+': 목표 '+goal+', 통과 조합이 있고(개수 '+pj.length+'), 직접 계산과 같고, 통과는 모두 450도',pj.length>0&&pj.length===ref.length&&pj.every(v=>+v.t===450)&&MI.plantGoal(e,cx)===goal,pj.length+'/'+cs.length);
+   ok('M3 파트2-8 '+cxn[0]+' 이벤트 '+id+': 철 촉매를 못 쓰면 철 촉매 없는 통과 조합이 있고, 정답 예가 통과하고 해설이 정답으로 시작',(!noFe||pj.some(v=>v.c==='no'))&&ok1('p2',8,base(e,cx).ans,e,cx)&&MI.view(f,e,cx).explain.indexOf('정답')===0);}
+  ok('M3 파트2-8 철 촉매 없이 최고 점수는 40(2단 또는 3단, 냉각 켬), 목표 30이라 통과 조합이 있고, 철 촉매가 있어도 철 촉매 없이는 목표 60에 못 미침',(()=>{let m=-1e9;for(const v of combos(null,NOFE)){m=Math.max(m,sc(+v.p,+v.t,v.c,v.s));}return m===40&&combos(null,FE).filter(v=>v.c==='no').every(v=>!ok1('p2',8,v,null,FE));})());
+  ok('M3 파트2-8 냉각기 고장이면 냉각 분리기는 끔만, 철 촉매 품절이면 철 촉매는 안 씀만 고를 수 있음',base(EV[1]).inputs[3].options.length===1&&base(EV[1]).inputs[3].options[0][0]==='off'&&base(EV[2]).inputs[2].options.length===1&&base(EV[2]).inputs[2].options[0][0]==='no'&&MI.evalQ(f,{p:1,t:450,c:'yes',s:'on'},EV[1]).invalid&&MI.evalQ(f,{p:1,t:450,c:'yes',s:'off'},EV[2]).invalid);
+  ok('M3 파트2-8 철 촉매 보상이 없으면 철 촉매 선택지가 잠금(챕터 1 보상이 없어요)이고 고르면 입력 오류',base(null,NOFE).inputs[2].options.find(o=>o[0]==='yes')[2]==='챕터 1 보상이 없어요'&&MI.evalQ(f,{p:1,t:450,c:'yes',s:'on'},null,NOFE).invalid&&!MI.evalQ(f,{p:1,t:450,c:'no',s:'on'},null,NOFE).invalid);
+  ok('M3 파트2-8 긴급 주문은 목표 10 올림(70은 통과, 2단 끔 65는 미달), 전기 요금은 압력 비용 1.5배(2단 5가 7.5, 3단 15가 22.5)',ok1('p2',8,{p:1,t:450,c:'yes',s:'on'},EV[3])&&no1('p2',8,{p:2,t:450,c:'yes',s:'off'},EV[3])&&MI.plantScore({p:2,t:450,c:'yes',s:'off'},null)===65&&MI.plantScore({p:2,t:450,c:'yes',s:'off'},EV[0])===62.5&&MI.plantScore({p:3,t:450,c:'yes',s:'off'},EV[0])===90-22.5&&MI.plantGoal(EV[3],FE)===70&&MI.plantGoal(null,FE)===60);
+  ok('M3 파트2-8 대표 오답 미달(300도 철 촉매 없음, 600도 철 촉매 없음, 450도 철 촉매 없음 1단 끔 = 25)',no1('p2',8,{p:1,t:300,c:'no',s:'off'})&&no1('p2',8,{p:1,t:600,c:'no',s:'off'})&&no1('p2',8,{p:1,t:450,c:'no',s:'off'})&&sc(1,450,'no','off')===25);
+  console.log('INFO 파트2-8: 수율에 온도 배수(300도 2.4, 450도 1, 600도 0.32)를 곱해서 미션 7처럼 발열 반응이에요. 그래서 통과 조합은 모두 450도예요. 철 촉매를 못 쓰면 목표를 30(긴급 주문 40)으로 낮췄어요.');}
  // 파트 3
  ok('M1 파트3-1 85.5 g 정답, 84와 87 통과, 83.9와 87.1 미달',ok1('p3',1,{g:85.5})&&ok1('p3',1,{g:84})&&ok1('p3',1,{g:87})&&no1('p3',1,{g:'83.9'})&&no1('p3',1,{g:'87.1'})&&no1('p3',1,{g:171})&&Math.abs(0.5*0.5*342-85.5)<1e-9);
  ok('M1 파트3-2 끓는점 A 100.26, B 100.52 정답, 경계 통과와 바깥 미달, 올라간 온도만 적으면 미달',ok1('p3',2,{a:100.26,b:100.52})&&ok1('p3',2,{a:'100.25',b:'100.51'})&&ok1('p3',2,{a:'100.27',b:'100.53'})&&no1('p3',2,{a:'100.24',b:'100.52'})&&no1('p3',2,{a:'100.28',b:'100.52'})&&no1('p3',2,{a:'100.26',b:'100.5'})&&no1('p3',2,{a:'100.26',b:'100.54'})&&no1('p3',2,{a:'0.26',b:'0.52'})&&Math.abs(0.52*0.5-0.26)<1e-12&&Math.abs(0.52*1.0-0.52)<1e-12);
@@ -293,19 +303,27 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  ok('M1 파트4-6 1.5 M 정답(60초 · 0.5 / 1.5 = 20초), 1.45와 1.55 통과, 1.44와 1.56 미달',ok1('p4',6,{c:1.5})&&ok1('p4',6,{c:'1.45'})&&ok1('p4',6,{c:'1.55'})&&no1('p4',6,{c:'1.44'})&&no1('p4',6,{c:'1.56'})&&no1('p4',6,{c:0.5})&&60*0.5/1.5===20);
  ok('M1 파트4-7 아르곤 4, 이산화탄소 1 atm 통과(4/5 · 5, 1/5 · 5), 경계 3.9, 4.1, 0.9, 1.1 통과, 바깥 미달',ok1('p4',7,{a:4,b:1})&&ok1('p4',7,{a:'3.9',b:'0.9'})&&ok1('p4',7,{a:'4.1',b:'1.1'})&&no1('p4',7,{a:'3.89',b:'1'})&&no1('p4',7,{a:'4.11',b:'1'})&&no1('p4',7,{a:'4',b:'0.89'})&&no1('p4',7,{a:'4',b:'1.11'})&&no1('p4',7,{a:0.8,b:0.2})&&4/5*5===4&&1/5*5===1);
  // 파트 4 최종 미션: 이벤트
- {const f=Q('p4',8),EV=P('p4').events;
-  const combos=ev=>{const ins=MI.view(f,ev).inputs,out=[],gs=[0,40,58.9,59,60,64.4,65.5,65.6,70,100,116.9,117,120,130,130.1,200];const rec=(i,v)=>{if(i===ins.length){out.push(Object.assign({},v));return;}const inp=ins[i];if(inp.type==='num')for(const g of gs){v[inp.key]=g;rec(i+1,v);}else for(const o of inp.options){v[inp.key]=o[0];rec(i+1,v);}};rec(0,{});return out;};
+ {const f=Q('p4',8),EV=P('p4').events,SETS=[['l1','l2'],['l1','l3'],['l2','l3'],['l1','l2','l3']],ALLP={items:['증류 순서표','백금 촉매 모듈']},NOPLAT={items:['증류 순서표']},cxs=(k,pl)=>({items:pl?ALLP.items:NOPLAT.items,lines:k});
+  const combos=(ev,cx)=>{const ins=MI.view(f,ev,cx).inputs,out=[],gs=[0,40,58.9,59,60,64.4,65.5,65.6,70,100,116.9,117,120,130,130.1,200];const rec=(i,v)=>{if(i===ins.length){out.push(Object.assign({},v));return;}const inp=ins[i];if(inp.when&&!inp.when(v)){rec(i+1,v);return;}if(inp.type==='num')for(const g of gs){v[inp.key]=g;rec(i+1,v);}else for(const o of inp.options){if(o[2])continue;v[inp.key]=o[0];rec(i+1,v);}delete v[inp.key];};rec(0,{});return out;};
   ok('M3 파트4-8 이벤트 4개(한파, 촉매 피독, 실린더 교체, 원료 순도 저하)',EV.map(e=>e.id).join()==='cold,poison,cyl,purity');
-  for(const e of [null].concat(EV)){const id=e?e.id:'없음',cs=combos(e),pj=cs.filter(v=>ok1('p4',8,v,e));
-   const lo=id==='cold'?117:59,pur=id==='purity'?0.9:1;
-   const ref=cs.filter(v=>v.g*pur>=lo-1e-9&&v.g<=130&&v.p==='yes'&&(id!=='poison'||v.h==='on')&&(id==='cyl'?Math.abs(v.x-0.75)<1e-9:(v.x>=0.75&&v.x<=0.85)));
-   ok('M3 파트4-8 이벤트 '+id+': 통과 조합이 있고(개수 '+pj.length+'), 직접 계산과 같음',pj.length>0&&pj.length===ref.length,pj.length+'/'+cs.length);
-   ok('M3 파트4-8 이벤트 '+id+': 정답 예가 통과, 해설이 정답으로 시작',ok1('p4',8,MI.view(f,e).ans,e)&&MI.view(f,e).explain.indexOf('정답')===0);}
-  ok('M3 파트4-8 한파: 117 g 통과, 116 g 미달, 130 g 통과, 131 g 미달(117 g은 -7.44도, 116 g은 -7.38도)',ok1('p4',8,{g:117,p:'yes',x:0.8},EV[0])&&no1('p4',8,{g:116,p:'yes',x:0.8},EV[0])&&ok1('p4',8,{g:130,p:'yes',x:0.8},EV[0])&&no1('p4',8,{g:131,p:'yes',x:0.8},EV[0])&&-1.86*2*117/58.5<-7.4&&-1.86*2*116/58.5>-7.4&&Math.abs(7.4*58.5/3.72-116.37)<0.01);
-  ok('M3 파트4-8 촉매 피독: 백금만으로는 미달, 예열도 켜야 통과',no1('p4',8,{g:60,p:'yes',h:'off',x:0.8},EV[1])&&ok1('p4',8,{g:60,p:'yes',h:'on',x:0.8},EV[1])&&no1('p4',8,{g:60,p:'no',h:'on',x:0.8},EV[1])&&MI.evalQ(f,{g:60,p:'yes',x:0.8},EV[1]).invalid);
-  ok('M3 파트4-8 실린더 교체: 몰분율 0.75만 통과(3/4), 0.8은 미달, 이벤트 없으면 0.75 선택지가 없음',ok1('p4',8,{g:60,p:'yes',x:0.75},EV[2])&&no1('p4',8,{g:60,p:'yes',x:0.8},EV[2])&&3/4===0.75&&MI.evalQ(f,{g:60,p:'yes',x:0.75},null).invalid);
-  ok('M3 파트4-8 순도 저하: 넣는 소금 65.5 g은 미달, 65.6 g 통과(59/0.9 = 65.56), 130 g 통과, 60 g은 미달(이벤트 없으면 통과)',no1('p4',8,{g:65.5,p:'yes',x:0.8},EV[3])&&ok1('p4',8,{g:65.6,p:'yes',x:0.8},EV[3])&&ok1('p4',8,{g:130,p:'yes',x:0.8},EV[3])&&no1('p4',8,{g:60,p:'yes',x:0.8},EV[3])&&ok1('p4',8,{g:60,p:'yes',x:0.8},null));
-  ok('M3 파트4-8 대표 오답 미달(소금 0 백금 없음 몰분율 0.9, 백금 없음, 몰분율 0.9, 몰분율 0.7)',no1('p4',8,{g:0,p:'no',x:0.9},null)&&no1('p4',8,{g:60,p:'no',x:0.8},null)&&no1('p4',8,{g:60,p:'yes',x:0.9},null)&&no1('p4',8,{g:60,p:'yes',x:0.7},null));}
+  let nAll=0;
+  for(const pl of [true,false])for(const k of SETS)for(const e of [null].concat(EV)){const id=e?e.id:'없음',cx=cxs(k,pl),cs=combos(e,cx),pj=cs.filter(v=>ok1('p4',8,v,e,cx));
+   const lo=id==='cold'?117:59,pur=id==='purity'?0.9:1,heat=id==='poison'||!pl;
+   const ref=cs.filter(v=>['l1','l2','l3'].every(l=>(v[l]==='on')===(k.indexOf(l)>=0))&&(k.indexOf('l1')<0||(v.g*pur>=lo-1e-9&&v.g<=130))&&(k.indexOf('l2')<0||(heat?((!pl||v.p==='yes')&&v.h==='on'):v.p==='yes'))&&(k.indexOf('l3')<0||(id==='cyl'?Math.abs(v.x-0.75)<1e-9:(v.x>=0.75&&v.x<=0.85))));
+   nAll++;
+   ok('M3 파트4-8 '+(pl?'백금 보유':'백금 없음')+' 라인 '+k.join('')+' 이벤트 '+id+': 통과 조합이 있고(개수 '+pj.length+'), 직접 계산과 같고, 정답 예가 통과, 해설이 정답으로 시작',pj.length>0&&pj.length===ref.length&&ok1('p4',8,MI.view(f,e,cx).ans,e,cx)&&MI.view(f,e,cx).explain.indexOf('정답')===0,pj.length+'/'+cs.length);}
+  ok('M3 파트4-8 모든 조합(백금 2, 라인 4, 이벤트 5)을 검사함',nAll===40);
+  const A=SETS[3],cA=cxs(A,true);
+  ok('M3 파트4-8 한파: 117 g 통과, 116 g 미달, 130 g 통과, 131 g 미달(117 g은 -7.44도, 116 g은 -7.38도)',ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:117,p:'yes',x:0.8},EV[0],cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:116,p:'yes',x:0.8},EV[0],cA)&&ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:130,p:'yes',x:0.8},EV[0],cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:131,p:'yes',x:0.8},EV[0],cA)&&-1.86*2*117/58.5<-7.4&&-1.86*2*116/58.5>-7.4&&Math.abs(7.4*58.5/3.72-116.37)<0.01);
+  ok('M3 파트4-8 촉매 피독: 백금만으로는 미달, 예열도 켜야 통과, 백금 없이 예열만으로는 미달',no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',h:'off',x:0.8},EV[1],cA)&&ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',h:'on',x:0.8},EV[1],cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'no',h:'on',x:0.8},EV[1],cA)&&MI.evalQ(f,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.8},EV[1],cA).invalid);
+  ok('M3 파트4-8 실린더 교체: 몰분율 0.75만 통과(3/4), 0.8은 미달, 이벤트 없으면 0.75 선택지가 없음',ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.75},EV[2],cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.8},EV[2],cA)&&3/4===0.75&&MI.evalQ(f,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.75},null,cA).invalid);
+  ok('M3 파트4-8 순도 저하: 넣는 소금 65.5 g은 미달, 65.6 g 통과(59/0.9 = 65.56), 130 g 통과, 60 g은 미달(이벤트 없으면 통과)',no1('p4',8,{l1:'on',l2:'on',l3:'on',g:65.5,p:'yes',x:0.8},EV[3],cA)&&ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:65.6,p:'yes',x:0.8},EV[3],cA)&&ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:130,p:'yes',x:0.8},EV[3],cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.8},EV[3],cA)&&ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.8},null,cA));
+  ok('M3 파트4-8 대표 오답 미달(소금 0 백금 없음 몰분율 0.9, 백금 없음, 몰분율 0.9, 몰분율 0.7)',no1('p4',8,{l1:'on',l2:'on',l3:'on',g:0,p:'no',x:0.9},null,cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'no',x:0.8},null,cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.9},null,cA)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.7},null,cA));
+  // 라인 선택: 요구한 라인이 켜져 있어야 하고, 필요 없는 라인은 꺼야 하고, 꺼진 라인의 입력은 받지 않음
+  const only12=cxs(['l1','l2'],true);
+  ok('M3 파트4-8 라인 선택: 요구 라인(용액, 정화)만 켜면 통과(가스 입력 없이), 가스도 켜면 미달, 요구 라인을 끄면 미달, 라인을 안 고르면 입력 오류',ok1('p4',8,{l1:'on',l2:'on',l3:'off',g:60,p:'yes'},null,only12)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',x:0.8},null,only12)&&no1('p4',8,{l1:'on',l2:'off',l3:'off',g:60},null,only12)&&no1('p4',8,{l1:'off',l2:'on',l3:'off',p:'yes'},null,only12)&&MI.evalQ(f,{l1:'on',l2:'on',g:60,p:'yes'},null,only12).invalid&&MI.evalQ(f,{l1:'on',l2:'on',l3:'off',p:'yes'},null,only12).invalid);
+  ok('M3 파트4-8 의뢰 글에 요구 라인 이름이 나오고(2개면 나머지는 안 나옴), 요구 라인 줄만 있음',(()=>{const r=MI.view(f,null,cxs(['l2','l3'],true)).req.join('|');return r.indexOf('정화 라인, 가스 라인')>=0&&r.indexOf('용액 라인: ')<0&&r.indexOf('정화 라인: ')>=0&&r.indexOf('가스 라인: ')>=0;})());
+  ok('M3 파트4-8 백금 촉매 모듈이 없으면 백금 선택지가 잠금(챕터 2 보상이 없어요)이고 고르면 입력 오류, 예열 칸이 생기고 예열만으로 통과',(()=>{const c=cxs(A,false),ins=MI.view(f,null,c).inputs,p=ins.find(i=>i.key==='p');return p.options.find(o=>o[0]==='yes')[2]==='챕터 2 보상이 없어요'&&!!ins.find(i=>i.key==='h')&&MI.evalQ(f,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',h:'on',x:0.8},null,c).invalid&&ok1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'no',h:'on',x:0.8},null,c)&&no1('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'no',h:'off',x:0.8},null,c);})());}
  // 흐름: 시도, 점수, 등급
  {const r=MI.newRun(P('p3'));const q=r.part.quests[0];
   const r1=MI.submit(r,{g:10}),r2=MI.submit(r,{g:10}),r3=MI.submit(r,{g:85.5});
@@ -326,6 +344,62 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
   ok('M5 챕터가 미션 전체를 빈틈없이 덮음',MI.parts.filter(p=>p.chapters).every(p=>p.chapters[0].from===0&&p.chapters[p.chapters.length-1].to===p.quests.length-1&&p.chapters.every((c,i)=>i===0||c.from===p.chapters[i-1].to+1)));
   const r=MI.newRun(P('p2'),()=>0.6);MI.jumpTo(r,7);ok('M5 이벤트는 최종 미션에서만 하나 고르고(난수 0.6이면 3번째), 다른 미션에서는 없음',r.ev&&r.ev.id==='iron'&&(MI.jumpTo(r,2),r.ev===null)&&MI.setEvent(r,'power')===null&&(MI.jumpTo(r,7),MI.setEvent(r,'cooler').id==='cooler'&&r.ev.id==='cooler'));
   const ids=new Set();for(let k=0;k<4;k++){const q=MI.newRun(P('p4'),()=>(k+0.5)/4);MI.jumpTo(q,7);ids.add(q.ev.id);}ok('M5 난수에 따라 이벤트 4개가 모두 나올 수 있음',ids.size===4);}
+}
+
+// ---------- 미션 모드 보강: 요구 조건에 정답 없음, 이벤트(2~4번), 챕터 보상 잠금, 본 가동 라인 ----------
+{const MI=E.MISSION,P=id=>MI.partById(id),Q=(id,n)=>P(id).quests[n-1];
+ const pass=(id,n,v,ev,cx)=>MI.evalQ(Q(id,n),v,ev||null,cx),ok1=(id,n,v,ev,cx)=>{const r=pass(id,n,v,ev,cx);return !r.invalid&&r.pass;},no1=(id,n,v,ev,cx)=>{const r=pass(id,n,v,ev,cx);return !r.invalid&&!r.pass&&r.rows.some(x=>!x.ok&&x.hint);};
+ const NOFE={items:[]},FE={items:['철 촉매']};
+ // F1 4-8 사실 글에는 공식과 주어진 값만(답인 0.8, 59 g, 117 g이 없고), 요구 라인의 것만 나옴
+ {const bad=[];for(const e of [null].concat(P('p4').events))for(const k of [['l1','l2'],['l1','l3'],['l2','l3'],['l1','l2','l3']]){const f=MI.view(Q('p4',8),e,{items:[],lines:k}).facts.join('|');if(/0\.8|59 g|117 g|66 g|58\.2/.test(f)||(k.indexOf('l3')<0&&f.indexOf('몰분율')>=0)||(k.indexOf('l1')<0&&f.indexOf('어는점')>=0))bad.push((e?e.id:'-')+k.join(''));}
+  ok('F1 4-8 사실 글: 공식과 주어진 값만이고 요구 라인의 것만 나옴',bad.length===0,bad.slice(0,3).join(' '));
+  ok('F1 2-8 수율은 100%를 넘지 않음(3단 냉각 켬 300도 55 x 2.4 = 132가 100으로 잘림)',MI.plantScore({p:3,t:300,c:'no',s:'on'},null)===100/10-15);
+  ok('F1 2-6 경고등은 시제품을 만든 뒤에만 켜지게 그림 코드가 입력 중에는 붉은색을 쓰지 않음, 2-1 입력 이름이 0분에서 10분',(()=>{const u=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8');return u.indexOf("O('lp','fill',ph==='edit'?A:(m.k==='3'?R:G))")>=0&&Q('p2',1).inputs[2].label.indexOf('0분에서 10분')>=0&&Q('p2',1).inputs[2].label.indexOf('~')<0;})());}
+ // R1 요구 조건에는 통과 범위(숫자에서 숫자), 정답 말, 고른 답이 없고 목표만 있음. 이벤트와 라인 조합, 보상 유무를 모두 훑음
+ {const bad=[],all=[];
+  for(const p of MI.parts)for(const q of p.quests){const evs=q.final?[null].concat(p.events||[]):(q.evs?[null].concat(q.evs):[null]);
+   for(const e of evs)for(const cx of [undefined,NOFE,{items:['철 촉매','백금 촉매 모듈'],lines:['l1','l3']},{items:[],lines:['l2','l3']}]){const w=MI.view(q,e,cx);w.req.forEach(r=>{all.push(r);if(/\d+(\.\d+)?에서 \d/.test(r)||/정답/.test(r))bad.push(p.id+q.id+': '+r);});}}
+  ok('R1 모든 미션(이벤트, 라인, 보상 조합 포함)의 요구 조건에 통과 범위(숫자에서 숫자)나 정답이 없음',bad.length===0&&all.length>60,bad.slice(0,3).join(' | '));
+  const rq=(id,n)=>Q(id,n).req.join(' ');
+  ok('R1 요구 조건 대표 문구: 목표만 적음(0.50 M 설탕물 500 mL를 만들어요, 먼저 나오는 순서대로 놓아요, 어는점 -3.7℃ 이하와 소금 비용 한도 130 g)',rq('p3',1)==='0.50 M 설탕물 500 mL를 만들어요.'&&rq('p4',2)==='먼저 나오는 순서대로 놓아요.'&&rq('p4',3)==='어는점을 -3.7℃ 이하로 낮추되 소금 비용 한도 130 g을 넘지 않아요.'&&rq('p3',1).indexOf('84')<0&&rq('p4',6).indexOf('1.4')<0&&rq('p4',1).indexOf('162')<0&&rq('p2',5).indexOf('5.5')<0);}
+ // R2 첫 미달 힌트는 통과 기준 숫자를 그대로 말하지 않음(방향만)
+ {const dig=r=>r.rows.filter(x=>!x.ok).map(x=>x.hint).join(' ');
+  const cA={items:['증류 순서표','백금 촉매 모듈'],lines:['l1','l2','l3']};
+  const h=[dig(pass('p4',3,{g:10})),dig(pass('p4',8,{l1:'on',l2:'off',l3:'off',g:10},null,{items:cA.items,lines:['l1']})) ];
+  const hs=[];for(const e of P('p4').events){hs.push(dig(pass('p4',8,{l1:'on',l2:'on',l3:'on',g:10,p:'no',h:'off',x:0.9},e,cA)));}
+  ok('R2 4-3, 4-8 의 첫 미달 힌트에 통과 기준 숫자(59, 66, 117 등)와 "예열도 함께 켜요" 같은 답이 없음',!/59|66|117|130 g 이상/.test(h.join(' ')+hs.join(' '))&&hs.every(t=>t.indexOf('예열도 함께')<0)&&dig(pass('p4',3,{g:10})).indexOf('소금을 더 넣어요')>=0);
+  ok('R2 힌트 방향만: 2-3은 반대로 고르라는 말이 없고, 2-7은 철 촉매가 시간을 두 배로 한다는 말이 없고, 4-8 피독은 예열을 직접 말하지 않음',!/반대로/.test(dig(pass('p2',3,{a:'neg',b:'pos'})))&&!/두 배/.test(dig(pass('p2',7,{t:450,c:'no',k:'no'})))&&dig(pass('p4',8,{l1:'on',l2:'on',l3:'on',g:60,p:'yes',h:'off',x:0.8},P('p4').events[1],cA)).indexOf('예열')<0);}
+ // E1 이벤트 2~4번: 들어갈 때 절반 확률(난수 < 0.5), 이벤트는 미션 2 긴급 주문, 미션 3 긴급 주문, 미션 4 폭염, 그 밖의 중간 미션은 없음, 지정(setEvent)과 'none'
+ {const r=rnd=>{const x=MI.newRun(P('p2'),()=>rnd);return x;};
+  const at=(rnd,n)=>{const x=r(rnd);MI.jumpTo(x,n-1);return x.ev?x.ev.id:null;};
+  ok('E1 난수 0.49면 미션 2, 3은 긴급 주문(rush), 미션 4는 폭염(heat), 난수 0.5와 0.9면 없음, 미션 1과 5에서 7은 늘 없음',at(0.49,2)==='rush'&&at(0.49,3)==='rush'&&at(0.49,4)==='heat'&&at(0.5,2)===null&&at(0.9,3)===null&&at(0.5,4)===null&&[1,5,6,7].every(n=>at(0.1,n)===null)&&at(0.1,8)!==null);
+  ok('E1 지정: 미션 2에서 rush, none 지정이 되고 다른 이벤트나 없는 미션은 안 됨, 미션 3은 rush, 미션 4는 heat',(()=>{const x=r(0.9);MI.jumpTo(x,1);const a=MI.setEvent(x,'rush');const okA=a&&x.ev.id==='rush'&&MI.setEvent(x,'none')&&x.ev===null&&MI.setEvent(x,'heat')===null&&MI.setEvent(x,'power')===null;MI.jumpTo(x,3);const okH=MI.setEvent(x,'heat')&&x.ev.id==='heat'&&MI.setEvent(x,'rush')===null;MI.jumpTo(x,0);return okA&&okH&&MI.setEvent(x,'rush')===null;})());
+  // 확률이 절반에 가까움(균등 난수 1000개)
+  let hit=0;for(let k=0;k<1000;k++){const x=MI.newRun(P('p2'),()=>(k+0.5)/1000);MI.jumpTo(x,1);if(x.ev)hit++;}
+  ok('E1 미션 2에 들어갈 때 이벤트가 걸리는 비율이 50%(균등 난수 1000개 중 '+hit+'개)',hit===500);}
+ // 미션 2 긴급: 제한 시간 10분
+ {const rush=P('p2').quests[1].evs[0];
+  const t=(T,e)=>ok1('p2',2,{t:T},e);
+  ok('E2 미션 2 긴급 주문: 제한 시간 10분이라 50(10분), 60(5분)만 통과, 40(20분)과 30, 20, 70은 미달, 이벤트 없으면 40도 통과',[20,30,40,50,60,70].map(T=>t(T,rush)).join()==='false,false,false,true,true,false'&&t(40,null)&&Math.abs(80/Math.pow(2,3)-10)<1e-12&&pass('p2',2,{t:40},rush).rows[0].label.indexOf('제한 10분')>=0&&MI.view(Q('p2',2),rush).req[0].indexOf('10분')>=0&&MI.view(Q('p2',2),rush).rules.join().indexOf('제한 시간은 10분')>=0&&ok1('p2',2,MI.view(Q('p2',2),rush).ans,rush)&&MI.view(Q('p2',2),rush).explain.indexOf('정답')===0&&MI.view(Q('p2',2),null).explain.indexOf('정답')===0);
+  const r3=P('p2').quests[2].evs[0];
+  ok('E2 미션 3 긴급 주문은 알림만: 판정과 입력이 이벤트 없을 때와 같음(통과는 가 정촉매, 나 부촉매뿐)',ok1('p2',3,{a:'pos',b:'neg'},r3)&&no1('p2',3,{a:'neg',b:'neg'},r3)&&no1('p2',3,{a:'pos',b:'pos'},r3)&&JSON.stringify(MI.view(Q('p2',3),r3).req)===JSON.stringify(MI.view(Q('p2',3),null).req)&&r3.line.length>0);
+  const heat=P('p2').quests[3].evs[0],sh={};for(const a of ['none','neg'])for(const T of [20,30])sh[a+T]=ok1('p2',4,{a,t:T},heat);
+  ok('E2 미션 4 폭염: 목표 18개월은 그대로, 통과 조합은 부촉매 + 20도 하나(24개월)이고 부촉매 + 30도(12개월), 없음 + 20도(12개월)는 미달, 폭염 행이 하나 더 있음',sh.neg20&&!sh.neg30&&!sh.none20&&!sh.none30&&pass('p2',4,{a:'none',t:20},heat).rows.length===2&&pass('p2',4,{a:'neg',t:20},null).rows.length===1&&MI.view(Q('p2',4),heat).req.length===1&&MI.view(Q('p2',4),heat).req[0].indexOf('18개월')>=0&&heat.line.indexOf('부촉매')<0&&MI.view(Q('p2',4),heat).req.join().indexOf('부촉매')<0&&MI.shelfOf('neg',20)===24);
+  ok('E2 폭염 처리 근거: 폭염을 20도를 30도로 보는 규칙으로 하면 통과 조합이 없음(부촉매 반감기 8개월을 반으로 줄이면 12개월 미만 18개월)이라, 폭염은 부촉매 필수 조건으로 처리함',MI.shelfOf('neg',30)<18&&MI.shelfOf('none',30)<18);}
+ // C1 챕터 보상은 해당 미션을 통과해야 받음, 못 받으면 카드 없음
+ {const run=(pt,failSet)=>{const r=MI.newRun(pt);const out=[];for(let i=0;i<r.part.quests.length;i++){r.settled=true;r.pts[r.idx]=failSet.indexOf(i)>=0?0:1;const n=MI.next(r);out.push(n.over?'끝':(n.reward?n.reward.reward.item:'-'));}return {out,items:r.items};};
+  const a=run(P('p2'),[2]),b=run(P('p2'),[0,1,3]),c=run(P('p4'),[4]),d=run(P('p4'),[0,1,2,5]);
+  ok('C1 파트2: 미션 3(촉매 스위치)을 못 통과하면 챕터 1이 끝나도 철 촉매 보상이 없고, 다른 미션을 못 해도 미션 3만 통과하면 받음',a.out.join()==='-,-,-,-,-,-,-,끝'&&a.items.length===0&&b.out.join()==='-,-,-,철 촉매,-,-,-,끝'&&b.items.join()==='철 촉매');
+  ok('C1 파트4: 미션 5(촉매 변환기)를 못 통과하면 백금 촉매 모듈이 없고, 증류 순서표는 미션 결과와 상관없이 챕터 1이 끝나면 받음(화면에 보이기만 함)',c.out.join()==='-,-,증류 순서표,-,-,-,-,끝'&&c.items.join()==='증류 순서표'&&d.items.join()==='증류 순서표,백금 촉매 모듈'&&d.out.join()==='-,-,증류 순서표,-,-,백금 촉매 모듈,-,끝');
+  ok('C1 submit 흐름: 진행 상태(run.items)가 판정에 쓰임. 철 촉매 없는 파트2 진행에서는 미션 7에 철 촉매를 못 고르고, 있으면 고름',(()=>{const r=MI.newRun(P('p2'));MI.jumpTo(r,6);const bad=MI.submit(r,{t:450,c:'yes',k:'no'});const good=MI.submit(r,{t:450,c:'no',k:'no'});const q=MI.newRun(P('p2'));q.items.push('철 촉매');MI.jumpTo(q,6);const g2=MI.submit(q,{t:450,c:'yes',k:'no'});return bad.invalid&&good.pass&&g2.pass;})());
+  ok('C1 백금 보상 없이 파트4 진행 본 가동은 정화 라인에 백금이 잠기고 예열로 통과, 백금 있는 진행은 백금으로 통과',(()=>{const r=MI.newRun(P('p4'),()=>0);MI.jumpTo(r,7);MI.setLines(r,['l1','l2','l3']);MI.setEvent(r,'cold');const vv=MI.view(MI.cur(r),r.ev,MI.cx(r));const noP=MI.submit(r,{l1:'on',l2:'on',l3:'on',g:120,p:'no',h:'on',x:0.8});const q=MI.newRun(P('p4'),()=>0);q.items.push('백금 촉매 모듈');MI.jumpTo(q,7);MI.setLines(q,['l1','l2','l3']);MI.setEvent(q,'cold');const w=MI.submit(q,{l1:'on',l2:'on',l3:'on',g:120,p:'yes',x:0.8});return vv.inputs.some(i=>i.key==='h')&&noP.pass&&w.pass;})());}
+ // L1 본 가동 요구 라인: 2개나 3개, 난수에 따라 네 가지가 모두 나오고 지정과 검사가 됨
+ {const seen=new Set();for(let k=0;k<4;k++){const q=MI.newRun(P('p4'),()=>(k+0.5)/4);MI.jumpTo(q,7);seen.add(q.lines.join(''));}
+  ok('N1 본 가동 요구 라인은 용액, 정화, 가스 중 2개나 3개이고 난수에 따라 네 가지(l1l2, l1l3, l2l3, l1l2l3)가 모두 나옴, 다른 미션과 파트 2에는 없음',seen.size===4&&[...seen].every(x=>x.length===4||x.length===6)&&(()=>{const q=MI.newRun(P('p4'),()=>0.3);return q.lines===null&&(MI.jumpTo(q,3),q.lines===null)&&(MI.jumpTo(q,7),q.lines!==null)&&(MI.jumpTo(q,0),q.lines===null);})()&&(()=>{const q=MI.newRun(P('p2'),()=>0.3);MI.jumpTo(q,7);return q.lines===null;})());
+  ok('N1 setLines: 2개나 3개만 되고(1개, 4개, 없는 라인, 중복은 안 됨) 최종 미션이 아니면 안 됨, 지정하면 요구 글과 판정이 바뀜',(()=>{const q=MI.newRun(P('p4'),()=>0.3);MI.jumpTo(q,7);return MI.setLines(q,['l1'])===null&&MI.setLines(q,['l1','l2','l3','l1'])===null&&MI.setLines(q,['l1','l4'])===null&&MI.setLines(q,['l1','l1'])===null&&MI.setLines(q,['l3','l1']).join()==='l1,l3'&&MI.view(MI.cur(q),q.ev,MI.cx(q)).req[0].indexOf('용액 라인, 가스 라인')>=0&&(MI.jumpTo(q,0),MI.setLines(q,['l1','l2'])===null);})());}
+ // U1 화면 코드: 그래프 세로 글자는 첫 점의 값 글자와 겹치지 않게 왼쪽 끝에 놓음, 잠긴 선택지와 켜진 라인만 보임, 가운데 칸이 넓어짐
+ {const ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8'),hd=fs.readFileSync(path.join(__dirname,'_head.html'),'utf8');
+  ok('U1 그래프 세로 이름(농도(M))이 x=4, 위쪽 y=12에 있고(첫 점의 값 글자는 x=54), 잠금 선택지와 라인 켜짐 처리 코드가 있고, 가운데 칸이 580px로 넓어짐',ui.indexOf('<text x="4" y="12" font-size="12"')>=0&&ui.indexOf("class=\"pill lk\"")>=0&&ui.indexOf('i.when&&!i.when(mvals)')>=0&&hd.indexOf('#mMid{left:440px;width:580px}')>=0&&hd.indexOf('#mLeft{left:20px;width:400px}')>=0&&hd.indexOf('#mRight{left:1040px;right:20px}')>=0);}
 }
 
 // 미리보기(live): 20개 미션 모두 있고, 판정(check)이 이미 보여 주는 수치와 같고, 통과나 미달을 말하지 않음

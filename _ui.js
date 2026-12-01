@@ -463,7 +463,7 @@ function mBest(){try{var b=JSON.parse(localStorage.getItem(MBK)||'{}');return b&
 function mBestSet(id,score,grade){var b=mBest(),old=b[id],imp=!old||score>old.score;if(imp){b[id]={score:score,grade:grade};try{localStorage.setItem(MBK,JSON.stringify(b));}catch(e){}}return {prev:old||null,improved:imp};}
 function mShown(id){return $('#'+id).classList.contains('show');}
 function mBlocked(){return !mr||['dlg','mBrief','mChap','mEnd','mMenu'].some(mShown);}
-function mView(){return MI.view(MI.cur(mr),mr.ev);}
+function mView(){return MI.view(MI.cur(mr),mr.ev,MI.cx(mr));}
 function mClear(){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   mr=null;mvals={};mph='edit';mshown=null;mBusy=false;
@@ -496,7 +496,7 @@ function mGraph(g,ov){
   var W=420,H=215,x0=54,x1=404,y0=26,y1=160,X=function(t){return x0+t/g.xmax*(x1-x0);},Y=function(v){return y1-v/g.ymax*(y1-y0);},o='',i,v;
   for(v=0;v<=g.ymax+1e-9;v+=g.ystep)o+='<line x1="'+x0+'" x2="'+x1+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#2b3d55"/><text x="'+(x0-6)+'" y="'+(Y(v)+4)+'" font-size="11" fill="#8da2ba" text-anchor="end">'+(Math.round(v*100)/100)+'</text>';
   for(i=0;i<=g.xmax+1e-9;i+=g.xstep)o+='<text x="'+X(i)+'" y="'+(y1+16)+'" font-size="11" fill="#8da2ba" text-anchor="middle">'+i+'</text>';
-  o+='<text x="'+x0+'" y="14" font-size="12" fill="#9fb4cf">'+gh(g.yl)+'</text><text x="'+x1+'" y="'+(y1+34)+'" font-size="12" fill="#9fb4cf" text-anchor="end">'+gh(g.xl)+'</text>';
+  o+='<text x="4" y="12" font-size="12" fill="#9fb4cf">'+gh(g.yl)+'</text><text x="'+x1+'" y="'+(y1+34)+'" font-size="12" fill="#9fb4cf" text-anchor="end">'+gh(g.xl)+'</text>';
   g.series.forEach(function(s){o+='<path d="'+s.pts.map(function(p,k){return (k?'L':'M')+X(p[0])+' '+Y(p[1]);}).join('')+'" fill="none" stroke="'+s.color+'" stroke-width="3"/>';
     s.pts.forEach(function(p){o+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+s.color+'"/>'+(g.lab?'<text x="'+X(p[0])+'" y="'+(Y(p[1])-9)+'" font-size="12" fill="#eef4fb" text-anchor="middle">'+p[1]+'</text>':'');});});
   return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+gh(g.yl)+' 그래프">'+o+(ov||'')+'</svg><div class="lgd">'+g.series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+gh(s.name)+'</span>';}).join('')+'</div></div>';}
@@ -543,10 +543,10 @@ T['p2.5']={ro:1,vb:34,g:ln(54,26,54,160,G,3,'mk',' stroke-dasharray="5 4" style=
 
 T['p2.6']={s:'<rect x="36" y="20" width="76" height="110" rx="8" fill="none" stroke="'+B+'" stroke-width="3"/>'+bar('gs',39,24,70,103,L,0,.2)
   +'<g id="a_ps" class="tr"><rect x="40" y="24" width="68" height="10" rx="3" fill="'+D+'"/>'+ln(74,4,74,24,D,5)+'</g>'
-  +'<circle id="a_lp" class="tr" cx="150" cy="40" r="10" fill="'+B+'" style="transition-delay:.35s"/>'+tx(150,66,'압력')
+  +'<circle id="a_lp" class="tr" cx="150" cy="40" r="10" fill="'+B+'" style="transition-delay:.35s"/>'+tx(150,66,'압력 경고등')
   +tx(300,62,'N₂ + 3H₂',W,'end',16,'e1l')+tx(322,62,'⇌',W,'middle',16)+tx(344,62,'2NH₃',W,'start',16,'e1r')
   +tx(300,108,'H₂ + I₂',W,'end',16,'e2l')+tx(322,108,'⇌',W,'middle',16)+tx(344,108,'2HI',W,'start',16,'e2r'),
-  u:function(m){sc('gs',.5);O('ps','transform','translateY(52px)');O('lp','fill',A);eqc('e1l','e1r',m.a);eqc('e2l','e2r',m.b);}};
+  u:function(m,ev,ph){sc('gs',.5);O('ps','transform','translateY(52px)');O('lp','fill',ph==='edit'?A:(m.k==='3'?R:G));eqc('e1l','e1r',m.a);eqc('e2l','e2r',m.b);}};
 
 T['p2.7']={vb:162,s:[300,450,600].map(function(t,i){var cx=[90,217,344][i],y=[60,25,8][i],h=y*1.3;return '<rect id="a_h'+i+'" class="tr" x="'+(cx-52)+'" y="6" width="104" height="154" rx="12" fill="none" stroke="'+G+'" stroke-width="3" style="opacity:0"/>'
     +'<rect x="'+(cx-20)+'" y="'+(100-h)+'" width="40" height="'+h+'" rx="4" fill="'+L+'"/>'+tx(cx,94-h,y+'%',W)+tx(cx,118,[10,1,.5][i]+'시간',D,'middle',11)+tx(cx,155,'철 촉매',A,'middle',10,'fe'+i).replace('<text ','<text style="opacity:0" class="tr" ')+tx(cx,138,t+'℃',W,'middle',13);}).join('')
@@ -622,15 +622,16 @@ function mArtBox(A){return (A&&A.s?'<div class="art"><svg viewBox="0 0 434 '+(A.
 function mLive(){var q=mView(),A=ART[mr.part.id+'.'+q.id];if(!A)return;var r=MI.live(mr.part.id,q.id,mvals,mr.ev),lv=$('#mLv');if(!r)return;if(lv)lv.textContent=mph==='edit'&&!MI.inputError(q,mvals)?r.line:'';if(A.u)A.u(r.m,mr.ev,mph);}
 function mInput(i){
   var v=mvals[i.key],k=gh(i.key);
+  if(i.when&&!i.when(mvals))return '';
   if(i.type==='num')return '<div class="mi"><label for="mi_'+k+'">'+gh(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="mi_'+k+'" data-k="'+k+'" value="'+gh(v==null?'':v)+'" placeholder="쉼표 없이 숫자"><span class="u">'+gh(i.unit)+'</span></div></div>';
-  return '<div class="mi"><div class="lb">'+gh(i.label)+'</div><div class="opts">'+i.options.map(function(o){return '<button class="pill'+(v!=null&&String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';}).join('')+'</div></div>';}
+  return '<div class="mi'+(i.rr?' tg':'')+'"><div class="lb">'+gh(i.label)+'</div><div class="opts">'+i.options.map(function(o){if(o[2])return '<button class="pill lk" disabled aria-disabled="true" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'<small>'+gh(o[2])+'</small></button>';return '<button class="pill'+(v!=null&&String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';}).join('')+'</div></div>';}
 function mMid(){var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q.id];
-  $('#mMid').innerHTML='<h3>개발</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?mGraph(q.graph,A&&A.g):'')+mArtBox(A)+q.inputs.map(mInput).join('')+
+  $('#mMid').className=q.lines?'mpn cmp':'mpn';$('#mMid').innerHTML='<h3>개발</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?mGraph(q.graph,A&&A.g):'')+mArtBox(A)+q.inputs.map(mInput).join('')+
    (lock?'':'<button class="btn mkb" id="mMk">'+(mr.tries?'고친 시제품 만들기':'시제품 만들기')+'</button>');
   $$('#mMid [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
     var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
-    if(e.tagName==='BUTTON')e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];$$('#mMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});mLive();};
+    if(e.tagName==='BUTTON'){if(e.disabled)return;e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];if(inp.rr){mMid();return;}$$('#mMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});mLive();};}
     else{e.oninput=function(){mvals[inp.key]=e.value;mLive();};e.onkeydown=function(ev){if(ev.key==='Enter')mMake();};}});
   var mk=$('#mMk');if(mk)mk.onclick=mMake;
   if(A){var sv=$('#mMid .art svg');if(sv)sv.getBoundingClientRect();mLive();}}
@@ -638,7 +639,7 @@ function mRight(){var r=mshown,last=mr.idx+1>=mr.part.quests.length,o='<h3>품�
   if(!r)o+='<p class="dim">'+(mr.tries?'한 번 더 고치는 중이에요. 다시 만들면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 통과하면 점수가 올라가고, 미달이면 한 번 더 고칠 수 있어요.')+'</p>';
   else{
     o+=r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
-    if(r.pass)o+='<div class="res ok">통과했어요. 점수가 올라가요.</div><button class="btn nxb" id="mNx">'+(last?'결과 보기':'다음 미션')+'</button>';
+    if(r.pass)o+='<div class="res ok">통과했어요. 점수가 올라가요.</div>'+(r.after?'<div class="ex"><b>해설</b><br>'+gh(r.after)+'</div>':'')+'<button class="btn nxb" id="mNx">'+(last?'결과 보기':'다음 미션')+'</button>';
     else if(r.retry)o+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="mRt">한 번 더 고치기</button>';
     else o+='<div class="res no">이번에도 미달이라 <b>0점</b>이에요.</div><div class="ex"><b>해설</b><br>'+gh(r.explain)+'</div><button class="btn nxb" id="mNx">'+(last?'결과 보기':'다음 미션')+'</button>';}
   $('#mRight').innerHTML=o;
@@ -865,12 +866,14 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
   gateSubmit:function(v){if(!gs)return null;if(gs.phase==='fail1')gateRetry();for(var k in v)gs.vals[k]=v[k];return gateMake();},
   gateRetry:function(){gateRetry();return gs?gs.phase:null;},gateClose:function(){closeGate();},
   get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
-// 미션 모드 디버그: start(파트 id) 브리핑 없이 시작, brief(파트 id) 브리핑까지, jump(n) n번 미션으로, submit({키:값}) 값 제출, solve() 정답 제출, event(id) 최종 미션 이벤트 지정, next() 다음으로, chapterGo() 챕터 카드 닫기, end(점수 배열) 끝 화면, run 현재 진행
+// 미션 모드 디버그: start(파트 id) 브리핑 없이 시작, brief(파트 id) 브리핑까지, jump(n) n번 미션으로, submit({키:값}) 값 제출, solve() 정답 제출, event(id) 이벤트 지정(중간 미션은 'none'도 돼요), lines(['l1','l3']) 본 가동 의뢰 라인 지정, items(['철 촉매']) 보유 아이템 지정, next() 다음으로, chapterGo() 챕터 카드 닫기, end(점수 배열) 끝 화면, run 현재 진행
 window.__dbg.mission={start:function(id){return mBegin(id,true);},brief:function(id){return mBegin(id,false);},
   jump:function(n){if(!mr)return null;$('#mEnd').classList.remove('show');MI.jumpTo(mr,n-1);mEnter();return mr.idx+1;},
   submit:function(v){if(!mr)return null;if(mph==='fail1'){mph='edit';mshown=null;}for(var k in v)mvals[k]=v[k];return mApply(MI.submit(mr,mvals));},
   solve:function(){return mr?this.submit(mView().ans):null;},
   event:function(id){if(!mr)return null;var e=MI.setEvent(mr,id);if(e)mEnter();return e?e.id:null;},
+  lines:function(ks){if(!mr)return null;var l=MI.setLines(mr,ks);if(l)mEnter();return l;},
+  items:function(a){if(!mr)return null;mr.items=(a||[]).slice();mEnter();return mr.items;},
   next:function(){mNext();return mr?mr.idx+1:null;},chapterGo:function(){var b=$('#mChapGo');if(b)b.click();return mr?mr.idx+1:null;},
   end:function(pts){if(!mr)mBegin('p2',true);mr.pts=pts.slice();mr.settled=true;mr.over=MI.finish(mr);mShowEnd();return mr.over;},
   get run(){return mr;},get phase(){return mph;}};
