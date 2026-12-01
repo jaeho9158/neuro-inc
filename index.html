@@ -205,6 +205,40 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
 #small{z-index:105}#small.show{display:flex}
 @media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
 #crash{z-index:110}#crash.show{display:flex}
+/* 시스템 관문 창 (개발 트리 항목을 처음 개발할 때. quest-draft 화면의 스타일을 창 안에 맞춰 옮김) */
+#gateOv{z-index:35}
+#gateOv .card.gate{max-width:1240px}
+#gateOv .gtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#gateOv .gk{font-size:13px;font-weight:900;color:var(--green);letter-spacing:.02em}
+#gateOv h2{margin:2px 0 4px;font-size:26px}
+#gateOv .gnote{margin:0 0 12px;font-size:14.5px;color:var(--dim)}
+#gateOv .gcols{display:grid;grid-template-columns:330px 1fr 1fr;gap:14px;align-items:start}
+#gateOv .gpn{background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:14px 18px;min-width:0}
+#gateOv .gpn h3{margin:0 0 10px;font-size:20px;color:var(--green)}
+#gateOv .gpn h4{margin:14px 0 6px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+#gateOv .goal{font-size:15px;line-height:1.55}
+#gateOv ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+#gateOv .facts{background:var(--sea);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.6}
+#gateOv .sys{background:var(--panel2);border:3px solid var(--line2);border-radius:14px;padding:10px 12px}
+#gateOv .sys .sn{font-size:17px;font-weight:900;color:var(--amber);margin-bottom:6px}
+#gateOv .sys .ev{margin:6px 0;font-size:13.5px}#gateOv .sys .ev b{display:block}
+#gateOv .mon{display:inline-block;margin:3px 5px 0 0;padding:1px 9px;border-radius:12px;font-size:12.5px;border:2px solid var(--line2);color:#c9d6e6}
+#gateOv .gin{margin:14px 0}#gateOv .gin label,#gateOv .gin .lb{display:block;font-size:14px;margin-bottom:6px}
+#gateOv .nr{display:flex;align-items:center;gap:10px}
+#gateOv .nr input[type=text]{flex:1;min-width:0;height:48px;background:var(--sea);border:3px solid var(--line2);border-radius:12px;color:var(--txt);padding:0 14px;font:700 20px "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+#gateOv .nr .u{color:var(--dim);font-size:15px}
+#gateOv .opts{display:flex;flex-wrap:wrap;gap:8px}#gateOv .opts .pill{min-height:48px}
+#gateOv .gin .sv{float:right;font-size:18px;color:var(--green)}
+#gateOv .mkb{margin-top:16px;width:100%;font-size:20px;padding:14px}
+#gateOv .gp{background:var(--sea);border-radius:12px;padding:6px;margin:8px 0}
+#gateOv .qr{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:8px 0;border-radius:12px;background:var(--panel2);border:3px solid var(--line2);font-size:14.5px}
+#gateOv .qr.ok{border-color:var(--green)}#gateOv .qr.no{border-color:var(--red)}
+#gateOv .qr .tag{flex:none;min-width:56px;text-align:center;border-radius:10px;padding:2px 8px;font-weight:900;font-size:13px}
+#gateOv .qr.ok .tag{background:var(--green);color:#05301a}#gateOv .qr.no .tag{background:var(--red);color:#fff}
+#gateOv .qr .hn{margin-top:4px;color:var(--amber);font-size:13.5px}
+#gateOv .res{margin:12px 0;font-size:16px}#gateOv .res.ok b{color:var(--green)}#gateOv .res.no b{color:#ff8f8f}
+#gateOv .ex{background:var(--sea);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6}#gateOv .ex b{color:var(--amber)}
+#gateOv .nxb{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
@@ -611,6 +645,7 @@ function buy(st,id,cond,solv){ // 성공 시 true, 실패 시 사유 문자열
   if(useCat&&st.lab.acetic<1) return '촉매에는 아세트산이 필요해요 (실험실에서 합성)';
   if(useSol&&st.lab.ethanol<1) return '용매에는 에탄올이 필요해요 (실험실에서 합성)';
   st.rp-=c.rp; if(useCat)st.lab.acetic--; if(useSol)st.lab.ethanol--;
+  var gr=st.gates&&st.gates[id]; if(gr&&gr.res==='pass'&&!gr.paid){gr.paid=1;gr.rp=Math.floor(c.rp/2);st.rp+=gr.rp;say(st,'시스템이 가동돼서 연구점수 +'+gr.rp+' 돌려받았어요');} // 시스템 관문 보상: 비용의 절반(내림), 개발 시작 때 한 번
   if(inst){complete(st,id);return true;}
   var solvAb=useSol&&st.drug.type==='ab',mult=condMult(st,n,cond)*(useSol?(solvAb?.6:1.3):1),good=condMult(st,n,cond)>=bestCond(st,n,false).mult-1e-9; // 촉매는 항상 허용(빠름), 온도 선택만 정오 판정
   st.pipeline[st.pipeline.indexOf(null)]={nodeId:id,cond:cond,progress:0,total:c.rp*K.SYNTH_SEC_PER_RP/mult,mult:mult,paid:{rp:c.rp,atoms:{}}};
@@ -714,6 +749,251 @@ function simulate(S,seed){
   st.over.trials=tr.n;st.over.trialPass=tr.pass;st.over.trialNet=tr.net;st.over.trialEarn=tr.earn;st.over.income=tr.inc;
   return st.over;
 }
+// ===================== 시스템 관문 (개발 트리 항목 10개에 하나씩. 퀘스트 데이터와 판정은 quest-draft 것 그대로) =====================
+// 관문은 개발을 막지 않아요. 통과하면 그 항목의 개발 비용 절반(내림)을 개발을 시작할 때 돌려받아요. simulate 는 관문을 쓰지 않아요.
+var GATE=(function(){
+// 진화형(도감 이름) 하나가 묶고 있는 케미몬 재료 목록
+var EVOS = {
+  '삼투압': ['몰랄 농도', '판트호프 법칙', '반투막'],
+  '삼투 현상 실험': ['U자관', '반투막', '설탕(설탕물)'],
+  '소금제설사': ['몰랄 농도', '얼음', '염화나트륨'],
+  '끓는점 오름 시럽': ['설탕(설탕물)', '끓는점', '몰랄 오름 상수'],
+  '설탕물 농도차에 따른 증기 압력 내림': ['유리관으로 연결된 두 플라스크', '설탕(설탕물)', '수은'],
+  '정촉매와 반응속도 실험': ['과산화 수소', '아이오딘화 칼륨'],
+  '부촉매와 반응속도 실험': ['과산화 수소', '부촉매(묽은 인산)'],
+  '에너지언덕': ['활성화 에너지', '반응속도', '유효충돌'],
+  '촉매와 유효충돌': ['촉매', '유효충돌', '반응속도'],
+  '볼츠만 부스터': ['온도', '반응속도', '활성화 에너지'],
+  '오산화 이질소 분해 반응의 반감기': ['오산화 이질소', '반감기', '반응속도'],
+  '산소 생성 슬라임': ['과산화 수소', '촉매', '온도'],
+  '열수 생성자': ['수소', '산소', '발열반응'],
+  '압축 마스터': ['압력', '부피', '이상 기체 방정식'],
+  '빵빵몬': ['온도', '부피'],
+  '물과 설탕물의 증기 압력 비교': ['설탕(설탕물)', '수은', '물'],
+  '끊는점 계산기': ['증기 압력 내림', '끓는점', '설탕(설탕물)']   // 끊는점은 도감 표기 그대로
+};
+function sys(name, evoNames) {
+  return { name: name, evos: evoNames.map(function (n) { return { name: n, mons: EVOS[n].slice() }; }) };
+}
+
+// ---------- 판정에 쓰는 순수 함수 ----------
+// 쉼표 없는 숫자(소수 허용)만 받아요. 숫자 타입도 받아요. 그 밖에는 NaN
+function parseNum(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  var s = String(v == null ? '' : v).trim();
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+function within(v, lo, hi) { return v >= lo - 1e-9 && v <= hi + 1e-9; }
+function fmt(x, d) { var p = Math.pow(10, d); return String(Math.round(x * p) / p); }
+function osmOf(g) { return 2 * (g / 58.5) * 1000; }                 // 1번: NaCl g 을 1 L 로 만들 때 mOsm/L
+function concOf(mL) { return 0.050 / (mL / 1000); }                  // 2번: 0.050 mol 을 mL 로 녹일 때 M
+function rxTime(T, cat) { return 80 / Math.pow(2, (T - 20) / 10) / (cat ? 4 : 1); } // 4번: 분
+function pressOf(L) { return 0.082 * 313 / L; }                      // 8번: 산소 1 mol, 313 K 에서 기압
+function freezeOf(m) { return -1.86 * m; }                           // 9번: 어는점(℃)
+var O_GAS = [5, 8, 10, 12];
+function smallestSafe() { return O_GAS.filter(function (L) { return pressOf(L) <= 3.0 + 1e-9; })[0]; }
+
+function row(label, ok, hint) { return { label: label, ok: ok, hint: ok ? '' : hint }; }
+var CH3 = [['pos', '정촉매'], ['neg', '부촉매'], ['none', '촉매 없음']];
+var NAME3 = { pos: '정촉매', neg: '부촉매', none: '촉매 없음' };
+
+// ---------- 알츠하이머 의뢰의 퀘스트 10개 ----------
+// inputs: num(숫자 입력), slider, choice(선택 버튼). ans 는 정답 예(테스트와 디버그용)
+var QUESTS = [
+  { id: 1, title: '주사 용매 만들기',
+    goal: '소금(NaCl)을 얼마나 녹일지 정해서, 몸과 삼투 농도가 맞는 주사 용매 1 L를 만들어요.',
+    req: ['삼투 농도가 270에서 310 mOsm/L 사이여야 해요.', '최종 부피는 1 L로 정해져 있어요.'],
+    facts: ['NaCl의 몰질량은 58.5 g/mol이에요.', 'NaCl은 물에 녹으면 Na⁺와 Cl⁻ 두 입자로 갈라져요.', '삼투 농도(mOsm/L) = 2 · (g ÷ 58.5) · 1000'],
+    system: sys('등장 수액 설계기', ['삼투압', '삼투 현상 실험', '소금제설사']),
+    inputs: [{ key: 'g', type: 'slider', label: 'NaCl 질량', unit: 'g', min: 0, max: 20, step: 0.1, def: 5 }],
+    ans: { g: 9 },
+    check: function (v) {
+      var o = osmOf(parseNum(v.g));
+      return [row('삼투 농도 ' + fmt(o, 1) + ' mOsm/L (목표 270에서 310)', within(o, 270, 310), o < 270 ? '농도가 낮아요. 소금을 더 녹여요.' : '농도가 높아요. 소금을 줄여요.')];
+    },
+    explain: '정답 예: 9 g. 9 ÷ 58.5 = 0.154 mol이고, 입자가 2배로 갈라지니 2 · 0.154 · 1000 = 308 mOsm/L예요. 약 7.9 g에서 9.07 g 사이면 270에서 310 안에 들어요.' },
+
+  { id: 2, title: '원액 농도 맞추기',
+    goal: '약물 원료 0.050 mol을 녹여 목표 농도 0.20 M 원액을 만들어요. 최종 부피를 정해요.',
+    req: ['최종 부피가 240에서 260 mL 사이여야 해요(농도 0.20 M 근처).'],
+    facts: ['몰 농도(M) = 용질의 몰 수 ÷ 용액의 부피(L)', '원료는 0.050 mol, 목표 농도는 0.20 M이에요.'],
+    system: sys('농도 다이얼', ['끓는점 오름 시럽', '설탕물 농도차에 따른 증기 압력 내림']),
+    inputs: [{ key: 'v', type: 'num', label: '최종 부피', unit: 'mL', min: 1, max: 5000 }],
+    ans: { v: 250 },
+    check: function (v) {
+      var x = parseNum(v.v), c = concOf(x);
+      return [row('지금 농도 ' + fmt(c, 3) + ' M (부피 240에서 260 mL가 목표)', within(x, 240, 260), x < 240 ? '너무 진해요. 부피를 늘려요.' : '너무 묽어요. 부피를 줄여요.')];
+    },
+    explain: '정답: 250 mL. 0.20 M = 0.050 mol ÷ 부피(L)이니, 부피 = 0.050 ÷ 0.20 = 0.25 L, 즉 250 mL예요.' },
+
+  { id: 3, title: '합성 촉매 고르기',
+    goal: '두 가지 상황에 알맞은 촉매를 골라요.',
+    req: ['상황 1과 상황 2를 모두 맞혀야 통과해요.'],
+    facts: ['정촉매는 반응을 빠르게 해요.', '부촉매는 반응을 느리게 해요.'],
+    system: sys('촉매 스위치', ['정촉매와 반응속도 실험', '부촉매와 반응속도 실험']),
+    inputs: [
+      { key: 'a', type: 'choice', label: '상황 1: 합성 단계를 빠르게 하고 싶어요', options: CH3 },
+      { key: 'b', type: 'choice', label: '상황 2: 보관 중 분해를 늦추고 싶어요', options: CH3 }],
+    ans: { a: 'pos', b: 'neg' },
+    check: function (v) {
+      return [
+        row('상황 1: ' + NAME3[v.a], v.a === 'pos', v.a === 'neg' ? '부촉매는 반응을 늦춰요. 빠르게 하려면 반대로 골라요.' : '촉매가 없으면 속도가 그대로예요.'),
+        row('상황 2: ' + NAME3[v.b], v.b === 'neg', v.b === 'pos' ? '정촉매는 분해도 빠르게 해요. 늦추려면 반대로 골라요.' : '촉매가 없으면 분해 속도가 그대로예요.')];
+    },
+    explain: '정답: 상황 1은 정촉매, 상황 2는 부촉매예요. 정촉매는 활성화 에너지를 낮춰 합성을 빠르게 하고, 부촉매는 반응을 늦춰서 보관 중 분해를 줄여요.' },
+
+  { id: 4, title: '반응 속도 올리기',
+    goal: '온도와 촉매를 골라서, 반응 시간을 줄이면서 안전선도 지켜요.',
+    req: ['반응 시간이 10분 이하여야 해요.', '온도가 안전선 60℃ 이하여야 해요.'],
+    rules: ['기준은 20℃, 촉매 없음에서 80분이에요.', '온도가 10℃ 오를 때마다 시간이 절반이 돼요.', '촉매를 쓰면 시간이 다시 1/4이 돼요.'],
+    system: sys('에너지 언덕 가속기', ['에너지언덕', '촉매와 유효충돌', '볼츠만 부스터']),
+    inputs: [
+      { key: 't', type: 'choice', label: '온도', options: [[20, '20℃'], [40, '40℃'], [60, '60℃'], [80, '80℃']] },
+      { key: 'c', type: 'choice', label: '촉매', options: [['no', '촉매 없음'], ['yes', '촉매 있음']] }],
+    ans: { t: 40, c: 'yes' },
+    check: function (v) {
+      var T = Number(v.t), cat = v.c === 'yes', t = rxTime(T, cat);
+      return [
+        row('반응 시간 ' + fmt(t, 2) + '분 (목표 10분 이하)', t <= 10 + 1e-9, '아직 느려요. 온도를 올리거나 촉매를 써 봐요.'),
+        row('온도 ' + T + '℃ (안전선 60℃ 이하)', T <= 60, '너무 뜨거워요. 온도를 낮추고 촉매로 속도를 채워요.')];
+    },
+    explain: '정답 예: 40℃와 촉매. 시간 = 80분 ÷ 2^((온도 - 20) ÷ 10)이고, 촉매가 있으면 다시 1/4이에요. 40℃는 20분이고 촉매로 5분이 돼요. 60℃와 촉매는 1.25분, 60℃ 촉매 없음은 5분이라 둘 다 통과예요. 80℃는 안전선을 넘어요.' },
+
+  { id: 5, title: '분해 속도 재기',
+    goal: '그래프를 보고, 0분에서 10분까지 과산화 수소가 줄어드는 평균 속도를 구해요.',
+    req: ['평균 소모 속도를 M/분 단위 숫자로 적어요(쉼표 없이, 소수 가능).', '0.048에서 0.052 사이면 통과예요.'],
+    facts: ['평균 속도 = 농도 변화 ÷ 걸린 시간', '그래프: 0분 1.0 M, 10분 0.5 M, 20분 0.25 M'],
+    graph: [[0, 1.0], [10, 0.5], [20, 0.25]],
+    system: sys('분해 속도계', ['정촉매와 반응속도 실험', '오산화 이질소 분해 반응의 반감기']),
+    inputs: [{ key: 'r', type: 'num', label: '평균 소모 속도(0분에서 10분)', unit: 'M/분', min: 0, max: 100 }],
+    ans: { r: 0.05 },
+    check: function (v) {
+      var x = parseNum(v.r);
+      return [row('평균 소모 속도 ' + fmt(x, 4) + ' M/분 (목표 0.048에서 0.052)', within(x, 0.048, 0.052), x > 0.052 ? '너무 커요. 농도가 줄어든 양을 시간으로 나눴는지 봐요.' : '너무 작아요. 0분과 10분의 농도 차이를 다시 봐요.')];
+    },
+    explain: '정답: 0.05 M/분. 0분에서 10분 사이에 농도가 1.0 M에서 0.5 M로 0.5 M 줄었어요. 평균 속도 = 0.5 ÷ 10 = 0.05 M/분이에요.' },
+
+  { id: 6, title: '유통기한 정하기',
+    goal: '약이 허용 농도 밑으로 내려가기 전에 팔 수 있는 유통기한을 개월 수로 정해요.',
+    req: ['유통기한이 정확히 맞아야 통과해요.'],
+    facts: ['반감기는 6개월이에요. 반감기마다 농도가 절반이 돼요.', '처음 농도의 1/8이 될 때가 최소 허용이에요.'],
+    system: sys('유통기한 타이머', ['오산화 이질소 분해 반응의 반감기', '볼츠만 부스터']),
+    inputs: [{ key: 'm', type: 'num', label: '유통기한', unit: '개월', min: 0, max: 600 }],
+    ans: { m: 18 },
+    check: function (v) {
+      var x = parseNum(v.m);
+      return [row('유통기한 ' + fmt(x, 2) + '개월 (정확한 값이 목표)', Math.abs(x - 18) < 1e-9, x < 18 ? '정확한 시점이 아니에요. 반감기가 몇 번 지나야 1/8이 될까요?' : '그때는 이미 1/8보다 낮아요. 반감기 횟수를 다시 세어 봐요.')];
+    },
+    explain: '정답: 18개월. 1/8 = (1/2)³이라 반감기가 3번 지나면 1/8이에요. 6개월 · 3 = 18개월이에요.' },
+
+  { id: 7, title: '공정 산소 만들기',
+    goal: '순수한 H₂O₂ 68 g을 분해할 때 생기는 산소의 질량을 구해요.',
+    req: ['산소의 질량(g)이 31에서 33 사이여야 해요.'],
+    facts: ['반응식: 2H₂O₂가 분해되어 2H₂O와 O₂가 돼요.', 'H₂O₂ 몰질량 34 g/mol, O₂ 몰질량 32 g/mol'],
+    system: sys('산소 생산 라인', ['산소 생성 슬라임', '열수 생성자']),
+    inputs: [{ key: 'm', type: 'num', label: '생기는 산소의 질량', unit: 'g', min: 0, max: 1000 }],
+    ans: { m: 32 },
+    check: function (v) {
+      var x = parseNum(v.m);
+      return [row('산소 ' + fmt(x, 2) + ' g (목표 31에서 33)', within(x, 31, 33), x > 33 ? '너무 많아요. 반응식의 계수 비를 다시 봐요.' : '너무 적어요. H₂O₂가 몇 mol인지부터 구해요.')];
+    },
+    explain: '정답: 32 g. H₂O₂ 68 g은 68 ÷ 34 = 2 mol이에요. 2 mol이 분해되면 O₂는 1 mol 생겨요. O₂ 1 mol은 32 g이에요.' },
+
+  { id: 8, title: '산소 용기 고르기',
+    goal: '산소 1 mol을 담을 용기를 골라요. 안전하면서 가장 작은 용기여야 해요.',
+    req: ['용기 안 압력이 3.0 기압 이하여야 해요.', '안전한 용기 중 가장 작은 것을 골라요.'],
+    rules: ['압력 P = nRT ÷ V로 구해요. 용기가 작을수록 압력이 높아져요.', '안전하다는 건 보관 최고 온도에서 압력이 한계를 넘지 않는다는 뜻이에요.'],
+    facts: ['산소 n = 1 mol', '보관 최고 온도 40℃ = 313 K', 'R = 0.082, 압력 한계 3.0 기압'],
+    system: sys('산소 생산·저장', ['산소 생성 슬라임', '압축 마스터', '빵빵몬']),
+    inputs: [{ key: 'v', type: 'choice', label: '용기 부피', options: [[5, '5 L'], [8, '8 L'], [10, '10 L'], [12, '12 L']] }],
+    ans: { v: 10 },
+    check: function (v) {
+      var L = Number(v.v), p = pressOf(L), safe = p <= 3.0 + 1e-9;
+      return [
+        row('압력 ' + fmt(p, 2) + ' 기압 (한계 3.0 기압 이하)', safe, '압력이 한계를 넘어요. 더 큰 용기를 골라요.'),
+        row('안전한 용기 중 가장 작은 용기', safe && L === smallestSafe(), safe ? '더 작아도 안전한 용기가 있어요.' : '안전하지 않아서 가장 작은 안전한 용기가 될 수 없어요.')];
+    },
+    explain: '정답: 10 L. P = 0.082 · 313 ÷ V예요. 5 L는 5.13 기압, 8 L는 3.21 기압으로 한계를 넘어요. 10 L는 2.57 기압으로 안전해요. 12 L도 안전하지만(2.14 기압) 가장 작은 용기는 10 L예요.' },
+
+  { id: 9, title: '저온 운반 액체',
+    goal: '운반 용액의 어는점이 -1.86℃ 이하가 되도록, 녹이는 포도당의 몰랄 농도를 정해요.',
+    req: ['몰랄 농도가 1.00에서 1.20 사이여야 해요. 너무 진하면 점도 문제가 생겨요.'],
+    facts: ['어는점 내림 ΔTf = Kf · m (비전해질)', '물의 Kf는 1.86 ℃·kg/mol이에요.', '포도당은 비전해질이라 녹아도 입자가 갈라지지 않아요.'],
+    system: sys('끓는점 설정기', ['물과 설탕물의 증기 압력 비교', '끊는점 계산기', '소금제설사']),
+    inputs: [{ key: 'm', type: 'slider', label: '포도당 몰랄 농도', unit: 'mol/kg', min: 0, max: 3, step: 0.05, def: 0.5 }],
+    ans: { m: 1.0 },
+    check: function (v) {
+      var m = parseNum(v.m);
+      return [
+        row('어는점 ' + fmt(freezeOf(m), 2) + '℃ (목표 -1.86℃ 이하, 몰랄 농도 1.00 이상)', m >= 1.0 - 1e-9, '어는점이 덜 내려가요. 농도를 더 올려요.'),
+        row('점도가 너무 높지 않아요 (몰랄 농도 1.20 이하)', m <= 1.20 + 1e-9, '너무 진해서 점도가 높아요. 농도를 줄여요.')];
+    },
+    explain: '정답: 1.0 mol/kg. ΔTf = 1.86 · m이므로 어는점을 -1.86℃로 만들려면 m = 1.86 ÷ 1.86 = 1.0이에요. 1.00에서 1.20 사이가 통과이고, 더 낮으면 어는점이 충분히 안 내려가고 더 진하면 점도 문제로 미달이에요.' },
+
+  { id: 10, title: '뇌 전달 펌프',
+    goal: '바깥 농도가 290 mOsm/L일 때, 물이 펌프 안으로 들어와 약을 밀어내도록 펌프 안 용액의 농도를 골라요.',
+    req: ['물이 펌프 안으로 들어오는 농도를 골라요.'],
+    facts: ['삼투: 물은 묽은 쪽에서 진한 쪽으로 반투막을 지나가요.', '펌프 바깥 농도는 290 mOsm/L이에요.'],
+    system: sys('삼투 방출 펌프', ['삼투 현상 실험', '삼투압', '압축 마스터']),
+    inputs: [{ key: 'c', type: 'choice', label: '펌프 안 용액 농도', options: [[150, '150 mOsm/L'], [290, '290 mOsm/L'], [600, '600 mOsm/L']] }],
+    ans: { c: 600 },
+    check: function (v) {
+      var c = Number(v.c);
+      return [row('안쪽 ' + c + ' mOsm/L, 바깥 290 mOsm/L', c > 290, c === 290 ? '안팎 농도가 같아서 물이 움직이지 않아요.' : '안쪽이 더 묽어서 물이 밖으로 나가요.')];
+    },
+    explain: '정답: 600 mOsm/L. 안쪽이 바깥(290)보다 진해야 물이 안으로 들어와 약을 밀어내요. 150은 물이 밖으로 나가고, 290은 물이 움직이지 않아요.' }
+];
+
+// ---------- 판정 ----------
+// 입력이 비었거나 형식이 틀리면 메시지를 돌려줘요(시도로 세지 않아요). 괜찮으면 빈 문자열
+function inputError(q, values) {
+  for (var i = 0; i < q.inputs.length; i++) {
+    var inp = q.inputs[i], v = values ? values[inp.key] : undefined;
+    if (inp.type === 'choice') {
+      if (!inp.options.some(function (o) { return String(o[0]) === String(v); })) return '하나를 골라 주세요.';
+    } else {
+      var n = parseNum(v);
+      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
+      if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
+    }
+  }
+  return '';
+}
+function evalQuest(q, values) {
+  var bad = inputError(q, values);
+  if (bad) return { invalid: true, msg: bad, pass: false, rows: [] };
+  var rows = q.check(values);
+  return { invalid: false, pass: rows.every(function (r) { return r.ok; }), rows: rows };
+}
+
+var MAP={A7:1,B1:2,B2:3,B3:4,B4:5,C6:6,B5:7,A2:8,C7:9,A3:10},TRIES=2;
+function questFor(id){return MAP[id]?QUESTS[MAP[id]-1]:null;}
+function rec(st,id){return st.gates?st.gates[id]:undefined;}
+function pending(st,id){return questFor(id)&&!rec(st,id)?questFor(id):null;} // 아직 안 뜬 관문만
+function open(q){return {q:q,tries:0,pass:false,settled:false};}
+function submit(g,values){
+  if(g.settled)return {invalid:true,msg:'이미 끝난 관문이에요.',pass:false,rows:[]};
+  var e=evalQuest(g.q,values);
+  if(e.invalid)return e;
+  g.tries++;
+  var out={invalid:false,pass:e.pass,rows:e.rows,tries:g.tries,retry:false};
+  if(e.pass){g.pass=true;g.settled=true;}
+  else if(g.tries<TRIES)out.retry=true;
+  else{g.settled=true;out.explain=g.q.explain;}
+  return out;
+}
+// 창이 닫힐 때 한 번만 기록해요. 안 풀고 닫으면 skip
+function settle(st,id,g){
+  if(!st.gates)st.gates={};
+  if(st.gates[id])return st.gates[id].res;
+  st.gates[id]={res:g.pass?'pass':(g.tries?'fail':'skip')};
+  return st.gates[id].res;
+}
+function result(st,id){var r=rec(st,id);return r?r.res:'';}
+function passed(st){var n=0;for(var k in MAP)if(result(st,k)==='pass')n++;return n;}
+function reward(cost){return Math.floor(cost/2);}
+return {map:MAP,total:QUESTS.length,quests:QUESTS,questFor:questFor,pending:pending,open:open,submit:submit,settle:settle,result:result,passed:passed,reward:reward,inputError:inputError,evalQuest:evalQuest};
+})();
 // ===================== ENGINE END =====================
 </script>
 <script id="sfx">// 만든 파일이에요. 직접 고치지 말고 `node make-sfx.js` 로 다시 만들어요.
@@ -794,7 +1074,7 @@ function dlg(title,body,btns){dropTa();$('#dlgT').textContent=title;$('#dlgB').t
   btns.forEach(function(b,i){var e=document.createElement('button');e.className='btn'+(b[2]?' gh':'');e.textContent=b[0];e.onclick=function(){dlgClose(i);};box.appendChild(e);});
   $('#dlg').classList.add('show');box.firstChild.focus();}
 function dlgClose(i){$('#dlg').classList.remove('show');dropTa();var b=dlgB[i];dlgB=[];if(b&&b[1])b[1]();}
-function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||$('#quizOv').classList.contains('show');}
+function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||(gateEl&&gateEl.classList.contains('show'))||$('#quizOv').classList.contains('show');}
 function smallOpen(){return $('#small').classList.contains('show');}
 function blocked(){return !st||$$('.ov.show').length>0;} // 게임이 없거나 창이 열려 있으면 HUD 버튼은 아무 일도 안 해요
 // [쉬운 이름, 무슨 일을 하나, 좋은 점, 대가]
@@ -887,7 +1167,7 @@ var STEPS=[
  {t:'#brain',h:'뇌 지도, 시간과의 싸움',b:'<b class="bad">빨간 원</b>은 나쁜 단백질 <b>타우</b>예요(숫자는 농도). 점선을 따라 시간이 지나면 다음 영역으로 번지고, <b>감각운동피질</b>이 빨개지면 져요. 주황 점은 아밀로이드 찌꺼기고, 약으로 지울 수 있어요.'},
  {t:'#goal,#bEvo',h:'지금 할 일과 개발 버튼',b:'위쪽 초록 상자 <b class="good">지금 할 일</b>이 다음에 할 일을 알려 줘요. 왼쪽 아래 <b class="good">개발</b> 버튼을 누르면 약을 강화하는 트리가 열려요. 비용은 왼쪽 위 <b>연구점수</b>이고, 시간이 지나면 쌓여요.'},
  {t:'#hudR',h:'약 성능과 투여량',b:'오른쪽은 지금 약의 성능이에요. 줄을 누르면 설명이 열리고, 개발할 때마다 <b class="good">초록</b>(좋아짐)이나 <b class="warn">주황</b>(나빠짐)으로 깜빡여요. <b>투여량</b>을 올리면 찌꺼기가 빨리 지워지지만 <b class="warn">부작용</b>(뇌 부종·출혈) 위험이 커져 신뢰도가 깎여요.'},
- {t:'#speed',h:'시작과 경쟁사',b:'게임은 멈춘 채로 시작해요. 오른쪽 아래 재생 버튼이나 스페이스바를 누르면 흘러가요. 위쪽 <b>경쟁사 승인까지</b> 막대가 100%가 되면 경쟁사가 먼저 허가를 받아 최고 등급이 제한돼요.'}];
+ {t:'#speed',h:'시작과 경쟁사',b:'게임은 멈춘 채로 시작해요. 오른쪽 아래 재생 버튼이나 스페이스바를 누르면 흘러가요. 위쪽 <b>경쟁사 승인까지</b> 막대가 100%가 되면 경쟁사가 먼저 허가를 받아 최고 등급이 제한돼요. 개발 항목 열 개에는 <b>시스템 관문</b>이 있어요. 처음 개발할 때 퀴즈를 풀면 비용의 절반을 돌려받고, 못 풀어도 개발은 진행돼요.'}];
 function coach(i){$$('.hl').forEach(function(e){e.classList.remove('hl');});var c=$('#coach');if(i<0||i>=STEPS.length){c.style.display='none';try{localStorage.setItem('neuroinc.tut','1');}catch(e){}return;}
   var s=STEPS[i];$$(s.t).forEach(function(e){e.classList.add('hl');});
   c.innerHTML='<b>'+s.h+'</b><p>'+s.b+'</p><div class="nav"><button class="btn gh" id="cSkip">닫기</button><span class="dim">'+(i+1)+' / '+STEPS.length+'</span><span>'+(i?'<button class="btn gh" id="cPrev">이전</button> ':'')+'<button class="btn" id="cNext">'+(i===STEPS.length-1?'알겠어요':'다음')+'</button></span></div>';
@@ -967,7 +1247,7 @@ function renderDesc(){
   var n=NODE[selId],e=EASY[selId],s=nState(n),cb=canBuy(st,selId),c=nodeCost(st,selId);
   var why='';if(s==='lock'||s==='x'){why='<div class="rule" style="margin:6px 0 0"><b class="warn">아직 못 사요</b> '+cb.why.map(whyTxt).join(' / ')+'</div>';}
   $('#desc').innerHTML='<h3>'+ico(n.id,20)+' '+e[0]+' <span class="dim" style="font-size:12px">['+CAT[n.tree][0]+']</span>'+(n.dH?' <span class="dim" style="font-size:12px">합성 필요(시간 걸림)</span>':' <span class="dim" style="font-size:12px">즉시 적용</span>')+'</h3>'+e[1]+
-   '<div><span class="g">좋은 점 '+e[2]+'</span> &nbsp; <span class="r">대가 '+e[3]+'</span></div><div class="dim" style="margin-top:3px">비용: '+costStr(c)+'</div>'+(s==='buy'||s==='lock'?nodePreview(selId):'')+why+
+   '<div><span class="g">좋은 점 '+e[2]+'</span> &nbsp; <span class="r">대가 '+e[3]+'</span></div><div class="dim" style="margin-top:3px">비용: '+costStr(c)+'</div>'+gateLine(selId)+(s==='buy'||s==='lock'?nodePreview(selId):'')+why+
    '<details><summary>전문 용어로 / 실제 사례</summary><div>'+n.gain+' · '+n.tradeoff+'<br>'+n.concept+'</div></details>';
   var aff=st.rp>=c.rp;$('#evoGo').disabled=!(s==='buy'&&aff);$('#evoGo').textContent=s==='own'?'보유 중':s==='run'?'합성 중':s==='buy'&&!aff?'연구점수 부족':'개발하기';
 }
@@ -980,7 +1260,14 @@ $$('#cats .rbtn').forEach(function(b){b.innerHTML=ico(CAT[b.dataset.t][2],26)+'<
 
 // ---------- 합성 조건 선택 ----------
 function onNode(id){
+  if(gs)return; // 관문이 열려 있으면 개발하기가 다시 눌려도 관문을 건너뛰지 않아요
   var n=NODE[id],cb=canBuy(st,id);if(!cb.ok){refuse(EASY[id][0]+' 개발 불가: '+cb.why.map(whyTxt).join(', '));return;}
+  // 비용과 조건을 지금 규칙대로 확인한 뒤에야 시스템 관문이 떠요. 관문이 끝나면(닫아도) 원래 개발 흐름이 이어져요
+  if(GATE.pending(st,id)&&st.rp>=nodeCost(st,id).rp&&(n.dH===0||st.pipeline.indexOf(null)>=0)&&openGate(id,function(){onNodeGo(id);}))return;
+  onNodeGo(id);
+}
+function onNodeGo(id){
+  var n=NODE[id];
   if(n.dH===0){var r=buy(st,id);if(r!==true)refuse(r);renderTree();return;}
   var c=nodeCost(st,id),prot=isProtein(st,n);
   var cu=st.pipeline.filter(function(p){return p&&p.cond==='cool';}).length,hu=st.pipeline.filter(function(p){return p&&p.cond==='heat';}).length;
@@ -992,6 +1279,66 @@ function onNode(id){
   $('#pick').classList.add('show');
   $$('#pickBox [data-c]').forEach(function(b){b.onclick=function(){$('#pick').classList.remove('show');if(!b.dataset.c)return;var sv=$('#solv')&&$('#solv').checked;var r=buy(st,id,b.dataset.c,sv);if(r!==true)refuse(r);else sfx('start');renderTree();};});
 }
+
+// ---------- 시스템 관문 창 (개발하기를 처음 누를 때 한 번. 열려 있는 동안 halted()가 시간을 멈춰요) ----------
+var gateEl=document.createElement('div');gateEl.className='ov';gateEl.id='gateOv';gateEl.innerHTML='<div class="card gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="in" id="gateBox"></div></div>';$('#stage').insertBefore(gateEl,$('#event'));
+var gs=null; // {id, q, g(관문 진행), vals, phase: edit|passed|fail1|fail2, shown, cont}
+function gh(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function gateLine(id){var q=GATE.questFor(id),r=GATE.result(st,id);if(!q)return '';
+  return '<div class="dim" style="margin-top:3px">이 항목의 시스템: '+gh(q.system.name)+(r?(r==='pass'?' <b class="good">가동 중</b>':' <b class="warn">미가동</b>'):'')+'</div>';}
+function openGate(id,cont){var q=GATE.pending(st,id);if(!q||gs)return false;
+  gs={id:id,q:q,g:GATE.open(q),vals:{},phase:'edit',shown:null,cont:cont||null};
+  q.inputs.forEach(function(i){if(i.type==='slider')gs.vals[i.key]=String(i.def);});
+  paintGate();gateEl.classList.add('show');var f=$('#gateBox [data-k]');if(f&&f.type!=='text'&&f.inputMode!=='decimal')f.focus();return true;}
+function closeGate(){if(!gs)return;var s=gs,res;gs=null;gateEl.classList.remove('show');
+  res=GATE.settle(st,s.id,s.g);
+  say(st,res==='pass'?'시스템 가동: '+s.q.system.name:'시스템 미가동: '+s.q.system.name);
+  if($('#evoOv').classList.contains('show'))renderTree();
+  if(s.cont)s.cont();}
+function gateRetry(){if(!gs||gs.phase!=='fail1')return;gs.phase='edit';gs.shown=null;paintGate();var f=$('#gateBox [data-k]');if(f)f.focus();}
+function gateMake(){
+  if(!gs||gs.phase!=='edit')return null;
+  var bad=GATE.inputError(gs.q,gs.vals);if(bad){note(bad);return {invalid:true,msg:bad};}
+  var r=GATE.submit(gs.g,gs.vals);
+  gs.shown=r;gs.phase=r.pass?'passed':(r.retry?'fail1':'fail2');
+  sfx(r.pass?'good':(r.retry?'bad':'fail'));
+  paintGate();if(r.pass)burst($('#gRight'));
+  return r;}
+function gateInput(i){
+  var v=gs.vals[i.key],k=gh(i.key);
+  if(i.type==='num')return '<div class="gin"><label for="gi_'+k+'">'+gh(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="gi_'+k+'" data-k="'+k+'" value="'+gh(v)+'" placeholder="쉼표 없이 숫자"><span class="u">'+gh(i.unit)+'</span></div></div>';
+  if(i.type==='slider')return '<div class="gin"><label for="gi_'+k+'">'+gh(i.label)+'<b class="sv" id="gsv_'+k+'">'+gh(v)+' '+gh(i.unit)+'</b></label><input type="range" id="gi_'+k+'" data-k="'+k+'" min="'+i.min+'" max="'+i.max+'" step="'+i.step+'" value="'+gh(v)+'"></div>';
+  return '<div class="gin"><div class="lb">'+gh(i.label)+'</div><div class="opts">'+i.options.map(function(o){return '<button class="pill'+(String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';}).join('')+'</div></div>';}
+function gateGraph(pts){
+  var W=420,H=170,x=function(t){return 46+t/20*340;},y=function(c){return 16+(1-c)*110;},g='',i;
+  for(i=0;i<=4;i++){var c=i*.25;g+='<line x1="46" x2="396" y1="'+y(c)+'" y2="'+y(c)+'" stroke="#2b3d55"/><text x="40" y="'+(y(c)+4)+'" font-size="11" fill="#8da2ba" text-anchor="end">'+c.toFixed(2)+'</text>';}
+  g+='<path d="'+pts.map(function(p,k){return (k?'L':'M')+x(p[0])+' '+y(p[1]);}).join('')+'" fill="none" stroke="#3da5ff" stroke-width="3"/>';
+  pts.forEach(function(p){g+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="5" fill="#3da5ff"/><text x="'+x(p[0])+'" y="150" font-size="12" fill="#eef4fb" text-anchor="middle">'+p[0]+'분</text>';});
+  return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="시간에 따른 농도 그래프(M)">'+g+'</svg></div>';}
+function paintGate(){
+  var q=gs.q,id=gs.id,c=nodeCost(st,id).rp,lock=gs.phase!=='edit',r=gs.shown,done=gs.g.settled;
+  var left='<h3>시스템 카드</h3><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>';
+  var mid='<h3>'+gh(q.title)+'</h3><div class="goal">'+gh(q.goal)+'</div><h4>요구 조건</h4><ul>'+q.req.map(function(x){return '<li>'+gh(x)+'</li>';}).join('')+'</ul>'+
+   (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?gateGraph(q.graph):'')+
+   q.inputs.map(gateInput).join('')+(lock?'':'<button class="btn mkb" id="gMk">'+(gs.g.tries?'고쳐서 다시 내기':'시제품 만들기')+'</button>');
+  var rt='<h3>품질 검증</h3>';
+  if(!r)rt+='<p class="dim">'+(gs.g.tries?'한 번 더 고치는 중이에요. 다시 내면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 첫 미달이면 힌트와 함께 한 번 더 할 수 있어요.')+'</p>';
+  else{
+    rt+=r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
+    if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+GATE.reward(c)+'을 돌려받아요.</div>';
+    else if(r.retry)rt+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="gRt">한 번 더 고치기</button>';
+    else rt+='<div class="res no">이번에도 미달이라 시스템이 <b>미가동</b>이에요. 보상은 없고 개발은 그대로 진행돼요.</div><div class="ex"><b>해설</b><br>'+gh(r.explain)+'</div>';
+    if(done)rt+='<button class="btn nxb" id="gGo">개발 계속하기</button>';}
+  $('#gateBox').innerHTML='<div class="gtop"><div><div class="gk">시스템 관문</div><h2 id="gateT">'+gh(EASY[id][0])+', 개발 전 점검</h2></div>'+(done?'':'<button class="btn gh" id="gSkip">건너뛰고 개발하기</button>')+'</div>'+
+   '<p class="gnote">문제를 풀어 시스템을 가동하면 개발 비용(연구점수 '+c+')의 절반인 '+GATE.reward(c)+'을 돌려받아요. 못 풀어도 개발은 그대로 진행돼요. 이 창이 열려 있는 동안 시간은 멈춰요.</p>'+
+   '<div class="gcols"><div class="gpn" id="gLeft">'+left+'</div><div class="gpn" id="gMid">'+mid+'</div><div class="gpn" id="gRight">'+rt+'</div></div>';
+  $$('#gateBox [data-k]').forEach(function(e){
+    if(lock){e.disabled=true;return;}
+    var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
+    if(e.tagName==='BUTTON')e.onclick=function(){gs.vals[inp.key]=e.dataset.v;$$('#gateBox [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});};
+    else{e.oninput=function(){gs.vals[inp.key]=e.value;if(inp.type==='slider')$('#gsv_'+inp.key).textContent=e.value+' '+inp.unit;};
+      if(inp.type==='num')e.onkeydown=function(ev){if(ev.key==='Enter')gateMake();};}});
+  var b;if((b=$('#gMk')))b.onclick=gateMake;if((b=$('#gRt')))b.onclick=gateRetry;if((b=$('#gGo')))b.onclick=closeGate;if((b=$('#gSkip')))b.onclick=closeGate;}
 
 // ---------- 합성 실험실 ----------
 var DESC0=$('#desc').innerHTML;
@@ -1114,7 +1461,7 @@ $('#bMenu').onclick=openMenu;
 // 판이 바뀔 때 모든 화면 상태를 처음 값으로 되돌려요. 영구 설정(소리 끔, 한 번 본 안내 기록)과 디버그 소리 기록은 그대로 둬요
 function resetUi(){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  st=null;acc=0;prev={};selId=null;tab='A';resumeAfter=false;evOpen=false;bubKey='';seenOwned=0;seenAria=0;prevPipe=[];lastOwned=0;tipCur=null;selAdv=null;menuWas=false;
+  st=null;gs=null;acc=0;prev={};selId=null;tab='A';resumeAfter=false;evOpen=false;bubKey='';seenOwned=0;seenAria=0;prevPipe=[];lastOwned=0;tipCur=null;selAdv=null;menuWas=false;
   diff='normal';scn='std';selCo=Object.keys(COMPANIES)[0];syncStart();
   $$('.ov').forEach(function(e){e.classList.remove('show');});dlgB=[];dropTa();
   clearTimeout(noteT);var nt=$('#note');nt.style.display='none';nt.textContent='';clearTimeout(bannerT);var bn=$('#banner');bn.style.display='none';bn.textContent='';
@@ -1129,7 +1476,7 @@ function resetUi(){
 function again(){var c=st.company,d=st.diff,s=st.scn,p=st.profile;resetUi();diff=d;scn=s;selCo=c;syncStart();start(c,p);} // 환자군도 같게
 function goHome(){resetUi();$('#start').classList.add('show');}
 // Esc: 위에 있는 닫을 수 있는 창부터 닫아요. 사건 카드와 끝 화면은 닫지 않아요. [창 id, 닫는 함수]
-var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
+var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['gateOv',closeGate],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
 function escClose(){if(!$('#dlg').classList.contains('show')&&($('#event').classList.contains('show')||$('#end').classList.contains('show')))return;
   for(var i=0;i<CLOSERS.length;i++){var e=document.getElementById(CLOSERS[i][0]);if(e&&(e.classList.contains('show')||e.style.display==='block')){CLOSERS[i][1]();return;}}}
 addEventListener('keydown',function(e){if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1244,6 +1591,7 @@ function showEnd(){
   $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'36개월 완주, 승리':'패배')+'</div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
    '<div class="sub">'+PROFILES[st.profile].ko+' · '+DIFF[st.diff].ko+' · '+COMPANIES[st.company].name+' · '+SCN[st.scn].ko+'</div>'+
    '<div class="prow"><span class="pill m on">인지 '+cog+'</span><span class="pill m">신뢰도 '+Math.max(0,o.trust).toFixed(0)+'</span><span class="pill m">아밀로이드 '+o.amy.toFixed(0)+'</span>'+rivalPill(o)+'</div></div></div>'+second+
+   '<div class="rule"><b>시스템 관문 '+GATE.passed(st)+'/'+GATE.total+' 통과</b></div>'+
    '<div class="prow"><span class="dim" style="font-size:14px">달성한 도전</span>'+(done.length?done.map(function(a){return '<span class="pill s on">'+a.ko+'</span>';}).join(''):'<span class="dim" style="font-size:14px">아직 없어요</span>')+'</div>'+
    (left.length?'<details><summary>남은 도전 '+left.length+'개</summary><div style="margin-top:6px">'+left.map(function(a){return a.ko;}).join(' · ')+'</div></details>':'')+'<details><summary>등급 기준</summary><div style="margin-top:6px">'+gradeText()+'</div></details>'+(nr?'<div class="rule"><b>다음 판은?</b> '+nr+'</div>':'')+
    '<h3>결정 기록 · 정답과 비교</h3><div class="list">'+(cards||'<div class="rule">이번 판에는 결정 기록이 없어요.</div>')+'</div>'+
@@ -1290,7 +1638,12 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
     if(!pk)return ok({path:p,lead:0,dur:0,peak:-99,rms:-99});while(Math.abs(x[a])<pk*.01)a++;b=x.length-1;while(Math.abs(x[b])<pk*.01)b--;for(i=a;i<=b;i++)sq+=x[i]*x[i];
     ok({path:p,lead:Math.round(a/441*10),dur:+((b+1)/44100).toFixed(3),peak:+(20*Math.log10(pk)).toFixed(1),rms:+(10*Math.log10(sq/(b-a+1))).toFixed(1)});},no);});},
   advance:function(w){var end=st.week+w,dt=.1*K.WEEKS_PER_SEC;while(st.week<end&&!st.event&&!st.over)step(st,Math.min(dt,end-st.week));return st.week;},
-  paint:function(){if(st.event&&!evOpen)showEvent();paint();tipCheck();if(st.over)showEnd();}};
+  paint:function(){if(st.event&&!evOpen)showEvent();paint();tipCheck();if(st.over)showEnd();},
+  // 시스템 관문 디버그: gateOpen(노드 id) 창만 열기, gateNode(노드 id) 실제 개발하기 흐름, gateSubmit({키:값}) 입력하고 제출, gateRetry, gateClose, gate 현재 상태
+  gateOpen:function(id){return openGate(id,null);},gateNode:function(id){onNode(id);return !!gs;},
+  gateSubmit:function(v){if(!gs)return null;if(gs.phase==='fail1')gateRetry();for(var k in v)gs.vals[k]=v[k];return gateMake();},
+  gateRetry:function(){gateRetry();return gs?gs.phase:null;},gateClose:function(){closeGate();},
+  get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
 function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};

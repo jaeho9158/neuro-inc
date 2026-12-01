@@ -47,7 +47,7 @@ function dlg(title,body,btns){dropTa();$('#dlgT').textContent=title;$('#dlgB').t
   btns.forEach(function(b,i){var e=document.createElement('button');e.className='btn'+(b[2]?' gh':'');e.textContent=b[0];e.onclick=function(){dlgClose(i);};box.appendChild(e);});
   $('#dlg').classList.add('show');box.firstChild.focus();}
 function dlgClose(i){$('#dlg').classList.remove('show');dropTa();var b=dlgB[i];dlgB=[];if(b&&b[1])b[1]();}
-function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||$('#quizOv').classList.contains('show');}
+function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||(gateEl&&gateEl.classList.contains('show'))||$('#quizOv').classList.contains('show');}
 function smallOpen(){return $('#small').classList.contains('show');}
 function blocked(){return !st||$$('.ov.show').length>0;} // 게임이 없거나 창이 열려 있으면 HUD 버튼은 아무 일도 안 해요
 // [쉬운 이름, 무슨 일을 하나, 좋은 점, 대가]
@@ -140,7 +140,7 @@ var STEPS=[
  {t:'#brain',h:'뇌 지도, 시간과의 싸움',b:'<b class="bad">빨간 원</b>은 나쁜 단백질 <b>타우</b>예요(숫자는 농도). 점선을 따라 시간이 지나면 다음 영역으로 번지고, <b>감각운동피질</b>이 빨개지면 져요. 주황 점은 아밀로이드 찌꺼기고, 약으로 지울 수 있어요.'},
  {t:'#goal,#bEvo',h:'지금 할 일과 개발 버튼',b:'위쪽 초록 상자 <b class="good">지금 할 일</b>이 다음에 할 일을 알려 줘요. 왼쪽 아래 <b class="good">개발</b> 버튼을 누르면 약을 강화하는 트리가 열려요. 비용은 왼쪽 위 <b>연구점수</b>이고, 시간이 지나면 쌓여요.'},
  {t:'#hudR',h:'약 성능과 투여량',b:'오른쪽은 지금 약의 성능이에요. 줄을 누르면 설명이 열리고, 개발할 때마다 <b class="good">초록</b>(좋아짐)이나 <b class="warn">주황</b>(나빠짐)으로 깜빡여요. <b>투여량</b>을 올리면 찌꺼기가 빨리 지워지지만 <b class="warn">부작용</b>(뇌 부종·출혈) 위험이 커져 신뢰도가 깎여요.'},
- {t:'#speed',h:'시작과 경쟁사',b:'게임은 멈춘 채로 시작해요. 오른쪽 아래 재생 버튼이나 스페이스바를 누르면 흘러가요. 위쪽 <b>경쟁사 승인까지</b> 막대가 100%가 되면 경쟁사가 먼저 허가를 받아 최고 등급이 제한돼요.'}];
+ {t:'#speed',h:'시작과 경쟁사',b:'게임은 멈춘 채로 시작해요. 오른쪽 아래 재생 버튼이나 스페이스바를 누르면 흘러가요. 위쪽 <b>경쟁사 승인까지</b> 막대가 100%가 되면 경쟁사가 먼저 허가를 받아 최고 등급이 제한돼요. 개발 항목 열 개에는 <b>시스템 관문</b>이 있어요. 처음 개발할 때 퀴즈를 풀면 비용의 절반을 돌려받고, 못 풀어도 개발은 진행돼요.'}];
 function coach(i){$$('.hl').forEach(function(e){e.classList.remove('hl');});var c=$('#coach');if(i<0||i>=STEPS.length){c.style.display='none';try{localStorage.setItem('neuroinc.tut','1');}catch(e){}return;}
   var s=STEPS[i];$$(s.t).forEach(function(e){e.classList.add('hl');});
   c.innerHTML='<b>'+s.h+'</b><p>'+s.b+'</p><div class="nav"><button class="btn gh" id="cSkip">닫기</button><span class="dim">'+(i+1)+' / '+STEPS.length+'</span><span>'+(i?'<button class="btn gh" id="cPrev">이전</button> ':'')+'<button class="btn" id="cNext">'+(i===STEPS.length-1?'알겠어요':'다음')+'</button></span></div>';
@@ -220,7 +220,7 @@ function renderDesc(){
   var n=NODE[selId],e=EASY[selId],s=nState(n),cb=canBuy(st,selId),c=nodeCost(st,selId);
   var why='';if(s==='lock'||s==='x'){why='<div class="rule" style="margin:6px 0 0"><b class="warn">아직 못 사요</b> '+cb.why.map(whyTxt).join(' / ')+'</div>';}
   $('#desc').innerHTML='<h3>'+ico(n.id,20)+' '+e[0]+' <span class="dim" style="font-size:12px">['+CAT[n.tree][0]+']</span>'+(n.dH?' <span class="dim" style="font-size:12px">합성 필요(시간 걸림)</span>':' <span class="dim" style="font-size:12px">즉시 적용</span>')+'</h3>'+e[1]+
-   '<div><span class="g">좋은 점 '+e[2]+'</span> &nbsp; <span class="r">대가 '+e[3]+'</span></div><div class="dim" style="margin-top:3px">비용: '+costStr(c)+'</div>'+(s==='buy'||s==='lock'?nodePreview(selId):'')+why+
+   '<div><span class="g">좋은 점 '+e[2]+'</span> &nbsp; <span class="r">대가 '+e[3]+'</span></div><div class="dim" style="margin-top:3px">비용: '+costStr(c)+'</div>'+gateLine(selId)+(s==='buy'||s==='lock'?nodePreview(selId):'')+why+
    '<details><summary>전문 용어로 / 실제 사례</summary><div>'+n.gain+' · '+n.tradeoff+'<br>'+n.concept+'</div></details>';
   var aff=st.rp>=c.rp;$('#evoGo').disabled=!(s==='buy'&&aff);$('#evoGo').textContent=s==='own'?'보유 중':s==='run'?'합성 중':s==='buy'&&!aff?'연구점수 부족':'개발하기';
 }
@@ -233,7 +233,14 @@ $$('#cats .rbtn').forEach(function(b){b.innerHTML=ico(CAT[b.dataset.t][2],26)+'<
 
 // ---------- 합성 조건 선택 ----------
 function onNode(id){
+  if(gs)return; // 관문이 열려 있으면 개발하기가 다시 눌려도 관문을 건너뛰지 않아요
   var n=NODE[id],cb=canBuy(st,id);if(!cb.ok){refuse(EASY[id][0]+' 개발 불가: '+cb.why.map(whyTxt).join(', '));return;}
+  // 비용과 조건을 지금 규칙대로 확인한 뒤에야 시스템 관문이 떠요. 관문이 끝나면(닫아도) 원래 개발 흐름이 이어져요
+  if(GATE.pending(st,id)&&st.rp>=nodeCost(st,id).rp&&(n.dH===0||st.pipeline.indexOf(null)>=0)&&openGate(id,function(){onNodeGo(id);}))return;
+  onNodeGo(id);
+}
+function onNodeGo(id){
+  var n=NODE[id];
   if(n.dH===0){var r=buy(st,id);if(r!==true)refuse(r);renderTree();return;}
   var c=nodeCost(st,id),prot=isProtein(st,n);
   var cu=st.pipeline.filter(function(p){return p&&p.cond==='cool';}).length,hu=st.pipeline.filter(function(p){return p&&p.cond==='heat';}).length;
@@ -245,6 +252,66 @@ function onNode(id){
   $('#pick').classList.add('show');
   $$('#pickBox [data-c]').forEach(function(b){b.onclick=function(){$('#pick').classList.remove('show');if(!b.dataset.c)return;var sv=$('#solv')&&$('#solv').checked;var r=buy(st,id,b.dataset.c,sv);if(r!==true)refuse(r);else sfx('start');renderTree();};});
 }
+
+// ---------- 시스템 관문 창 (개발하기를 처음 누를 때 한 번. 열려 있는 동안 halted()가 시간을 멈춰요) ----------
+var gateEl=document.createElement('div');gateEl.className='ov';gateEl.id='gateOv';gateEl.innerHTML='<div class="card gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="in" id="gateBox"></div></div>';$('#stage').insertBefore(gateEl,$('#event'));
+var gs=null; // {id, q, g(관문 진행), vals, phase: edit|passed|fail1|fail2, shown, cont}
+function gh(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function gateLine(id){var q=GATE.questFor(id),r=GATE.result(st,id);if(!q)return '';
+  return '<div class="dim" style="margin-top:3px">이 항목의 시스템: '+gh(q.system.name)+(r?(r==='pass'?' <b class="good">가동 중</b>':' <b class="warn">미가동</b>'):'')+'</div>';}
+function openGate(id,cont){var q=GATE.pending(st,id);if(!q||gs)return false;
+  gs={id:id,q:q,g:GATE.open(q),vals:{},phase:'edit',shown:null,cont:cont||null};
+  q.inputs.forEach(function(i){if(i.type==='slider')gs.vals[i.key]=String(i.def);});
+  paintGate();gateEl.classList.add('show');var f=$('#gateBox [data-k]');if(f&&f.type!=='text'&&f.inputMode!=='decimal')f.focus();return true;}
+function closeGate(){if(!gs)return;var s=gs,res;gs=null;gateEl.classList.remove('show');
+  res=GATE.settle(st,s.id,s.g);
+  say(st,res==='pass'?'시스템 가동: '+s.q.system.name:'시스템 미가동: '+s.q.system.name);
+  if($('#evoOv').classList.contains('show'))renderTree();
+  if(s.cont)s.cont();}
+function gateRetry(){if(!gs||gs.phase!=='fail1')return;gs.phase='edit';gs.shown=null;paintGate();var f=$('#gateBox [data-k]');if(f)f.focus();}
+function gateMake(){
+  if(!gs||gs.phase!=='edit')return null;
+  var bad=GATE.inputError(gs.q,gs.vals);if(bad){note(bad);return {invalid:true,msg:bad};}
+  var r=GATE.submit(gs.g,gs.vals);
+  gs.shown=r;gs.phase=r.pass?'passed':(r.retry?'fail1':'fail2');
+  sfx(r.pass?'good':(r.retry?'bad':'fail'));
+  paintGate();if(r.pass)burst($('#gRight'));
+  return r;}
+function gateInput(i){
+  var v=gs.vals[i.key],k=gh(i.key);
+  if(i.type==='num')return '<div class="gin"><label for="gi_'+k+'">'+gh(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="gi_'+k+'" data-k="'+k+'" value="'+gh(v)+'" placeholder="쉼표 없이 숫자"><span class="u">'+gh(i.unit)+'</span></div></div>';
+  if(i.type==='slider')return '<div class="gin"><label for="gi_'+k+'">'+gh(i.label)+'<b class="sv" id="gsv_'+k+'">'+gh(v)+' '+gh(i.unit)+'</b></label><input type="range" id="gi_'+k+'" data-k="'+k+'" min="'+i.min+'" max="'+i.max+'" step="'+i.step+'" value="'+gh(v)+'"></div>';
+  return '<div class="gin"><div class="lb">'+gh(i.label)+'</div><div class="opts">'+i.options.map(function(o){return '<button class="pill'+(String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';}).join('')+'</div></div>';}
+function gateGraph(pts){
+  var W=420,H=170,x=function(t){return 46+t/20*340;},y=function(c){return 16+(1-c)*110;},g='',i;
+  for(i=0;i<=4;i++){var c=i*.25;g+='<line x1="46" x2="396" y1="'+y(c)+'" y2="'+y(c)+'" stroke="#2b3d55"/><text x="40" y="'+(y(c)+4)+'" font-size="11" fill="#8da2ba" text-anchor="end">'+c.toFixed(2)+'</text>';}
+  g+='<path d="'+pts.map(function(p,k){return (k?'L':'M')+x(p[0])+' '+y(p[1]);}).join('')+'" fill="none" stroke="#3da5ff" stroke-width="3"/>';
+  pts.forEach(function(p){g+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="5" fill="#3da5ff"/><text x="'+x(p[0])+'" y="150" font-size="12" fill="#eef4fb" text-anchor="middle">'+p[0]+'분</text>';});
+  return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="시간에 따른 농도 그래프(M)">'+g+'</svg></div>';}
+function paintGate(){
+  var q=gs.q,id=gs.id,c=nodeCost(st,id).rp,lock=gs.phase!=='edit',r=gs.shown,done=gs.g.settled;
+  var left='<h3>시스템 카드</h3><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>';
+  var mid='<h3>'+gh(q.title)+'</h3><div class="goal">'+gh(q.goal)+'</div><h4>요구 조건</h4><ul>'+q.req.map(function(x){return '<li>'+gh(x)+'</li>';}).join('')+'</ul>'+
+   (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?gateGraph(q.graph):'')+
+   q.inputs.map(gateInput).join('')+(lock?'':'<button class="btn mkb" id="gMk">'+(gs.g.tries?'고쳐서 다시 내기':'시제품 만들기')+'</button>');
+  var rt='<h3>품질 검증</h3>';
+  if(!r)rt+='<p class="dim">'+(gs.g.tries?'한 번 더 고치는 중이에요. 다시 내면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 첫 미달이면 힌트와 함께 한 번 더 할 수 있어요.')+'</p>';
+  else{
+    rt+=r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
+    if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+GATE.reward(c)+'을 돌려받아요.</div>';
+    else if(r.retry)rt+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="gRt">한 번 더 고치기</button>';
+    else rt+='<div class="res no">이번에도 미달이라 시스템이 <b>미가동</b>이에요. 보상은 없고 개발은 그대로 진행돼요.</div><div class="ex"><b>해설</b><br>'+gh(r.explain)+'</div>';
+    if(done)rt+='<button class="btn nxb" id="gGo">개발 계속하기</button>';}
+  $('#gateBox').innerHTML='<div class="gtop"><div><div class="gk">시스템 관문</div><h2 id="gateT">'+gh(EASY[id][0])+', 개발 전 점검</h2></div>'+(done?'':'<button class="btn gh" id="gSkip">건너뛰고 개발하기</button>')+'</div>'+
+   '<p class="gnote">문제를 풀어 시스템을 가동하면 개발 비용(연구점수 '+c+')의 절반인 '+GATE.reward(c)+'을 돌려받아요. 못 풀어도 개발은 그대로 진행돼요. 이 창이 열려 있는 동안 시간은 멈춰요.</p>'+
+   '<div class="gcols"><div class="gpn" id="gLeft">'+left+'</div><div class="gpn" id="gMid">'+mid+'</div><div class="gpn" id="gRight">'+rt+'</div></div>';
+  $$('#gateBox [data-k]').forEach(function(e){
+    if(lock){e.disabled=true;return;}
+    var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
+    if(e.tagName==='BUTTON')e.onclick=function(){gs.vals[inp.key]=e.dataset.v;$$('#gateBox [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});};
+    else{e.oninput=function(){gs.vals[inp.key]=e.value;if(inp.type==='slider')$('#gsv_'+inp.key).textContent=e.value+' '+inp.unit;};
+      if(inp.type==='num')e.onkeydown=function(ev){if(ev.key==='Enter')gateMake();};}});
+  var b;if((b=$('#gMk')))b.onclick=gateMake;if((b=$('#gRt')))b.onclick=gateRetry;if((b=$('#gGo')))b.onclick=closeGate;if((b=$('#gSkip')))b.onclick=closeGate;}
 
 // ---------- 합성 실험실 ----------
 var DESC0=$('#desc').innerHTML;
@@ -367,7 +434,7 @@ $('#bMenu').onclick=openMenu;
 // 판이 바뀔 때 모든 화면 상태를 처음 값으로 되돌려요. 영구 설정(소리 끔, 한 번 본 안내 기록)과 디버그 소리 기록은 그대로 둬요
 function resetUi(){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  st=null;acc=0;prev={};selId=null;tab='A';resumeAfter=false;evOpen=false;bubKey='';seenOwned=0;seenAria=0;prevPipe=[];lastOwned=0;tipCur=null;selAdv=null;menuWas=false;
+  st=null;gs=null;acc=0;prev={};selId=null;tab='A';resumeAfter=false;evOpen=false;bubKey='';seenOwned=0;seenAria=0;prevPipe=[];lastOwned=0;tipCur=null;selAdv=null;menuWas=false;
   diff='normal';scn='std';selCo=Object.keys(COMPANIES)[0];syncStart();
   $$('.ov').forEach(function(e){e.classList.remove('show');});dlgB=[];dropTa();
   clearTimeout(noteT);var nt=$('#note');nt.style.display='none';nt.textContent='';clearTimeout(bannerT);var bn=$('#banner');bn.style.display='none';bn.textContent='';
@@ -382,7 +449,7 @@ function resetUi(){
 function again(){var c=st.company,d=st.diff,s=st.scn,p=st.profile;resetUi();diff=d;scn=s;selCo=c;syncStart();start(c,p);} // 환자군도 같게
 function goHome(){resetUi();$('#start').classList.add('show');}
 // Esc: 위에 있는 닫을 수 있는 창부터 닫아요. 사건 카드와 끝 화면은 닫지 않아요. [창 id, 닫는 함수]
-var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
+var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['gateOv',closeGate],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
 function escClose(){if(!$('#dlg').classList.contains('show')&&($('#event').classList.contains('show')||$('#end').classList.contains('show')))return;
   for(var i=0;i<CLOSERS.length;i++){var e=document.getElementById(CLOSERS[i][0]);if(e&&(e.classList.contains('show')||e.style.display==='block')){CLOSERS[i][1]();return;}}}
 addEventListener('keydown',function(e){if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -497,6 +564,7 @@ function showEnd(){
   $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'36개월 완주, 승리':'패배')+'</div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
    '<div class="sub">'+PROFILES[st.profile].ko+' · '+DIFF[st.diff].ko+' · '+COMPANIES[st.company].name+' · '+SCN[st.scn].ko+'</div>'+
    '<div class="prow"><span class="pill m on">인지 '+cog+'</span><span class="pill m">신뢰도 '+Math.max(0,o.trust).toFixed(0)+'</span><span class="pill m">아밀로이드 '+o.amy.toFixed(0)+'</span>'+rivalPill(o)+'</div></div></div>'+second+
+   '<div class="rule"><b>시스템 관문 '+GATE.passed(st)+'/'+GATE.total+' 통과</b></div>'+
    '<div class="prow"><span class="dim" style="font-size:14px">달성한 도전</span>'+(done.length?done.map(function(a){return '<span class="pill s on">'+a.ko+'</span>';}).join(''):'<span class="dim" style="font-size:14px">아직 없어요</span>')+'</div>'+
    (left.length?'<details><summary>남은 도전 '+left.length+'개</summary><div style="margin-top:6px">'+left.map(function(a){return a.ko;}).join(' · ')+'</div></details>':'')+'<details><summary>등급 기준</summary><div style="margin-top:6px">'+gradeText()+'</div></details>'+(nr?'<div class="rule"><b>다음 판은?</b> '+nr+'</div>':'')+
    '<h3>결정 기록 · 정답과 비교</h3><div class="list">'+(cards||'<div class="rule">이번 판에는 결정 기록이 없어요.</div>')+'</div>'+
@@ -543,7 +611,12 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
     if(!pk)return ok({path:p,lead:0,dur:0,peak:-99,rms:-99});while(Math.abs(x[a])<pk*.01)a++;b=x.length-1;while(Math.abs(x[b])<pk*.01)b--;for(i=a;i<=b;i++)sq+=x[i]*x[i];
     ok({path:p,lead:Math.round(a/441*10),dur:+((b+1)/44100).toFixed(3),peak:+(20*Math.log10(pk)).toFixed(1),rms:+(10*Math.log10(sq/(b-a+1))).toFixed(1)});},no);});},
   advance:function(w){var end=st.week+w,dt=.1*K.WEEKS_PER_SEC;while(st.week<end&&!st.event&&!st.over)step(st,Math.min(dt,end-st.week));return st.week;},
-  paint:function(){if(st.event&&!evOpen)showEvent();paint();tipCheck();if(st.over)showEnd();}};
+  paint:function(){if(st.event&&!evOpen)showEvent();paint();tipCheck();if(st.over)showEnd();},
+  // 시스템 관문 디버그: gateOpen(노드 id) 창만 열기, gateNode(노드 id) 실제 개발하기 흐름, gateSubmit({키:값}) 입력하고 제출, gateRetry, gateClose, gate 현재 상태
+  gateOpen:function(id){return openGate(id,null);},gateNode:function(id){onNode(id);return !!gs;},
+  gateSubmit:function(v){if(!gs)return null;if(gs.phase==='fail1')gateRetry();for(var k in v)gs.vals[k]=v[k];return gateMake();},
+  gateRetry:function(){gateRetry();return gs?gs.phase:null;},gateClose:function(){closeGate();},
+  get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
 function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};

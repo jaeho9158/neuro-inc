@@ -1,7 +1,7 @@
 // node balance.test.js [_engine.js]: 엔진만 읽어 렌더링 없이 밸런싱 검증
 const fs = require('fs'), path = require('path');
 const code = fs.readFileSync(process.argv[2] || path.join(__dirname, '_engine.js'), 'utf8');
-const E = new Function(code + '; return {runTrial,trialEval,trialReport,K,LAB,labCraft,labAttach,labOrder,orderCost,NODE,computeDrug,simulate,newState,buy,step,canBuy,condMult,COMPANIES,PROFILES,EVENTS,resolveEvent,SCN,phaseOf,achievements,nodeCost,ADVISORS,applyAdvisor,collectBubble,trialForecast,trialBlock};')();
+const E = new Function(code + '; return {runTrial,trialEval,trialReport,K,LAB,labCraft,labAttach,labOrder,orderCost,NODE,computeDrug,simulate,newState,buy,step,canBuy,condMult,COMPANIES,PROFILES,EVENTS,resolveEvent,SCN,phaseOf,achievements,nodeCost,ADVISORS,applyAdvisor,collectBubble,trialForecast,trialBlock,GATE,cancel};')();
 let fails = 0;
 const ok = (name, cond, info) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!cond) fails++; };
 const seeds = [1, 2, 3, 4, 5, 6];
@@ -211,4 +211,36 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  ok('S3 항체 약: 온도를 맞게 고르고 에탄올 용매를 써도 좋은 온도 선택으로 기록, 용매 문장이 뉴스',r===true&&lg.good===true&&z.news[0]===sentence&&z.pipeline[0].mult<1&&/^온도 선택은 알맞아 연구점수 \+\d+$/.test(z.news[1])&&z.news.every(t=>t.indexOf('수율이 좋아')<0),z.news.join(' | '));
  const w=E.newState('antibody_house',1,'normal','early');w.rp=99;w.lab.ethanol=1;E.buy(w,'B1','heat',true);
  ok('S3 온도가 틀리면 여전히 틀린 선택으로 기록',w.log[w.log.length-1].good===false);}
+// P7 시스템 관문 (개발 트리 항목 10개, 퀘스트 판정 그대로)
+{const G=E.GATE,M=G.map,ids=Object.keys(M);
+ const title=['주사 용매 만들기','원액 농도 맞추기','합성 촉매 고르기','반응 속도 올리기','분해 속도 재기','유통기한 정하기','공정 산소 만들기','산소 용기 고르기','저온 운반 액체','뇌 전달 펌프'];
+ const want={A7:1,B1:2,B2:3,B3:4,B4:5,C6:6,B5:7,A2:8,C7:9,A3:10};
+ ok('G1 관문 10개가 지정한 개발 항목에 하나씩 붙음',ids.length===10&&ids.every(k=>M[k]===want[k]&&E.NODE[k])&&new Set(ids.map(k=>M[k])).size===10);
+ ok('G1 관문 제목이 순서대로 맞음',ids.every(k=>G.questFor(k).title===title[M[k]-1]));
+ ok('G1 시스템 카드: 진화형 2~4개, 각 진화형에 케미몬 있음',G.quests.every(q=>q.system.name&&q.system.evos.length>=2&&q.system.evos.length<=4&&q.system.evos.every(e=>e.mons.length>0)));
+ ok('G2 10개 모두 정답 예가 통과',ids.every(k=>{const q=G.questFor(k),g=G.open(q),r=G.submit(g,q.ans);return r.pass&&!r.retry&&g.pass&&g.settled;}));
+ const bad={A7:{g:5},B1:{v:100},B2:{a:'neg',b:'pos'},B3:{t:20,c:'no'},B4:{r:0.5},C6:{m:6},B5:{m:64},A2:{v:5},C7:{m:0.5},A3:{c:290}};
+ ok('G2 대표 오답 10개 모두 미달',ids.every(k=>{const q=G.questFor(k),r=G.evalQuest(q,bad[k]);return !r.invalid&&!r.pass&&r.rows.some(x=>!x.ok&&x.hint);}));
+ {const q=G.questFor('A7'),g=G.open(q);const r1=G.submit(g,{g:5}),r2=G.submit(g,{g:5}),r3=G.submit(g,q.ans);
+  ok('G3 첫 미달은 한 번 더, 두 번째 미달은 해설과 함께 끝, 끝난 뒤엔 못 냄',r1.retry&&!r1.explain&&!r2.retry&&r2.explain===q.explain&&g.settled&&!g.pass&&r3.invalid);
+  const g2=G.open(q);G.submit(g2,{g:5});const r4=G.submit(g2,q.ans);ok('G3 한 번 미달 뒤 고쳐서 통과해도 통과',r4.pass&&g2.pass);
+  ok('G3 형식이 틀린 입력은 시도로 안 셈',(()=>{const g3=G.open(q),r=G.submit(g3,{g:'abc'});return r.invalid&&g3.tries===0;})());}
+ const mk=()=>{const z=E.newState('antibody_house',1,'normal','early');z.rp=200;return z;};
+ {const z=mk(),q=G.questFor('B1');ok('G4 처음엔 관문이 뜨고, 기록하면 다시 안 뜸',G.pending(z,'B1')===q&&G.pending(z,'A1')===null);
+  const g=G.open(q);G.submit(g,q.ans);ok('G4 통과 기록',G.settle(z,'B1',g)==='pass'&&G.pending(z,'B1')===null&&G.result(z,'B1')==='pass'&&G.passed(z)===1);
+  ok('G4 한 번 기록한 뒤 다시 기록해도 안 바뀜',G.settle(z,'B1',G.open(q))==='pass');}
+ {const z=mk(),y=mk(),c=E.nodeCost(z,'B1').rp,q=G.questFor('B1'),g=G.open(q);G.submit(g,q.ans);G.settle(z,'B1',g);
+  E.buy(z,'B1','cool');E.buy(y,'B1','cool'); // y 는 관문 없이 같은 개발(알맞은 조건 보너스는 둘 다 같음)
+  ok('G5 통과하면 개발 시작 때 비용의 절반(내림)을 돌려받음',z.rp-y.rp===Math.floor(c/2)&&z.gates.B1.rp===Math.floor(c/2),c+' / '+(z.rp-y.rp));
+  for(const x of [z,y]){E.cancel(x,x.pipeline.findIndex(p=>p&&p.nodeId==='B1'));E.buy(x,'B1','cool');}
+  ok('G5 보상은 한 번만(취소하고 다시 개발해도 또 안 줌)',z.rp-y.rp===Math.floor(c/2));}
+ ok('G5 보상 내림 계산',G.reward(10)===5&&G.reward(15)===7&&G.reward(0)===0);
+ {const z=mk(),y=mk();z.owned=['A6'];y.owned=['A6'];const g=G.open(G.questFor('A7'));G.submit(g,{g:5});G.submit(g,{g:5});G.settle(z,'A7',g);
+  E.buy(z,'A7','heat');E.buy(y,'A7','heat');ok('G6 두 번 미달이면 보상 없이 개발은 진행',G.result(z,'A7')==='fail'&&z.rp===y.rp&&z.gates.A7.rp===undefined&&z.pipeline.some(p=>p&&p.nodeId==='A7'));}
+ {const z=mk(),g=G.open(G.questFor('C6'));z.owned=['C1','C3'];G.settle(z,'C6',g);const rp0=z.rp,c=E.nodeCost(z,'C6').rp;
+  ok('G6 안 풀고 닫으면 미가동(skip), 보상 없이 즉시 개발',G.result(z,'C6')==='skip'&&E.buy(z,'C6')===true&&z.rp===rp0-c&&z.owned.indexOf('C6')>=0&&G.passed(z)===0);}
+ {const a=E.simulate({order:P.early,profile:'early',dose:()=>5},3),b=E.simulate({order:P.early,profile:'early',dose:()=>5},3);
+  const z=E.newState('antibody_house',3,'normal','early');
+  ok('G7 시뮬레이션은 관문과 상관없음(같은 결과, 기록 없음)',JSON.stringify(a)===JSON.stringify(b)&&z.gates===undefined);}
+}
 console.log(fails ? '\n' + fails + ' FAILED' : '\nALL PASS'); process.exit(fails ? 1 : 0);
