@@ -111,10 +111,10 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
 .btn.gh{background:none;border:3px solid var(--line2);color:var(--txt)}
 #start{background:var(--sea);align-items:flex-start;justify-content:center;overflow:hidden}
 #start .deco{position:absolute;left:0;top:0;opacity:.5;pointer-events:none}
-#start .col{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:58px}
+#start .col{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:36px}
 #start .lg{display:flex;align-items:center;gap:20px}#start .logo{font-size:84px;letter-spacing:2px}
 #start .sub{color:#9fb4cf;font-size:20px}
-#start .row{display:flex;align-items:center;gap:16px;color:var(--dim)}#start .pills{margin:0;gap:14px}
+#start .row{display:flex;align-items:center;gap:16px;color:var(--dim)}#start .pills{margin:0;gap:14px}#parts .pill.lock{opacity:.45}
 #start .pill{padding:8px 26px;font-size:20px;font-weight:900}
 #cos{display:flex;gap:26px;margin-top:6px}
 #start .co{display:block;width:340px;text-align:center;padding:26px;margin:0;border-radius:22px;background:var(--panel);border:3px solid var(--line)}
@@ -277,6 +277,7 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
  <div class="col">
   <div class="lg"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="#0f1d2e" stroke="#e0242b" stroke-width="7"/><circle cx="48" cy="48" r="11" fill="#e0242b"/><g stroke="#e0242b" stroke-width="6" stroke-linecap="round"><path d="M48 37V18M48 59v19M37 48H18M59 48h19M40 40L27 27M56 56l13 13M56 40l13-13M40 56L27 69"/></g></svg><div class="logo">NEURO <i>INC.</i></div></div>
   <div class="sub">알츠하이머를 막는 약을 설계하세요</div>
+  <div class="row"><span>질병</span><div class="pills" id="parts"></div></div>
   <div class="row"><span>난이도</span><div class="pills" id="diffs"></div></div><div class="dsc" id="diffD"></div>
   <div class="row"><span>시나리오</span><div class="pills" id="scns"></div></div><div class="dsc" id="scnD"></div>
   <div id="cos"></div>
