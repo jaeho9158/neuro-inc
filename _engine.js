@@ -1095,7 +1095,6 @@ var Q4 = [
 // ---------- 시제품 만들기 전 미리보기. 판정(check)이 이미 계산하는 값만 같은 식으로 보여 주고, 통과와 미달은 말하지 않아요 ----------
 // 돌려주는 값: { m: 그림에 쓰는 값, line: 한 줄 글(없으면 빈 글), nums: 그 글에 든 수치 글자들 }
 function decayTime(T) { return 80 / Math.pow(2, (T - 20) / 10); }
-function prodRate(T, c) { return { 300: 60, 450: 25, 600: 8 }[T] / ({ 300: 10, 450: 1, 600: 0.5 }[T] / (c === 'yes' ? 2 : 1)); }
 function sugarConc(g) { return g / 342 / 0.5; }
 function syrupBp(g) { return 100 + 0.52 * (g / 342); }
 function saltFp(g) { return -1.86 * 2 * g / 58.5; }
@@ -1128,12 +1127,12 @@ var LIVE = {
   },
   'p2.6': function (v) { return mk({ a: pk(v, 'a'), b: pk(v, 'b') }, []); },
   'p2.7': function (v) {
-    var T = pk(v, 't') === '' ? NaN : Number(v.t), c = pk(v, 'c'), r = ok(T) && c ? prodRate(T, c) : null;
-    return mk({ T: ok(T) ? T : null, c: c, y: ok(T) ? { 300: 60, 450: 25, 600: 8 }[T] : null, tm: ok(T) ? { 300: 10, 450: 1, 600: 0.5 }[T] / (c === 'yes' ? 2 : 1) : null }, r === null ? [] : [['시간당 생산 ' + fmt(r, 1), fmt(r, 1)]]);
+    var T = pk(v, 't') === '' ? NaN : Number(v.t);
+    return mk({ T: ok(T) ? T : null, c: pk(v, 'c') }, []);
   },
   'p2.8': function (v, ev) {
-    var p = pk(v, 'p'), t = pk(v, 't'), c = pk(v, 'c'), s = pk(v, 's'), all = !!(p && t && c && s), sc = all ? plantScore(v, ev) : null;
-    return mk({ p: p ? Number(p) : 0, T: t ? Number(t) : null, c: c, s: s }, all ? [['점수 ' + fmt(sc, 2), fmt(sc, 2)]] : []);
+    var p = pk(v, 'p'), t = pk(v, 't');
+    return mk({ p: p ? Number(p) : 0, T: t ? Number(t) : null, c: pk(v, 'c'), s: pk(v, 's') }, []);
   },
   'p3.1': function (v) {
     var g = nm(v, 'g');
@@ -1284,6 +1283,6 @@ function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, 
 return { parts: PARTS, partById: partById, chapterAt: chapterAt, ptsPer: ptsPer, view: view, inputError: inputError, evalQ: evalQ, newRun: newRun, cur: cur, enter: enter, setEvent: setEvent,
   submit: submit, next: next, jumpTo: jumpTo, scoreOf: scoreOf, gradeOf: gradeOf, finish: finish, GRADES: GRADES_M, DISCLAIMER: DISCLAIMER_M, SHELF_TARGET: SHELF_TARGET, shelfOf: shelfOf,
   plantScore: plantScore, plantGoal: plantGoal,
-  live: live, decayTime: decayTime, prodRate: prodRate, sugarConc: sugarConc, syrupBp: syrupBp, saltFp: saltFp, clotTime: clotTime };
+  live: live, decayTime: decayTime, sugarConc: sugarConc, syrupBp: syrupBp, saltFp: saltFp, clotTime: clotTime };
 })();
 // ===================== ENGINE END =====================

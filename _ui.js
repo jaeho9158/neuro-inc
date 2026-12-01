@@ -520,7 +520,7 @@ var B='#34496a',D='#8da2ba',W='#eef4fb',G='#3fe08a',R='#e0242b',L='#3da5ff',A='#
   T={};
 
 T['p2.1']={ro:1,g:'<clipPath id="a_c1"><rect x="54" y="26" width="350" height="134"/></clipPath><g clip-path="url(#a_c1)">'+ln(54,26,560,26,A,3,'ln',' stroke-dasharray="7 5" style="transform-origin:54px 26px;opacity:0"')+'</g>',
-  u:function(m){O('ln','opacity',m.a==null?0:1);if(m.a!=null)rot('ln',Math.atan(cl(m.a,0,1)*134/17.5)*180/Math.PI);}};
+  u:function(m,ev,ph){O('ln','opacity',m.a==null||ph==='edit'?0:1);if(m.a!=null)rot('ln',Math.atan(cl(m.a,0,1)*134/17.5)*180/Math.PI);}};
 
 T['p2.2']={ro:1,s:'<path d="M30 100 A60 60 0 0 1 150 100" fill="none" stroke="'+B+'" stroke-width="3" stroke-linecap="round"/>'+ln(132.1,69.4,145,60,R,4)+tx(28,118,'20℃')+tx(152,118,'70℃')+tx(158,52,'안전선 60℃',R,'start')
   +ln(90,100,90,52,A,4,'nd',' style="transform-origin:90px 100px"')+'<circle cx="90" cy="100" r="5" fill="'+W+'"/>'
@@ -534,7 +534,7 @@ T['p2.3']={s:[['(가) 실험실 산소 발생기',44,'a'],['(나) 약국용 소�
 
 T['p2.4']={ro:1,s:'<g id="a_gp" class="tr">'+[0,1,2].map(function(i){return '<rect id="a_s'+i+'" class="tr" x="0" y="'+(120-[100,50,25][i])+'" width="1" height="'+[100,50,25][i]+'" fill="'+L+'" fill-opacity="'+[.9,.65,.45][i]+'"/>';}).join('')+ln(40,16,40,124,A,3,'ed')+'</g>'
   +'<line x1="40" y1="120" x2="420" y2="120" stroke="'+B+'" stroke-width="3"/><line x1="40" y1="107.5" x2="420" y2="107.5" stroke="'+D+'" stroke-width="1.5" stroke-dasharray="4 4"/>'
-  +tx(34,24,'1.2 M',D,'end')+tx(34,104,'0.15 M',D,'end')+tx(40,138,'0')+tx(230,138,'12')+tx(420,138,'24 개월',D,'end'),
+  +tx(34,24,'1.2 M',D,'end')+tx(2,104,'0.15 M',D,'start')+tx(40,138,'0'),
   u:function(m){var w=m.hl*380/24;O('gp','opacity',m.ready?1:.35);[0,1,2].forEach(function(i){O('s'+i,'transform','translateX('+(40+i*w)+'px) scaleX('+w+')');});O('ed','transform','translateX('+(3*w)+'px)');}};
 
 T['p2.5']={ro:1,vb:34,g:ln(54,26,54,160,G,3,'mk',' stroke-dasharray="5 4" style="opacity:0"'),
@@ -548,16 +548,16 @@ T['p2.6']={s:'<rect x="36" y="20" width="76" height="110" rx="8" fill="none" str
   +tx(300,108,'H₂ + I₂',W,'end',16,'e2l')+tx(322,108,'⇌',W,'middle',16)+tx(344,108,'2HI',W,'start',16,'e2r'),
   u:function(m){sc('gs',.5);O('ps','transform','translateY(52px)');O('lp','fill',A);eqc('e1l','e1r',m.a);eqc('e2l','e2r',m.b);}};
 
-T['p2.7']={ro:1,s:[300,450,600].map(function(t,i){var cx=[90,217,344][i],y=[60,25,8][i],h=y*1.3;return '<rect id="a_h'+i+'" class="tr" x="'+(cx-52)+'" y="6" width="104" height="140" rx="12" fill="none" stroke="'+G+'" stroke-width="3" style="opacity:0"/>'
-    +'<rect x="'+(cx-20)+'" y="'+(100-h)+'" width="40" height="'+h+'" rx="4" fill="'+L+'"/>'+tx(cx,94-h,y+'%',W)+tx(cx,118,[10,1,.5][i]+'시간',D,'middle',11,'t'+i)+tx(cx,138,t+'℃',W,'middle',13);}).join('')
+T['p2.7']={vb:162,s:[300,450,600].map(function(t,i){var cx=[90,217,344][i],y=[60,25,8][i],h=y*1.3;return '<rect id="a_h'+i+'" class="tr" x="'+(cx-52)+'" y="6" width="104" height="154" rx="12" fill="none" stroke="'+G+'" stroke-width="3" style="opacity:0"/>'
+    +'<rect x="'+(cx-20)+'" y="'+(100-h)+'" width="40" height="'+h+'" rx="4" fill="'+L+'"/>'+tx(cx,94-h,y+'%',W)+tx(cx,118,[10,1,.5][i]+'시간',D,'middle',11)+tx(cx,155,'철 촉매',A,'middle',10,'fe'+i).replace('<text ','<text style="opacity:0" class="tr" ')+tx(cx,138,t+'℃',W,'middle',13);}).join('')
   +'<line x1="20" y1="100" x2="414" y2="100" stroke="'+B+'" stroke-width="3"/>',
-  u:function(m){[300,450,600].forEach(function(t,i){var s=m.T===t;O('h'+i,'opacity',s?1:0);X('t'+i,(s?m.tm:[10,1,.5][i])+'시간');O('t'+i,'fill',s&&m.c==='yes'?A:D);});}};
+  u:function(m){[300,450,600].forEach(function(t,i){var s=m.T===t;O('h'+i,'opacity',s?1:0);O('fe'+i,'opacity',s&&m.c==='yes'?1:0);});}};
 
-T['p2.8']={ro:1,s:'<path d="M21 84 A34 34 0 0 1 89 84" fill="none" stroke="'+B+'" stroke-width="3" stroke-linecap="round"/>'+tx(15,66,'1')+tx(55,36,'2')+tx(95,66,'3')+ln(55,84,55,56,A,4,'gn',' style="transform-origin:55px 84px"')+'<circle cx="55" cy="84" r="5" fill="'+W+'"/>'+tx(55,132,'압력 단계',W)
-  +thermo('mc',165,22,106)+tx(182,50,'600℃',D,'start',10)+tx(182,77,'450℃',D,'start',10)+tx(182,104,'300℃',D,'start',10)+tx(165,132,'온도',W)
+T['p2.8']={s:'<path d="M21 84 A34 34 0 0 1 89 84" fill="none" stroke="'+B+'" stroke-width="3" stroke-linecap="round"/>'+tx(15,66,'1')+tx(55,36,'2')+tx(95,66,'3')+ln(55,84,55,56,A,4,'gn',' style="transform-origin:55px 84px"')+'<circle cx="55" cy="84" r="5" fill="'+W+'"/>'+tx(55,132,'압력 단계',W)
+  +thermo('mc',165,22,106)+tx(182,30,'600℃',D,'start',10)+tx(182,55.3,'450℃',D,'start',10)+tx(182,80.7,'300℃',D,'start',10)+tx(165,132,'온도',W)
   +'<circle id="a_cat" class="tr" cx="275" cy="80" r="24" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(275,132,'철 촉매',W)
   +ln(340,80,355,80,B,3)+ln(415,80,430,80,B,3)+'<rect id="a_sep" class="tr" x="355" y="52" width="60" height="56" rx="8" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(385,132,'냉각 분리기',W),
-  u:function(m){rot('gn',m.p?(m.p-2)*60:0);O('gn','opacity',m.p?1:.4);sc('mc',m.T==null?0:{300:.34,450:.67,600:1}[m.T]);O('cat','fill',m.c==='yes'?A:P);O('sep','fill',m.s==='on'?L:P);}};
+  u:function(m){rot('gn',m.p?(m.p-2)*60:0);O('gn','opacity',m.p?1:.4);sc('mc',m.T==null?0:{300:1/3,450:2/3,600:1}[m.T]);O('cat','fill',m.c==='yes'?A:P);O('sep','fill',m.s==='on'?L:P);}};
 
 T['p3.1']={ro:1,s:beaker(217,18,124,110,44,'lq')+ln(150,44,162,44,D,2)+tx(146,48,'500 mL',D,'end')+'<ellipse id="a_sg" class="tr" cx="217" cy="118" rx="34" ry="12" fill="'+W+'" fill-opacity=".85" style="transform-origin:217px 124px;transform:scale(0)"/>',
   u:function(m){O('lq','fillOpacity',.12+.6*cl(m.c/1.2,0,1));O('sg','transform','scale('+cl(m.g/200,0,1)+')');}};
@@ -576,7 +576,7 @@ T['p3.4']={s:'<path d="M130 22 H170 V100 H264 V22 H304 V128 H130 Z" fill="'+P+'"
   +'<g id="a_wd" class="tr" style="opacity:0"><circle cx="217" cy="106" r="3.5" fill="'+L+'"/><circle cx="217" cy="114" r="3.5" fill="'+L+'"/><circle cx="217" cy="121" r="3.5" fill="'+L+'"/></g>',
   u:function(m){sc('ql',m.s==='l'?.93:(m.s==='r'?.27:.6));sc('qr',m.s==='r'?.93:(m.s==='l'?.27:.6));O('wd','opacity',m.d?1:0);O('wd','transform','translateX('+(m.d==='lr'?26:(m.d==='rl'?-26:0))+'px)');}};
 
-T['p4.1']={ro:1,s:beaker(130,18,124,110,50,'lq',A)+tx(130,142,'물 1 kg',W)+thermo('mc',270,20,112)+ln(279,71.6,289,71.6,A,2)+tx(293,76,'목표 100.26℃',A,'start')+tx(287,116,'100℃',D,'start',10),
+T['p4.1']={ro:1,s:beaker(130,18,124,110,50,'lq',A)+tx(130,142,'물 1 kg',W)+thermo('mc',270,20,112)+tx(287,116,'100℃',D,'start',10),
   u:function(m){O('lq','fillOpacity',.15+.7*cl(m.g/400,0,1));sc('mc',(m.bp-100)/.6);}};
 
 T['p4.2']={s:'<rect x="170" y="14" width="90" height="122" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+ln(172,52,258,52,B,2)+ln(172,92,258,92,B,2)+tx(215,78,'증류탑',D)
@@ -584,17 +584,17 @@ T['p4.2']={s:'<rect x="170" y="14" width="90" height="122" rx="10" fill="'+P+'" 
     +'<text id="a_x'+i+'" x="342" y="'+(y+5)+'" font-size="13" font-weight="800" fill="'+S+'" text-anchor="middle"></text>';}).join(''),
   u:function(m){[0,1,2].forEach(function(i){var o=m.o[i];O('c'+i,'opacity',o?1:0);O('c'+i,'fill',{a:L,e:G,h:A}[o]||L);X('x'+i,o?NT[o]:'');});}};
 
-T['p4.3']={ro:1,s:beaker(120,18,124,110,50,'lq')+'<rect x="96" y="40" width="22" height="20" rx="4" fill="#bfe3ff" fill-opacity=".6"/><rect x="128" y="44" width="18" height="18" rx="4" fill="#bfe3ff" fill-opacity=".6"/>'
+T['p4.3']={ro:1,s:beaker(120,18,124,110,50,'lq')
   +'<ellipse id="a_sl" class="tr" cx="120" cy="118" rx="34" ry="12" fill="'+W+'" fill-opacity=".9" style="transform-origin:120px 124px;transform:scale(0)"/>'+tx(120,142,'물 1 kg',W)
-  +thermo('mc',270,20,112)+tx(285,45,'0℃',D,'start',10)+ln(279,71.9,289,71.9,A,2)+tx(293,76,'목표 -3.7℃',A,'start'),
+  +thermo('mc',270,20,112),
   u:function(m){sc('mc',(cl(m.f,-8,2)+8)/10);O('sl','transform','scale('+cl(m.g/200,0,1)+')');}};
 
 T['p4.4']={ro:1,s:[1,4,1].map(function(r,i){var cx=[50,130,210][i],h=r*18;return '<rect x="'+(cx-18)+'" y="'+(100-h)+'" width="36" height="'+h+'" rx="3" fill="'+L+'"/>'+tx(cx,94-h,String(r),W)+tx(cx,118,'실험 '+(i+1),D);}).join('')+ln(14,100,246,100,B,3)
   +[['NO₂의 차수',30,'a'],['CO의 차수',96,'b']].map(function(r){var o=tx(275,r[1],r[0],W,'start',12),i;for(i=0;i<6;i++)o+='<circle id="a_'+r[2]+i+'" class="tr" cx="'+(283+i*28)+'" cy="'+(r[1]+20)+'" r="9" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(283+i*28,r[1]+44,String(i),D,'middle',10);return o;}).join(''),
   u:function(m){['a','b'].forEach(function(k){var i;for(i=0;i<6;i++)O(k+i,'fill',m[k]!=null&&Math.abs(m[k]-i)<1e-9?G:P);});}};
 
-T['p4.5']={s:'<path id="a_hi" class="tr" d="M14 110 H60 C95 110 100 30 130 30 C160 30 165 98 200 98 H250" fill="none" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>'
-  +'<path id="a_lo" class="tr" d="M14 110 H60 C85 110 92 66 130 66 C168 66 170 98 200 98 H250" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" style="opacity:0"/>'+tx(130,18,'활성화 에너지',W)
+T['p4.5']={s:'<path id="a_hi" class="tr" d="M14 110 H60 C95 110 100 30 130 30 C160 30 165 110 200 110 H250" fill="none" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>'
+  +'<path id="a_lo" class="tr" d="M14 110 H60 C85 110 92 66 130 66 C168 66 170 110 200 110 H250" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" style="opacity:0"/>'+tx(130,18,'활성화 에너지',W)
   +[24,38,52].map(function(x,i){return '<circle id="a_mo'+i+'" class="tr" cx="'+x+'" cy="100" r="5" fill="'+D+'"/>';}).join('')
   +ln(310,120,400,120,B,3)+bar('pb',333,30,44,90,G,4)+tx(355,142,'생성물의 최종 양',W),
   u:function(m){var c=m.a==='cat'||m.a==='both',h=m.a==='heat'||m.a==='both';O('lo','opacity',c?1:0);O('hi','opacity',c?.45:1);[0,1,2].forEach(function(i){O('mo'+i,'fill',h?A:D);O('mo'+i,'transform','translateY('+(h?-8:0)+'px)');});sc('pb',{more:1,same:.66,less:.33}[m.b]||0);}};
@@ -610,16 +610,16 @@ T['p4.7']={ro:1,s:'<clipPath id="a_cc"><rect x="63" y="19" width="94" height="10
   u:function(m){var a=cl(m.a/5,0,1);sc('ar',a);O('co','transform','translateY('+(-a*106)+'px) scaleY('+cl(m.b/5,0,1)+')');}};
 
 T['p4.8']={ro:1,s:tx(72,16,'용액 라인',W,'middle',12)+tx(217,16,'정화 라인',W,'middle',12)+tx(362,16,'가스 라인',W,'middle',12)
-  +thermo('mc',60,26,112)+tx(74,49,'0℃',D,'start',10)+'<ellipse id="a_sl" class="tr" cx="112" cy="106" rx="26" ry="10" fill="'+W+'" fill-opacity=".9" style="transform-origin:112px 116px;transform:scale(0)"/>'+tx(112,134,'소금')
+  +thermo('mc',60,26,112)+'<ellipse id="a_sl" class="tr" cx="112" cy="106" rx="26" ry="10" fill="'+W+'" fill-opacity=".9" style="transform-origin:112px 116px;transform:scale(0)"/>'+tx(112,134,'소금')
   +tx(217,34,'백금',D)+'<rect x="172" y="40" width="90" height="62" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'
   +'<g id="a_pt" class="tr" style="opacity:.15">'+[192,217,242].map(function(x){return '<circle cx="'+x+'" cy="60" r="7" fill="'+A+'"/><circle cx="'+x+'" cy="82" r="7" fill="'+A+'"/>';}).join('')+'</g>'
-  +'<path id="a_fl" class="tr" d="M205 134 Q217 106 229 134 Z" fill="'+R+'" style="opacity:0"/>'+tx(217,148,'예열',A,'middle',11,'fh')
+  +'<path id="a_fl" class="tr" d="M205 134 Q217 106 229 134 Z" fill="'+R+'" style="opacity:0"/>'+tx(240,128,'예열',A,'start',11,'fh')
   +'<rect x="337" y="30" width="50" height="84" rx="6" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="340" y="33" width="44" height="78" fill="'+A+'" fill-opacity=".6"/>'+bar('ar',340,33,44,78,L,0,.8)+tx(362,134,'아르곤 몰분율',W),
   u:function(m){sc('mc',(cl(m.f,-8,2)+8)/10);O('sl','transform','scale('+cl(m.g/200,0,1)+')');O('pt','opacity',m.p==='yes'?1:.15);O('fl','opacity',m.h==='on'?1:0);O('fh','opacity',m.h?1:0);sc('ar',m.x==null?0:m.x);}};
 return T;
 })();
 function mArtBox(A){return (A&&A.s?'<div class="art"><svg viewBox="0 0 434 '+(A.vb||150)+'" width="100%" aria-hidden="true">'+A.s+'</svg></div>':'')+(A&&A.ro?'<div class="lv" id="mLv"></div>':'');}
-function mLive(){var q=mView(),A=ART[mr.part.id+'.'+q.id];if(!A)return;var r=MI.live(mr.part.id,q.id,mvals,mr.ev),lv=$('#mLv');if(!r)return;if(lv)lv.textContent=mph==='edit'?r.line:'';if(A.u)A.u(r.m,mr.ev);}
+function mLive(){var q=mView(),A=ART[mr.part.id+'.'+q.id];if(!A)return;var r=MI.live(mr.part.id,q.id,mvals,mr.ev),lv=$('#mLv');if(!r)return;if(lv)lv.textContent=mph==='edit'&&!MI.inputError(q,mvals)?r.line:'';if(A.u)A.u(r.m,mr.ev,mph);}
 function mInput(i){
   var v=mvals[i.key],k=gh(i.key);
   if(i.type==='num')return '<div class="mi"><label for="mi_'+k+'">'+gh(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="mi_'+k+'" data-k="'+k+'" value="'+gh(v==null?'':v)+'" placeholder="쉼표 없이 숫자"><span class="u">'+gh(i.unit)+'</span></div></div>';
