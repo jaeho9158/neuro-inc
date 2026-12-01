@@ -687,4 +687,514 @@ function passed(st){var n=0;for(var k in MAP)if(result(st,k)==='pass')n++;return
 function reward(cost){return Math.floor(cost/2);}
 return {map:MAP,total:QUESTS.length,quests:QUESTS,questFor:questFor,pending:pending,open:open,submit:submit,settle:settle,result:result,passed:passed,reward:reward,inputError:inputError,evalQuest:evalQuest};
 })();
+// ===================== 미션 모드 (파트 2~4: 데이터, 판정, 점수와 등급. 위쪽 알츠하이머 코드는 건드리지 않아요. 브라우저 없이 node 로 돌아요) =====================
+// 입력 종류는 GATE 와 같아요: num(숫자), choice(선택 버튼). 이벤트가 있는 최종 미션은 variant(ev) 가 입력, 요구 조건, 정답 예를 바꿔요.
+var MISSION=(function(){
+// 진화형(도감 이름) 하나가 묶고 있는 케미몬. 도감 목록을 모르는 진화형은 케미몬 없이 이름만 보여요
+var EVM = {
+  '삼투압': ['몰랄 농도', '판트호프 법칙', '반투막'],
+  '삼투 현상 실험': ['U자관', '반투막', '설탕(설탕물)'],
+  '소금제설사': ['몰랄 농도', '얼음', '염화나트륨'],
+  '끓는점 오름 시럽': ['설탕(설탕물)', '끓는점', '몰랄 오름 상수'],
+  '설탕물 농도차에 따른 증기 압력 내림': ['유리관으로 연결된 두 플라스크', '설탕(설탕물)', '수은'],
+  '정촉매와 반응속도 실험': ['과산화 수소', '아이오딘화 칼륨'],
+  '부촉매와 반응속도 실험': ['과산화 수소', '부촉매(묽은 인산)'],
+  '에너지언덕': ['활성화 에너지', '반응속도', '유효충돌'],
+  '촉매와 유효충돌': ['촉매', '유효충돌', '반응속도'],
+  '볼츠만 부스터': ['온도', '반응속도', '활성화 에너지'],
+  '오산화 이질소 분해 반응의 반감기': ['오산화 이질소', '반감기', '반응속도'],
+  '산소 생성 슬라임': ['과산화 수소', '촉매', '온도'],
+  '압축 마스터': ['압력', '부피', '이상 기체 방정식'],
+  '물과 설탕물의 증기 압력 비교': ['설탕(설탕물)', '수은', '물'],
+  '끊는점 계산기': ['증기 압력 내림', '끓는점', '설탕(설탕물)']   // 끊는점은 도감 표기 그대로
+};
+function sys(name, evs) { return { name: name, evos: evs.map(function (n) { return { name: n, mons: (EVM[n] || []).slice() }; }) }; }
+function parseNum(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  var s = String(v == null ? '' : v).trim();
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+function within(v, lo, hi) { return v >= lo - 1e-9 && v <= hi + 1e-9; }
+function eq(a, b) { return Math.abs(a - b) < 1e-9; }
+function fmt(x, d) { var p = Math.pow(10, d); return String(Math.round(x * p) / p); }
+function row(label, ok, hint) { return { label: label, ok: ok, hint: ok ? '' : hint }; }
+function num(key, label, unit, min, max) { return { key: key, type: 'num', label: label, unit: unit, min: min, max: max }; }
+function pick(key, label, options) { return { key: key, type: 'choice', label: label, options: options }; }
+var YN = [['yes', '예'], ['no', '아니오']];
+var DIRS = [['fwd', '정반응 쪽'], ['rev', '역반응 쪽'], ['same', '이동 없음']];
+var THREE = [['w', '물'], ['d', '묽은 설탕물'], ['c', '진한 설탕물']];
+var NTH = { w: '물', d: '묽은 설탕물', c: '진한 설탕물', a: '아세톤', e: '에탄올', h: '물' };
+function dup3(v) { return v.o1 === v.o2 || v.o2 === v.o3 || v.o1 === v.o3; }
+
+// ---------- 파트 2. 빠르게 만들까, 많이 만들까 ----------
+var SHELF_TARGET = 18; // 유통기한 목표(개월 이상)
+function shelfOf(add, T) { return (add === 'neg' ? 8 : 4) / (T === 30 ? 2 : 1) * 3; }
+var ST_Y = [25, 35, 45], ST_C = [0, 5, 15], ST_T = { 300: 10, 450: 1, 600: 0.5 };
+function plantScore(v, ev) {
+  var p = Number(v.p), y = ST_Y[p - 1] + (v.s === 'on' ? 10 : 0), tm = ST_T[v.t] / (v.c === 'yes' ? 2 : 1), co = ST_C[p - 1] * (ev && ev.id === 'power' ? 1.5 : 1);
+  return y / tm - co;
+}
+function plantGoal(ev) { return ev && ev.id === 'urgent' ? 70 : 60; }
+function plantAns(ev) {
+  var id = ev ? ev.id : '';
+  return id === 'iron' ? { p: 2, t: 600, c: 'no', s: 'on' } : { p: 1, t: 600, c: 'yes', s: 'off' };
+}
+function plantInputs(ev) {
+  var id = ev ? ev.id : '';
+  return [pick('p', '압력 단계', [[1, '1단'], [2, '2단'], [3, '3단']]),
+    pick('t', '온도', [[300, '300℃'], [450, '450℃'], [600, '600℃']]),
+    pick('c', '철 촉매', id === 'iron' ? [['no', '쓸 수 없어요']] : [['yes', '써요'], ['no', '안 써요']]),
+    pick('s', '냉각 분리기', id === 'cooler' ? [['off', '쓸 수 없어요']] : [['on', '켜요'], ['off', '꺼요']])];
+}
+var EV2 = [
+  { id: 'power', ko: '전기 요금 인상', line: '전기 요금이 올라서 압력 비용이 1.5배가 됐어요.' },
+  { id: 'cooler', ko: '냉각기 고장', line: '냉각 분리기가 고장 나서 이번 가동에는 쓸 수 없어요.' },
+  { id: 'iron', ko: '철 촉매 품절', line: '철 촉매가 품절이라 이번 가동에는 쓸 수 없어요.' },
+  { id: 'urgent', ko: '긴급 주문', line: '긴급 주문이 들어와서 목표 점수가 70으로 올랐어요.' }];
+var Q2 = [
+  { id: 1, title: '분해 속도 측정',
+    goal: '그래프를 보고, 과산화 수소가 0분에서 10분까지 줄어드는 평균 속도와 반응 속도를 구해요.',
+    req: ['(가) 0분에서 10분까지 평균 소모 속도가 0.039에서 0.041 M/분이어야 해요.', '(나) 반응 속도가 0.019에서 0.021 M/분이어야 해요.'],
+    facts: ['그래프: 0분 1.0 M, 10분 0.6 M, 20분 0.36 M', '평균 소모 속도 = 농도 변화 ÷ 걸린 시간', '반응 속도 = 소모 속도 ÷ 반응식의 계수', 'H₂O₂의 계수는 2예요.'],
+    graph: { xmax: 20, xstep: 10, ymax: 1, ystep: 0.2, xl: '시간(분)', yl: '농도(M)', lab: true, series: [{ name: 'H₂O₂ 농도', color: '#3da5ff', pts: [[0, 1], [10, 0.6], [20, 0.36]] }] },
+    system: sys('분해 속도계', ['정촉매와 반응속도 실험', '오산화 이질소 분해 반응의 반감기']),
+    inputs: [num('a', '(가) 0분에서 10분 평균 소모 속도', 'M/분', 0, 100), num('b', '(나) 반응 속도(계수 2로 나눈 값)', 'M/분', 0, 100)],
+    ans: { a: 0.04, b: 0.02 },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b);
+      return [
+        row('(가) 평균 소모 속도 ' + fmt(a, 4) + ' M/분 (목표 0.039에서 0.041)', within(a, 0.039, 0.041), a > 0.041 ? '너무 커요. 농도가 줄어든 양을 시간으로 나눴는지 봐요.' : '너무 작아요. 0분과 10분의 농도 차이를 다시 봐요.'),
+        row('(나) 반응 속도 ' + fmt(b, 4) + ' M/분 (목표 0.019에서 0.021)', within(b, 0.019, 0.021), b > 0.021 ? '너무 커요. 소모 속도를 반응식의 계수로 나눴는지 봐요.' : '너무 작아요. 소모 속도를 계수 2로 나눈 값이에요.')];
+    },
+    explain: '정답: (가) 0.04 M/분, (나) 0.02 M/분. 0분에서 10분 사이에 농도가 1.0 M에서 0.6 M로 0.4 M 줄었어요. 평균 소모 속도 = 0.4 ÷ 10 = 0.04 M/분이에요. H₂O₂의 계수가 2라서 반응 속도 = 0.04 ÷ 2 = 0.02 M/분이에요.' },
+
+  { id: 2, title: '에너지 언덕 넘기',
+    goal: '온도를 골라서, 목표 분해 시간을 지키면서 안전선도 넘지 않아요.',
+    req: ['분해 시간이 제한 시간 20분 이하여야 해요.', '온도가 안전선 60℃ 이하여야 해요.'],
+    rules: ['20℃에서 목표 분해에 80분이 걸려요.', '온도가 10℃ 오를 때마다 시간이 절반이 돼요.', '제한 시간은 20분, 안전선은 60℃예요.'],
+    system: sys('에너지 언덕 가속기', ['에너지언덕', '촉매와 유효충돌', '볼츠만 부스터']),
+    inputs: [pick('t', '온도', [[20, '20℃'], [30, '30℃'], [40, '40℃'], [50, '50℃'], [60, '60℃'], [70, '70℃']])],
+    ans: { t: 50 },
+    check: function (v) {
+      var T = Number(v.t), t = 80 / Math.pow(2, (T - 20) / 10);
+      return [
+        row('분해 시간 ' + fmt(t, 2) + '분 (제한 20분 이하)', t <= 20 + 1e-9, '아직 느려요. 온도를 더 올려요.'),
+        row('온도 ' + T + '℃ (안전선 60℃ 이하)', T <= 60, '너무 뜨거워요. 온도를 낮춰요.')];
+    },
+    explain: '정답 예: 40, 50, 60℃. 시간 = 80 ÷ 2^((온도 - 20) ÷ 10)이에요. 40℃는 20분, 50℃는 10분, 60℃는 5분이라 모두 제한 시간 20분 안이고 안전선 60℃ 이하예요. 30℃는 40분이라 너무 느리고, 70℃는 2.5분이지만 안전선을 넘어요.' },
+
+  { id: 3, title: '촉매 스위치',
+    goal: '두 의뢰에 알맞은 촉매를 하나씩 골라요.',
+    req: ['(가)와 (나)를 모두 맞혀야 통과해요.'],
+    facts: ['(가) 실험실 산소 발생기: 과산화 수소에서 산소를 빨리 얻고 싶어요.', '(나) 약국용 소독약: 과산화 수소가 오래가도록 보관하고 싶어요.', '정촉매는 반응을 빠르게 하고, 부촉매는 반응을 느리게 해요.'],
+    system: sys('촉매 스위치', ['정촉매와 반응속도 실험', '부촉매와 반응속도 실험', '산소 생성 슬라임']),
+    inputs: [pick('a', '(가) 실험실 산소 발생기', [['pos', '정촉매 (KI)'], ['neg', '부촉매 (묽은 인산)']]), pick('b', '(나) 약국용 소독약', [['pos', '정촉매 (KI)'], ['neg', '부촉매 (묽은 인산)']])],
+    ans: { a: 'pos', b: 'neg' },
+    check: function (v) {
+      var N = { pos: '정촉매', neg: '부촉매' };
+      return [
+        row('(가) ' + N[v.a], v.a === 'pos', '부촉매는 분해를 늦춰요. 산소를 빨리 얻으려면 반대로 골라요.'),
+        row('(나) ' + N[v.b], v.b === 'neg', '정촉매는 분해를 빠르게 해서 소독약이 금방 상해요. 늦추려면 반대로 골라요.')];
+    },
+    explain: '정답: (가) 정촉매(KI), (나) 부촉매(묽은 인산). 정촉매는 활성화 에너지를 낮춰 H₂O₂를 빨리 분해해서 산소를 금방 얻어요. 소독약은 오래 보관해야 하니, 분해를 늦추는 부촉매를 넣어요.' },
+
+  { id: 4, title: '유통기한 타이머',
+    goal: '첨가제와 보관 온도를 골라서, 목표 유통기한을 넘기는 조합을 찾아요.',
+    req: ['유통기한이 ' + SHELF_TARGET + '개월 이상이어야 해요.'],
+    facts: ['처음 농도 1.2 M, 최소 허용 농도 0.15 M예요. 1.2에서 0.15는 처음의 1/8이라 반감기가 3번 지나요.', '첨가제 없음은 반감기 4개월, 부촉매는 반감기 8개월이에요.', '보관 온도가 30℃이면 반감기가 절반이 돼요. 20℃는 그대로예요.', '유통기한 = 반감기 · 3'],
+    system: sys('유통기한 타이머', ['오산화 이질소 분해 반응의 반감기', '볼츠만 부스터']),
+    inputs: [pick('a', '첨가제', [['none', '없음'], ['neg', '부촉매']]), pick('t', '보관 온도', [[20, '20℃ 그대로'], [30, '30℃']])],
+    ans: { a: 'neg', t: 20 },
+    check: function (v) {
+      var m = shelfOf(v.a, Number(v.t));
+      return [row('유통기한 ' + fmt(m, 1) + '개월 (목표 ' + SHELF_TARGET + '개월 이상)', m >= SHELF_TARGET - 1e-9, '목표에 못 미쳐요. 반감기를 늘릴 방법을 찾아봐요.')];
+    },
+    explain: '정답 예: 부촉매와 20℃. 1.2 M에서 0.15 M는 1/8이라 반감기가 3번 지나야 해요. 부촉매는 반감기 8개월이라 8 · 3 = 24개월이고, 20℃ 그대로라 줄지 않아요. 첨가제 없이 30℃이면 반감기가 2개월이라 6개월이에요. 첨가제 없이 20℃나 부촉매와 30℃는 반감기 4개월이라 정확히 12개월이에요.' },
+
+  { id: 5, title: '평형 찾기',
+    goal: '정반응과 역반응의 속도 그래프를 보고, 평형에 닿는 시각을 찾아요. N₂를 더 넣으면 평형이 어디로 움직일지도 골라요.',
+    req: ['평형 도달 시각이 5.5에서 6.5분 사이여야 해요.', 'N₂를 더 넣을 때 평형이 이동하는 방향을 맞혀야 해요.'],
+    facts: ['N₂ + 3H₂ ⇌ 2NH₃', '평형은 정반응 속도와 역반응 속도가 같아진 상태예요.', '그래프에서 두 선이 처음 만나는 시각을 읽어요.'],
+    graph: { xmax: 10, xstep: 1, ymax: 10, ystep: 2, xl: '시간(분)', yl: '반응 속도(상대값)', lab: false, series: [
+      { name: '정반응 속도', color: '#3da5ff', pts: [[0, 10], [2, 8.67], [4, 7.33], [6, 6], [8, 6], [10, 6]] },
+      { name: '역반응 속도', color: '#ffb454', pts: [[0, 0], [2, 2], [4, 4], [6, 6], [8, 6], [10, 6]] }] },
+    system: sys('암모니아 합성 엔탈피 제어기 계열', ['암모니아 합성 엔탈피 제어기', '압축 마스터']),
+    inputs: [num('t', '평형에 도달한 시각', '분', 0, 10), pick('d', 'N₂를 더 넣으면 평형은?', [['fwd', '정반응 쪽'], ['rev', '역반응 쪽'], ['same', '그대로']])],
+    ans: { t: 6, d: 'fwd' },
+    check: function (v) {
+      var t = parseNum(v.t);
+      return [
+        row('평형 도달 시각 ' + fmt(t, 2) + '분 (목표 5.5에서 6.5)', within(t, 5.5, 6.5), t < 5.5 ? '아직 두 속도가 달라요. 두 선이 만나는 곳을 다시 봐요.' : '이미 만난 뒤예요. 두 선이 처음 만나는 곳을 봐요.'),
+        row('N₂를 더 넣으면: ' + { fwd: '정반응 쪽', rev: '역반응 쪽', same: '그대로' }[v.d], v.d === 'fwd', v.d === 'same' ? '농도가 바뀌면 평형은 움직여요.' : 'N₂는 반응물이에요. 늘어난 반응물을 줄이는 쪽은 어느 쪽일까요?')];
+    },
+    explain: '정답: 6분, 정반응 쪽. 두 속도 그래프가 6분에 만나고 그 뒤로 같아요. 그때가 평형이에요. N₂는 반응물이라서, 더 넣으면 N₂를 줄이는 정반응 쪽으로 평형이 이동해요.' },
+
+  { id: 6, title: '압력 조절',
+    goal: '부피를 줄여 압력을 높이면 두 반응의 평형이 어디로 움직이는지 골라요.',
+    req: ['암모니아 합성의 이동 방향을 맞혀야 해요.', '보너스 반응(HI 생성)의 이동 방향도 맞혀야 해요.'],
+    facts: ['N₂ + 3H₂ ⇌ 2NH₃', 'H₂ + I₂ ⇌ 2HI', '부피를 줄이면 압력이 올라가요.'],
+    system: sys('압력 평형 조절기', ['압축 마스터', '암모니아 합성 엔탈피 제어기']),
+    inputs: [pick('a', 'N₂ + 3H₂ ⇌ 2NH₃에서 부피를 줄이면?', DIRS), pick('b', 'H₂ + I₂ ⇌ 2HI에서 부피를 줄이면?', DIRS)],
+    ans: { a: 'fwd', b: 'same' },
+    check: function (v) {
+      var N = { fwd: '정반응 쪽', rev: '역반응 쪽', same: '이동 없음' };
+      return [
+        row('암모니아 합성: ' + N[v.a], v.a === 'fwd', v.a === 'same' ? '양쪽 기체 분자 수가 달라서 평형이 움직여요. 계수의 합을 세어 봐요.' : '압력이 올라가면 기체 분자 수가 적은 쪽이 유리해요. 양쪽 계수의 합을 비교해요.'),
+        row('HI 생성: ' + N[v.b], v.b === 'same', '양쪽 계수의 합이 같으면 압력이 바뀌어도 어느 쪽도 유리하지 않아요.')];
+    },
+    explain: '정답: 정반응 쪽, 이동 없음. N₂ + 3H₂ ⇌ 2NH₃는 왼쪽 기체가 4 mol, 오른쪽이 2 mol이라서 압력을 높이면 분자 수가 줄어드는 정반응 쪽으로 움직여요. H₂ + I₂ ⇌ 2HI는 양쪽이 모두 2 mol이라서 압력이 바뀌어도 이동하지 않아요.' },
+
+  { id: 7, title: '온도 딜레마',
+    goal: '시간당 생산량이 가장 큰 온도와 철 촉매 사용 여부를 골라요.',
+    req: ['여섯 가지 조합 중 시간당 생산량이 가장 큰 조합이어야 해요.', '철 촉매가 평형 수율을 바꾸는지 맞혀야 해요.'],
+    rules: ['암모니아 합성은 발열 반응이에요(ΔH = -92 kJ).'],
+    facts: ['300℃: 평형 수율 60%, 평형 도달 시간 10시간', '450℃: 평형 수율 25%, 평형 도달 시간 1시간', '600℃: 평형 수율 8%, 평형 도달 시간 0.5시간', '시간당 생산량 = 수율 ÷ 시간', '철 촉매를 쓰면 도달 시간만 1/2이 돼요.'],
+    system: sys('온도 딜레마', ['암모니아 합성 엔탈피 제어기', '볼츠만 부스터']),
+    inputs: [pick('t', '온도', [[300, '300℃'], [450, '450℃'], [600, '600℃']]), pick('c', '철 촉매', [['yes', '써요'], ['no', '안 써요']]), pick('k', '철 촉매는 평형 수율을 바꾸나요?', YN)],
+    ans: { t: 450, c: 'yes', k: 'no' },
+    check: function (v) {
+      var T = Number(v.t), y = { 300: 60, 450: 25, 600: 8 }[T], tm = { 300: 10, 450: 1, 600: 0.5 }[T] / (v.c === 'yes' ? 2 : 1), r = y / tm;
+      return [
+        row('시간당 생산량 ' + fmt(r, 1) + ' (여섯 가지 조합 중 가장 커야 해요)', T === 450 && v.c === 'yes', v.c === 'no' ? '철 촉매를 쓰면 시간이 절반이 돼서 생산량이 두 배가 돼요. 온도별 값도 다시 비교해요.' : '더 큰 조합이 있어요. 온도별 수율 ÷ 시간을 다시 비교해요.'),
+        row('철 촉매가 평형 수율을 바꾸나요? ' + (v.k === 'yes' ? '예' : '아니오'), v.k === 'no', '촉매는 속도만 바꿔요. 정반응과 역반응을 똑같이 빠르게 하는지 생각해 봐요.')];
+    },
+    explain: '정답: 450℃와 철 촉매, 그리고 평형 수율은 바뀌지 않아요(아니오). 철 촉매 없이는 300℃ 6, 450℃ 25, 600℃ 16이에요. 철 촉매를 쓰면 시간이 절반이라 12, 50, 32가 돼요. 가장 큰 값은 450℃에 철 촉매의 50이에요. 촉매는 정반응과 역반응을 똑같이 빠르게 해서 평형에 빨리 닿게만 하고, 수율은 바꾸지 않아요.' },
+
+  { id: 8, title: '플랜트 본 가동', final: true,
+    goal: '압력 단계, 온도, 철 촉매, 냉각 분리기를 골라서 플랜트를 본 가동해요. 점수가 목표를 넘어야 해요.',
+    req: ['점수가 목표 60 이상이어야 해요.'],
+    facts: ['점수 = 수율 ÷ 시간 - 압력 비용', '수율: 압력 1단 25%, 2단 35%, 3단 45%예요. 냉각 분리기를 켜면 +10%p예요.', '시간: 450℃ 1시간, 300℃ 10시간, 600℃ 0.5시간이에요. 철 촉매를 쓰면 절반이에요.', '압력 비용: 1단 0, 2단 5, 3단 15예요.'],
+    inputs: plantInputs(null),
+    ans: plantAns(null),
+    variant: function (ev) {
+      var id = ev ? ev.id : '', f = Q2_FACTS.slice(), g = plantGoal(ev);
+      if (id === 'power') f.push('전기 요금 인상: 압력 비용이 1.5배예요(1단 0, 2단 7.5, 3단 22.5).');
+      return { inputs: plantInputs(ev), ans: plantAns(ev), req: ['점수가 목표 ' + g + ' 이상이어야 해요.'], facts: f };
+    },
+    check: function (v, ev) {
+      var s = plantScore(v, ev), g = plantGoal(ev);
+      return [row('점수 ' + fmt(s, 2) + ' (목표 ' + g + ' 이상)', s >= g - 1e-9, '점수가 모자라요. 시간을 줄이거나(온도, 철 촉매) 수율을 높여요(냉각 분리기). 압력 비용도 따져 봐요.')];
+    },
+    explain: function (ev) {
+      var a = plantAns(ev), s = plantScore(a, ev);
+      return '정답 예: 압력 ' + a.p + '단, ' + a.t + '℃, 철 촉매 ' + (a.c === 'yes' ? '사용' : '사용 안 함') + ', 냉각 분리기 ' + (a.s === 'on' ? '켬' : '끔') + '이면 점수가 ' + fmt(s, 1) + '이에요(목표 ' + plantGoal(ev) + ' 이상). 점수 = 수율 ÷ 시간 - 압력 비용이에요. 시간을 줄이는 온도와 철 촉매, 수율을 올리는 압력과 냉각 분리기를 조합하고, 압력 비용을 따져서 골라요.';
+    } }
+];
+var Q2_FACTS = Q2[7].facts;
+
+// ---------- 파트 3. 용액 제조 연구소 ----------
+var Q3 = [
+  { id: 1, title: '설탕물 제조',
+    goal: '0.50 M 설탕물 500 mL를 만들 설탕의 질량을 구해요.',
+    req: ['설탕이 84에서 87 g이어야 해요(농도 0.50 M 근처).'],
+    facts: ['설탕의 몰질량은 342 g/mol이에요.', '몰 농도(M) = 용질의 몰 수 ÷ 용액의 부피(L)', '목표는 0.50 M 설탕물 500 mL예요.'],
+    system: sys('농도 다이얼', ['끓는점 오름 시럽', '설탕물 농도차에 따른 증기 압력 내림']),
+    inputs: [num('g', '설탕 질량', 'g', 0, 1000)],
+    ans: { g: 85.5 },
+    check: function (v) {
+      var g = parseNum(v.g), c = g / 342 / 0.5;
+      return [row('지금 농도 ' + fmt(c, 3) + ' M (설탕 84에서 87 g이면 통과)', within(g, 84, 87), g < 84 ? '너무 묽어요. 설탕을 더 넣어요.' : '너무 진해요. 설탕을 줄여요.')];
+    },
+    explain: '정답: 85.5 g. 0.50 M · 0.5 L = 0.25 mol이고, 0.25 · 342 = 85.5 g이에요. 84에서 87 g이면 통과예요.' },
+
+  { id: 2, title: '끓는점 분석',
+    goal: '설탕물 A와 B의 끓는점을 각각 구해요.',
+    req: ['설탕물 A의 끓는점이 100.25에서 100.27℃여야 해요.', '설탕물 B의 끓는점이 100.51에서 100.53℃여야 해요.'],
+    facts: ['끓는점 오름 ΔTb = Kb · m, Kb = 0.52 ℃·kg/mol', '설탕은 비전해질이라 녹아도 입자가 갈라지지 않아요.', '물의 끓는점은 100℃예요.', '설탕물 A는 0.5 mol/kg, 설탕물 B는 1.0 mol/kg이에요.'],
+    system: sys('끓는점 설정기', ['끓는점 오름 시럽', '끊는점 계산기']),
+    inputs: [num('a', '설탕물 A의 끓는점', '℃', 0, 200), num('b', '설탕물 B의 끓는점', '℃', 0, 200)],
+    ans: { a: 100.26, b: 100.52 },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b);
+      function h(x, lo) { return x < 50 ? '올라간 온도만 적은 것 같아요. 물의 끓는점 100℃에 더해요.' : (x < lo ? '덜 올랐어요. ΔTb = 0.52 · m을 다시 계산해요.' : '너무 많이 올랐어요. ΔTb = 0.52 · m을 다시 계산해요.'); }
+      return [
+        row('설탕물 A ' + fmt(a, 3) + '℃ (목표 100.25에서 100.27)', within(a, 100.25, 100.27), h(a, 100.25)),
+        row('설탕물 B ' + fmt(b, 3) + '℃ (목표 100.51에서 100.53)', within(b, 100.51, 100.53), h(b, 100.51))];
+    },
+    explain: '정답: A 100.26℃, B 100.52℃. 설탕은 비전해질이라 ΔTb = 0.52 · m이에요. A는 0.52 · 0.5 = 0.26, B는 0.52 · 1.0 = 0.52만큼 올라가요. 물의 끓는점 100℃에 더해요.' },
+
+  { id: 3, title: '증기압 분석',
+    goal: '같은 온도의 물, 묽은 설탕물, 진한 설탕물을 증기압이 큰 순서로 놓고, 증기압과 끓는점의 관계를 골라요.',
+    req: ['증기압이 큰 순서가 물, 묽은 설탕물, 진한 설탕물이어야 해요.', '증기압이 낮을수록 끓는점이 어떤지 맞혀야 해요.'],
+    facts: ['설탕이 많이 녹을수록 물 표면에서 날아오르는 물 분자가 줄어요.', '액체는 증기압이 바깥 압력과 같아지면 끓어요.'],
+    system: sys('증기압 비교기', ['물과 설탕물의 증기 압력 비교', '설탕물 농도차에 따른 증기 압력 내림']),
+    inputs: [pick('o1', '증기압이 가장 큰 것', THREE), pick('o2', '두 번째', THREE), pick('o3', '가장 작은 것', THREE), pick('k', '증기압이 낮을수록 끓는점은?', [['hi', '높다'], ['lo', '낮다']])],
+    ans: { o1: 'w', o2: 'd', o3: 'c', k: 'hi' },
+    check: function (v) {
+      var ok = v.o1 === 'w' && v.o2 === 'd' && v.o3 === 'c';
+      return [
+        row('증기압이 큰 순서: ' + NTH[v.o1] + ', ' + NTH[v.o2] + ', ' + NTH[v.o3], ok, dup3(v) ? '같은 것을 두 번 골랐어요. 세 가지를 한 번씩 골라요.' : '설탕이 많이 녹을수록 증기압이 더 내려가요.'),
+        row('증기압이 낮을수록 끓는점은 ' + (v.k === 'hi' ? '높다' : '낮다'), v.k === 'hi', '증기압이 낮으면 바깥 압력과 같아지기까지 더 높은 온도가 필요해요.')];
+    },
+    explain: '정답: 물, 묽은 설탕물, 진한 설탕물 순이고, 증기압이 낮을수록 끓는점은 높아요. 설탕이 많이 녹을수록 물 표면에서 날아오르는 분자가 줄어서 증기압이 더 내려가요. 증기압이 낮으면 바깥 압력과 같아지는 데 더 높은 온도가 필요해서 끓는점이 올라가요.' },
+
+  { id: 4, title: '삼투 현상',
+    goal: 'U자관의 반투막을 사이에 두고 물이 어느 쪽으로 움직이는지, 어느 쪽 수면이 높아지는지 골라요.',
+    req: ['물이 이동하는 방향을 맞혀야 해요.', '수면이 높아지는 쪽을 맞혀야 해요.'],
+    facts: ['U자관 왼쪽은 0.1 M 설탕물, 오른쪽은 0.5 M 설탕물이에요.', '가운데 반투막은 물만 지나가고 설탕은 지나가지 못해요.'],
+    system: sys('삼투 관찰기', ['삼투 현상 실험', '삼투압']),
+    inputs: [pick('d', '물이 이동하는 방향', [['lr', '왼쪽에서 오른쪽으로'], ['rl', '오른쪽에서 왼쪽으로'], ['no', '움직이지 않아요']]), pick('s', '수면이 높아지는 쪽', [['l', '왼쪽'], ['r', '오른쪽']])],
+    ans: { d: 'lr', s: 'r' },
+    check: function (v) {
+      var D = { lr: '왼쪽에서 오른쪽으로', rl: '오른쪽에서 왼쪽으로', no: '움직이지 않아요' }, S = { l: '왼쪽', r: '오른쪽' };
+      return [
+        row('물 이동 방향: ' + D[v.d], v.d === 'lr', v.d === 'no' ? '두 쪽의 농도가 달라서 물이 움직여요.' : '물은 묽은 쪽에서 진한 쪽으로 가요.'),
+        row('수면이 높아지는 쪽: ' + S[v.s], v.s === 'r', '물이 들어오는 쪽의 수면이 올라가요.')];
+    },
+    explain: '정답: 물은 왼쪽에서 오른쪽으로 이동하고, 오른쪽 수면이 높아져요. 반투막은 물만 지나가게 해서, 묽은 쪽(0.1 M)의 물이 진한 쪽(0.5 M)으로 가요. 물이 들어온 오른쪽 수면이 올라가요.' }
+];
+
+// ---------- 파트 4. 화학 공정 플랜트 ----------
+var EV4 = [
+  { id: 'cold', ko: '한파', line: '한파가 와서 어는점 목표가 -7.4℃로 내려갔어요. 소금 비용 한도는 130 g 그대로예요.' },
+  { id: 'poison', ko: '촉매 피독', line: '촉매가 피독되어 백금 효율이 떨어졌어요. 예열도 함께 켜야 정화율 기준을 넘어요.' },
+  { id: 'cyl', ko: '실린더 교체', line: '가스 실린더를 바꿨어요. 아르곤 3 mol과 이산화탄소 1 mol이 들어 있어요.' },
+  { id: 'purity', ko: '원료 순도 저하', line: '원료 소금의 순도가 90%로 떨어졌어요. 같은 효과를 내려면 소금이 1/0.9배 더 필요해요.' }];
+function finInputs(ev) {
+  var id = ev ? ev.id : '', fr = [[0.7, '0.7'], [0.8, '0.8'], [0.9, '0.9']];
+  if (id === 'cyl') fr = [[0.7, '0.7'], [0.75, '0.75'], [0.8, '0.8'], [0.9, '0.9']];
+  var ins = [num('g', '제설액 소금 질량', 'g', 0, 300), pick('p', '정화 라인 촉매', [['yes', '백금 있음'], ['no', '백금 없음']])];
+  if (id === 'poison') ins.push(pick('h', '예열', [['on', '켬'], ['off', '끔']]));
+  ins.push(pick('x', '가스 라인 아르곤 몰분율', fr));
+  return ins;
+}
+function finAns(ev) {
+  var id = ev ? ev.id : '', a = { g: 60, p: 'yes', x: 0.8 };
+  if (id === 'cold') a.g = 120; else if (id === 'purity') a.g = 70; else if (id === 'poison') a.h = 'on'; else if (id === 'cyl') a.x = 0.75;
+  return a;
+}
+var FIN_LO = { cold: 117 }, FIN_TG = { cold: -7.4 };
+var Q4 = [
+  { id: 1, title: '시럽 농축',
+    goal: '물 1 kg에 설탕을 녹여, 끓는점이 목표가 되는 설탕의 질량을 구해요.',
+    req: ['설탕이 162에서 180 g이어야 해요(끓는점 100.26℃ 근처).', '너무 많으면 시럽이 타요.'],
+    facts: ['물은 1 kg이고, 설탕의 몰질량은 342 g/mol이에요.', '끓는점 오름 ΔTb = Kb · m, Kb = 0.52 ℃·kg/mol', '물의 끓는점은 100℃, 목표 끓는점은 100.26℃예요.'],
+    system: sys('끓는점 설정기', ['끓는점 오름 시럽', '끊는점 계산기', '설탕물 농도차에 따른 증기 압력 내림']),
+    inputs: [num('g', '설탕 질량', 'g', 0, 1000)],
+    ans: { g: 171 },
+    check: function (v) {
+      var g = parseNum(v.g), bp = 100 + 0.52 * (g / 342);
+      return [row('끓는점 ' + fmt(bp, 3) + '℃ (설탕 162에서 180 g이면 통과)', within(g, 162, 180), g < 162 ? '끓는점이 덜 올랐어요. 설탕을 더 넣어요.' : '시럽이 타요. 설탕을 줄여요.')];
+    },
+    explain: '정답: 171 g. ΔTb = 100.26 - 100 = 0.26℃이고 ΔTb = 0.52 · m이니 m = 0.5 mol/kg이에요. 물 1 kg에 0.5 mol이면 0.5 · 342 = 171 g이에요. 162에서 180 g이면 통과예요.' },
+
+  { id: 2, title: '증류탑 순서 맞추기',
+    goal: '아세톤, 에탄올, 물을 증류탑에서 먼저 나오는 순서대로 놓아요.',
+    req: ['먼저 나오는 순서가 아세톤, 에탄올, 물이어야 해요.'],
+    facts: ['먼저 나오는 물질은 분자끼리 끌어당기는 힘이 약해서 낮은 온도에서 끓는 물질이에요.', '물은 분자 하나가 수소 결합을 여러 개 만들 수 있어요. 에탄올은 수소 결합을 하고, 아세톤은 분자끼리 수소 결합을 하지 않아요.'],
+    system: sys('분자 끌림 분석기', ['분자 끌림', '수소링크']),
+    inputs: [pick('o1', '가장 먼저 나오는 것', [['a', '아세톤'], ['e', '에탄올'], ['h', '물']]), pick('o2', '두 번째', [['a', '아세톤'], ['e', '에탄올'], ['h', '물']]), pick('o3', '가장 늦게 나오는 것', [['a', '아세톤'], ['e', '에탄올'], ['h', '물']])],
+    ans: { o1: 'a', o2: 'e', o3: 'h' },
+    check: function (v) {
+      return [row('나오는 순서: ' + NTH[v.o1] + ', ' + NTH[v.o2] + ', ' + NTH[v.o3], v.o1 === 'a' && v.o2 === 'e' && v.o3 === 'h', dup3(v) ? '같은 것을 두 번 골랐어요. 세 가지를 한 번씩 골라요.' : '분자끼리 끌어당기는 힘이 약한 것부터 나와요. 수소 결합이 많을수록 늦게 나와요.')];
+    },
+    explain: '정답: 아세톤, 에탄올, 물. 아세톤(약 56℃)은 분자끼리 수소 결합을 못 해서 끌어당기는 힘이 가장 약해요. 에탄올(약 78℃)은 수소 결합을 하고, 물(100℃)은 수소 결합이 가장 많아서 가장 늦게 나와요.' },
+
+  { id: 3, title: '제설액 설계',
+    goal: '물 1 kg에 소금(NaCl)을 녹여, 어는점이 목표 이하가 되면서 비용 한도를 넘지 않는 소금의 질량을 구해요.',
+    req: ['소금이 59에서 130 g이어야 해요(어는점 -3.7℃ 이하, 비용 한도 130 g).'],
+    facts: ['어는점 내림 ΔTf = Kf · m, Kf = 1.86 ℃·kg/mol', 'NaCl은 물에서 입자 2개로 갈라져요(2배).', '물은 1 kg이고, NaCl의 몰질량은 58.5 g/mol이에요.', '어는점 = -1.86 · 2 · (g ÷ 58.5)', '목표 어는점은 -3.7℃ 이하이고, 비용 한도는 소금 130 g이에요.'],
+    system: sys('제설액 설계기', ['소금제설사', '삼투압']),
+    inputs: [num('g', '소금 질량', 'g', 0, 300)],
+    ans: { g: 60 },
+    check: function (v) {
+      var g = parseNum(v.g), f = -1.86 * 2 * g / 58.5;
+      return [
+        row('어는점 ' + fmt(f, 2) + '℃ (목표 -3.7℃ 이하, 소금 59 g 이상이면 통과)', g >= 59 - 1e-9, '소금이 59 g 이상이어야 해요(어는점 -3.7℃에 여유를 둔 기준이에요).'),
+        row('소금 ' + fmt(g, 1) + ' g (비용 한도 130 g 이하)', g <= 130 + 1e-9, '비용 한도를 넘었어요. 소금을 줄여요.')];
+    },
+    explain: '정답 예: 60 g. 어는점 = -1.86 · 2 · (g ÷ 58.5)예요. 약 58.2 g이면 -3.7℃에 닿고, 여유를 두어 59 g 이상을 기준으로 해요. 비용 한도는 130 g이에요. 60 g이면 -3.82℃예요.' },
+
+  { id: 4, title: '속도식 찾기',
+    goal: '실험표를 보고 NO₂와 CO의 반응 차수를 구하고, 차수를 반응식 계수로 정할 수 있는지 골라요.',
+    req: ['NO₂의 차수가 2, CO의 차수가 0이어야 해요.', '차수를 반응식 계수로 정할 수 있는지 맞혀야 해요.'],
+    facts: ['실험 1: [NO₂] 0.1 M, [CO] 0.1 M, 상대 속도 1', '실험 2: [NO₂] 0.2 M, [CO] 0.1 M, 상대 속도 4', '실험 3: [NO₂] 0.1 M, [CO] 0.2 M, 상대 속도 1', '속도 = k · [NO₂]^m · [CO]^n일 때 m과 n이 차수예요.'],
+    system: sys('반응 차수 판별기', ['반응 차수 판별', '농도와 반응 속도 관계 실험']),
+    inputs: [num('a', 'NO₂의 차수', '차', 0, 5), num('b', 'CO의 차수', '차', 0, 5), pick('c', '차수는 반응식 계수로 정할 수 있나요?', YN)],
+    ans: { a: 2, b: 0, c: 'no' },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b);
+      return [
+        row('NO₂ 차수 ' + fmt(a, 2), eq(a, 2), '[CO]는 그대로 두고 [NO₂]만 2배로 한 실험 1과 2를 비교해요. 속도가 몇 배가 됐나요?'),
+        row('CO 차수 ' + fmt(b, 2), eq(b, 0), '[NO₂]는 그대로 두고 [CO]만 2배로 한 실험 1과 3을 비교해요.'),
+        row('계수로 정할 수 있나요? ' + (v.c === 'yes' ? '예' : '아니오'), v.c === 'no', '차수는 실험으로 구해요. 실험 3에서 CO를 늘려도 속도가 그대로였어요.')];
+    },
+    explain: '정답: NO₂ 2차, CO 0차, 아니오. 실험 1과 2에서 [NO₂]가 2배일 때 속도가 4배라서 2차예요. 실험 1과 3에서 [CO]가 2배여도 속도가 그대로라서 0차예요. 반응식에서 CO의 계수는 1이지만 차수는 0이라서, 차수는 계수로 정할 수 없고 실험으로 구해요.' },
+
+  { id: 5, title: '촉매 변환기',
+    goal: '시동 직후 저온에서도 배기가스가 잘 정화되도록, 활성화 에너지와 촉매의 효과를 골라요.',
+    req: ['활성화 에너지를 낮추는 것을 맞혀야 해요.', '촉매를 쓸 때 생성물의 최종 양을 맞혀야 해요.'],
+    facts: ['시동 직후에는 배기가스가 차가워서 반응이 느려요.', '활성화 에너지는 반응이 시작되려면 넘어야 하는 에너지 언덕이에요.'],
+    system: sys('촉매 변환기', ['촉매와 유효충돌', '볼츠만 부스터']),
+    inputs: [pick('a', '(가) 활성화 에너지를 낮추는 것은?', [['heat', '예열 온도 올리기'], ['cat', '백금 촉매 모듈'], ['both', '둘 다']]), pick('b', '(나) 촉매를 쓰면 생성물의 최종 양은?', [['more', '늘어요'], ['less', '줄어요'], ['same', '그대로']])],
+    ans: { a: 'cat', b: 'same' },
+    check: function (v) {
+      var A = { heat: '예열 온도 올리기', cat: '백금 촉매 모듈', both: '둘 다' }, B = { more: '늘어요', less: '줄어요', same: '그대로' };
+      return [
+        row('(가) ' + A[v.a], v.a === 'cat', '예열은 분자의 에너지를 높일 뿐이에요. 에너지 언덕 자체를 낮추는 것은 둘 중 하나예요.'),
+        row('(나) ' + B[v.b], v.b === 'same', '촉매는 정반응과 역반응을 똑같이 빠르게 해요. 최종 양이 달라질까요?')];
+    },
+    explain: '정답: (가) 백금 촉매 모듈, (나) 그대로. 예열은 분자의 에너지를 높여 유효충돌을 늘릴 뿐 활성화 에너지는 그대로예요. 촉매는 활성화 에너지를 낮춰 반응을 빠르게 하지만, 정반응과 역반응을 똑같이 빠르게 해서 최종 양은 바꾸지 않아요.' },
+
+  { id: 6, title: '농도 타이머',
+    goal: '용액이 뿌옇게 되는 시간이 목표 20초가 되도록 염산의 농도를 정해요.',
+    req: ['염산 농도가 1.45에서 1.55 M이어야 해요(뿌옇게 되는 시간 20초 근처).'],
+    facts: ['염산 0.5 M에서 용액이 뿌옇게 되는 데 60초가 걸려요.', '시간은 염산 농도에 반비례해요.', '시간 · 농도는 일정해요(60 · 0.5).', '목표 시간은 20초예요.'],
+    system: sys('앙금 타이머', ['앙금 생성 반응 속도', '농도와 반응 속도 관계 실험']),
+    inputs: [num('c', '염산 농도', 'M', 0.01, 10)],
+    ans: { c: 1.5 },
+    check: function (v) {
+      var c = parseNum(v.c), t = 30 / c;
+      return [row('뿌옇게 되는 시간 ' + fmt(t, 1) + '초 (염산 1.45에서 1.55 M이면 통과)', within(c, 1.45, 1.55), c < 1.45 ? '아직 느려요. 염산을 더 진하게 해요.' : '너무 빨라요. 염산을 묽게 해요.')];
+    },
+    explain: '정답: 1.5 M. 시간이 농도에 반비례하니 시간 · 농도 = 60 · 0.5 = 30이에요. 목표 20초이면 농도 = 30 ÷ 20 = 1.5 M이에요. 1.45에서 1.55 M이면 통과예요.' },
+
+  { id: 7, title: '보호 가스 혼합',
+    goal: '아르곤과 이산화탄소를 섞은 보호 가스에서 각 기체의 부분 압력을 구해요.',
+    req: ['아르곤의 부분 압력이 3.9에서 4.1 atm이어야 해요.', '이산화탄소의 부분 압력이 0.9에서 1.1 atm이어야 해요.'],
+    facts: ['아르곤 4 mol, 이산화탄소 1 mol이 섞여 있고, 전체 압력은 5 atm이에요.', '몰분율 = 그 기체의 mol ÷ 전체 mol', '부분 압력 = 몰분율 · 전체 압력'],
+    system: sys('혼합 기체 분석기', ['혼합 기체 부분압력 분석기', '압축 마스터']),
+    inputs: [num('a', '아르곤의 부분 압력', 'atm', 0, 20), num('b', '이산화탄소의 부분 압력', 'atm', 0, 20)],
+    ans: { a: 4, b: 1 },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b);
+      return [
+        row('아르곤 ' + fmt(a, 2) + ' atm (목표 3.9에서 4.1)', within(a, 3.9, 4.1), '몰분율에 전체 압력을 곱해요. 아르곤은 전체 5 mol 중 몇 mol인가요?'),
+        row('이산화탄소 ' + fmt(b, 2) + ' atm (목표 0.9에서 1.1)', within(b, 0.9, 1.1), '몰분율에 전체 압력을 곱해요. 이산화탄소는 전체 5 mol 중 몇 mol인가요?')];
+    },
+    explain: '정답: 아르곤 4 atm, 이산화탄소 1 atm. 전체는 5 mol이고, 아르곤의 몰분율은 4 ÷ 5 = 0.8이라서 0.8 · 5 = 4 atm이에요. 이산화탄소는 1 ÷ 5 = 0.2이라서 0.2 · 5 = 1 atm이에요. 부분 압력을 모두 더하면 전체 압력 5 atm이 돼요.' },
+
+  { id: 8, title: '공정 본 가동', final: true,
+    goal: '용액, 정화, 가스 세 라인의 조건을 골라서 공정을 본 가동해요. 세 라인이 모두 기준을 넘어야 해요.',
+    req: ['용액 라인: 어는점이 목표 -3.7℃ 이하이고 소금이 130 g 이하여야 해요.', '정화 라인: 백금 촉매를 써야 해요.', '가스 라인: 아르곤 몰분율이 0.75에서 0.85여야 해요.'],
+    facts: ['어는점 = -1.86 · 2 · (g ÷ 58.5), 물 1 kg 기준이에요.', '소금이 59 g 이상이면 어는점 목표에 닿고, 비용 한도는 130 g이에요.', '아르곤 4 mol과 이산화탄소 1 mol이면 아르곤 몰분율은 0.8이에요.'],
+    inputs: finInputs(null),
+    ans: finAns(null),
+    variant: function (ev) {
+      var id = ev ? ev.id : '', o = { inputs: finInputs(ev), ans: finAns(ev) };
+      if (id === 'cold') { o.req = ['용액 라인: 어는점이 목표 -7.4℃ 이하이고 소금이 130 g 이하여야 해요.', '정화 라인: 백금 촉매를 써야 해요.', '가스 라인: 아르곤 몰분율이 0.75에서 0.85여야 해요.']; o.facts = ['어는점 = -1.86 · 2 · (g ÷ 58.5), 물 1 kg 기준이에요.', '한파라서 소금이 117 g 이상 필요하고, 비용 한도는 130 g이에요.', '아르곤 4 mol과 이산화탄소 1 mol이면 아르곤 몰분율은 0.8이에요.']; }
+      else if (id === 'poison') o.req = ['용액 라인: 어는점이 목표 -3.7℃ 이하이고 소금이 130 g 이하여야 해요.', '정화 라인: 백금 촉매를 쓰고 예열도 켜야 해요.', '가스 라인: 아르곤 몰분율이 0.75에서 0.85여야 해요.'];
+      else if (id === 'cyl') { o.req = ['용액 라인: 어는점이 목표 -3.7℃ 이하이고 소금이 130 g 이하여야 해요.', '정화 라인: 백금 촉매를 써야 해요.', '가스 라인: 새 실린더(아르곤 3 mol, 이산화탄소 1 mol)의 아르곤 몰분율이어야 해요.']; o.facts = ['어는점 = -1.86 · 2 · (g ÷ 58.5), 물 1 kg 기준이에요.', '소금이 59 g 이상이면 어는점 목표에 닿고, 비용 한도는 130 g이에요.', '몰분율 = 아르곤 mol ÷ 전체 mol']; }
+      else if (id === 'purity') { o.req = ['용액 라인: 순도 90%를 따져서 어는점이 목표 -3.7℃ 이하이고 소금이 130 g 이하여야 해요.', '정화 라인: 백금 촉매를 써야 해요.', '가스 라인: 아르곤 몰분율이 0.75에서 0.85여야 해요.']; o.facts = ['어는점 = -1.86 · 2 · (녹은 순수한 소금 g ÷ 58.5), 물 1 kg 기준이에요.', '순수한 소금이 59 g 이상이면 어는점 목표에 닿고, 비용 한도는 넣는 소금 130 g이에요.', '넣는 소금의 90%만 순수한 소금이에요.', '아르곤 4 mol과 이산화탄소 1 mol이면 아르곤 몰분율은 0.8이에요.']; }
+      return o;
+    },
+    check: function (v, ev) {
+      var id = ev ? ev.id : '', g = parseNum(v.g), eff = g * (id === 'purity' ? 0.9 : 1), lo = FIN_LO[id] || 59, tg = FIN_TG[id] || -3.7, x = Number(v.x);
+      var pOk = v.p === 'yes' && (id !== 'poison' || v.h === 'on'), xOk = id === 'cyl' ? eq(x, 0.75) : within(x, 0.75, 0.85);
+      return [
+        row('용액 라인: 어는점 ' + fmt(-1.86 * 2 * eff / 58.5, 2) + '℃ (목표 ' + tg + '℃ 이하), 소금 ' + fmt(g, 1) + ' g (한도 130 g)', eff >= lo - 1e-9 && g <= 130 + 1e-9, g > 130 ? '소금 비용 한도 130 g을 넘었어요.' : (id === 'cold' ? '소금이 117 g 이상이어야 해요(여유를 둔 기준이에요).' : (id === 'purity' ? '순수한 소금이 59 g 이상이어야 해요. 순도가 90%라서 넣는 소금은 약 66 g 이상이에요(어는점 -3.7℃에 여유를 둔 기준이에요).' : '소금이 59 g 이상이어야 해요(어는점 -3.7℃에 여유를 둔 기준이에요).'))),
+        row('정화 라인: 백금 ' + (v.p === 'yes' ? '있음' : '없음') + (id === 'poison' ? ', 예열 ' + (v.h === 'on' ? '켬' : '끔') : ''), pOk, v.p !== 'yes' ? '백금이 없으면 정화율이 기준에 못 미쳐요.' : '촉매가 피독돼서 백금만으로는 부족해요. 예열도 함께 켜요.'),
+        row('가스 라인: 아르곤 몰분율 ' + fmt(x, 2) + ' (목표 ' + (id === 'cyl' ? '0.75' : '0.75에서 0.85') + ')', xOk, id === 'cyl' ? '새 실린더는 아르곤 3 mol, 이산화탄소 1 mol이에요. 몰분율을 다시 계산해요.' : '아르곤 4 mol, 이산화탄소 1 mol이면 몰분율이 몇인지 계산해 봐요.')];
+    },
+    explain: function (ev) {
+      var id = ev ? ev.id : '', a = finAns(ev);
+      return '정답 예: 소금 ' + a.g + ' g, 백금 있음' + (id === 'poison' ? ', 예열 켬' : '') + ', 아르곤 몰분율 ' + a.x + '. 어는점 = -1.86 · 2 · (순수한 소금 g ÷ 58.5)이고, 목표는 ' + (FIN_TG[id] || -3.7) + '℃ 이하에 소금 130 g 이하예요. ' + (id === 'cold' ? '순수한 소금은 약 116.4 g이면 -7.4℃에 닿고, 여유를 두어 117 g 이상을 기준으로 해요' : '순수한 소금은 약 58.2 g이면 -3.7℃에 닿고, 여유를 두어 59 g 이상을 기준으로 해요') + (id === 'purity' ? '(순도 90%라서 넣는 소금은 약 66 g 이상)' : '') + '. 정화는 백금 촉매가 필요하고, 가스는 아르곤 몰분율이 ' + (id === 'cyl' ? '3 ÷ 4 = 0.75' : '4 ÷ 5 = 0.8 근처') + '여야 해요.';
+    } }
+];
+
+// ---------- 파트 목록 ----------
+var PARTS = [
+  { id: 'p2', name: '빠르게 많이 만들기', sub: '빠르게 만들까, 많이 만들까, 미션 8개에 도전하세요', blurb: '반응 속도와 화학 평형으로 과산화 수소와 암모니아를 만들어요.',
+    brief: '소독용 과산화 수소와 산업용 암모니아를 만드는 의뢰예요. 먼저 과산화 수소가 얼마나 빨리 분해되는지 재고 조절해요. 다음으로 암모니아 플랜트에서 평형을 읽고, 빠르게 만들까 많이 만들까를 정해 마지막에 플랜트를 본 가동해요.',
+    quests: Q2, events: EV2,
+    chapters: [{ n: 1, name: '반응 속도 연구동 (과산화 수소)', from: 0, to: 3, reward: { item: '철 촉매', line: '촉매 스위치가 철 촉매로 진화했어요.' } },
+               { n: 2, name: '화학 평형 플랜트 (암모니아)', from: 4, to: 7 }] },
+  { id: 'p3', name: '용액 제조 연구소', sub: '용액의 성질을 풀어 보는 미션 4개에 도전하세요', blurb: '설탕물로 농도, 끓는점, 증기압, 삼투 현상을 알아봐요.',
+    brief: '한 연구소 안에서 설탕물을 만들고 분석하는 의뢰예요. 정해진 농도로 설탕물을 만들고, 끓는점과 증기압을 따져 보고, 마지막으로 반투막을 사이에 둔 삼투 현상을 관찰해요.',
+    quests: Q3, events: null, chapters: null },
+  { id: 'p4', name: '화학 공정 플랜트', sub: '용액, 반응 속도, 기체, 미션 8개에 도전하세요', blurb: '용액, 반응 속도, 기체를 모두 써서 공정을 본 가동해요.',
+    brief: '용액, 반응 속도, 기체를 모두 쓰는 화학 공정 플랜트 의뢰예요. 용액 공정동과 반응 속도 연구동을 거쳐, 기체 분석과 공정 본 가동까지 세 챕터를 풀어요.',
+    quests: Q4, events: EV4,
+    chapters: [{ n: 1, name: '용액 공정동', from: 0, to: 2, reward: { item: '증류 순서표', line: '증류 순서표를 얻었고, 챕터 3 본 가동에서 분리기로 써요.' } },
+               { n: 2, name: '반응 속도 연구동', from: 3, to: 5, reward: { item: '백금 촉매 모듈', line: '백금 촉매 모듈을 얻었어요.' } },
+               { n: 3, name: '기체 분석 및 본 가동', from: 6, to: 7 }] }
+];
+function partById(id) { return PARTS.filter(function (p) { return p.id === id; })[0] || null; }
+function chapterAt(part, i) { return (part.chapters || []).filter(function (c) { return i >= c.from && i <= c.to; })[0] || null; }
+function ptsPer(part) { return Math.round(100 / part.quests.length); }
+
+// ---------- 퀘스트 보기(이벤트로 바뀐 입력과 요구 조건을 합친 것), 판정 ----------
+function view(q, ev) {
+  var o = {}, k, x = q.variant && ev ? q.variant(ev) : null;
+  for (k in q) o[k] = q[k];
+  if (x) for (k in x) o[k] = x[k];
+  o.explain = typeof q.explain === 'function' ? q.explain(ev) : q.explain;
+  return o;
+}
+function inputError(w, values) {
+  for (var i = 0; i < w.inputs.length; i++) {
+    var inp = w.inputs[i], v = values ? values[inp.key] : undefined;
+    if (inp.type === 'choice') {
+      if (!inp.options.some(function (o) { return String(o[0]) === String(v); })) return '하나를 골라 주세요.';
+    } else {
+      var n = parseNum(v);
+      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
+      if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
+    }
+  }
+  return '';
+}
+function evalQ(q, values, ev) {
+  var w = view(q, ev), bad = inputError(w, values);
+  if (bad) return { invalid: true, msg: bad, pass: false, rows: [] };
+  var rows = w.check(values, ev);
+  return { invalid: false, pass: rows.every(function (r) { return r.ok; }), rows: rows };
+}
+
+// ---------- 진행 상태 ----------
+var TRIES_M = 2;
+function newRun(part, rnd) {
+  var r = { part: part, idx: 0, tries: 0, pts: [], settled: false, over: null, ev: null, items: [], rnd: rnd || Math.random };
+  enter(r);
+  return r;
+}
+function cur(run) { return run.part.quests[run.idx]; }
+function enter(run) { // 미션을 열 때: 최종 미션이면 이벤트를 하나 무작위로 골라요
+  var q = cur(run), ev = run.part.events;
+  run.ev = q.final && ev && ev.length ? ev[Math.min(ev.length - 1, Math.floor(run.rnd() * ev.length))] : null;
+}
+function setEvent(run, id) {
+  var q = cur(run), e = (run.part.events || []).filter(function (x) { return x.id === id; })[0];
+  if (!q.final || !e) return null;
+  run.ev = e; run.tries = 0; run.settled = false; run.over = null; return e;
+}
+function scoreOf(run) { var s = 0, n = run.part.quests.length; for (var i = 0; i < n; i++) if (run.pts[i] > 0) s++; return Math.round(s * 100 / n); } // pts 는 통과 1, 미달 0
+function submit(run, values) {
+  if (run.over || run.settled) return { invalid: true, msg: '이미 끝난 미션이에요.', pass: false, rows: [] };
+  var q = cur(run), e = evalQ(q, values, run.ev);
+  if (e.invalid) return e;
+  run.tries++;
+  var out = { invalid: false, pass: e.pass, rows: e.rows, tries: run.tries, retry: false };
+  if (e.pass) { run.pts[run.idx] = 1; run.settled = true; out.pts = run.pts[run.idx]; }
+  else if (run.tries < TRIES_M) out.retry = true;
+  else { run.pts[run.idx] = 0; run.settled = true; out.pts = 0; out.explain = view(q, run.ev).explain; }
+  return out;
+}
+// 끝난 미션에서 다음으로. 돌려주는 값: {over, reward}. reward 는 방금 끝낸 챕터의 보상(없으면 null)
+function next(run) {
+  if (!run.settled || run.over) return null;
+  var ch = chapterAt(run.part, run.idx), rw = null;
+  if (ch && ch.to === run.idx && ch.reward && run.idx + 1 < run.part.quests.length) { run.items.push(ch.reward.item); rw = ch; }
+  if (run.idx + 1 >= run.part.quests.length) { run.over = finish(run); return { over: true, reward: null }; }
+  run.idx++; run.tries = 0; run.settled = false; enter(run);
+  return { over: false, reward: rw };
+}
+function jumpTo(run, i) { run.idx = Math.max(0, Math.min(run.part.quests.length - 1, i)); run.tries = 0; run.settled = false; run.over = null; enter(run); }
+
+// ---------- 점수, 등급 (B 이상 승인) ----------
+var GRADES_M = [
+  { g: 'S', min: 90, range: '90점 이상', ok: true, line: '거의 모든 미션을 통과했어요. 의뢰한 곳이 결과를 승인했어요.' },
+  { g: 'A', min: 80, range: '80점에서 89점', ok: true, line: '잘했어요. 작은 보완만 하면 돼요. 승인이에요.' },
+  { g: 'B', min: 60, range: '60점에서 79점', ok: true, line: '기준선 60점을 넘었어요. 약점은 있지만 승인이에요.' },
+  { g: 'C', min: 40, range: '40점에서 59점', ok: false, line: '아직 기준선에 못 미쳐요. 불승인이에요. 해설을 복습하고 다시 도전해요.' },
+  { g: 'D', min: 20, range: '20점에서 39점', ok: false, line: '기준을 많이 놓쳤어요. 불승인이에요. 계산 과정을 다시 살펴보고 도전해요.' },
+  { g: 'F', min: 0, range: '0점에서 19점', ok: false, line: '거의 통과하지 못했어요. 불승인이에요. 미션마다 해설을 읽고 다시 해 봐요.' }];
+var DISCLAIMER_M = '이 결과는 게임 속 평가예요. 실제 공정의 안전이나 효율을 뜻하지 않아요.';
+function gradeOf(score) { for (var i = 0; i < GRADES_M.length; i++) if (score >= GRADES_M[i].min) return GRADES_M[i]; return GRADES_M[GRADES_M.length - 1]; }
+function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: g.line, title: g.ok ? '승인' : '불승인' }; }
+
+return { parts: PARTS, partById: partById, chapterAt: chapterAt, ptsPer: ptsPer, view: view, inputError: inputError, evalQ: evalQ, newRun: newRun, cur: cur, enter: enter, setEvent: setEvent,
+  submit: submit, next: next, jumpTo: jumpTo, scoreOf: scoreOf, gradeOf: gradeOf, finish: finish, GRADES: GRADES_M, DISCLAIMER: DISCLAIMER_M, SHELF_TARGET: SHELF_TARGET, shelfOf: shelfOf,
+  plantScore: plantScore, plantGoal: plantGoal };
+})();
 // ===================== ENGINE END =====================

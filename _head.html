@@ -239,6 +239,65 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
 #gateOv .res{margin:12px 0;font-size:16px}#gateOv .res.ok b{color:var(--green)}#gateOv .res.no b{color:#ff8f8f}
 #gateOv .ex{background:var(--sea);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6}#gateOv .ex b{color:var(--amber)}
 #gateOv .nxb{width:100%;margin-top:6px}
+/* 미션 모드(파트 2에서 4). 아래 규칙은 모두 #mOv #mBrief #mChap #mEnd #mMenu 안에서만 먹어요 */
+#start.mp .alzOnly{display:none}#partD:empty{display:none}#partD{color:#9fb4cf;font-size:16px;margin:-6px 0 0;text-align:center}
+#start #parts{flex-wrap:wrap;justify-content:center}#start #parts .pill{padding:8px 18px;font-size:18px}
+#mOv{z-index:30;padding:0;background:var(--sea)}#mOv.show{display:block}
+#mBrief,#mChap,#mEnd,#mMenu{z-index:32}
+#mTop{position:absolute;left:0;top:0;right:0;height:64px;background:#0a1220e6;border-bottom:4px solid #24364d;display:flex;align-items:center;gap:20px;padding:0 20px;z-index:3}
+#mTop .nm{font-weight:900;font-size:20px;letter-spacing:.02em}#mTop .nm i{font-style:normal;color:var(--red)}
+#mNo{font-size:18px;font-weight:900;color:var(--green);flex:none}
+#mDots{display:flex;gap:8px;flex:1}#mDots i{display:block;width:44px;height:12px;border-radius:6px;background:#24364d}#mDots i.p{background:var(--green)}#mDots i.f{background:var(--red)}#mDots i.c{background:#fff}
+#mScore{font-size:18px;font-weight:900;flex:none}
+#mOv .mpn{position:absolute;top:84px;bottom:20px;background:var(--panel);border:3px solid var(--line);border-radius:18px;padding:16px 20px;overflow:auto;scrollbar-color:var(--line2) transparent}
+#mLeft{left:20px;width:430px}#mMid{left:470px;width:480px}#mRight{left:970px;right:20px}
+#mOv h2{margin:0 0 8px;font-size:24px}#mOv h3{margin:0 0 10px;font-size:20px;color:var(--green)}
+#mOv h4{margin:14px 0 6px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+#mOv .kick{font-size:13px;font-weight:900;color:var(--green);margin-bottom:6px}
+#mOv .evb{background:var(--sea);border:3px solid var(--amber);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14px;line-height:1.55}#mOv .evb b{color:var(--amber)}
+#mOv .goal{font-size:15px;line-height:1.55}
+#mOv ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+#mOv .facts{background:var(--sea);border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.6}
+#mOv .sys{background:var(--panel2);border:3px solid var(--line2);border-radius:14px;padding:10px 12px}
+#mOv .sys .sn{font-size:17px;font-weight:900;color:var(--amber);margin-bottom:6px}
+#mOv .sys .ev{margin:6px 0;font-size:13.5px}#mOv .sys .ev b{display:block}
+#mOv .mon{display:inline-block;margin:3px 5px 0 0;padding:1px 9px;border-radius:12px;font-size:12.5px;border:2px solid var(--line2);color:#c9d6e6}
+#mOv .mi{margin:14px 0}#mOv .mi label,#mOv .mi .lb{display:block;font-size:14px;margin-bottom:6px}
+#mOv .nr{display:flex;align-items:center;gap:10px}
+#mOv .nr input[type=text]{flex:1;min-width:0;height:48px;background:var(--sea);border:3px solid var(--line2);border-radius:12px;color:var(--txt);padding:0 14px;font:700 20px "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+#mOv .nr .u{color:var(--dim);font-size:15px}
+#mOv .opts{display:flex;flex-wrap:wrap;gap:8px}#mOv .opts .pill{min-height:48px}
+#mOv .mkb{margin-top:20px;width:100%;font-size:20px;padding:14px}
+#mOv .gp{background:var(--sea);border-radius:12px;padding:6px;margin:8px 0}#mOv .lgd{display:flex;flex-wrap:wrap;gap:4px 14px;padding:2px 8px 6px;font-size:13px}#mOv .lgd i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#mOv .qr{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:8px 0;border-radius:12px;background:var(--panel2);border:3px solid var(--line2);font-size:14.5px}
+#mOv .qr.ok{border-color:var(--green)}#mOv .qr.no{border-color:var(--red)}
+#mOv .qr .tag{flex:none;min-width:56px;text-align:center;border-radius:10px;padding:2px 8px;font-weight:900;font-size:13px}
+#mOv .qr.ok .tag{background:var(--green);color:#05301a}#mOv .qr.no .tag{background:var(--red);color:#fff}
+#mOv .qr .hn{margin-top:4px;color:var(--amber);font-size:13.5px}
+#mOv .res{margin:12px 0;font-size:16px}#mOv .res.ok b{color:var(--green)}#mOv .res.no b{color:#ff8f8f}
+#mOv .ex{background:var(--sea);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px;line-height:1.6}#mOv .ex b{color:var(--amber)}
+#mOv .nxb{width:100%;margin-top:6px}
+#mBrief h2,#mChap h2{margin:6px 0 10px;font-size:28px}#mBrief p,#mChap p{margin:0 0 12px;font-size:15px;line-height:1.6}
+#mBrief .bt{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+#mChap .rw{background:var(--sea);border:3px solid var(--green);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px;line-height:1.6}#mChap .rw b{color:var(--green)}
+#mEnd{background:var(--sea);padding:0}
+#mEnd .mc{width:1280px;height:100%;padding:28px 64px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+#mEnd .top{display:flex;align-items:center;gap:32px;flex:none}
+#mEnd .gr{width:150px;height:150px;border-radius:50%;background:var(--green);border:10px solid #b9ffd5;color:#05301a;font-size:92px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;flex:none}
+#mEnd .gr.l{background:#0f1d2e;border-color:var(--red);color:var(--red)}
+#mEnd .ttl{font-size:44px;font-weight:900;line-height:1.15}#mEnd .why{font-size:20px;margin-top:4px}
+#mEnd .sub{color:#9fb4cf;font-size:18px;margin-top:6px}
+#mEnd .prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+#mEnd .pill{min-height:0;cursor:default;font-size:16px}
+#mEnd h3{margin:0;font-size:20px;font-weight:900;color:#9fb4cf;flex:none}
+#mEnd .tbl{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;flex:none}
+#mEnd .qrow{display:flex;gap:12px;align-items:center;background:var(--panel);border:3px solid var(--line2);border-radius:12px;padding:7px 12px;font-size:15px}
+#mEnd .qrow.ok{border-color:var(--green)}#mEnd .qrow.no{border-color:var(--red)}
+#mEnd .qrow .n{flex:none;width:26px;color:var(--dim)}#mEnd .qrow .t{flex:1}#mEnd .qrow .tag{flex:none;font-weight:900}#mEnd .qrow.ok .tag{color:var(--green)}#mEnd .qrow.no .tag{color:#ff8f8f}#mEnd .qrow .p{flex:none;width:52px;text-align:right;font-weight:900}
+#mEnd .rule{margin:0;flex:none;font-size:14px}
+#mEnd details{margin:0;font-size:14px}#mEnd details .gt{margin-top:6px;line-height:1.7}
+#mEnd .ft{display:flex;gap:16px;align-items:center;flex:none;margin-top:auto}#mEnd .ft .note{flex:1;color:#9fb4cf;font-weight:500;font-size:14px}
+#mEnd .btn.big{border:6px solid #b9ffd5;border-radius:50px;padding:10px 40px;font-size:24px}
 </style>
 </head>
 <body>
@@ -277,10 +336,10 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
  <div class="col">
   <div class="lg"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="#0f1d2e" stroke="#e0242b" stroke-width="7"/><circle cx="48" cy="48" r="11" fill="#e0242b"/><g stroke="#e0242b" stroke-width="6" stroke-linecap="round"><path d="M48 37V18M48 59v19M37 48H18M59 48h19M40 40L27 27M56 56l13 13M56 40l13-13M40 56L27 69"/></g></svg><div class="logo">NEURO <i>INC.</i></div></div>
   <div class="sub">알츠하이머를 막는 약을 설계하세요</div>
-  <div class="row"><span>질병</span><div class="pills" id="parts"></div></div>
-  <div class="row"><span>난이도</span><div class="pills" id="diffs"></div></div><div class="dsc" id="diffD"></div>
-  <div class="row"><span>시나리오</span><div class="pills" id="scns"></div></div><div class="dsc" id="scnD"></div>
-  <div id="cos"></div>
+  <div class="row"><span>파트</span><div class="pills" id="parts"></div></div><div class="dsc" id="partD"></div>
+  <div class="row alzOnly"><span>난이도</span><div class="pills" id="diffs"></div></div><div class="dsc alzOnly" id="diffD"></div>
+  <div class="row alzOnly"><span>시나리오</span><div class="pills" id="scns"></div></div><div class="dsc alzOnly" id="scnD"></div>
+  <div id="cos" class="alzOnly"></div>
   <button class="btn big" id="goBtn">시작하기</button>
   <p class="fine">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
  </div></div>
