@@ -120,7 +120,7 @@ function reqText(n){var t=[];n.req.forEach(function(r){t.push(r+' '+EASY[r][0]);
 var DL={easy:['쉬움','부작용·타우가 느리고 경쟁사가 늦어요'],normal:['보통','기본 난이도'],hard:['어려움','부작용·타우가 빠르고 경쟁사가 일찍 승인받아요']};
 Object.keys(DIFF).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===diff?' on':'');b.textContent=DL[k][0];b.title=DL[k][1];b.dataset.d=k;b.onclick=function(){diff=k;$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===k);});dsc();};$('#diffs').appendChild(b);});
 // 파트 줄: 알츠하이머는 원래 게임, 나머지 셋은 미션 모드예요. 미션 파트는 난이도, 시나리오, 회사 줄을 숨겨요
-var partId='alz',PARTS=[['alz','알츠하이머 치료제','알츠하이머를 막는 약을 설계하세요','']].concat(MISSION.parts.map(function(p){return [p.id,p.name,p.sub,p.blurb];}));
+var partId='alz',PARTS=[['alz','알츠하이머 치료제','알츠하이머를 막는 약을 설계하세요','']].concat(MISSION.parts.map(function(p){return [p.id,p.short||p.name,p.sub,p.blurb];}));
 function paintParts(){var box=$('#parts');box.innerHTML='';PARTS.forEach(function(p){var b=document.createElement('button');b.className='pill'+(p[0]===partId?' on':'');b.textContent=p[1];b.dataset.p=p[0];b.onclick=function(){partId=p[0];syncStart();var f=$('#parts [data-p="'+p[0]+'"]');if(f)f.focus();};box.appendChild(b);});
   $('#start').classList.toggle('mp',partId!=='alz');var c=PARTS.filter(function(p){return p[0]===partId;})[0];$('#start .sub').textContent=c[2];$('#partD').textContent=c[3];}paintParts();
 var scn='std';Object.keys(SCN).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===scn?' on':'');b.textContent=SCN[k].ko;b.title=SCN[k].d;b.dataset.s=k;b.onclick=function(){scn=k;$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===k);});dsc();};$('#scns').appendChild(b);});
@@ -464,16 +464,16 @@ function mBestSet(id,score,grade){var b=mBest(),old=b[id],imp=!old||score>old.sc
 function mShown(id){return $('#'+id).classList.contains('show');}
 function mBlocked(){return !mr||['dlg','mBrief','mChap','mEnd','mMenu'].some(mShown);}
 function mView(){return MI.view(MI.cur(mr),mr.ev,MI.cx(mr));}
-function mClear(){
+function mClear(){labOff();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   mr=null;mvals={};mph='edit';mshown=null;mBusy=false;
   ['mOv','mBrief','mChap','mEnd','mMenu','dlg'].forEach(function(id){$('#'+id).classList.remove('show');});dlgB=[];dropTa();
   ['#mDots','#mLeft','#mMid','#mRight','#mEndBox','#mBriefBox','#mChapBox','#mMenuBox'].forEach(function(s){$(s).innerHTML='';});$('#mNo').textContent='';$('#mScore').textContent='';
   clearTimeout(noteT);var nt=$('#note');nt.style.display='none';nt.textContent='';$$('.spk').forEach(function(e){e.parentNode.removeChild(e);});}
-function mBegin(id,quiet){var p=MI.partById(id);if(!p)return null;if(st)resetUi();mClear();$('#start').classList.remove('show');mr=MI.newRun(p);mEnter();$('#mOv').classList.add('show');if(!quiet)mBrief();return mr;}
+function mBegin(id,quiet){var p=MI.partById(id);if(!p)return null;if(st)resetUi();mClear();$('#start').classList.remove('show');mr=MI.newRun(p);if(p.lab)labStart();else mEnter();$('#mOv').classList.add('show');if(!quiet)mBrief();return mr;}
 function mBrief(){var p=mr.part,n=p.quests.length;
   $('#mBriefBox').innerHTML='<div class="logo" style="font-size:26px">의뢰 브리핑</div><h2>'+gh(p.name)+'</h2><p>'+gh(p.brief)+'</p>'+
-   '<div class="rule"><b>미션 '+n+'개, 100점 만점이에요.</b> 통과한 미션 수로 계산해요. 미션은 개발, 품질 검증, 한 번 수정 순서로 풀어요. <b>60점 이상이면 승인</b>이에요.'+(p.events?' 마지막 미션에서는 이벤트가 하나 생겨요.':'')+'</div>'+
+   (p.lab?'<div class="rule"><b>장소 5곳, 100점 만점이에요.</b> 점수는 장소마다 5점, 20점, 25점, 25점, 25점이에요. 틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎이고, 통과해야 다음 장소가 열려요. <b>60점 이상이면 프로젝트 성공</b>이에요.</div><div class="rule">장소를 통과하면 연구 포인트를 받고, 포인트가 모이면 다음 장소가 열려요. 방향키나 WASD로 걷고, 장소 앞에서 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요.</div>':'<div class="rule"><b>미션 '+n+'개, 100점 만점이에요.</b> 통과한 미션 수로 계산해요. 미션은 개발, 품질 검증, 한 번 수정 순서로 풀어요. <b>60점 이상이면 승인</b>이에요.'+(p.events?' 마지막 미션에서는 이벤트가 하나 생겨요.':'')+'</div>')+
    '<div class="bt"><button class="btn gh" id="mBriefBack">처음 화면으로</button><button class="btn" id="mBriefGo">시작하기</button></div>';
   $('#mBrief').classList.add('show');$('#mBriefBack').onclick=mHome;$('#mBriefGo').onclick=function(){sfx('done');$('#mBrief').classList.remove('show');};$('#mBriefGo').focus();}
 function mHome(){mClear();$('#start').classList.add('show');syncStart();}
@@ -559,63 +559,46 @@ T['p2.8']={s:'<path d="M21 84 A34 34 0 0 1 89 84" fill="none" stroke="'+B+'" str
   +ln(340,80,355,80,B,3)+ln(415,80,430,80,B,3)+'<rect id="a_sep" class="tr" x="355" y="52" width="60" height="56" rx="8" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(385,132,'냉각 분리기',W),
   u:function(m){rot('gn',m.p?(m.p-2)*60:0);O('gn','opacity',m.p?1:.4);sc('mc',m.T==null?0:{300:1/3,450:2/3,600:1}[m.T]);O('cat','fill',m.c==='yes'?A:P);O('sep','fill',m.s==='on'?L:P);}};
 
-T['p3.1']={ro:1,s:beaker(217,18,124,110,44,'lq')+ln(150,44,162,44,D,2)+tx(146,48,'500 mL',D,'end')+'<ellipse id="a_sg" class="tr" cx="217" cy="118" rx="34" ry="12" fill="'+W+'" fill-opacity=".85" style="transform-origin:217px 124px;transform:scale(0)"/>',
-  u:function(m){O('lq','fillOpacity',.12+.6*cl(m.c/1.2,0,1));O('sg','transform','scale('+cl(m.g/200,0,1)+')');}};
+// 파트 4 그림은 글에 이미 나온 장치만 그리고, 입력한 값을 그대로 따라 움직여요. 정답이나 통과 여부는 그리지 않아요
+var KC={c1:[.6,300],c2:[.2,320],c3:[.6,320],c4:[.6,340],c5:[.2,340]},ng=function(x){return typeof x!=='number'||isNaN(x);};
+T['p4.1']={s:'<rect x="30" y="30" width="110" height="90" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(85,70,'CO 저장 탱크',W,'middle',13)+tx(85,92,'2.0 mol, 24.6 L',D,'middle',12)+tx(85,108,'27℃',D,'middle',12)
+  +ln(140,75,180,75,B,4)+'<path d="M200 120 A60 60 0 0 1 320 120" fill="none" stroke="'+B+'" stroke-width="3" stroke-linecap="round"/>'+tx(196,138,'0',D)+tx(324,138,'4 atm',D)
+  +ln(260,120,260,70,A,4,'nd',' style="transform-origin:260px 120px;opacity:.4"')+'<circle cx="260" cy="120" r="5" fill="'+W+'"/>'
+  +[['low','낮음'],['ok','범위 안'],['high','높음']].map(function(r,i){return '<circle id="a_l'+r[0]+'" class="tr" cx="356" cy="'+(34+i*34)+'" r="9" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(372,38+i*34,r[1],D,'start',12);}).join(''),
+  u:function(m){O('nd','opacity',ng(m.p)?.4:1);rot('nd',ng(m.p)?-90:cl(m.p/4,0,1)*180-90);['low','ok','high'].forEach(function(k){O('l'+k,'fill',m.s===k?A:P);});}};
 
-T['p3.2']={ro:1,s:[['A',100,'0.5 mol/kg',.3],['B',310,'1.0 mol/kg',.55]].map(function(r,i){var cx=r[1];return tx(cx,14,'설탕물 '+r[0],W,'middle',12)+beaker(cx,26,118,90,56,'q'+i).replace('fill-opacity=".3"','fill-opacity="'+r[3]+'"')+tx(cx,138,r[2])+thermo('m'+i,cx+62,26,106)+tx(cx+74,112,'100℃',D,'start',10);}).join(''),
-  u:function(m){sc('m0',m.a==null?0:cl(m.a-100,0,1));sc('m1',m.b==null?0:cl(m.b-100,0,1));}};
+T['p4.2']={s:[['CO',40],['O₂',100],['N₂',160]].map(function(r){return '<rect x="'+(r[1]-24)+'" y="20" width="48" height="56" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(r[1],54,r[0],W,'middle',14);}).join('')+ln(40,80,40,96,B,3)+ln(100,80,100,96,B,3)+ln(160,80,160,96,B,3)
+  +'<rect x="16" y="96" width="170" height="44" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(101,123,'혼합 탱크',D,'middle',12)
+  +'<line x1="236" x2="420" y1="124" y2="124" stroke="'+B+'" stroke-width="3"/>'+[['xb','내 몰분율',260],['pa','내 CO 분압',320],['pb','내 O₂ 분압',380]].map(function(r){return bar(r[0],r[2]-18,24,36,100,r[0]==='xb'?G:L,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join(''),
+  u:function(m){sc('xb',ng(m.x)?0:m.x);sc('pa',ng(m.a)?0:m.a/3);sc('pb',ng(m.b)?0:m.b/3);}};
 
-T['p3.3']={s:[80,217,354].map(function(cx,i){var w='',k;for(k=0;k<3-i;k++){var x=cx+(k-(2-i)/2)*20;w+='<path d="M'+x+' 44 q5 -6 0 -12 q-5 -6 0 -12" fill="none" stroke="'+L+'" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>';}
-    return w+'<rect x="'+(cx-52)+'" y="52" width="104" height="56" rx="12" fill="none" stroke="'+B+'" stroke-width="3" stroke-dasharray="6 5"/><rect id="a_c'+i+'" class="tr" x="'+(cx-44)+'" y="62" width="88" height="36" rx="10" fill="'+L+'" style="opacity:0"/>'
-    +'<text id="a_x'+i+'" x="'+cx+'" y="85" font-size="13" font-weight="800" fill="'+S+'" text-anchor="middle"></text>'+tx(cx,128,['가장 큰 것','두 번째','가장 작은 것'][i],D,'middle',12);}).join(''),
-  u:function(m){[0,1,2].forEach(function(i){var o=m.o[i];O('c'+i,'opacity',o?1:0);O('c'+i,'fill',{w:L,d:'#ffd9a0',c:A}[o]||L);X('x'+i,o?NT[o]:'');});}};
+T['p4.3']={s:tx(217,22,'2CO + O₂ = 2CO₂',W,'middle',16)+'<line x1="40" x2="400" y1="130" y2="130" stroke="'+B+'" stroke-width="3"/>'+[['a','(가) O₂',100],['b','(나) CO₂',217],['c','(다) CO',334]].map(function(r){return bar(r[0],r[2]-22,40,44,90,r[0]==='b'?G:(r[0]==='a'?L:A),4,.85)+tx(r[2],146,r[1],D,'middle',11);}).join(''),
+  u:function(m){sc('a',ng(m.a)?0:m.a/4);sc('b',ng(m.b)?0:m.b/4);sc('c',ng(m.c)?0:m.c/4);}};
 
-T['p3.4']={s:'<path d="M130 22 H170 V100 H264 V22 H304 V128 H130 Z" fill="'+P+'" stroke="'+B+'" stroke-width="3" stroke-linejoin="round"/>'
-  +'<rect x="133" y="100" width="84" height="25" fill="'+L+'" fill-opacity=".3"/><rect x="217" y="100" width="84" height="25" fill="'+L+'" fill-opacity=".5"/>'+bar('ql',133,40,34,60,L,0,.3)+bar('qr',267,40,34,60,L,0,.5)
-  +ln(217,100,217,127,A,4,'',' stroke-dasharray="3 3"')+tx(217,90,'반투막',A)+tx(150,14,'0.1 M',W)+tx(284,14,'0.5 M',W)
-  +'<g id="a_wd" class="tr" style="opacity:0"><circle cx="217" cy="106" r="3.5" fill="'+L+'"/><circle cx="217" cy="114" r="3.5" fill="'+L+'"/><circle cx="217" cy="121" r="3.5" fill="'+L+'"/></g>',
-  u:function(m){sc('ql',m.s==='l'?.93:(m.s==='r'?.27:.6));sc('qr',m.s==='r'?.93:(m.s==='l'?.27:.6));O('wd','opacity',m.d?1:0);O('wd','transform','translateX('+(m.d==='lr'?26:(m.d==='rl'?-26:0))+'px)');}};
+T['p4.4']={s:[['C + O₂',22],['CO + 1/2 O₂',50],['CO₂',122]].map(function(r,i){return '<line x1="30" x2="'+(i===1?200:170)+'" y1="'+r[1]+'" y2="'+r[1]+'" stroke="'+B+'" stroke-width="3"/>'+tx(i===1?210:180,r[1]+4,r[0],W,'start',13);}).join('')
+  +ln(60,22,60,50,D,3)+tx(54,40,'-111 kJ',D,'end',11)+ln(100,50,100,122,D,3,'p2',' style="opacity:.5"')+tx(94,90,'?',A,'end',13,'qv')+ln(140,22,140,122,D,3,'p1',' style="opacity:.5"')+tx(134,70,'-394 kJ',D,'end',11)
+  +tx(350,50,'경로 가',L,'start',12)+tx(350,70,'C에서 CO₂로 곧바로',D,'start',11)+tx(350,100,'경로 나',A,'start',12)+tx(350,120,'C에서 CO를 거쳐',D,'start',11),
+  u:function(m){X('qv',ng(m.b)?'?':'-'+m.b+' kJ');O('p1','opacity',m.d==='dir'?1:.5);O('p2','opacity',m.d==='via'?1:.5);}};
 
-T['p4.1']={ro:1,s:beaker(130,18,124,110,50,'lq',A)+tx(130,142,'물 1 kg',W)+thermo('mc',270,20,112)+tx(287,116,'100℃',D,'start',10),
-  u:function(m){O('lq','fillOpacity',.15+.7*cl(m.g/400,0,1));sc('mc',(m.bp-100)/.6);}};
+T['p4.5']={vb:164,s:'<path d="M14 110 H40 C70 110 80 20 120 20 C160 20 175 150 205 150 H225" fill="none" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>'
+  +'<path id="a_lo" class="tr" d="M14 110 H40 C70 110 84 56 120 56 C156 56 175 150 205 150 H225" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round"/>'+tx(120,14,'활성화 에너지 200 kJ',D,'middle',11)+tx(120,50,'120 kJ',A,'middle',11)
+  +tx(225,162,'반응 경로',D,'end',11)
+  +bar('dh',240,40,34,80,G,4,.8)+tx(257,138,'반응 엔탈피',D,'middle',10)+bar('ec',300,40,34,80,L,4,.8)+tx(317,138,'유효 충돌',D,'middle',10)+tx(380,70,'촉매',A,'middle',12),
+  u:function(m){O('lo','opacity',m.a==='same'?.25:1);sc('dh',{less:.5,same:.8,more:1}[m.c]||0);sc('ec',{up:1,same:.6,down:.3}[m.d]||0);}};
 
-T['p4.2']={s:'<rect x="170" y="14" width="90" height="122" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+ln(172,52,258,52,B,2)+ln(172,92,258,92,B,2)+tx(215,78,'증류탑',D)
-  +[32,72,112].map(function(y,i){return ln(260,y,300,y,B,3)+tx(160,y+4,['가장 먼저','두 번째','가장 늦게'][i],D,'end',12)+'<rect x="300" y="'+(y-14)+'" width="84" height="28" rx="9" fill="none" stroke="'+B+'" stroke-width="3" stroke-dasharray="5 4"/><rect id="a_c'+i+'" class="tr" x="300" y="'+(y-14)+'" width="84" height="28" rx="9" fill="'+L+'" style="opacity:0"/>'
-    +'<text id="a_x'+i+'" x="342" y="'+(y+5)+'" font-size="13" font-weight="800" fill="'+S+'" text-anchor="middle"></text>';}).join(''),
-  u:function(m){[0,1,2].forEach(function(i){var o=m.o[i];O('c'+i,'opacity',o?1:0);O('c'+i,'fill',{a:L,e:G,h:A}[o]||L);X('x'+i,o?NT[o]:'');});}};
+T['p4.6']={s:[1,2,2].map(function(r,i){var cx=[40,100,160][i],h=r*30;return '<rect x="'+(cx-18)+'" y="'+(110-h)+'" width="36" height="'+h+'" rx="3" fill="'+L+'"/>'+tx(cx,104-h,String(r),W)+tx(cx,128,'실험 '+(i+1),D,'middle',10);}).join('')+ln(14,110,186,110,B,3)
+  +[['CO의 차수 m',20,'m'],['O₂의 차수 n',84,'n']].map(function(r){var o=tx(215,r[1],r[0],W,'start',12),i;for(i=0;i<5;i++)o+='<circle id="a_'+r[2]+i+'" class="tr" cx="'+(225+i*34)+'" cy="'+(r[1]+22)+'" r="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(225+i*34,r[1]+48,String(i),D,'middle',10);return o;}).join(''),
+  u:function(m){['m','n'].forEach(function(k){var i;for(i=0;i<5;i++)O(k+i,'fill',!ng(m[k])&&Math.abs(m[k]-i)<1e-9?G:P);});}};
 
-T['p4.3']={ro:1,s:beaker(120,18,124,110,50,'lq')
-  +'<ellipse id="a_sl" class="tr" cx="120" cy="118" rx="34" ry="12" fill="'+W+'" fill-opacity=".9" style="transform-origin:120px 124px;transform:scale(0)"/>'+tx(120,142,'물 1 kg',W)
-  +thermo('mc',270,20,112),
-  u:function(m){sc('mc',(cl(m.f,-8,2)+8)/10);O('sl','transform','scale('+cl(m.g/200,0,1)+')');}};
+T['p4.7']={s:'<rect x="30" y="20" width="90" height="100" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+bar('cf',33,23,84,94,L,8,.55)+tx(75,138,'CO 농도',D,'middle',11)
+  +thermo('tm',190,20,112)+'<line x1="170" x2="212" y1="52" y2="52" stroke="'+R+'" stroke-width="2" stroke-dasharray="4 3"/>'+tx(220,56,'안전 330 K',R,'start',11)+tx(190,138,'온도',D,'middle',11)
+  +[['xa','내 농도 배',330],['xb','내 온도 배',390]].map(function(r){return bar(r[0],r[2]-16,24,32,100,r[0]==='xa'?G:A,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join(''),
+  u:function(m){var k=KC[m.k];sc('cf',k?k[0]/.6:0);sc('tm',k?cl((k[1]-290)/60,0,1):0);sc('xa',ng(m.a)?0:m.a/4);sc('xb',ng(m.b)?0:m.b/4);}};
 
-T['p4.4']={ro:1,s:[1,4,1].map(function(r,i){var cx=[50,130,210][i],h=r*18;return '<rect x="'+(cx-18)+'" y="'+(100-h)+'" width="36" height="'+h+'" rx="3" fill="'+L+'"/>'+tx(cx,94-h,String(r),W)+tx(cx,118,'실험 '+(i+1),D);}).join('')+ln(14,100,246,100,B,3)
-  +[['NO₂의 차수',30,'a'],['CO의 차수',96,'b']].map(function(r){var o=tx(275,r[1],r[0],W,'start',12),i;for(i=0;i<6;i++)o+='<circle id="a_'+r[2]+i+'" class="tr" cx="'+(283+i*28)+'" cy="'+(r[1]+20)+'" r="9" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(283+i*28,r[1]+44,String(i),D,'middle',10);return o;}).join(''),
-  u:function(m){['a','b'].forEach(function(k){var i;for(i=0;i<6;i++)O(k+i,'fill',m[k]!=null&&Math.abs(m[k]-i)<1e-9?G:P);});}};
-
-T['p4.5']={s:'<path id="a_hi" class="tr" d="M14 110 H60 C95 110 100 30 130 30 C160 30 165 110 200 110 H250" fill="none" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>'
-  +'<path id="a_lo" class="tr" d="M14 110 H60 C85 110 92 66 130 66 C168 66 170 110 200 110 H250" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round" style="opacity:0"/>'+tx(130,18,'활성화 에너지',W)
-  +[24,38,52].map(function(x,i){return '<circle id="a_mo'+i+'" class="tr" cx="'+x+'" cy="100" r="5" fill="'+D+'"/>';}).join('')
-  +ln(310,120,400,120,B,3)+bar('pb',333,30,44,90,G,4)+tx(355,142,'생성물의 최종 양',W),
-  u:function(m){var c=m.a==='cat'||m.a==='both',h=m.a==='heat'||m.a==='both';O('lo','opacity',c?1:0);O('hi','opacity',c?.45:1);[0,1,2].forEach(function(i){O('mo'+i,'fill',h?A:D);O('mo'+i,'transform','translateY('+(h?-8:0)+'px)');});sc('pb',{more:1,same:.66,less:.33}[m.b]||0);}};
-
-T['p4.6']={ro:1,s:'<circle cx="120" cy="80" r="50" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="112" y="20" width="16" height="8" rx="2" fill="'+B+'"/>'+ln(120,34,120,40,D,3)+ln(170,80,164,80,D,3)+ln(120,126,120,120,D,3)+ln(70,80,76,80,D,3)
-  +ln(120,80,120,44,A,4,'hd',' style="transform-origin:120px 80px"')+'<circle cx="120" cy="80" r="4" fill="'+W+'"/>'+tx(120,112,'초',D,'middle',12)
-  +beaker(320,24,124,100,56,'lq')+tx(320,142,'염산',W),
-  u:function(m){O('hd','opacity',m.t==null?.4:1);rot('hd',m.t==null?0:Math.min(359,cl(m.t,0,60)/60*360));O('lq','fillOpacity',.15+.7*cl(m.c/3,0,1));}};
-
-T['p4.7']={ro:1,s:'<clipPath id="a_cc"><rect x="63" y="19" width="94" height="106"/></clipPath><g clip-path="url(#a_cc)">'+bar('ar',63,19,94,106,L,0,.7)+bar('co',63,19,94,106,A,0,.7)+'</g><rect x="60" y="16" width="100" height="112" rx="10" fill="none" stroke="'+B+'" stroke-width="3"/>'
-  +'<rect x="176" y="40" width="10" height="10" fill="'+L+'"/>'+tx(192,50,'아르곤',W,'start',12)+'<rect x="176" y="68" width="10" height="10" fill="'+A+'"/>'+tx(192,78,'이산화탄소',W,'start',12)
-  +'<path d="M270 108 A60 60 0 0 1 390 108" fill="none" stroke="'+B+'" stroke-width="3" stroke-linecap="round"/>'+ln(330,108,330,58,A,4)+'<circle cx="330" cy="108" r="5" fill="'+W+'"/>'+tx(330,38,'전체 5 atm',W,'middle',12),
-  u:function(m){var a=cl(m.a/5,0,1);sc('ar',a);O('co','transform','translateY('+(-a*106)+'px) scaleY('+cl(m.b/5,0,1)+')');}};
-
-T['p4.8']={ro:1,s:tx(72,16,'용액 라인',W,'middle',12)+tx(217,16,'정화 라인',W,'middle',12)+tx(362,16,'가스 라인',W,'middle',12)
-  +thermo('mc',60,26,112)+'<ellipse id="a_sl" class="tr" cx="112" cy="106" rx="26" ry="10" fill="'+W+'" fill-opacity=".9" style="transform-origin:112px 116px;transform:scale(0)"/>'+tx(112,134,'소금')
-  +tx(217,34,'백금',D)+'<rect x="172" y="40" width="90" height="62" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'
-  +'<g id="a_pt" class="tr" style="opacity:.15">'+[192,217,242].map(function(x){return '<circle cx="'+x+'" cy="60" r="7" fill="'+A+'"/><circle cx="'+x+'" cy="82" r="7" fill="'+A+'"/>';}).join('')+'</g>'
-  +'<path id="a_fl" class="tr" d="M205 134 Q217 106 229 134 Z" fill="'+R+'" style="opacity:0"/>'+tx(240,128,'예열',A,'start',11,'fh')
-  +'<rect x="337" y="30" width="50" height="84" rx="6" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="340" y="33" width="44" height="78" fill="'+A+'" fill-opacity=".6"/>'+bar('ar',340,33,44,78,L,0,.8)+tx(362,134,'아르곤 몰분율',W),
-  u:function(m){sc('mc',(cl(m.f,-8,2)+8)/10);O('sl','transform','scale('+cl(m.g/200,0,1)+')');O('pt','opacity',m.p==='yes'?1:.15);O('fl','opacity',m.h==='on'?1:0);O('fh','opacity',m.h?1:0);sc('ar',m.x==null?0:m.x);}};
+T['p4.8']={s:'<rect x="40" y="20" width="110" height="100" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+bar('rc',44,24,102,92,A,10,.45)+bar('fd',44,24,102,92,G,10,.35)+tx(95,138,'반응기',D,'middle',11)
+  +thermo('tm',220,20,112)+'<line x1="200" x2="242" y1="52" y2="52" stroke="'+R+'" stroke-width="2" stroke-dasharray="4 3"/>'+tx(250,56,'안전 330 K',R,'start',11)+tx(220,138,'온도',D,'middle',11)
+  +tx(350,50,'촉매 가',L,'start',12)+'<circle id="a_cg" class="tr" cx="332" cy="46" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(350,84,'촉매 나',A,'start',12)+'<circle id="a_cn" class="tr" cx="332" cy="80" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>',
+  u:function(m){O('rc','fill',m.c==='a'?L:A);sc('rc',m.c?1:0);sc('fd',ng(m.x)?0:m.x);sc('tm',ng(m.t)?0:cl((m.t-290)/60,0,1));O('cg','fill',m.c==='a'?L:P);O('cn','fill',m.c==='b'?A:P);}};
 return T;
 })();
 function mArtBox(A){return (A&&A.s?'<div class="art"><svg viewBox="0 0 434 '+(A.vb||150)+'" width="100%" aria-hidden="true">'+A.s+'</svg></div>':'')+(A&&A.ro?'<div class="lv" id="mLv"></div>':'');}
@@ -626,7 +609,7 @@ function mInput(i){
   if(i.type==='num')return '<div class="mi"><label for="mi_'+k+'">'+gh(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="mi_'+k+'" data-k="'+k+'" value="'+gh(v==null?'':v)+'" placeholder="쉼표 없이 숫자"><span class="u">'+gh(i.unit)+'</span></div></div>';
   return '<div class="mi'+(i.rr?' tg':'')+'"><div class="lb">'+gh(i.label)+'</div><div class="opts">'+i.options.map(function(o){if(o[2])return '<button class="pill lk" disabled aria-disabled="true" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'<small>'+gh(o[2])+'</small></button>';return '<button class="pill'+(v!=null&&String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';}).join('')+'</div></div>';}
 function mMid(){var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q.id];
-  $('#mMid').className=q.lines?'mpn cmp':'mpn';$('#mMid').innerHTML='<h3>개발</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?mGraph(q.graph,A&&A.g):'')+mArtBox(A)+q.inputs.map(mInput).join('')+
+  $('#mMid').className=q.lines?'mpn cmp':(mr.part.id==='p4'?'mpn cmp cmp2':'mpn');$('#mMid').innerHTML='<h3>개발</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?mGraph(q.graph,A&&A.g):'')+mArtBox(A)+q.inputs.map(mInput).join('')+
    (lock?'':'<button class="btn mkb" id="mMk">'+(mr.tries?'고친 시제품 만들기':'시제품 만들기')+'</button>');
   $$('#mMid [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
@@ -675,12 +658,12 @@ function mCopy(btn){var tx=mResultText(),old=btn.textContent;
   try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
 function mShowEnd(){
   var o=mr.over,p=mr.part,bs=mBestSet(p.id,o.score,o.grade),pb=bs.prev;
-  var rows=p.quests.map(function(q,i){var ok=mr.pts[i]>0;return '<div class="qrow '+(ok?'ok':'no')+'"><span class="n">'+(i+1)+'</span><span class="t">'+gh(q.title)+'</span><span class="tag">'+(ok?'통과':'미달')+'</span><span class="p"></span></div>';}).join('');
+  var rows=p.quests.map(function(q,i){var ok=mr.pts[i]>0;return '<div class="qrow '+(ok?'ok':'no')+'"><span class="n">'+(i+1)+'</span><span class="t">'+gh(q.title)+'</span><span class="tag">'+(ok?'통과':'미달')+'</span><span class="p">'+(p.lab?(ok?MI.lab.left(mr.lab,i):0)+'점':'')+'</span></div>';}).join('');
   var best=bs.improved?(pb?'새 최고 기록이에요(지난 최고 '+pb.score+'점, '+pb.grade+')':'첫 기록이에요'):'최고 기록 '+pb.score+'점, '+pb.grade;
-  $('#mEndBox').innerHTML='<div class="top"><div class="gr'+(o.approved?'':' l')+'" id="mGrade">'+o.grade+'</div><div><div class="ttl">'+o.title+'</div><div class="why">'+gh(o.line)+'</div><div class="sub">'+gh(p.name)+'</div>'+
-   '<div class="prow"><span class="pill m on">합계 '+o.score+'점</span><span class="pill m">'+best+'</span></div></div></div>'+
-   '<div class="rule">'+MI.DISCLAIMER+'</div><h3>미션별 결과</h3><div class="tbl">'+rows+'</div>'+
-   '<details><summary>등급 기준</summary><div class="gt">'+MI.GRADES.map(function(g){return '<b>'+g.g+'</b> '+g.range+', '+(g.ok?'승인':'불승인');}).join('<br>')+'</div></details>'+
+  $('#mEndBox').innerHTML='<div class="top"><div class="gr'+(o.approved?'':' l')+'" id="mGrade">'+o.grade+'</div><div><div class="ttl">'+o.title+'</div><div class="why">'+(p.lab?'<b style="color:var(--'+(o.success?'green':'red')+')">'+(o.success?'프로젝트 성공':'프로젝트 실패')+'</b> (60점 이상이면 성공) ':'')+gh(o.line)+'</div><div class="sub">'+gh(p.name)+'</div>'+
+   '<div class="prow"><span class="pill m on">합계 '+o.score+'점</span>'+(p.lab?'<span class="pill m">연구 포인트 '+MI.lab.rp(mr.lab)+'</span>':'')+'<span class="pill m">'+best+'</span></div></div></div>'+
+   '<div class="rule">'+(p.lab?MI.lab.DISCLAIMER:MI.DISCLAIMER)+'</div><h3>미션별 결과</h3><div class="tbl">'+rows+'</div>'+
+   '<details'+(p.lab?' open':'')+'><summary>등급 기준</summary><div class="gt">'+(p.lab?MI.lab.GRADES:MI.GRADES).map(function(g){return '<b>'+g.g+'</b> '+g.range+', '+(p.lab?g.res:(g.ok?'승인':'불승인'));}).join('<br>')+'</div></details>'+
    '<div class="ft"><div class="note">모든 수치는 교육용으로 단순화한 값이에요.</div><button class="btn gh" id="mCopy">결과 복사</button><button class="btn gh" id="mHome">처음 화면으로</button><button class="btn big" id="mAgain">같은 의뢰 다시</button></div>';
   $('#mCopy').onclick=function(){mCopy(this);};$('#mHome').onclick=mHome;$('#mAgain').onclick=mAgain;
   $('#mEnd').classList.add('show');sfx(o.approved?'win':'lose');if(o.approved)burst($('#mGrade'));}
@@ -694,11 +677,175 @@ function mMenuDo(k){
   else if(k==='again')dlg('같은 의뢰를 다시 할까요?','지금까지의 진행은 사라져요. 같은 파트를 첫 미션부터 새로 시작해요.',[['취소',null,1],['같은 의뢰 다시',function(){mMenuClose();mAgain();}]]);
   else if(k==='home')dlg('처음 화면으로 갈까요?','지금까지의 진행은 사라져요.',[['취소',null,1],['처음 화면으로',mHome]]);
   else if(k==='snd'){muted=!muted;try{localStorage.setItem('neuroinc.mute',muted?'1':'0');}catch(e){}mMenuPaint();var s=$('#mMenuBox [data-m=snd]');if(s)s.focus();}
+  else if(k==='help'&&mr.part.lab)dlg('도움말','방향키나 WASD로 걸어요. 장소 앞에서 E 키를 누르거나 장소를 눌러서 미션을 열어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.',[['알겠어요']]);
   else if(k==='help')dlg('도움말','왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.',[['알겠어요']]);
   else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n수치는 교육용으로 단순화한 값이에요. 실제 공정이나 치료 판단에 쓰면 안 돼요.',[['닫기']]);}
 $('#mBtnMenu').onclick=mMenuOpen;
+// ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
+var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:''};
+var LST=[{x:190,y:560},{x:450,y:260},{x:720,y:560},{x:1000,y:250},{x:1235,y:540}],LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
+var LC={B:'#34496a',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
+function LQ(i){return MI.lab.quests[i];}
+function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
+function lS(id,p,v){var e=document.getElementById(id);if(e)e.style[p]=v;}
+function labIcon(i){var B=LC.B,D=LC.D,W=LC.W,L=LC.L,A=LC.A,G=LC.G,o='',k;
+  if(i===0)return '<rect x="-52" y="-4" width="104" height="44" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-34" y="-40" width="44" height="34" rx="4" fill="'+W+'" opacity=".9" transform="rotate(-6)"/><path d="M-26 -30h30M-26 -21h20" stroke="'+B+'" stroke-width="3" stroke-linecap="round" transform="rotate(-6)"/><circle cx="30" cy="-12" r="9" fill="'+A+'"/>';
+  if(i===1){for(k=0;k<6;k++)o+='<circle cx="'+(-14+(k%3)*14)+'" cy="'+(-2+Math.floor(k/3)*18)+'" r="4.5" fill="'+D+'"/>';return '<rect x="-32" y="-46" width="64" height="88" rx="11" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-23" y="-37" width="46" height="18" rx="5" fill="'+G+'" opacity=".6"/>'+o+'<circle cx="-14" cy="26" r="4.5" fill="'+A+'"/><circle cx="0" cy="26" r="4.5" fill="'+D+'"/><circle cx="14" cy="26" r="4.5" fill="'+D+'"/>';}
+  if(i===2)return '<path d="M-10 -48 H10 V-20 L34 26 Q40 42 24 42 H-24 Q-40 42 -34 26 L-10 -20 Z" fill="'+L+'" fill-opacity=".22" stroke="'+B+'" stroke-width="3" stroke-linejoin="round"/><path d="M-26 12 H26 L34 26 Q40 42 24 42 H-24 Q-40 42 -34 26 Z" fill="'+L+'" fill-opacity=".7"/>';
+  if(i===3)return '<path d="M-34 -46 V18 Q-34 42 -10 42 H10 Q34 42 34 18 V-46" fill="none" stroke="'+B+'" stroke-width="4" stroke-linecap="round"/><path d="M-30 -10 V18 Q-30 38 -10 38 H-1 V-10 Z" fill="'+L+'" fill-opacity=".5"/><path d="M30 -10 V18 Q30 38 10 38 H1 V-10 Z" fill="'+L+'" fill-opacity=".3"/><line x1="0" x2="0" y1="-14" y2="42" stroke="'+A+'" stroke-width="3" stroke-dasharray="5 4"/>';
+  return '<rect x="-34" y="-44" width="68" height="90" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-13" y="-52" width="26" height="14" rx="5" fill="'+B+'"/><path d="M-20 -14 l8 8 l14 -16" fill="none" stroke="'+G+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 14h40M-20 28h26" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>';}
+function labRoomHtml(){
+  var o='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="연구실"><defs><pattern id="lTile" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#1b2c44" stroke-width="2"/></pattern></defs>'
+   +'<rect width="1400" height="796" fill="#0e1a2c"/><rect width="1400" height="796" fill="url(#lTile)"/><rect x="8" y="8" width="1384" height="780" rx="14" fill="none" stroke="#2b3d55" stroke-width="4"/>'
+   +'<path d="'+LST.map(function(s,i){return (i?'L':'M')+s.x+' '+(s.y+120);}).join('')+'" fill="none" stroke="#22344d" stroke-width="10" stroke-dasharray="2 18" stroke-linecap="round"/>';
+  LST.forEach(function(s,i){o+='<g class="lst" data-s="'+i+'" transform="translate('+s.x+' '+s.y+')" tabindex="0" role="button" aria-label="'+gh(MI.lab.PLACES[i])+'">'
+   +'<rect class="pad" x="-96" y="-66" width="192" height="132" rx="18"/><g transform="translate(0 -2)">'+labIcon(i)+'</g>'
+   +(MI.lab.NEED[i]?'<text class="nd" x="0" y="116">연구 포인트 '+MI.lab.NEED[i]+' 필요</text>':'')+'<circle class="nb" cx="-80" cy="-50" r="15"/><text class="nt" x="-80" y="-44">'+(i+1)+'</text><text class="sl" x="0" y="94">'+gh(MI.lab.PLACES[i])+'</text>'
+   +'<g class="lk" transform="translate(68 -48)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
+   +'<g class="dn" transform="translate(68 -48)"><circle r="15" fill="#3fe08a"/><path d="M-7 0 l5 6 l10 -12" fill="none" stroke="#05301a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>';});
+  return o+'<g id="lAv"><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".35"/><g id="lAvB"><g id="lAvF"><rect x="-13" y="-22" width="26" height="38" rx="11" fill="#eef4fb"/><rect x="-13" y="-4" width="26" height="6" fill="#3da5ff"/><circle cx="0" cy="-32" r="12" fill="#f1d1b0"/><path d="M-12 -34 a12 12 0 0 1 24 0 z" fill="#2b2f3a"/><rect x="2" y="-35" width="11" height="6" rx="3" fill="#8da2ba" opacity=".8"/></g></g></g></svg>';}
+function labStart(){
+  var ov=$('#mOv');ov.classList.add('lr');
+  if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
+  $('#lRoom').innerHTML=labRoomHtml()+'<div id="lRP"></div><div id="lHint">방향키나 WASD로 걷고, 장소 앞에서 E 키를 눌러요. 화면을 누르면 그곳까지 걸어가요.</div><button class="btn" id="lPrompt"></button>';
+  LB.pos={x:250,y:690};LB.tg=null;LB.open=-1;LB.keys={};LB.win=-1;LB.res=null;LB.doc=false;LB.near=-1;LB.face=1;LB.busy=false;LB.pk='';LB.last=performance.now();
+  mr.lab=MI.lab.newState();
+  $$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s;g.onclick=function(e){e.stopPropagation();labGoTo(i);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labGoTo(i);}};});
+  $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
+  $('#lPrompt').onclick=function(){if(LB.near>=0)labOpen(LB.near);};
+  labPaintRoom();labTop();labAv(false);
+  cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);}
+function labOff(){cancelAnimationFrame(LB.raf);LB.raf=0;LB.win=-1;LB.res=null;LB.tg=null;LB.keys={};var o=$('#mOv');if(o)o.classList.remove('lr');
+  ['#lRoom','#lWin'].forEach(function(s){var e=$(s);if(e){e.innerHTML='';e.classList.remove('show');}});}
+function labTop(){var s=mr.lab,d='',i;mr.pts=s.done.map(function(x){return x?1:0;});
+  $('#mNo').textContent='장소 '+s.done.filter(Boolean).length+'/5 완료';
+  for(i=0;i<5;i++)d+='<i class="'+(s.done[i]?'p':(MI.lab.can(s,i)?'c':''))+'"></i>';
+  $('#mDots').innerHTML=d;$('#mScore').textContent='지금 점수 '+MI.lab.score(s)+'점';var rp=$('#lRP');if(rp)rp.textContent='연구 포인트 '+MI.lab.rp(s);}
+function labPaintRoom(){var s=mr.lab;$$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s;g.setAttribute('class','lst '+(s.done[i]?'done':(MI.lab.can(s,i)?'cur':'lock')));});LB.pk='';}
+function labAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+LB.pos.x+' '+LB.pos.y+')');$('#lAvF').setAttribute('transform','scale('+LB.face+' 1)');a.classList.toggle('mv',!!mv);}
+function labPlace(x,y){LB.pos.x=lcl(x,50,1350);LB.pos.y=lcl(y,110,750);}
+function labWalk(x,y,open){if(!mr||!mr.part.lab||mBlocked()||LB.win>=0)return null;LB.tg={x:lcl(x,50,1350),y:lcl(y,110,750)};LB.open=open;return LB.tg;}
+function labGoTo(i){if(!mr||!mr.part.lab||mBlocked()||LB.win>=0)return null;
+  if(Math.hypot(LST[i].x-LB.pos.x,LST[i].y-LB.pos.y)<LNEAR){LB.tg=null;LB.open=-1;return labOpen(i);}
+  return labWalk(LST[i].x,LST[i].y+120,i);}
+function labLoop(t){LB.raf=requestAnimationFrame(labLoop);var dt=Math.min(.05,Math.max(0,(t-LB.last)/1000));LB.last=t;labStep(dt);}
+function labStep(dt){
+  if(!mr||!mr.part.lab)return;
+  var can=LB.win<0&&!mBlocked(),k=LB.keys,dx=0,dy=0,mv=false;
+  if(can){dx=(k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0);dy=(k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0);}
+  var step=LSPD*dt;
+  if(dx||dy){LB.tg=null;LB.open=-1;var l=Math.hypot(dx,dy);labPlace(LB.pos.x+dx/l*step,LB.pos.y+dy/l*step);if(dx)LB.face=dx>0?1:-1;mv=true;}
+  else if(LB.tg&&can){var vx=LB.tg.x-LB.pos.x,vy=LB.tg.y-LB.pos.y,d=Math.hypot(vx,vy);
+    if(d<=step+1){labPlace(LB.tg.x,LB.tg.y);var o=LB.open;LB.tg=null;LB.open=-1;if(o>=0)labOpen(o);}
+    else{labPlace(LB.pos.x+vx/d*step,LB.pos.y+vy/d*step);if(Math.abs(vx)>1)LB.face=vx>0?1:-1;mv=true;}}
+  labAv(mv);labNear();}
+function labNear(){
+  var b=-1,bd=LNEAR,i,p=$('#lPrompt');if(!p)return;
+  for(i=0;i<5;i++){var d=Math.hypot(LST[i].x-LB.pos.x,LST[i].y-LB.pos.y);if(d<bd){bd=d;b=i;}}
+  LB.near=b;
+  var hide=b<0||LB.win>=0||mr.lab.done[b]||mBlocked(),can=!hide&&MI.lab.can(mr.lab,b),key=hide?'x':b+':'+can;
+  if(key===LB.pk)return;LB.pk=key;
+  if(hide){p.style.display='none';return;}
+  p.style.display='block';p.style.left=LST[b].x+'px';p.style.top=(LST[b].y-76)+'px';p.textContent=can?'E 키로 열기':'연구 포인트 '+MI.lab.NEED[b]+'이 필요해요';p.classList.toggle('lk',!can);}
+function labOpen(i){
+  if(!mr||!mr.part.lab||mBlocked()||LB.win>=0)return null;
+  var s=mr.lab;
+  if(s.done[i]){note('이미 끝난 장소예요.');return null;}
+  if(!MI.lab.can(s,i)){sfx('bad');note('연구 포인트 '+MI.lab.NEED[i]+'이 필요해요. 앞 장소를 먼저 끝내요.');return null;}
+  LB.win=i;LB.res=null;LB.keys={};LB.tg=null;LB.open=-1;LB.busy=false;mvals=i===2?{V:'500'}:{};sfx('start');
+  labWin();$('#lWin').classList.add('show');labNear();
+  var f=$('#lWin [data-k]')||$('#lwGo');if(f&&!f.disabled)f.focus();return i+1;}
+function labClose(){
+  if(LB.win<0)return;
+  LB.win=-1;LB.res=null;LB.busy=false;var w=$('#lWin');w.classList.remove('show');w.innerHTML='';LB.pk='';LB.keys={};labNear();}
+function labWin(){
+  var i=LB.win,q=LQ(i),res=LB.res,w=$('#lWin');
+  w.innerHTML='<div class="lwh"><span class="kick" style="margin:0">장소 '+(i+1)+'/5</span><b>'+gh(MI.lab.PLACES[i])+'</b><span class="lwp">이 장소 '+MI.lab.left(mr.lab,i)+'점'+(MI.lab.RP[i]?', 보상 연구 포인트 '+MI.lab.RP[i]:'')+(mr.lab.miss[i]?' (틀려서 '+MI.lab.PEN*mr.lab.miss[i]+'점 깎였어요)':'')+'</span><button class="rbtn sm" id="lwX" title="닫기 (Esc)" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+   +'<div class="lwb'+(res?' res':'')+'"><div class="lwc" id="lwL">'+labLeft(q,i)+'</div>'+(res?'':'<div class="lwc" id="lwM">'+labMid(q,i)+'</div>')+'<div class="lwc" id="lwR">'+(res?labRes(res,i):labIn(q,i))+'</div></div>'
+   +(res?'':'<div class="lwf"><button class="btn" id="lwGo"'+(i===0&&!LB.doc?' disabled':'')+'>'+LGO[i]+'</button></div>');
+  $('#lwX').onclick=labClose;
+  var go=$('#lwGo'),dc=$('#lwDoc'),ms=$('#lwMeas'),nx=$('#lwNx'),rt=$('#lwRt');
+  if(go)go.onclick=labGo;
+  if(dc)dc.onclick=function(){LB.doc=true;labWin();var g=$('#lwGo');if(g)g.focus();};
+  if(ms)ms.onclick=labMeasure;
+  if(nx)nx.onclick=function(){labClose();if(mr.lab.over){mr.over=mr.lab.over;mShowEnd();}else{sfx('done');note('다음 장소가 열렸어요: '+MI.lab.PLACES[mr.lab.done.indexOf(false)]);}};
+  if(rt)rt.onclick=function(){if(res.redo>=0){labClose();note(MI.lab.PLACES[res.redo]+'부터 다시 해요.');}else{LB.res=null;labWin();var f=$('#lWin [data-k]');if(f)f.focus();}};
+  $$('#lWin [data-k]').forEach(function(e){var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
+    if(e.tagName==='BUTTON'){e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];$$('#lWin [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});labUpd();};}
+    else{e.oninput=function(){mvals[inp.key]=e.value;labUpd();};e.onkeydown=function(ev){if(ev.key==='Enter')labGo();};}});
+  $$('#lWin .stp button').forEach(function(b){b.onclick=function(){var v=parseFloat(mvals.V);if(isNaN(v))v=500;v=lcl(Math.round(v+(+b.dataset.d)),100,3000);mvals.V=String(v);var e=$('#mi_V');if(e)e.value=v;labUpd();};});
+  labUpd();}
+function labLeft(q,i){return '<h2>'+gh(q.title)+'</h2><div class="goal">'+gh(q.goal)+'</div><h4>요구 조건</h4><ul>'+q.req.map(function(r){return '<li>'+gh(r)+'</li>';}).join('')+'</ul><h4>'+(i===0||i===4?'안내':'계산에 쓰는 값')+'</h4><div class="facts">'+q.facts.map(gh).join('<br>')+(i===3&&mr.lab.data.calc?'<br>'+gh('앞서 계산한 NaCl의 몰 농도는 약 '+(Math.round(MI.lab.molar(mr.lab.data.calc.g,mr.lab.data.calc.V)*1000)/1000)+' M이에요.'):'')+'</div>';}
+function labMolTxt(){var c=mr.lab.data.calc,M=Math.round(MI.lab.molar(c.g,c.V)*1000)/1000;return gh(c.g+' g ÷ 58.5 g/mol = '+Math.round(c.g/58.5*1000)/1000+' mol이고, 용액 '+Math.round(c.V)/1000+' L 안에 들어 있어요. 그래서 몰 농도는 약 '+M+' M이에요.');}
+function labIn(q,i){
+  if(i===0||i===4)return '<h3>입력</h3><p class="dim">이 장소에는 적을 값이 없어요. 아래 버튼으로 진행해요.</p>';
+  return '<h3>입력</h3>'+q.inputs.map(function(x){var h=mInput(x);if(i===2&&x.key==='V')h=h.replace('</div></div>','</div><div class="stp">'+[-100,-10,10,100].map(function(d){return '<button class="pill" data-d="'+d+'" aria-label="'+(d>0?'올리기 ':'내리기 ')+Math.abs(d)+' mL">'+(d>0?'+':'')+d+'</button>';}).join('')+'</div></div>');return h;}).join('');}
+function labFlask(tf,extra){return '<clipPath id="l_cp"><path d="M-10 0 V50 L-62 150 Q-70 176 -44 178 H44 Q70 176 62 150 L10 50 V0"/></clipPath><g transform="'+tf+'"><g clip-path="url(#l_cp)"><rect id="l_lq" class="tr" x="-80" y="0" width="160" height="178" fill="'+LC.L+'" fill-opacity=".5" style="transform-origin:0 178px;transform:scaleY(0)"/></g>'
+  +'<path d="M-10 0 V50 L-62 150 Q-70 176 -44 178 H44 Q70 176 62 150 L10 50 V0" fill="none" stroke="'+LC.B+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
+  +'<g id="l_mk" class="tr" style="transform:translateY(178px)"><line x1="-76" x2="76" y1="0" y2="0" stroke="'+LC.A+'" stroke-width="3" stroke-dasharray="6 4"/><text x="-80" y="-5" font-size="12" fill="'+LC.A+'">눈금선</text></g>'+(extra||'')+'</g>';}
+function labMid(q,i){
+  var B=LC.B,D=LC.D,W=LC.W,P=LC.P,o='<h3>장치</h3>';
+  if(i===0)return o+'<div class="ldoc">'+(LB.doc?'<div class="paper">'+q.doc.map(function(t,k){return k?'<p>'+gh(t)+'</p>':'<h5>'+gh(t)+'</h5>';}).join('')+'</div>':'<div class="paper shut">의뢰서가 봉투에 들어 있어요.</div><button class="btn gh" id="lwDoc">의뢰서 열기</button>')+'</div>';
+  if(i===1)return o+'<div class="art"><svg viewBox="0 0 400 260" aria-hidden="true">'+[['NaCl','nacl',16],['설탕','sugar',98],['포도당','glucose',180]].map(function(r){return '<rect id="l_j'+r[1]+'" class="tr" x="20" y="'+r[2]+'" width="130" height="64" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><text x="85" y="'+(r[2]+39)+'" font-size="17" font-weight="800" fill="'+W+'" text-anchor="middle">'+gh(r[0])+'</text>';}).join('')+labFlask('translate(290 40) scale(.85)')+'<text x="290" y="228" font-size="13" fill="'+D+'" text-anchor="middle">부피 플라스크</text></svg></div>';
+  if(i===2)return o+'<div class="art"><svg viewBox="0 0 400 260" aria-hidden="true">'+labFlask('translate(140 24)')+'<rect x="262" y="226" width="110" height="10" rx="4" fill="'+B+'"/><ellipse id="l_sl" class="tr" cx="317" cy="222" rx="40" ry="12" fill="'+W+'" fill-opacity=".9" style="transform-origin:317px 234px;transform:scale(0)"/><text x="317" y="254" font-size="13" fill="'+D+'" text-anchor="middle">NaCl</text></svg></div><div class="lv" id="lwLv"></div>';
+  if(i===3)return o+'<div class="art"><svg viewBox="0 0 400 260" aria-hidden="true"><rect x="40" y="50" width="140" height="170" rx="14" fill="'+LC.L+'" fill-opacity=".3" stroke="'+B+'" stroke-width="3"/><rect x="220" y="50" width="140" height="170" rx="14" fill="'+LC.L+'" fill-opacity=".12" stroke="'+B+'" stroke-width="3"/>'
+    +'<line x1="200" x2="200" y1="40" y2="230" stroke="'+LC.A+'" stroke-width="4" stroke-dasharray="7 5"/><text x="200" y="28" font-size="14" font-weight="800" fill="'+LC.A+'" text-anchor="middle">반투막</text><text x="110" y="246" font-size="13" fill="'+D+'" text-anchor="middle">만든 NaCl 용액</text><text x="290" y="246" font-size="13" fill="'+D+'" text-anchor="middle">순수한 물</text>'
+    +[[70,90],[120,140],[90,190],[150,100],[140,200]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="'+W+'"/>';}).join('')
+    +[[0,100,'a'],[.5,150,'b'],[1,190,'a'],[1.4,125,'b'],[.8,170,'a']].map(function(p){return '<circle class="lmw'+(p[2]==='a'?'2':'1')+'" cx="200" cy="'+p[1]+'" r="4.5" fill="'+LC.L+'" style="animation-delay:-'+p[0]+'s"/>';}).join('')+'</svg></div>'
+    +'<div class="lmeas"><button class="btn gh" id="lwMeas">측정</button><span id="lwMv">'+(mr.lab.measured?labMeasTxt():'아직 재지 않았어요')+'</span></div><p class="dim" style="font-size:13px;margin:8px 0 0">교육용 단순화 모델이며 실제 의료용 용액의 안전성을 판정하는 것은 아니에요</p>';
+  var rs=q.check({a:'yes'},null,mr.lab);
+  return o+'<div class="ltb"><div class="lrow hd"><span>검사 항목</span><span>목표</span><span>결과</span></div>'+rs.map(function(x){return '<div class="lrow"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span></div>';}).join('')+'</div>';}
+function labMeasTxt(){var m=mr.lab.data.made,M=MI.lab.molar(m.g,m.vol);return 'NaCl '+(Math.round(M*1000)/1000)+' M, 이온 2개로 나뉘어요<br>'+(Math.round(M*1000)/1000)+' · 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 약 '+MI.lab.osm(m.g,m.vol)+' mOsm/L';}
+function labMeasure(){var r=MI.lab.measure(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var e=$('#lwMv');if(e)e.innerHTML=labMeasTxt();return r;}
+function labUpd(){
+  var i=LB.win;
+  if(i===1){['nacl','sugar','glucose'].forEach(function(k){lS('l_j'+k,'stroke',mvals.m===k?LC.A:LC.B);});var V=parseFloat(mvals.V);lS('l_lq','transform','scaleY('+lcl(isNaN(V)?0:V/2000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(isNaN(V)?0:V/2000,0,1))+'px)');}
+  if(i===2){var g=parseFloat(mvals.g),W=parseFloat(mvals.V);g=isNaN(g)||g<0?0:g;W=isNaN(W)||W<0?0:W;var vol=MI.lab.vol(g,W,mvals.how||'fill');
+    lS('l_lq','transform','scaleY('+lcl(vol/3000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(W/3000,0,1))+'px)');lS('l_sl','transform','scale('+lcl(g/20,0,1.4)+')');
+    var lv=$('#lwLv');if(lv)lv.textContent=MI.lab.live(mvals).line;}}
+function labRes(r,i){
+  var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3><div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
+   +r.rows.map(function(x){return '<div class="lrow '+(x.ok?'ok':'no')+'"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span><span class="r">'+gh(x.r)+'</span></div>'+(!x.ok&&x.hint?'<div class="lhn">'+gh(x.hint)+'</div>':'');}).join('')+'</div>';
+  if(r.pass){var m=mr.lab.data.made,M=m?MI.lab.molar(m.g,m.vol):0;
+    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp:'')+'을 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' · 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
+  return o+'<div class="ex"><b>풀이 힌트</b><br>'+gh(r.how)+'</div><div class="res no">'+(r.pen?'틀려서 '+r.pen+'점이 깎였어요.':'이미 0점이라 더 깎이지 않아요.')+' 이 장소에서 받을 수 있는 점수는 '+r.left+'점이에요. 통과할 때까지 다시 해도 돼요.'+(r.redo>=0?' '+gh(MI.lab.PLACES[r.redo])+'부터 다시 해야 해요.':'')+'</div><button class="btn nxb" id="lwRt">다시 계산하기</button>';}
+function labGo(){
+  if(LB.win<0||LB.busy||mBlocked())return;
+  var i=LB.win,v=(i===0||i===4)?{a:'yes'}:mvals,bad=(i===0||i===4)?'':MI.inputError(LQ(i),mvals);
+  if(i===0&&!LB.doc){note('먼저 의뢰서를 열어 읽어요.');return;}
+  if(bad){note(bad);return;}
+  if(i===3&&!mr.lab.measured){note('먼저 측정 버튼을 눌러요.');return;}
+  LB.busy=true;sfx('start');var go=$('#lwGo');if(go)go.disabled=true;var run=mr;
+  setTimeout(function(){LB.busy=false;if(mr!==run||LB.win!==i)return;labApply(MI.lab.submit(mr.lab,i,v),i);},calm()?0:450);}
+function labApply(r,i){
+  var go=$('#lwGo');
+  if(r.invalid){note(r.msg);if(go)go.disabled=false;return r;}
+  LB.res=r;sfx(r.pass?'good':'bad');labTop();labPaintRoom();labWin();if(r.pass)burst($('#mScore'));
+  var f=$('#lwNx')||$('#lwRt');if(f)f.focus();return r;}
+function labEnd(){labClose();var s=mr.lab;s.over=MI.lab.finish(s);mr.over=s.over;labTop();mShowEnd();}
+function labDbgSub(i,v){var k=i-1;if(!mr||!mr.part.lab||k<0||k>4)return null;
+  if(LB.win!==k){labClose();if(labOpen(k)==null)return {invalid:true,msg:'열 수 없어요.',pass:false,rows:[]};}
+  for(var x in v)mvals[x]=v[x];
+  return labApply(MI.lab.submit(mr.lab,k,(k===0||k===4)?{a:'yes'}:mvals),k);}
+function labDbgFirst(){return mr&&mr.part.lab?mr.lab.done.indexOf(false)+1:0;}
+var LABDBG={get pos(){return {x:Math.round(LB.pos.x),y:Math.round(LB.pos.y)};},get near(){return LB.near+1;},get win(){return LB.win+1;},get res(){return LB.res;},get state(){return mr&&mr.lab||null;},
+  get stations(){return LST.map(function(s){return {x:s.x,y:s.y};});},
+  step:function(ms){var t;for(t=ms||0;t>0;t-=50)labStep(Math.min(50,t)/1000);return this.pos;},
+  key:function(k,down){LB.keys[k.length===1?k.toLowerCase():k]=!!down;return LB.keys;},
+  walk:function(i){return labGoTo(i-1);},open:function(i){return labOpen(i-1);},close:function(){labClose();return LB.win+1;},
+  measure:function(){return labMeasure();},
+  submit:function(i,v){if(typeof i==='object'){v=i;i=LB.win>=0?LB.win+1:labDbgFirst();}return labDbgSub(i,v||{});},
+  solve:function(i){i=i||labDbgFirst();if(!i||!mr)return null;var k=i-1;if(LB.win!==k){labClose();if(labOpen(k)==null)return null;}if(k===3&&!mr.lab.measured)labMeasure();return labDbgSub(i,LQ(k).ans);},
+  finish:function(){if(!mr||!mr.part.lab)return null;labEnd();return mr.over;}};
+addEventListener('keydown',function(e){
+  if(!mr||!mr.part.lab||e.ctrlKey||e.metaKey||e.altKey||LB.win>=0||mBlocked())return;
+  var k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].indexOf(k)>=0){LB.keys[k]=true;e.preventDefault();}
+  else if(k==='e'&&LB.near>=0)labOpen(LB.near);});
+addEventListener('keyup',function(e){var k=e.key.length===1?e.key.toLowerCase():e.key;delete LB.keys[k];});
+addEventListener('blur',function(){LB.keys={};});
 // Esc: 위에 있는 닫을 수 있는 창부터 닫아요. 사건 카드와 끝 화면은 닫지 않아요. [창 id, 닫는 함수]
-var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['gateOv',closeGate],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['mMenu',mMenuClose],['mBrief',function(){$('#mBrief').classList.remove('show');}],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
+var CLOSERS=[['small',function(){$('#small').classList.remove('show');}],['dlg',function(){dlgClose(-1);}],['gateOv',closeGate],['quizOv',closeQuiz],['pick',function(){$('#pick').classList.remove('show');}],['trOv',closeTr],['labOv',closeLab],['evoOv',closeEvo],['menu',function(){closeMenu();}],['mMenu',mMenuClose],['mBrief',function(){$('#mBrief').classList.remove('show');}],['lWin',labClose],['coach',function(){coach(-1);}],['tip',function(){if(tipCur){tipDone(tipCur);tipCur=null;}tipHide();}]];
 function escClose(){if(!$('#dlg').classList.contains('show')&&($('#event').classList.contains('show')||$('#end').classList.contains('show')))return;
   for(var i=0;i<CLOSERS.length;i++){var e=document.getElementById(CLOSERS[i][0]);if(e&&(e.classList.contains('show')||e.style.display==='block')){CLOSERS[i][1]();return;}}}
 addEventListener('keydown',function(e){if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -868,15 +1015,15 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
   get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
 // 미션 모드 디버그: start(파트 id) 브리핑 없이 시작, brief(파트 id) 브리핑까지, jump(n) n번 미션으로, submit({키:값}) 값 제출, solve() 정답 제출, event(id) 이벤트 지정(중간 미션은 'none'도 돼요), lines(['l1','l3']) 본 가동 의뢰 라인 지정, items(['철 촉매']) 보유 아이템 지정, next() 다음으로, chapterGo() 챕터 카드 닫기, end(점수 배열) 끝 화면, run 현재 진행
 window.__dbg.mission={start:function(id){return mBegin(id,true);},brief:function(id){return mBegin(id,false);},
-  jump:function(n){if(!mr)return null;$('#mEnd').classList.remove('show');MI.jumpTo(mr,n-1);mEnter();return mr.idx+1;},
-  submit:function(v){if(!mr)return null;if(mph==='fail1'){mph='edit';mshown=null;}for(var k in v)mvals[k]=v[k];return mApply(MI.submit(mr,mvals));},
-  solve:function(){return mr?this.submit(mView().ans):null;},
+  jump:function(n){if(!mr||mr.part.lab)return null;$('#mEnd').classList.remove('show');MI.jumpTo(mr,n-1);mEnter();return mr.idx+1;},
+  submit:function(v){if(!mr)return null;if(mr.part.lab)return LABDBG.submit(v);if(mph==='fail1'){mph='edit';mshown=null;}for(var k in v)mvals[k]=v[k];return mApply(MI.submit(mr,mvals));},
+  solve:function(){if(mr&&mr.part.lab)return LABDBG.solve();return mr?this.submit(mView().ans):null;},
   event:function(id){if(!mr)return null;var e=MI.setEvent(mr,id);if(e)mEnter();return e?e.id:null;},
   lines:function(ks){if(!mr)return null;var l=MI.setLines(mr,ks);if(l)mEnter();return l;},
   items:function(a){if(!mr)return null;mr.items=(a||[]).slice();mEnter();return mr.items;},
   next:function(){mNext();return mr?mr.idx+1:null;},chapterGo:function(){var b=$('#mChapGo');if(b)b.click();return mr?mr.idx+1:null;},
   end:function(pts){if(!mr)mBegin('p2',true);mr.pts=pts.slice();mr.settled=true;mr.over=MI.finish(mr);mShowEnd();return mr.over;},
-  get run(){return mr;},get phase(){return mph;}};
+  lab:LABDBG,get run(){return mr;},get phase(){return mph;}};
 function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
