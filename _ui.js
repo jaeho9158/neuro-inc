@@ -4,6 +4,77 @@ var $=function(s){return document.querySelector(s);},$$=function(s){return docum
 var st=null,diff='normal',tab='A',selId=null,prev={},acc=0,last=0,resumeAfter=false,muted=false,AC=null,bubKey='',evOpen=false,seenOwned=0,seenAria=0,prevPipe=[],menuWas=false,bannerT=0,spaceDown=false,smallShown=false;
 var PORT=matchMedia('(orientation:portrait) and (max-width:900px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
 function calm(){return RM.matches;}
+// ---------- 손맛(juice): 이미 있는 사건에 눈과 귀의 반응만 붙여요. 규칙, 숫자, 문구, 시간은 그대로예요. 움직임은 transform 과 opacity 로만 하고, 모션 줄이기 설정이면 색 변화만 남겨요 ----------
+var JX=(function(){
+  var J={},L=null,T={},lastB=0,stepB=0,PL=[];
+  function lay(){if(!L||!L.parentNode){L=document.createElement('div');L.id='jx';L.innerHTML='<div id="jxv"></div>';document.body.appendChild(L);}return L;}
+  function sc(){var r=$('#stage').getBoundingClientRect();return r.width/1440||1;}
+  function rc(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width||r.height?r:null;}
+  function gone(e,ms){setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},ms);}
+  function again(e,c){e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c);}
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function fly(txt,e,cls,dy){if(calm())return null;var r=rc(e);if(!r)return null;var s=sc(),d=document.createElement('div'),b=document.createElement('b');
+    d.className='jxf '+(cls||'');d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*(dy==null?.5:dy))+'px';d.style.fontSize=Math.round(22*s)+'px';d.style.setProperty('--rise',Math.round(36*s)+'px');
+    b.textContent=txt;d.appendChild(b);lay().appendChild(d);gone(d,900);return d;}
+  function dots(x,y,color,n,dist){if(calm())return;var s=sc(),i,p,a,d;for(i=0;i<n;i++){p=document.createElement('i');p.className='jxp';a=i/n*6.283+rnd(0,.5);d=dist*s*rnd(.6,1.2);
+    p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--c',color);p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');lay().appendChild(p);gone(p,650);}}
+  function ring(e,color){if(calm())return;var r=rc(e);if(!r)return;var z=Math.max(r.width,r.height)*.9+8,k,d;
+    for(k=0;k<2;k++){d=document.createElement('div');d.className='jxr';d.style.cssText='left:'+(r.left+r.width/2-z/2)+'px;top:'+(r.top+r.height/2-z/2)+'px;width:'+z+'px;height:'+z+'px;animation-delay:'+(k*.12)+'s';d.style.setProperty('--c',color||'#3fe08a');lay().appendChild(d);gone(d,800);}}
+  // 1) 거품: 누른 거품은 곧바로 사라지므로 복제본이 하얗게 번쩍이고 찌그러졌다가 터져요. 60 ms 동안 뇌 지도의 CSS 애니메이션만 멈춰요(게임 시간은 그대로)
+  J.pitch=function(){var n=performance.now(),r;stepB=n-lastB<1500?stepB+1:0;lastB=n;r=+(1+Math.min(.3,.06*stepB)).toFixed(3);PL.push(r);if(PL.length>20)PL.shift();return r;};
+  J.bub=function(b){if(calm()||!jxG)return;var col=b.rv?'#3da5ff':'#3fe08a',k,i,p,a,d,list=[];
+    svg.classList.add('jxhold');clearTimeout(T.h);T.h=setTimeout(function(){svg.classList.remove('jxhold');},60);
+    k=el('g',{class:'jxb'},jxG);el('circle',{cx:b.x,cy:b.y,r:13,fill:col,stroke:b.rv?'#c4e4ff':'#b9ffd5','stroke-width':2},k);el('circle',{class:'jxbw',cx:b.x,cy:b.y,r:14,fill:'#fff'},k);list.push(k);
+    for(i=0;i<7;i++){a=i/7*6.283+rnd(0,.6);d=rnd(14,24);p=el('circle',{class:'jxbp',cx:b.x,cy:b.y,r:2.2,fill:col},jxG);p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');list.push(p);}
+    setTimeout(function(){list.forEach(function(e){if(e.parentNode)e.parentNode.removeChild(e);});},900);};
+  // 2) 막대: 줄어들면 하얀 잔상이 옛 너비에 남았다가 400 ms 뒤 300 ms 동안 새 너비로 줄고, 늘면 초록 하이라이트가 잠깐 나와요. 한 번에 1.5 이상 바뀔 때만 보여서 천천히 흐르는 값은 조용해요
+  function ghost(i,from){var b=i.parentNode,g=b._jg,s=i._jx;
+    if(!g){g=document.createElement('u');g.className='jg';b.insertBefore(g,b.firstChild);b._jg=g;}
+    if(s.on)return;s.on=1;g.style.transition='none';g.style.transform='scaleX('+Math.max(0,Math.min(1,from/100))+')';g.className='jg dn';void g.getBoundingClientRect();
+    s.t=setTimeout(function(){g.style.transition='transform .3s ease';g.style.transform='scaleX('+Math.max(0,Math.min(1,s.v/100))+')';s.t=setTimeout(function(){g.className='jg';s.on=0;},330);},400);}
+  function lift(i,to,bad){var b=i.parentNode,h=b._jh;if(!h){h=document.createElement("u");h.className="jg up";b.appendChild(h);b._jh=h;}h.classList.toggle("bad",!!bad);h.style.transform='scaleX('+Math.max(0,Math.min(1,to/100))+')';again(h,'on');}
+  J.bar=function(i,v,bad){if(!i)return;var s=i._jx,d;if(!s){i._jx={v:v};return;}d=v-s.v;s.v=v;if(Math.abs(d)<1.5)return;if(d<0){if(!calm())ghost(i,v-d);}else lift(i,v,bad);};
+  J.fxDrop=function(i,from,to){if(!i)return false;var s=i._jx||(i._jx={v:to});s.v=to;ghost(i,from);return true;};
+  J.fxRise=function(i,to){if(!i)return false;lift(i,to);return true;};
+  // 3) 연구점수: 한 번에 2 이상 얻으면 "+N" 이 떠오르고, 숫자판은 바뀔 때마다 톡 튀어요. 천천히 쌓이는 1점씩은 숫자판만 튀어요
+  J.rp=function(d){var c=$('#rp');again(c,'jxpop');if(d>=2)fly('+'+d,c.parentNode,'',.9);};
+  // 4) 개발 완료 고리, 관문 통과의 초록 번쩍임과 돌려받는 숫자 튀기
+  J.ring=function(e){ring(e,'#3fe08a');};
+  function wrapNum(root,n){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),t,k='연구점수 '+n,i,a,s;while((t=w.nextNode())){i=t.data.indexOf(k);if(i>=0){a=t.splitText(i+5);a.splitText(String(n).length);s=document.createElement('span');s.className='jxn';a.parentNode.insertBefore(s,a);s.appendChild(a);return s;}}return null;}
+  J.gate=function(res,n){if(!res)return false;again(res,'jxgf');var s=wrapNum(res,n);if(s)again(s,'p');ring(res,'#3fe08a');return true;};
+  // 5) 타우가 새 영역에 닿으면 그 영역이 한 번 붉게 번쩍이고 250 ms 흔들려요
+  J.tauFx=function(id){var e=regEl[id];if(!e||!e.fl)return false;again(e.fl,'on');again(e.g,'on');return true;};
+  J.tau=function(id,hot){var h=T.hot||(T.hot={}),p=h[id];h[id]=hot;if(p===false&&hot)J.tauFx(id);};
+  // 6) 붉은 테두리 번쩍임(300 ms)
+  J.vig=function(){lay();again($('#jxv'),'on');return true;};
+  // 7, 8) 제출 결과: 통과는 줄이 50 ms 간격으로 나타나고 통과 글자가 커지며 점수가 올라가요. 미달은 틀린 줄이 가로로 흔들리며 붉게 번쩍여요
+  J.sc=function(){var m=($('#mScore').textContent||'').match(/\d+/);return m?+m[0]:0;};
+  function digits(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t,m,a,s;while((t=w.nextNode())){m=t.data.match(/\d+/);if(m){a=t.splitText(m.index);a.splitText(m[0].length);s=document.createElement('span');s.className='jxc';a.parentNode.insertBefore(s,a);s.appendChild(a);return s;}}return null;}
+  // 숫자 세기: 진짜 글자는 항상 최종값이고, 세는 동안에만 그 위에 덮개 숫자를 보여줘서 읽는 쪽이 중간값을 보지 않아요
+  function count(e,from,to,ms){if(calm()||from===to)return;var s=digits(e),t0,col;if(!s)return;col=getComputedStyle(e).color;s.style.setProperty('--cc',col);s.dataset.v=from;s.classList.add('cnt');t0=performance.now();ms=ms||600;
+    (function f(now){var k=Math.min(1,((now||performance.now())-t0)/ms);s.dataset.v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1&&s.isConnected)requestAnimationFrame(f);else s.classList.remove('cnt');})(t0);
+    setTimeout(function(){s.classList.remove('cnt');},ms+250);}
+  J.count=count;
+  J.score=function(from){var e=$('#mScore'),to=J.sc();if(!e||to<=from)return false;again(e,'jxpop');fly('+'+(to-from),e,'g');count(e,from,to,500);return true;};
+  J.pass=function(rows,res,from){var a=$$(rows),n=a.length,r=$(res);a.forEach(function(e,i){e.style.animationDelay=i*50+'ms';again(e,'jxrow');});if(r){r.style.animationDelay=n*50+'ms';again(r,'jxpass');}if(from!=null)J.score(from);return n;};
+  J.miss=function(rows){var a=$$(rows);a.forEach(function(e){again(e,'jxmiss');});return a.length;};
+  J.fly=function(txt,e,cls){return !!fly(txt,e,cls);};
+  // 9) 연구실: 걷기 시작과 멈춤에 아바타가 살짝 찌그러지고, 걷는 동안 먼지가 나요. 장소가 열리면 자물쇠가 튀어 나가요
+  J.walk=function(mv,x,y,face){if(mv===null){T.mv=undefined;return;}var first=T.mv===undefined,n;if(mv!==T.mv){T.mv=mv;if(!first)J.squash();}
+    if(mv&&!calm()){n=performance.now();if(n-(T.d||0)>120){T.d=n;J.dust(x,y,face);}}};
+  J.squash=function(){var s=$('#lAvS');if(!s)return false;again(s,'sq');return true;};
+  J.dust=function(x,y,face){var g=$('#lDust'),c;if(!g||calm())return false;c=el('circle',{cx:x-(face||1)*8,cy:y+16,r:rnd(5,8),fill:'#8da2ba',class:'jxd'},g);setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c);},520);while(g.childNodes.length>14)g.removeChild(g.firstChild);return true;};
+  J.unlock=function(g){if(calm()||!g)return false;var k=g.querySelector('.lk'),r=rc(k),q,z,e,x,y;
+    if(!r){q=g.getBoundingClientRect();z=26*(q.width/192);r={left:q.left+q.width*.85-z/2,top:q.top+q.height*.1-z/2,width:z,height:z*36/26};}
+    e=document.createElement('div');e.className='jxlk';e.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+    e.innerHTML='<svg viewBox="-13 -20 26 36" aria-hidden="true"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></svg>';lay().appendChild(e);gone(e,600);
+    x=r.left+r.width/2;y=r.top+r.height/2;dots(x,y,'#8da2ba',3,26);dots(x,y,'#ffb454',3,32);return true;};
+  // 10) 끝 화면: 등급 글자가 1.4배에서 60 ms 머물렀다가 내리꽂히고, 숫자는 위로 세어 올라가요
+  J.slam=function(e){if(!e)return false;again(e,'jxslam');return true;};
+  J.reset=function(){T={};};
+  Object.keys(J).forEach(function(k){var f=J[k];J[k]=function(){try{return f.apply(J,arguments);}catch(e){return k==='pitch'?1:undefined;}};});
+  J.dots=dots;J.pl=function(){return PL.slice();};
+  return J;})();
 // 조사: 마지막 글자의 받침으로 고른다. 숫자는 읽는 소리(영 일 이 삼 사 오 육 칠 팔 구)의 받침으로 본다. 0 없음, 1 받침, 2 ㄹ받침
 function jong(w){w=String(w);var ch=w.charAt(w.length-1),i='0123456789'.indexOf(ch),c;if(i>=0)return '013678'.indexOf(ch)<0?0:('178'.indexOf(ch)>=0?2:1);c=ch.charCodeAt(0)-44032;if(c<0||c>11171)return 0;c%=28;return c===0?0:(c===8?2:1);}
 function eul(w){return w+(jong(w)?'을':'를');}
@@ -14,7 +85,8 @@ try{muted=localStorage.getItem('neuroinc.mute')==='1';}catch(e){}
 var ATOM={C:'탄소',H:'수소',O:'산소',N:'질소'},ATOMTIP='실험실에서 화합물을 만드는 원료예요. 자동으로 쌓이지 않아요. 실험실에서 연구점수로 주문해야 하고, 주문할수록 비싸져요.',CONDK={cool:'냉각',heat:'가열',catalyst:'촉매'};
 // ---------- 소리 (Kenney 표본을 재생하고, 표본을 풀지 못하면 직접 합성한 소리로 대신해요. 한 소리 1초 이하, 크기는 make-sfx.js 의 목표값) ----------
 var SFXLOG=[],lastSfx=0,SFXVIA=[],SBUF={},SFXGAIN=.7071,VC=null,redec=true; // SFXGAIN: 표본 전체의 크기 손잡이. 표본은 한 채널로 재서 맞췄는데 재생은 양쪽 스피커로 같은 소리가 나가 3 LU 커지므로 .7071(-3 dB)로 되돌려요. VC: 합성 소리를 낼 컨텍스트(play 가 정해요)
-function vo(t,f,d,ty,pk,f2,lp){var o=VC.createOscillator(),g=VC.createGain(),x=o;o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk||.06,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+var PR=1;
+function vo(t,f,d,ty,pk,f2,lp){f*=PR;if(f2)f2*=PR;var o=VC.createOscillator(),g=VC.createGain(),x=o;o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk||.06,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
   if(lp){var l=VC.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);l.connect(g);}else o.connect(g);g.connect(VC.destination);o.start(t);o.stop(t+d+.02);}
 var SFX={
  tap:function(t){vo(t,620,.05,'triangle',.05);},
@@ -29,8 +101,8 @@ var SFX={
  fail:function(t){vo(t,440,.18,'triangle',.06);vo(t+.16,330,.3,'triangle',.06);},
  win:function(t){[523,659,784,1047].forEach(function(f,i){vo(t+i*.1,f,.15,'sine',.06);});vo(t+.4,1319,.38,'sine',.06);},
  lose:function(t){vo(t,392,.2,'triangle',.06,0,900);vo(t+.2,330,.2,'triangle',.06,0,900);vo(t+.4,262,.35,'triangle',.06,0,900);}};
-function play(c,n,t){var b=SBUF[n];if(b){var s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=SFXGAIN;s.connect(g);g.connect(c.destination);s.start(t);return 'sample';}if(SFX[n]){VC=c;SFX[n](t);return 'synth';}return 'off';}
-function sfx(n){lastSfx=performance.now();SFXLOG.push(n);if(SFXLOG.length>20)SFXLOG.shift();var p='off';if(!muted&&AC)try{rs();p=play(AC,n,AC.currentTime+.01);}catch(e){p='off';}SFXVIA.push(n+':'+p);if(SFXVIA.length>20)SFXVIA.shift();}
+function play(c,n,t,r){var b=SBUF[n];if(b){var s=c.createBufferSource(),g=c.createGain();s.buffer=b;if(r&&r!==1)s.playbackRate.value=r;g.gain.value=SFXGAIN;s.connect(g);g.connect(c.destination);s.start(t);return 'sample';}if(SFX[n]){VC=c;PR=r||1;SFX[n](t);PR=1;return 'synth';}return 'off';}
+function sfx(n,r){lastSfx=performance.now();SFXLOG.push(n);if(SFXLOG.length>20)SFXLOG.shift();var p='off';if(!muted&&AC)try{rs();p=play(AC,n,AC.currentTime+.01,r);}catch(e){p='off';}SFXVIA.push(n+':'+p);if(SFXVIA.length>20)SFXVIA.shift();}
 // 표본 풀기: 어떤 실패도 밖으로 새지 않아요 (예외도, 잡히지 않은 거부도 없어요)
 function decodeAll(C){if(typeof SFXDATA==='undefined'||!SFXDATA)return;Object.keys(SFXDATA).forEach(function(n){if(SBUF[n])return;try{var a=atob(SFXDATA[n]),u=new Uint8Array(a.length),i,no=function(){},p;for(i=0;i<a.length;i++)u[i]=a.charCodeAt(i);p=C.decodeAudioData(u.buffer,function(b){if(b)SBUF[n]=b;},no);if(p&&p.catch)p.catch(no);}catch(e){}});}
 try{var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;decodeAll(new OC(1,44100,44100));}catch(e){} // 사용자 조작 전에 AudioContext 를 만들면 경고가 떠서, 오프라인 컨텍스트로 풀어요. 못 푼 자리는 첫 조작에서 wake 가 AC 로 한 번 더 풀어요
@@ -153,7 +225,7 @@ $('#bHelp').onclick=function(){if(!blocked()){st.paused=true;coach(0);}};
 $('#hintX').onclick=function(){$('#hint').dataset.off='1';};
 
 // ---------- 뇌 지도 ----------
-var svg=$('#brain'),NS='http://www.w3.org/2000/svg',regEl={},bubG;
+var svg=$('#brain'),NS='http://www.w3.org/2000/svg',regEl={},bubG,jxG;
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
 function buildMap(){
   svg.innerHTML='';
@@ -179,15 +251,16 @@ function buildMap(){
   ORDER.forEach(function(id){var r=R[id],deep=SZ[id]<15;
     el('path',{d:LOBE[id],fill:BASE[id],'fill-opacity':deep?1:.55,stroke:deep?'#4a6a8a':'#3a4a5e','stroke-width':deep?1.8:1.4});});
   // 위에 덮는 타우 층 + 아밀로이드 점 + 숫자
-  ORDER.forEach(function(id){var r=R[id],g=el('g',{}),deep=SZ[id]<15;
+  ORDER.forEach(function(id){var r=R[id],g=el('g',{class:'jxsk'}),deep=SZ[id]<15;
     var c=el('path',{d:LOBE[id],fill:'#e0242b','fill-opacity':0,stroke:'#e0242b','stroke-width':deep?2:2.4,'stroke-opacity':0},g);
+    var fl=el('path',{d:LOBE[id],fill:'#ff3b3b','fill-opacity':1,class:'jxfl'},g);
     var amy=el('g',{},g);
     var t=el('text',{x:r.xy[0],y:r.xy[1]+4,'text-anchor':'middle',fill:'#fff','font-size':deep?10:13,'font-weight':900,'pointer-events':'none','paint-order':'stroke',stroke:'#0a1220','stroke-width':3},g);
-    regEl[id]={c:c,t:t,ring:c,amy:amy,n:-1,sz:SZ[id]};});
+    regEl[id]={c:c,t:t,ring:c,amy:amy,n:-1,sz:SZ[id],g:g,fl:fl};});
   // 이름표
   var LAB={occ:[88,150,'후두엽'],assoc:[205,128,'두정 연합'],sm:[264,122,'감각운동'],pfc:[325,158,'전두엽'],itc:[130,226,'하측두엽'],hippo:[196,194,'해마'],amyg:[262,196,'편도체'],ento:[232,244,'내후각']};
   Object.keys(LAB).forEach(function(k){el('text',{x:LAB[k][0],y:LAB[k][1],'text-anchor':'middle',fill:'#9db3c9','font-size':8.5,'font-weight':700,'pointer-events':'none','paint-order':'stroke',stroke:'#0a1220','stroke-width':2.5},svg).textContent=LAB[k][2];});
-  bubG=el('g',{});
+  bubG=el('g',{});jxG=el('g',{'pointer-events':'none'});JX.reset();
 }
 buildMap();
 
@@ -243,9 +316,11 @@ function onNode(id){
   if(GATE.pending(st,id)&&st.rp>=nodeCost(st,id).rp&&(n.dH===0||st.pipeline.indexOf(null)>=0)&&openGate(id,function(){onNodeGo(id);}))return;
   onNodeGo(id);
 }
+function gPaid(id){var g=st.gates&&st.gates[id];return !!(g&&g.paid);}
+function gFly(id,p0){var g=st.gates&&st.gates[id];if(!p0&&g&&g.paid&&g.rp)JX.rp(g.rp);}
 function onNodeGo(id){
   var n=NODE[id];
-  if(n.dH===0){var r=buy(st,id);if(r!==true)refuse(r);renderTree();return;}
+  if(n.dH===0){var gp0=gPaid(id),r=buy(st,id);if(r!==true)refuse(r);else gFly(id,gp0);renderTree();return;}
   var c=nodeCost(st,id),prot=isProtein(st,n);
   var cu=st.pipeline.filter(function(p){return p&&p.cond==='cool';}).length,hu=st.pipeline.filter(function(p){return p&&p.cond==='heat';}).length;
   $('#pickBox').innerHTML='<h2>'+EASY[id][0]+', 어떻게 만들까요?</h2><p>알맞게 고르면 평형이 생성물 쪽으로 기울어 같은 시간에 더 많이 얻어요. 그래서 개발이 빨리 끝나요. 틀리면 느려져요.</p>'+
@@ -254,7 +329,7 @@ function onNodeGo(id){
    ['cool','heat','catalyst'].map(function(k){var no=k==='catalyst'&&st.lab.acetic<1;return '<button class="ch" data-c="'+k+'"'+(no?' disabled':'')+'>'+CONDK[k]+'<small>'+({cool:'식혀서 반응시키기',heat:'데워서 반응시키기',catalyst:'아세트산 1개로 속도 올리기 ('+(no?'아세트산이 없어요':'보유 '+st.lab.acetic)+')<br>실제 촉매는 반응 뒤에도 그대로 남지만, 이 게임에서는 한 번 쓰면 없어져요.'})[k]+'</small></button>';}).join('')+
    '<label class="rule" style="display:flex;gap:8px;align-items:center;margin-top:8px;min-height:54px"><input type="checkbox" id="solv"> 에탄올 용매 쓰기 (보유 '+st.lab.ethanol+')</label><button class="btn gh" data-c="" style="margin-top:6px">취소</button> <span class="dim" style="font-size:12px">'+costStr(c)+'</span>';
   $('#pick').classList.add('show');
-  $$('#pickBox [data-c]').forEach(function(b){b.onclick=function(){$('#pick').classList.remove('show');if(!b.dataset.c)return;var sv=$('#solv')&&$('#solv').checked;var r=buy(st,id,b.dataset.c,sv);if(r!==true)refuse(r);else sfx('start');renderTree();};});
+  $$('#pickBox [data-c]').forEach(function(b){b.onclick=function(){$('#pick').classList.remove('show');if(!b.dataset.c)return;var sv=$('#solv')&&$('#solv').checked;var gp1=gPaid(id),r=buy(st,id,b.dataset.c,sv);if(r!==true)refuse(r);else{sfx('start');gFly(id,gp1);}renderTree();};});
 }
 
 // ---------- 시스템 관문 창 (개발하기를 처음 누를 때 한 번. 열려 있는 동안 halted()가 시간을 멈춰요) ----------
@@ -279,7 +354,7 @@ function gateMake(){
   var r=GATE.submit(gs.g,gs.vals);
   gs.shown=r;gs.phase=r.pass?'passed':(r.retry?'fail1':'fail2');
   sfx(r.pass?'good':(r.retry?'bad':'fail'));
-  paintGate();if(r.pass)burst($('#gRight'));
+  paintGate();if(r.pass){burst($('#gRight'));JX.gate($('#gRight .res.ok'),GATE.reward(nodeCost(st,gs.id).rp));}
   return r;}
 function gateInput(i){
   var v=gs.vals[i.key],k=gh(i.key);
@@ -392,7 +467,7 @@ function showTrial(rep){var d=st.drug,dv=derive(st);
    '<div class="rule">'+(rep.pass?'<b>'+(rep.first?'시작할 때보다':'지난 시험보다')+' 나아졌어요</b> (종합 점수 '+pc(rep.gain)+'). 신뢰도 +8, 연구점수 +'+rep.reward+'. 경쟁사 속도 '+rivPc()+'% 증가.':'<b>이유</b> '+(rep.first?'시작할 때 약보다 '+Math.round(rep.need*100)+'% 이상 좋아져야 해요.':rep.gain<=0?'지난 시험보다 나아진 게 없어요.':pc(rep.gain)+' 좋아졌지만 통과하려면 +'+Math.round(rep.need*100)+'%가 필요해요.')+(rep.key==='ok'?'':' 가장 약한 곳: '+rep.ko+'.'))+'<br><b>다음 설계</b> '+rep.tip+'</div>'+
    '<p class="dim">다음 시험은 '+K.TRIAL_CD+'주 뒤에 할 수 있고, 비용은 연구점수 '+trialCost(st)+'점이에요. '+(rep.pass?'약을 더 좋게 만들면 다음 시험도 통과할 수 있어요.':'약을 바꾸고 다시 도전하세요.')+'</p><div style="text-align:right"><button class="btn" id="trX">닫기</button></div>';
   trEl.classList.add('show');$('#trX').onclick=closeTr;}
-function doTrial(){var r=runTrial(st);if(!r.ok)refuse(r.msg);else{sfx(r.rep.pass?'pass':'fail');showTrial(r.rep);if(r.rep.pass)burst($('#trOv .card'));}}
+function doTrial(){var r=runTrial(st);if(!r.ok)refuse(r.msg);else{sfx(r.rep.pass?'pass':'fail');showTrial(r.rep);if(!r.rep.pass)JX.vig();if(r.rep.pass)burst($('#trOv .card'));}}
 document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#bTrial')&&!blocked()){
   var m=trialBlock(st);if(m){refuse(m);return;}
   var fc=trialForecast(st);if(fc.pass){doTrial();return;}
@@ -444,7 +519,7 @@ function resetUi(){
   clearTimeout(noteT);var nt=$('#note');nt.style.display='none';nt.textContent='';clearTimeout(bannerT);var bn=$('#banner');bn.style.display='none';bn.textContent='';
   $('#coach').style.display='none';$('#coach').innerHTML='';var t=$('#tip');t.style.display='none';t.innerHTML='';
   $$('.hl').forEach(function(e){e.classList.remove('hl');});$$('.spk').forEach(function(e){e.parentNode.removeChild(e);});
-  $('#danger').classList.remove('on');$('#game').classList.remove('shake');$$('.tflash,.pop').forEach(function(e){e.classList.remove('tflash','pop');});
+  $('#danger').classList.remove('on');$('#game').classList.remove('shake');$$('.tflash,.pop,.jxpop').forEach(function(e){e.classList.remove('tflash','pop','jxpop');});
   ['#hudTop','#mats','#stats','#raw','#goal','#pipe','#trial','#news','#date','#endBox','#evBox','#menuBox','#labBox','#quizBox','#trBox','#pickBox','#tree','#hintT'].forEach(function(s){$(s).innerHTML='';});
   ['#pipe','#trial','#bPause'].forEach(function(s){delete $(s).dataset.h;delete $(s).dataset.k;});delete $('#hint').dataset.off;$('#hint').style.display='none';
   $('#bPause').classList.remove('pulse');$('#bPause').innerHTML='';$('#rp').textContent='0';$('#x4').style.display='none';
@@ -630,8 +705,8 @@ function mRight(){var r=mshown,last=mr.idx+1>=mr.part.quests.length,o='<h3>품�
   if(rt)rt.onclick=function(){mph='edit';mshown=null;mMid();mRight();var f=$('#mMid [data-k]');if(f)f.focus();};}
 function mApply(r){
   if(r.invalid){note(r.msg);mRight();return r;}
-  mshown=r;mph=r.pass?'passed':(r.retry?'fail1':'fail2');sfx(r.pass?'good':(r.retry?'bad':'fail'));
-  mTop();mMid();mRight();if(r.pass)burst($('#mScore'));return r;}
+  var s0=JX.sc();mshown=r;mph=r.pass?'passed':(r.retry?'fail1':'fail2');sfx(r.pass?'good':(r.retry?'bad':'fail'));
+  mTop();mMid();mRight();if(r.pass){burst($('#mScore'));JX.pass('#mRight .qr','#mRight .res.ok',s0);}else JX.miss('#mRight .qr.no');return r;}
 function mMake(){
   if(!mr||mBusy||mph!=='edit'||mBlocked())return;
   var bad=MI.inputError(mView(),mvals);if(bad){note(bad);return;}
@@ -666,7 +741,7 @@ function mShowEnd(){
    '<details'+(p.lab?' open':'')+'><summary>등급 기준</summary><div class="gt">'+(p.lab?MI.lab.GRADES:MI.GRADES).map(function(g){return '<b>'+g.g+'</b> '+g.range+', '+(p.lab?g.res:(g.ok?'승인':'불승인'));}).join('<br>')+'</div></details>'+
    '<div class="ft"><div class="note">모든 수치는 교육용으로 단순화한 값이에요.</div><button class="btn gh" id="mCopy">결과 복사</button><button class="btn gh" id="mHome">처음 화면으로</button><button class="btn big" id="mAgain">같은 의뢰 다시</button></div>';
   $('#mCopy').onclick=function(){mCopy(this);};$('#mHome').onclick=mHome;$('#mAgain').onclick=mAgain;
-  $('#mEnd').classList.add('show');sfx(o.approved?'win':'lose');if(o.approved)burst($('#mGrade'));}
+  $('#mEnd').classList.add('show');sfx(o.approved?'win':'lose');if(o.approved)burst($('#mGrade'));JX.slam($('#mGrade'));JX.count($('#mEndBox .pill.m.on'),0,o.score,700);}
 function mMenuOpen(){if(!mr||mr.over||mBlocked())return;mMenuPaint();$('#mMenu').classList.add('show');var f=$('#mMenuBox .ch');if(f)f.focus();}
 function mMenuClose(){$('#mMenu').classList.remove('show');}
 function mMenuPaint(){var M=[['go','이어 하기',''],['again','같은 의뢰 다시','이 파트를 첫 미션부터 새로 시작해요'],['home','처음 화면으로','파트 고르기부터 다시 해요'],['snd',muted?'소리 끔':'소리 켬',muted?'누르면 소리가 켜져요':'누르면 소리가 꺼져요'],['help','도움말','사용법 안내를 다시 봐요'],['about','출처와 안내','']];
@@ -703,7 +778,7 @@ function labRoomHtml(){
    +(MI.lab.NEED[i]?'<text class="nd" x="0" y="116">연구 포인트 '+MI.lab.NEED[i]+' 필요</text>':'')+'<circle class="nb" cx="-80" cy="-50" r="15"/><text class="nt" x="-80" y="-44">'+(i+1)+'</text><text class="sl" x="0" y="94">'+gh(MI.lab.PLACES[i])+'</text>'
    +'<g class="lk" transform="translate(68 -48)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
    +'<g class="dn" transform="translate(68 -48)"><circle r="15" fill="#3fe08a"/><path d="M-7 0 l5 6 l10 -12" fill="none" stroke="#05301a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>';});
-  return o+'<g id="lAv"><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".35"/><g id="lAvB"><g id="lAvF"><rect x="-13" y="-22" width="26" height="38" rx="11" fill="#eef4fb"/><rect x="-13" y="-4" width="26" height="6" fill="#3da5ff"/><circle cx="0" cy="-32" r="12" fill="#f1d1b0"/><path d="M-12 -34 a12 12 0 0 1 24 0 z" fill="#2b2f3a"/><rect x="2" y="-35" width="11" height="6" rx="3" fill="#8da2ba" opacity=".8"/></g></g></g></svg>';}
+  return o+'<g id="lDust"></g><g id="lAv"><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".35"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><rect x="-13" y="-22" width="26" height="38" rx="11" fill="#eef4fb"/><rect x="-13" y="-4" width="26" height="6" fill="#3da5ff"/><circle cx="0" cy="-32" r="12" fill="#f1d1b0"/><path d="M-12 -34 a12 12 0 0 1 24 0 z" fill="#2b2f3a"/><rect x="2" y="-35" width="11" height="6" rx="3" fill="#8da2ba" opacity=".8"/></g></g></g></g></svg>';}
 function labStart(){
   var ov=$('#mOv');ov.classList.add('lr');
   if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
@@ -713,7 +788,7 @@ function labStart(){
   $$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s;g.onclick=function(e){e.stopPropagation();labGoTo(i);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labGoTo(i);}};});
   $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
   $('#lPrompt').onclick=function(){if(LB.near>=0)labOpen(LB.near);};
-  labPaintRoom();labTop();labAv(false);
+  JX.walk(null);labPaintRoom();labTop();labAv(false);
   cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);}
 function labOff(){cancelAnimationFrame(LB.raf);LB.raf=0;LB.win=-1;LB.res=null;LB.tg=null;LB.keys={};var o=$('#mOv');if(o)o.classList.remove('lr');
   ['#lRoom','#lWin'].forEach(function(s){var e=$(s);if(e){e.innerHTML='';e.classList.remove('show');}});}
@@ -721,8 +796,8 @@ function labTop(){var s=mr.lab,d='',i;mr.pts=s.done.map(function(x){return x?1:0
   $('#mNo').textContent='장소 '+s.done.filter(Boolean).length+'/5 완료';
   for(i=0;i<5;i++)d+='<i class="'+(s.done[i]?'p':(MI.lab.can(s,i)?'c':''))+'"></i>';
   $('#mDots').innerHTML=d;$('#mScore').textContent='지금 점수 '+MI.lab.score(s)+'점';var rp=$('#lRP');if(rp)rp.textContent='연구 포인트 '+MI.lab.rp(s);}
-function labPaintRoom(){var s=mr.lab;$$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s;g.setAttribute('class','lst '+(s.done[i]?'done':(MI.lab.can(s,i)?'cur':'lock')));});LB.pk='';}
-function labAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+LB.pos.x+' '+LB.pos.y+')');$('#lAvF').setAttribute('transform','scale('+LB.face+' 1)');a.classList.toggle('mv',!!mv);}
+function labPaintRoom(){var s=mr.lab;$$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s,nc='lst '+(s.done[i]?'done':(MI.lab.can(s,i)?'cur':'lock'));if((g.getAttribute('class')||'').indexOf('lock')>=0&&nc.indexOf('lock')<0)JX.unlock(g);g.setAttribute('class',nc);});LB.pk='';}
+function labAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+LB.pos.x+' '+LB.pos.y+')');$('#lAvF').setAttribute('transform','scale('+LB.face+' 1)');a.classList.toggle('mv',!!mv);JX.walk(!!mv,LB.pos.x,LB.pos.y,LB.face);}
 function labPlace(x,y){LB.pos.x=lcl(x,50,1350);LB.pos.y=lcl(y,110,750);}
 function labWalk(x,y,open){if(!mr||!mr.part.lab||mBlocked()||LB.win>=0)return null;LB.tg={x:lcl(x,50,1350),y:lcl(y,110,750)};LB.open=open;return LB.tg;}
 function labGoTo(i){if(!mr||!mr.part.lab||mBlocked()||LB.win>=0)return null;
@@ -818,9 +893,9 @@ function labGo(){
   LB.busy=true;sfx('start');var go=$('#lwGo');if(go)go.disabled=true;var run=mr;
   setTimeout(function(){LB.busy=false;if(mr!==run||LB.win!==i)return;labApply(MI.lab.submit(mr.lab,i,v),i);},calm()?0:450);}
 function labApply(r,i){
-  var go=$('#lwGo');
+  var go=$('#lwGo'),s0=JX.sc();
   if(r.invalid){note(r.msg);if(go)go.disabled=false;return r;}
-  LB.res=r;sfx(r.pass?'good':'bad');labTop();labPaintRoom();labWin();if(r.pass)burst($('#mScore'));
+  LB.res=r;sfx(r.pass?'good':'bad');labTop();labPaintRoom();labWin();if(r.pass){burst($('#mScore'));JX.pass('#lWin .lrow:not(.hd)','#lWin .res.ok',s0);}else{JX.miss('#lWin .lrow.no');if(r.pen)JX.fly('-'+r.pen,$('#lWin .lwp'),'r');}
   var f=$('#lwNx')||$('#lwRt');if(f)f.focus();return r;}
 function labEnd(){labClose();var s=mr.lab;s.over=MI.lab.finish(s);mr.over=s.over;labTop();mShowEnd();}
 function labDbgSub(i,v){var k=i-1;if(!mr||!mr.part.lab||k<0||k>4)return null;
@@ -867,24 +942,25 @@ function build(){
   var rows=[['up','뇌 장벽 통과율','약이 뇌 혈관벽을 넘어 뇌에 들어가는 비율. 높을수록 좋아요.'],['th','표적에 붙는 정도','뇌 속 약 중 병의 원인(아밀로이드)에 실제로 붙는 비율.'],['cl','찌꺼기 제거 속도','아밀로이드를 주당 얼마나 지우나.'],['ts','타우 번짐 속도','1.00이 기본. 낮을수록 타우가 천천히 번져요.'],['ar','부작용 위험 (월)','뇌 부종·출혈 부작용이 생길 위험(월 기준). 높으면 신뢰도가 깎여요.']];
   $('#stats').innerHTML=rows.map(function(r){return '<div class="st" role="button" tabindex="0" aria-expanded="false" id="s_'+r[0]+'"><div class="l"><span>'+r[1]+'</span><b></b></div><div class="bar"><i></i></div><small>'+r[2]+'</small></div>';}).join('');
   $$('#stats .st').forEach(function(e){function tg(){e.setAttribute('aria-expanded',e.classList.toggle('open'));}e.onclick=tg;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tg();}};});
-  seenOwned=st.owned.length;seenAria=st.ariaCount;
+  seenOwned=st.owned.length;seenAria=st.ariaCount;$('#rp').textContent=String(Math.floor(st.rp));
   paint();
 }
-function setS(k,txt,pct,val,goodUp){var e=$('#s_'+k),lv=goodUp?(pct>=40?2:pct>=15?1:0):(pct<=25?2:pct<=60?1:0);var bb=e.querySelector('b');bb.className=['v-b','v-w','v-g'][lv];bb.textContent=txt+' · '+(goodUp?['부족','보통','좋음']:['높음','보통','낮음'])[lv];e.querySelector('i').style.width=Math.max(2,Math.min(100,pct))+'%';var p=prev[k];prev[k]=val;if(p!==undefined&&Math.abs(p-val)>1e-9){var up=val>p;e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(up===goodUp?'fu':'fd');}}
+function setS(k,txt,pct,val,goodUp){var e=$('#s_'+k),lv=goodUp?(pct>=40?2:pct>=15?1:0):(pct<=25?2:pct<=60?1:0);var bb=e.querySelector('b');bb.className=['v-b','v-w','v-g'][lv];bb.textContent=txt+' · '+(goodUp?['부족','보통','좋음']:['높음','보통','낮음'])[lv];e.querySelector('i').style.width=Math.max(2,Math.min(100,pct))+'%';JX.bar(e.querySelector('i'),Math.max(2,Math.min(100,pct)));var p=prev[k];prev[k]=val;if(p!==undefined&&Math.abs(p-val)>1e-9){var up=val>p;e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(up===goodUp?'fu':'fd');}}
 function shake(){if(calm())return;var g=$('#game');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');setTimeout(function(){g.classList.remove('shake');},300);}
 function paint(){
   if(!$("#vCog"))return;
-  if(st.owned.length>seenOwned){var si=-1;prevPipe.forEach(function(id,i){if(id&&!(st.pipeline[i]&&st.pipeline[i].nodeId===id))si=i;});sfx('done');burst($$('#pipe .slot')[si]||$('#bEvo'));if($('#evoOv').classList.contains('show'))renderTree();}
+  if(st.owned.length>seenOwned){var si=-1;prevPipe.forEach(function(id,i){if(id&&!(st.pipeline[i]&&st.pipeline[i].nodeId===id))si=i;});sfx('done');burst($$('#pipe .slot')[si]||$('#bEvo'));var jxEl=$$('#pipe .slot')[si]||$('#bEvo');if($('#evoOv').classList.contains('show')){renderTree();jxEl=$('#tree .nd[data-id="'+st.owned[st.owned.length-1]+'"]')||jxEl;}JX.ring(jxEl);}
   seenOwned=st.owned.length;
-  if(st.ariaCount>seenAria){sfx('aria');shake();var tv=$('#vTr');tv.classList.remove('tflash');void tv.offsetWidth;tv.classList.add('tflash');}
+  if(st.ariaCount>seenAria){sfx('aria');shake();JX.vig();var tv=$('#vTr');tv.classList.remove('tflash');void tv.offsetWidth;tv.classList.add('tflash');}
   seenAria=st.ariaCount;
   var d=st.drug,dv=derive(st),am=amyAvg(st);
-  var rv=String(Math.floor(st.rp));if($('#rp').textContent!==rv){$('#rp').textContent=rv;var rb=$('#rp');rb.classList.remove('pop');void rb.offsetWidth;rb.classList.add('pop');}
+  var rv=String(Math.floor(st.rp));if($('#rp').textContent!==rv){var rd=+rv-(+$('#rp').textContent||0);$('#rp').textContent=rv;JX.rp(rd);}
   $('#date').innerHTML='<b>'+(st.week/4.33).toFixed(1)+'개월</b> / 36개월';
   $('#vCog').textContent=Math.max(0,st.cognition).toFixed(0)+'%';$('#bCog').style.width=Math.max(0,st.cognition)+'%';
   $('#vTr').textContent=Math.max(0,st.trust).toFixed(0);$('#bTr').style.width=Math.max(0,Math.min(100,st.trust))+'%';
   $('#vAmy').textContent=am.toFixed(0)+' (목표 20 미만)';$('#bAmy').style.width=am+'%';
   $('#vRv').textContent=st.rival.toFixed(0)+'%'+(st.rivalWon?' 승인됨':'');$('#bRv').style.width=st.rival+'%';
+  [['bCog',Math.max(0,st.cognition)],['bTr',Math.max(0,Math.min(100,st.trust))],['bAmy',am],['bRv',st.rival]].forEach(function(x){JX.bar($('#'+x[0]),x[1],x[0]==='bAmy'||x[0]==='bRv');});
   ['C','H','O','N'].forEach(function(a){$('#m'+a+' span').textContent=st.atoms[a];});
   setS('up',d.uptake.toFixed(d.uptake<1?2:1)+'%',Math.log10(d.uptake*10+1)/3*100,d.uptake,true);
   setS('th',(dv.theta*100).toFixed(0)+'%',dv.theta*100,dv.theta,true);
@@ -896,10 +972,10 @@ function paint(){
   $('#doseV').textContent=st.dose.toFixed(1);$('#dose').value=st.dose;
   $('#raw').innerHTML='분자량 '+(d.MW>1e4?(d.MW/1000).toFixed(0)+' kDa':d.MW.toFixed(0)+' Da')+(d.type==='ab'?' (항체)':' (소분자)')+' · Kd '+d.Kd.toFixed(2)+' · BBB점수 '+d.bbbScore.toFixed(2)+(d.type==='ab'?'':' · logP '+d.logP.toFixed(1)+' · HBD '+d.HBD+' · TPSA '+d.TPSA.toFixed(0));
   st.regions.forEach(function(r){var e=regEl[r.id],hot=r.tau>K.TAU_THRESHOLD;e.c.setAttribute('fill-opacity',(r.tau/100*.85).toFixed(2));
-    e.c.setAttribute('stroke-opacity',hot?(.35+.55*Math.abs(Math.sin(st.week*.25))).toFixed(2):0);e.t.textContent=r.tau.toFixed(0);
+    e.c.setAttribute('stroke-opacity',hot?(.35+.55*Math.abs(Math.sin(st.week*.25))).toFixed(2):0);e.t.textContent=r.tau.toFixed(0);JX.tau(r.id,hot);
     var n=Math.round(r.amy/100*7);if(n!==e.n){e.n=n;e.amy.innerHTML='';var s=e.sz;for(var i=0;i<n;i++){var a=i*2.399+r.xy[0],rad=s*(.35+.65*((i*37%10)/10));el('circle',{cx:r.xy[0]+Math.cos(a)*rad*.9,cy:r.xy[1]+Math.sin(a)*rad*.6,r:s<15?1.6:2.3,fill:'#ffb454','pointer-events':'none'},e.amy);}}});
   var key=st.bubbles.map(function(b){return b.id;}).join(',');
-  if(key!==bubKey){bubKey=key;bubG.innerHTML='';st.bubbles.forEach(function(b){var g=el('g',{class:'bub'},bubG);el('circle',{cx:b.x,cy:b.y,r:26,fill:'#000','fill-opacity':0},g);el('circle',{cx:b.x,cy:b.y,r:13,fill:b.rv?'#3da5ff':'#3fe08a',stroke:b.rv?'#c4e4ff':'#b9ffd5','stroke-width':2},g);var t=el('text',{x:b.x,y:b.y+3.5,'text-anchor':'middle','font-size':8.5,'font-weight':900,fill:'#05301a','pointer-events':'none'},g);t.textContent=b.rv?'경쟁사':'논문';if(b.rv)t.setAttribute('font-size',7);g.onclick=function(){collectBubble(st,b.id);sfx('bubble');};});}
+  if(key!==bubKey){bubKey=key;bubG.innerHTML='';st.bubbles.forEach(function(b){var g=el('g',{class:'bub'},bubG);el('circle',{cx:b.x,cy:b.y,r:26,fill:'#000','fill-opacity':0},g);el('circle',{cx:b.x,cy:b.y,r:13,fill:b.rv?'#3da5ff':'#3fe08a',stroke:b.rv?'#c4e4ff':'#b9ffd5','stroke-width':2},g);var t=el('text',{x:b.x,y:b.y+3.5,'text-anchor':'middle','font-size':8.5,'font-weight':900,fill:'#05301a','pointer-events':'none'},g);t.textContent=b.rv?'경쟁사':'논문';if(b.rv)t.setAttribute('font-size',7);g.onclick=function(){var rt=JX.pitch();JX.bub(b);collectBubble(st,b.id);sfx('bubble',rt);};});}
   var ph='';st.pipeline.forEach(function(p,i){ph+=p?'<div class="slot run" data-i="'+i+'">'+ico(p.nodeId,16)+' <b>'+EASY[p.nodeId][0]+'</b><div class="pb"><i></i></div><div class="sr"><span>'+CONDK[p.cond]+(p.mult<1?' <span class="w">수율 저하</span>':'')+'</span><button class="sc" data-c="'+i+'" aria-label="'+EASY[p.nodeId][0]+' 합성 취소">취소</button></div></div>':'<div class="slot empty">'+(i===0?'개발 버튼으로 시작':'빈 칸 '+(i+1))+'</div>';});
   if($('#pipe').dataset.h!==ph){$('#pipe').dataset.h=ph;$('#pipe').innerHTML=ph;}
   st.pipeline.forEach(function(p,i){if(p){var pe=$('#pipe [data-i="'+i+'"] .pb i');if(pe)pe.style.width=(p.progress*100).toFixed(0)+'%';}});
@@ -967,7 +1043,7 @@ function showEnd(){
    '<div class="ft"><div class="note">모든 수치는 교육용 단순화값이에요. 사건 카드는 실제 사례에서 영감을 받은 가상 이야기예요.<br>'+(nb.grade==='-'?'최고 기록 아직 없음':'최고 기록 '+nb.grade+' (인지 '+nb.cog+'%)')+'</div><button class="btn gh" id="endCopy">결과 복사</button><button class="btn gh" id="endHome">처음 화면으로</button><button class="btn big" id="endAgain">같은 조건으로 다시</button></div>';
   $('#endCopy').onclick=function(){copyResult(this);};$('#endHome').onclick=goHome;$('#endAgain').onclick=again;
   if($('#coach').style.display==='block')coach(-1);tipHide();
-  $('#end').classList.add('show');sfx(o.win?'win':'lose');if(o.win)burst($('#endGrade'));
+  $('#end').classList.add('show');sfx(o.win?'win':'lose');if(o.win)burst($('#endGrade'));JX.slam($('#endGrade'));$$('#endBox .top .prow .pill').forEach(function(p){var m=p.textContent.match(/\d+/);if(m)JX.count(p,0,+m[0],700);});
 }
 // ---------- 한 번만 보이는 안내 (실험실, 임상 시험). 튜토리얼이나 창이 열려 있으면 숨고, 게임은 멈추지 않아요 ----------
 var TIPS={tipLab:{h:'실험실',t:'#bLab',b:'실험실은 연구점수로 주문한 원료를 화합물로 만들어요. 그 화합물을 작용기로 약에 붙이면 약의 성능이 달라져요.',
@@ -1024,6 +1100,30 @@ window.__dbg.mission={start:function(id){return mBegin(id,true);},brief:function
   next:function(){mNext();return mr?mr.idx+1:null;},chapterGo:function(){var b=$('#mChapGo');if(b)b.click();return mr?mr.idx+1:null;},
   end:function(pts){if(!mr)mBegin('p2',true);mr.pts=pts.slice();mr.settled=true;mr.over=MI.finish(mr);mShowEnd();return mr.over;},
   lab:LABDBG,get run(){return mr;},get phase(){return mph;}};
+window.__dbg.juice={names:['bubble','bubbleChain','pitch','barDrop','barRise','rp','ring','gate','tau','vignette','rowsPass','rowsMiss','scoreUp','labMiss','squash','dust','unlock','slam','count'],
+  // fire(이름, 인자): 효과 하나를 바로 보여줘요. 게임 상태는 바꾸지 않고 화면 반응만 내요. 인자는 bubble {x,y,rv}, bar* 막대 id, rp 숫자, ring/tau/unlock/slam/count 대상 id나 칸 번호예요
+  fire:function(n,a){var e,x;switch(n){
+    case 'bubble':JX.bub({x:a&&a.x||205,y:a&&a.y||128,rv:!!(a&&a.rv)});return !calm();
+    case 'bubbleChain':[0,1,2,3,4,5,6].forEach(function(k){setTimeout(function(){var r=JX.pitch();JX.bub({x:130+k*30,y:150-(k%2)*30,rv:k%3===0});sfx('bubble',r);},k*150);});return 'wait 1.2s, then read pitchLog';
+    case 'pitch':return JX.pitch();
+    case 'barDrop':e=$('#'+(a||'bCog'));x=e&&parseFloat(e.style.width)||50;return JX.fxDrop(e,Math.min(100,x+25),x);
+    case 'barRise':e=$('#'+(a||'bCog'));x=e&&parseFloat(e.style.width)||50;return JX.fxRise(e,x);
+    case 'rp':JX.rp(a||12);return true;
+    case 'ring':JX.ring(typeof a==='string'?$(a):$('#bEvo'));return true;
+    case 'gate':return JX.gate($('#gRight .res.ok'),a||GATE.reward(gs?nodeCost(st,gs.id).rp:20));
+    case 'tau':return JX.tauFx(a||'sm');
+    case 'vignette':return JX.vig();
+    case 'rowsPass':return JX.pass($('#lWin .lrow')?'#lWin .lrow:not(.hd)':'#mRight .qr',$('#lWin .lrow')?'#lWin .res.ok':'#mRight .res.ok');
+    case 'rowsMiss':return JX.miss($('#lWin .lrow')?'#lWin .lrow.no':'#mRight .qr.no');
+    case 'scoreUp':x=JX.sc();return JX.score(Math.max(0,x-(a||5)));
+    case 'labMiss':return JX.fly('-'+(a||5),$('#lWin .lwp'),'r');
+    case 'squash':return JX.squash();
+    case 'dust':return JX.dust(LB.pos.x,LB.pos.y,LB.face);
+    case 'unlock':return JX.unlock($$('#lRoom .lst')[(a||1)-1]);
+    case 'slam':return JX.slam($(a||(mShown('mEnd')?'#mGrade':'#endGrade')));
+    case 'count':e=$(a||(mShown('mEnd')?'#mEndBox .pill.m.on':'#endBox .top .prow .pill'));x=e&&e.textContent.match(/\d+/);return !!x&&(JX.count(e,0,+x[0],700),true);}
+    return 'unknown: '+this.names.join(', ');},
+  get pitchLog(){return JX.pl();}};
 function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
