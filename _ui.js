@@ -1244,8 +1244,8 @@ window.__dbg.juice={names:['bubble','bubbleChain','pitch','barDrop','barRise','r
     case 'count':e=$(a||(mShown('mEnd')?'#mEndBox .pill.m.on':'#endBox .top .prow .pill'));x=e&&e.textContent.match(/\d+/);return !!x&&(JX.count(e,0,+x[0],700),true);}
     return 'unknown: '+this.names.join(', ');},
   get pitchLog(){return JX.pl();}};
-function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
+function fit(){var v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:innerHeight,s=Math.min(w/1440,h/900);$('#stage').style.transform='translate('+((w-1440*s)/2)+'px,'+((h-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 })();

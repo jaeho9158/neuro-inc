@@ -25,7 +25,7 @@
 <style>
 :root{--sea:#0a1220;--land:#1c2a3a;--panel:#111c2c;--panel2:#182740;--line:#2b3d55;--line2:#34496a;--green:#3fe08a;--red:#e0242b;--blue:#3da5ff;--amber:#ffb454;--txt:#eef4fb;--dim:#8da2ba}
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--sea);color:var(--txt);font:600 15px/1.45 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
 *{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -3169,10 +3169,10 @@ window.__dbg.juice={names:['bubble','bubbleChain','pitch','barDrop','barRise','r
     case 'count':e=$(a||(mShown('mEnd')?'#mEndBox .pill.m.on':'#endBox .top .prow .pill'));x=e&&e.textContent.match(/\d+/);return !!x&&(JX.count(e,0,+x[0],700),true);}
     return 'unknown: '+this.names.join(', ');},
   get pitchLog(){return JX.pl();}};
-function fit(){var s=Math.min(innerWidth/1440,innerHeight/900);$('#stage').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')';
+function fit(){var v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:innerHeight,s=Math.min(w/1440,h/900);$('#stage').style.transform='translate('+((w-1440*s)/2)+'px,'+((h-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
-addEventListener('resize',fit);fit();
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 })();
 </script>
 </body>
