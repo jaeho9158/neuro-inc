@@ -801,7 +801,7 @@ $('#mBtnMenu').onclick=mMenuOpen;
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
 var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:''};
 var LST=[{x:190,y:560},{x:450,y:260},{x:720,y:560},{x:1000,y:250},{x:1235,y:540}],LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
-var LC={B:'#34496a',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
+var LC={B:'#35b8c8',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
 function LQ(i){return MI.lab.quests[i];}
 function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
 function lS(id,p,v){var e=document.getElementById(id);if(e)e.style[p]=v;}
@@ -811,16 +811,49 @@ function labIcon(i){var B=LC.B,D=LC.D,W=LC.W,L=LC.L,A=LC.A,G=LC.G,o='',k;
   if(i===2)return '<path d="M-10 -48 H10 V-20 L34 26 Q40 42 24 42 H-24 Q-40 42 -34 26 L-10 -20 Z" fill="'+L+'" fill-opacity=".22" stroke="'+B+'" stroke-width="3" stroke-linejoin="round"/><path d="M-26 12 H26 L34 26 Q40 42 24 42 H-24 Q-40 42 -34 26 Z" fill="'+L+'" fill-opacity=".7"/>';
   if(i===3)return '<path d="M-34 -46 V18 Q-34 42 -10 42 H10 Q34 42 34 18 V-46" fill="none" stroke="'+B+'" stroke-width="4" stroke-linecap="round"/><path d="M-30 -10 V18 Q-30 38 -10 38 H-1 V-10 Z" fill="'+L+'" fill-opacity=".5"/><path d="M30 -10 V18 Q30 38 10 38 H1 V-10 Z" fill="'+L+'" fill-opacity=".3"/><line x1="0" x2="0" y1="-14" y2="42" stroke="'+A+'" stroke-width="3" stroke-dasharray="5 4"/>';
   return '<rect x="-34" y="-44" width="68" height="90" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-13" y="-52" width="26" height="14" rx="5" fill="'+B+'"/><path d="M-20 -14 l8 8 l14 -16" fill="none" stroke="'+G+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 14h40M-20 28h26" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>';}
+// 연구실 배경: 10px 격자 픽셀아트 (SVG rect, crispEdges). 그림만 그리고 클릭은 받지 않아요
+function labBg(){var o='',i,j,k,C=['#3fe08a','#3da5ff','#ff4fa8','#ffb454','#9b6bff','#35e0e8','#ff5a6a'];
+  function R(x,y,w,h,f,p,c){o+='<rect x="'+x*10+'" y="'+y*10+'" width="'+w*10+'" height="'+h*10+'" fill="'+f+'"'+(p?' opacity="'+p+'"':'')+(c?' class="'+c+'"':'')+'/>';}
+  function F(x,y,c,t){R(x,y+1,3,t-1,c);R(x+1,y,1,1,'#9fb4cf');R(x,y+1,1,t-1,'#fff',.35);R(x+2,y+t-1,1,1,'#000',.3);}
+  function P(x,y){R(x,y+4,4,3,'#6b3f5a');R(x,y+4,4,1,'#8d5a7c');R(x+1,y+1,1,3,'#2fa86a');R(x+2,y,1,4,'#3fe08a');R(x,y+2,1,1,'#3fe08a');R(x+3,y+1,1,2,'#2fa86a');R(x-1,y+1,1,1,'#3fe08a');R(x+4,y+2,1,1,'#3fe08a');}
+  R(0,0,140,80,'#070d1a');R(0,3,140,22,'#0b1424');
+  for(i=0;i<14;i++){R(i*10+9,3,1,22,'#091020');R(i*10+4,3,1,22,'#0e1b30');}
+  R(0,0,140,3,'#05091400'.slice(0,7));R(20,1,26,1,'#35e0e8');R(20,2,26,1,'#35e0e8',.3);R(94,1,26,1,'#35e0e8');R(94,2,26,1,'#35e0e8',.3);
+  R(14,0,5,2,'#ff4fa8',1,'lfl');R(108,0,5,2,'#ff5a6a',1,'lfl');R(70,1,8,1,'#cfeeff');
+  for(k=0;k<2;k++){R(0,5+k*0,140,0,'#000');}
+  R(0,6,140,2,'#17263f');R(0,6,140,1,'#2a4266');R(0,8,140,1,'#0a1324');for(i=0;i<9;i++){R(i*16+6,5,2,5,'#1d2f4d');R(i*16+6,6,2,1,'#35e0e8',.8);}
+  R(2,3,2,22,'#17263f');R(2,3,1,22,'#2a4266');R(136,3,2,22,'#17263f');R(136,3,1,22,'#2a4266');for(i=0;i<4;i++){R(1,6+i*5,4,1,'#35e0e8',.7);R(135,6+i*5,4,1,'#ff4fa8',.6,'lfl');}
+  R(23,9,28,9,'#060b17');R(23,9,28,1,'#1d2f4d');R(23,17,28,1,'#1d2f4d');R(23,9,1,9,'#1d2f4d');R(50,9,1,9,'#1d2f4d');
+  R(25,10,7,7,'#ff4fa8',.25);R(26,11,5,5,'#0b1424');R(28,10,1,7,'#ff5a6a');R(25,13,7,1,'#ff5a6a');R(26,11,1,1,'#ff5a6a');R(30,15,1,1,'#ff5a6a');R(30,11,1,1,'#ff5a6a');R(26,15,1,1,'#ff5a6a');
+  o+='<text x="330" y="150" font-size="26" font-weight="900" fill="#a9b9ff" font-family="Arial,sans-serif" letter-spacing="1">NEURO <tspan fill="#ff6f8f">INC.</tspan></text>';
+  R(4,10,18,10,'#17263f');R(5,11,16,8,'#0a1a2a');R(5,11,16,1,'#35e0e8',.5);for(i=0;i<5;i++)R(6+i*2,18-(i*3+2)%6-1,1,(i*3+2)%6+1,'#3fe08a');R(15,13,1,1,'#3da5ff');R(16,14,1,1,'#3da5ff');R(17,15,1,1,'#3da5ff');R(18,13,1,1,'#ff4fa8');R(9,12,3,1,'#35e0e8',.6);R(12,20,6,1,'#0e1b30');
+  R(90,8,16,9,'#17263f');R(91,9,14,7,'#0a1a2a');for(i=0;i<6;i++)R(92+i*2,15-(i*5+1)%5-1,1,(i*5+1)%5+1,i%2?'#ffb454':'#35e0e8');R(92,10,10,1,'#3da5ff',.6);R(103,10,1,1,'#ff5a6a');
+  R(51,3,38,21,'#35e0e8',.07);R(52,4,36,20,'#0a1626');R(51,3,38,1,'#35e0e8');R(51,3,1,21,'#35e0e8');R(88,3,1,21,'#35e0e8');R(51,23,38,1,'#1d6f80');
+  for(j=0;j<3;j++){var sy=9+j*5;R(52,sy,36,1,'#2a4266');R(52,sy+1,36,1,'#35e0e8',.5);for(i=0;i<8;i++){var t=3+((i*5+j*3)%3);F(53+i*4+(j%2),sy-t,C[(i*3+j*2)%7],t);R(53+i*4+(j%2)-1,sy-t-1,5,t+1,C[(i*3+j*2)%7],.1);}}
+  R(0,21,50,3,'#101f38');R(0,21,50,1,'#35e0e8');R(90,21,28,3,'#101f38');R(90,21,28,1,'#35e0e8');
+  P(24,17);P(108,17);
+  for(i=0;i<4;i++){R(30+i*2,18,1,3,['#ff4fa8','#3da5ff','#3fe08a','#ffb454'][i]);}
+  R(40,19,3,2,'#9b6bff');R(41,18,1,1,'#9fb4cf');R(94,19,3,2,'#3fe08a');R(95,18,1,1,'#9fb4cf');
+  R(115,3,22,21,'#35e0e8',.06);R(117,3,18,2,'#1d2f4d');R(117,22,18,2,'#1d2f4d');R(118,5,16,17,'#35e0e8',.22);R(119,6,3,15,'#cfeeff',.25);R(117,5,1,17,'#35e0e8');R(134,5,1,17,'#35e0e8');R(117,3,18,1,'#35e0e8');R(117,23,18,1,'#35e0e8');
+  R(125,12,2,1,'#cfeeff',.8);R(124,13,4,3,'#cfeeff',.7);R(125,16,2,1,'#cfeeff',.7);R(125,11,1,1,'#cfeeff',.8);
+  R(123,19,1,1,'#cfeeff',.9,'lbub');R(129,19,1,1,'#cfeeff',.9,'lbub lb2');R(126,19,1,1,'#cfeeff',.9,'lbub lb3');
+  R(136,9,2,1,'#ff5a6a',1,'lfl');R(116,22,1,1,'#3fe08a');R(116,20,1,1,'#ff5a6a');
+  R(0,24,140,1,'#35e0e8');R(0,25,140,1,'#35e0e8',.25);
+  R(0,26,140,54,'#08101f');
+  for(i=0;i<14;i++)R(i*10+8,26,1,54,'#0d1a2e');for(j=0;j<11;j++)R(0,27+j*5,140,1,'#0d1a2e');
+  for(i=0;i<7;i++){R(53+i*5,26,3,9+(i%3)*4,C[(i*3)%7],.1);R(53+i*5,26,1,5+(i%3)*3,C[(i*3)%7],.14);}
+  R(118,26,16,26,'#35e0e8',.09);R(120,26,3,14,'#cfeeff',.07);R(14,26,5,18,'#ff4fa8',.1,'lfl');R(108,26,5,16,'#ff5a6a',.1,'lfl');R(4,26,18,10,'#35e0e8',.07);R(90,26,16,9,'#ffb454',.06);
+  R(0,26,3,54,'#000',.35);R(137,26,3,54,'#000',.35);R(0,76,140,4,'#000',.3);R(3,26,1,54,'#000',.15);R(136,26,1,54,'#000',.15);
+  return '<g id="lBg" pointer-events="none" aria-hidden="true" shape-rendering="crispEdges">'+o+'</g>';}
 function labRoomHtml(){
-  var o='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="연구실"><defs><pattern id="lTile" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#1b2c44" stroke-width="2"/></pattern></defs>'
-   +'<rect width="1400" height="796" fill="#0e1a2c"/><rect width="1400" height="796" fill="url(#lTile)"/><rect x="8" y="8" width="1384" height="780" rx="14" fill="none" stroke="#2b3d55" stroke-width="4"/>'
-   +'<path d="'+LST.map(function(s,i){return (i?'L':'M')+s.x+' '+(s.y+120);}).join('')+'" fill="none" stroke="#22344d" stroke-width="10" stroke-dasharray="2 18" stroke-linecap="round"/>';
+  var o='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="연구실">'+labBg()
+   +'<path d="'+LST.map(function(s,i){return (i?'L':'M')+s.x+' '+(s.y+120);}).join('')+'" fill="none" stroke="#35e0e8" stroke-opacity=".28" stroke-width="8" stroke-dasharray="2 18" stroke-linecap="round"/>';
   LST.forEach(function(s,i){o+='<g class="lst" data-s="'+i+'" transform="translate('+s.x+' '+s.y+')" tabindex="0" role="button" aria-label="'+gh(MI.lab.PLACES[i])+'">'
    +'<rect class="pad" x="-96" y="-66" width="192" height="132" rx="18"/><g transform="translate(0 -2)">'+labIcon(i)+'</g>'
    +(MI.lab.NEED[i]?'<text class="nd" x="0" y="116">연구 포인트 '+MI.lab.NEED[i]+' 필요</text>':'')+'<circle class="nb" cx="-80" cy="-50" r="15"/><text class="nt" x="-80" y="-44">'+(i+1)+'</text><text class="sl" x="0" y="94">'+gh(MI.lab.PLACES[i])+'</text>'
    +'<g class="lk" transform="translate(68 -48)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
    +'<g class="dn" transform="translate(68 -48)"><circle r="15" fill="#3fe08a"/><path d="M-7 0 l5 6 l10 -12" fill="none" stroke="#05301a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>';});
-  return o+'<g id="lDust"></g><g id="lAv"><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".35"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><rect x="-13" y="-22" width="26" height="38" rx="11" fill="#eef4fb"/><rect x="-13" y="-4" width="26" height="6" fill="#3da5ff"/><circle cx="0" cy="-32" r="12" fill="#f1d1b0"/><path d="M-12 -34 a12 12 0 0 1 24 0 z" fill="#2b2f3a"/><rect x="2" y="-35" width="11" height="6" rx="3" fill="#8da2ba" opacity=".8"/></g></g></g></g></svg>';}
+  return o+'<g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF" shape-rendering="crispEdges"><rect x="-8" y="12" width="6" height="6" fill="#1a2233"/><rect x="2" y="12" width="6" height="6" fill="#1a2233"/><rect x="-12" y="-20" width="24" height="32" fill="#eef4fb"/><rect x="-12" y="-20" width="4" height="32" fill="#c9d6e6"/><rect x="-12" y="-4" width="24" height="4" fill="#3da5ff"/><rect x="-16" y="-36" width="6" height="16" fill="#2b2f3a"/><rect x="-8" y="-36" width="16" height="16" fill="#f1d1b0"/><rect x="-12" y="-44" width="24" height="8" fill="#2b2f3a"/><rect x="8" y="-36" width="4" height="8" fill="#2b2f3a"/><rect x="2" y="-30" width="4" height="4" fill="#1b2230"/></g></g></g></g></svg>';}
 function labStart(){
   var ov=$('#mOv');ov.classList.add('lr');
   if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
