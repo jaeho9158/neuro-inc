@@ -899,7 +899,7 @@ function labRoomHtml(){
    +(MI.lab.NEED[i]?'<text class="nd" x="0" y="116">연구 포인트 '+MI.lab.NEED[i]+' 필요</text>':'')+'<circle class="nb" cx="-80" cy="-50" r="15"/><text class="nt" x="-80" y="-44">'+(i+1)+'</text><text class="sl" x="0" y="94">'+gh(MI.lab.PLACES[i])+'</text>'
    +'<g class="lk" transform="translate(68 -48)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
    +'<g class="dn" transform="translate(68 -48)"><circle r="15" fill="#3fe08a"/><path d="M-7 0 l5 6 l10 -12" fill="none" stroke="#05301a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>';});
-  return o+'<g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar(LB.ch||0)+'</g></g></g></g></g></svg>';}
+  return o+'<g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar(2)+'</g></g></g></g></g></svg>';}
 function labStart(){
   var ov=$('#mOv');ov.classList.add('lr');
   if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
@@ -910,7 +910,7 @@ function labStart(){
   $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
   $('#lPrompt').onclick=function(){if(LB.near>=0)labOpen(LB.near);};
   JX.walk(null);labPaintRoom();labTop();labAv(false);
-  cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);LB.pick=false;labPick();}
+  cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);LB.pick=false;}
 function labOff(){cancelAnimationFrame(LB.raf);LB.raf=0;LB.win=-1;LB.res=null;LB.tg=null;LB.keys={};var o=$('#mOv');if(o)o.classList.remove('lr');
   ['#lRoom','#lWin'].forEach(function(s){var e=$(s);if(e){e.innerHTML='';e.classList.remove('show');}});}
 function labTop(){var s=mr.lab,d='',i;mr.pts=s.done.map(function(x){return x?1:0;});
