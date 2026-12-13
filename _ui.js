@@ -548,7 +548,7 @@ function mClear(){aeOff();labOff();
 function mBegin(id,quiet){var p=MI.partById(id);if(!p)return null;if(st)resetUi();mClear();$('#start').classList.remove('show');mr=MI.newRun(p);if(p.lab||RTH[p.id])labStart();else mEnter();$('#mOv').classList.add('show');if(!quiet)mBrief();return mr;}
 function mBrief(){var p=mr.part,n=p.quests.length;
   $('#mBriefBox').innerHTML='<div class="logo" style="font-size:26px">의뢰 브리핑</div><h2>'+gh(p.name)+'</h2><p>'+gh(p.brief)+'</p>'+(p.flow?'<div class="rule"><b>핵심 흐름</b> '+gh(p.flow)+'</div>':'')+
-   (p.lab?'<div class="rule"><b>장소 5곳, 100점 만점이에요.</b> 점수는 장소마다 5점, 20점, 25점, 25점, 25점이에요. 틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎이고, 통과해야 다음 장소가 열려요. <b>60점 이상이면 프로젝트 성공</b>이에요.</div><div class="rule">장소를 통과하면 연구 포인트를 받고, 포인트가 모이면 다음 장소가 열려요. 방향키나 WASD로 걷고, 장소 앞에서 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요.</div>':'<div class="rule"><b>미션 '+n+'개, 100점 만점이에요.</b> 통과한 미션 수로 계산해요. 미션은 개발, 품질 검증, 한 번 수정 순서로 풀어요. <b>60점 이상이면 승인</b>이에요.'+(p.events?' 마지막 미션에서는 이벤트가 하나 생겨요.':'')+'</div>'+(ROOM?'<div class="rule">맵 '+mr.part.chapters.length+'개를 차례로 걸어 다녀요. 맵마다 미션 장소가 2곳씩 있어요. 방향키나 WASD로 걷고, 장소 앞에서 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요. 미션은 순서대로 하나씩 열려요. 맵의 장소를 모두 끝내면 오른쪽 문이 열려서 다음 맵으로 갈 수 있어요.</div>':''))+
+   (p.lab?'<div class="rule"><b>장소 5곳, 100점 만점이에요.</b> 점수는 장소마다 5점, 20점, 25점, 25점, 25점이에요. 틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎이고, 통과해야 다음 장소가 열려요. <b>60점 이상이면 프로젝트 성공</b>이에요.</div><div class="rule">장소를 통과하면 연구 포인트를 받고, 포인트가 모이면 다음 장소가 열려요. 화면 왼쪽 아래 조이스틱이나 방향키로 걷고, 장소 앞에서 열기 버튼이나 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요.</div>':'<div class="rule"><b>미션 '+n+'개, 100점 만점이에요.</b> 통과한 미션 수로 계산해요. 미션은 개발, 품질 검증, 한 번 수정 순서로 풀어요. <b>60점 이상이면 승인</b>이에요.'+(p.events?' 마지막 미션에서는 이벤트가 하나 생겨요.':'')+'</div>'+(ROOM?'<div class="rule">맵 '+mr.part.chapters.length+'개를 차례로 걸어 다녀요. 맵마다 미션 장소가 2곳씩 있어요. 화면 왼쪽 아래 조이스틱이나 방향키로 걷고, 장소 앞에서 열기 버튼이나 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요. 미션은 순서대로 하나씩 열려요. 맵의 장소를 모두 끝내면 오른쪽 문이 열려서 다음 맵으로 갈 수 있어요.</div>':''))+
    '<div class="bt"><button class="btn gh" id="mBriefBack">처음 화면으로</button><button class="btn" id="mBriefGo">시작하기</button></div>';
   $('#mBrief').classList.add('show');$('#mBriefBack').onclick=mHome;$('#mBriefGo').onclick=function(){sfx('done');$('#mBrief').classList.remove('show');};$('#mBriefGo').focus();}
 function mHome(){mClear();$('#start').classList.add('show');syncStart();}
@@ -794,8 +794,8 @@ function mMenuDo(k){
   else if(k==='again')dlg('같은 의뢰를 다시 할까요?','지금까지의 진행은 사라져요. 같은 파트를 첫 미션부터 새로 시작해요.',[['취소',null,1],['같은 의뢰 다시',function(){mMenuClose();mAgain();}]]);
   else if(k==='home')dlg('처음 화면으로 갈까요?','지금까지의 진행은 사라져요.',[['취소',null,1],['처음 화면으로',mHome]]);
   else if(k==='snd'){muted=!muted;try{localStorage.setItem('neuroinc.mute',muted?'1':'0');}catch(e){}mMenuPaint();var s=$('#mMenuBox [data-m=snd]');if(s)s.focus();}
-  else if(k==='help'&&mr.part.lab)dlg('도움말','방향키나 WASD로 걸어요. 장소 앞에서 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려서 다음 맵으로 갈 수 있어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.',[['알겠어요']]);
-  else if(k==='help')dlg('도움말',(ROOM?'맵에서는 방향키나 WASD로 걸어요. 장소 앞에서 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 맵으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.',[['알겠어요']]);
+  else if(k==='help'&&mr.part.lab)dlg('도움말','조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려서 다음 맵으로 갈 수 있어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.',[['알겠어요']]);
+  else if(k==='help')dlg('도움말',(ROOM?'맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 맵으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.',[['알겠어요']]);
   else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n수치는 교육용으로 단순화한 값이에요. 실제 공정이나 치료 판단에 쓰면 안 돼요.',[['닫기']]);}
 $('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(AE.on){mHome();return;}if(mr&&labOn()&&LB.win>=0){labClose();return;}mMenuDo('home');};
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
@@ -887,7 +887,7 @@ function labStart(){
   if(!ROOM)mr.lab=MI.lab.newState();
   lmInit();
   if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
-  $('#lRoom').innerHTML=labRoomHtml()+(ROOM?'':'<div id="lRP"></div>')+'<div id="lHint">방향키나 WASD로 걷고, 장소 앞에서 E 키를 눌러요. 화면을 누르면 그곳까지 걸어가요.</div><button class="btn" id="lPrompt"></button>';
+  $('#lRoom').innerHTML=labRoomHtml()+(ROOM?'':'<div id="lRP"></div>')+'<div class="joy" aria-label="조이스틱"><div class="jk"></div></div><button class="btn" id="lPrompt"></button>';
   LB.pos={x:160,y:640};LB.tg=null;LB.open=-1;LB.keys={};LB.win=-1;LB.res=null;LB.doc=false;LB.near=-1;LB.face=1;LB.busy=false;LB.pk='';LB.last=performance.now();
   $$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s;g.onclick=function(e){e.stopPropagation();labGoTo(i);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labGoTo(i);}};});
   $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
@@ -1250,7 +1250,7 @@ function aeOpen(co){
    +eqHtml(eqLay([{b:AEB,title:'뇌 분석 모니터',id:'aeSt',cls:' cur'}])[0])
    +'<g id="lMapLb" pointer-events="none"><rect x="625" y="12" width="150" height="34" rx="17" fill="#08101e" fill-opacity=".84" stroke="#35e0e8" stroke-opacity=".5" stroke-width="2"/><text x="700" y="35" text-anchor="middle" font-size="17" font-weight="800" fill="#eef4fb">연구 본부</text><circle cx="700" cy="62" r="6" fill="#ffb454" stroke="#fff" stroke-width="2"/></g>'
    +'<g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar()+'</g></g></g></g></g></svg><div id="lFd"></div>'
-   +'<div id="lHint">방향키나 WASD로 걷고, 장소 앞에서 E 키를 눌러요. 화면을 누르면 그곳까지 걸어가요.</div><button class="btn" id="lPrompt">E 키로 열기</button>';
+   +'<div class="joy" aria-label="조이스틱"><div class="jk"></div></div><button class="btn" id="lPrompt">E 키로 열기</button>';
   var pr=$('#lPrompt');pr.style.left=AEX+'px';pr.style.top=(AEY+36)+'px';pr.onclick=function(){if(aeNear())aeGo();};
   $('#aeSt').onclick=function(e){e.stopPropagation();if(aeNear())aeGo();else aeWalk(AEX,AEY,true);};
   $('#aeSt').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(aeNear())aeGo();else aeWalk(AEX,AEY,true);}};
@@ -1309,4 +1309,12 @@ function fit(){var v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:i
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
 $('#gBack').onclick=function(){menuDo('home');};addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
+// on-screen joystick: drives the same key state the keyboard uses
+(function(){var on=null;function ks(){return (typeof AE!=='undefined'&&AE.on)?AE.keys:LB.keys;}
+ function set(dx,dy){var k=ks();if(!k)return;k.ArrowRight=dx>.35;k.ArrowLeft=dx<-.35;k.ArrowDown=dy>.35;k.ArrowUp=dy<-.35;}
+ function mv(e){if(!on)return;var r=on.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2,dx=(e.clientX-cx)/R,dy=(e.clientY-cy)/R,l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}on.firstChild.style.transform='translate('+(dx*R*.55)+'px,'+(dy*R*.55)+'px)';set(dx,dy);e.preventDefault();}
+ function up(){if(!on)return;on.firstChild.style.transform='';on.classList.remove('on');on=null;set(0,0);}
+ addEventListener('pointerdown',function(e){var j=e.target.closest&&e.target.closest('.joy');if(!j)return;on=j;j.classList.add('on');try{j.setPointerCapture(e.pointerId);}catch(x){}e.stopPropagation();e.preventDefault();mv(e);},true);
+ addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);})();
 })();
+
