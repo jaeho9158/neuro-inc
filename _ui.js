@@ -531,7 +531,7 @@ function goHome(){resetUi();$('#start').classList.add('show');}
 // ---------- 미션 모드 (파트 2에서 4). 엔진은 MISSION, 화면은 #mOv #mBrief #mChap #mEnd #mMenu 가 따로 맡아요. 알츠하이머 판(st, gs)과 상태를 나누지 않고 mr 하나로만 써요 ----------
 var MI=MISSION,mr=null,mvals={},mph='edit',mshown=null,mBusy=false,MBK='neuroinc.mbest';
 ['mOv','mBrief','mChap','mEnd','mMenu'].forEach(function(id){var e=document.createElement('div');e.id=id;e.className='ov';
-  e.innerHTML=id==='mOv'?'<div id="mTop"><div class="nm">NEURO <i>INC.</i></div><span id="mNo"></span><div id="mDots"></div><span id="mScore"></span><button class="rbtn sm" id="mBtnMenu" title="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div><div class="mpn" id="mLeft"></div><div class="mpn" id="mMid"></div><div class="mpn" id="mRight"></div>'
+  e.innerHTML=id==='mOv'?'<div id="mTop"><button class="rbtn sm bk" id="mBack" title="뒤로 가기" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="nm">NEURO <i>INC.</i></div><span id="mNo"></span><div id="mDots"></div><span id="mScore"></span><button class="rbtn sm" id="mBtnMenu" title="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div><div class="mpn" id="mLeft"></div><div class="mpn" id="mMid"></div><div class="mpn" id="mRight"></div>'
     :id==='mEnd'?'<div class="mc" id="mEndBox"></div>':'<div class="card"><div class="in" id="'+id+'Box"></div></div>';
   $('#stage').insertBefore(e,$('#event'));});
 function mBest(){try{var b=JSON.parse(localStorage.getItem(MBK)||'{}');return b&&typeof b==='object'?b:{};}catch(e){return {};}}
@@ -797,7 +797,7 @@ function mMenuDo(k){
   else if(k==='help'&&mr.part.lab)dlg('도움말','방향키나 WASD로 걸어요. 장소 앞에서 E 키를 누르거나 장소를 눌러서 미션을 열어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.',[['알겠어요']]);
   else if(k==='help')dlg('도움말','왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.',[['알겠어요']]);
   else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n수치는 교육용으로 단순화한 값이에요. 실제 공정이나 치료 판단에 쓰면 안 돼요.',[['닫기']]);}
-$('#mBtnMenu').onclick=mMenuOpen;
+$('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(mr&&mr.part.lab&&LB.win>=0){labClose();return;}mMenuDo('home');};
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
 var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:''};
 var LST=[{x:190,y:560},{x:450,y:260},{x:720,y:560},{x:1000,y:250},{x:1235,y:540}],LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
@@ -1272,5 +1272,5 @@ window.__dbg.juice={names:['bubble','bubbleChain','pitch','barDrop','barRise','r
 function fit(){var v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:innerHeight,s=Math.min(w/1440,h/900);$('#stage').style.transform='translate('+((w-1440*s)/2)+'px,'+((h-900*s)/2)+'px) scale('+s+')';
   if(s<.6&&!smallShown&&!PORT.matches){smallShown=true;$('#small').classList.add('show');$('#smallBtn').focus();}} // 배율이 0.6보다 작으면 한 번만, 세로 안내가 떠 있을 때는 안 띄워요
 $('#smallBtn').onclick=function(){$('#small').classList.remove('show');};
-addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
+$('#gBack').onclick=function(){menuDo('home');};addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
 })();
