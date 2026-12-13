@@ -302,10 +302,13 @@ details{margin-top:8px;font-size:12px;color:var(--dim)}summary{cursor:pointer;po
 #lRoom .lst.cur .pad{stroke:var(--amber);fill:#1a2c47}#lRoom .lst.done .pad{stroke:var(--green)}#lRoom .lst.lock{opacity:.6}#lRoom .lst:focus-visible .pad{stroke:#fff}
 #lRoom .lst .nb{fill:#24364d}#lRoom .lst .nd,#lRoom .lst .sl,#lRoom .lst .nt{paint-order:stroke;stroke:#050b16;stroke-width:5px;stroke-linejoin:round}#lRoom .lst .nt{fill:#eef4fb;font-size:16px;font-weight:900;text-anchor:middle}#lRoom .lst .sl{fill:#eef4fb;font-size:19px;font-weight:900;text-anchor:middle}
 #lRoom .lst .lk,#lRoom .lst .dn,#lRoom .lst .fl,#lRoom .lst .nd{display:none}#lRoom .lst.fail .pad{stroke:#e0242b}#lRoom .lst.fail .fl{display:block}#lRoom .lst.fail{opacity:.85}#lRoom .lst.lock .lk{display:block}#lRoom .lst.done .dn{display:block}#lRoom .lst.lock .nd{display:block;fill:#ffb454;font-size:14px;font-weight:800;text-anchor:middle}
-#lHint{position:absolute;left:20px;top:14px;font-size:14px;color:#cfe0f2;pointer-events:none;background:rgba(8,14,26,.82);padding:4px 10px;border-radius:8px}
+#lHint{position:absolute;left:20px;top:14px;max-width:380px;font-size:14px;color:#cfe0f2;pointer-events:none;background:rgba(8,14,26,.82);padding:4px 10px;border-radius:8px}
 #lRP{position:absolute;right:20px;top:12px;font-size:18px;font-weight:900;color:var(--amber);background:#0a1220e6;border:2px solid var(--line);border-radius:14px;padding:4px 16px;pointer-events:none}
+#lRoom .dr{cursor:pointer;outline:none}#lRoom .dr .dp{fill:url(#lDg);stroke:#35e0e8;stroke-width:4;filter:drop-shadow(0 0 10px #35e0e8);animation:lpd 3s ease-in-out infinite}#lRoom .dr .dg{fill:#35e0e8;opacity:.3}#lRoom .dr .lk,#lRoom .dr .nd{display:none}#lRoom .dr .nd{fill:#ffb454;font-size:14px;font-weight:800;paint-order:stroke;stroke:#050b16;stroke-width:5px;stroke-linejoin:round}#lRoom .dr.lock{opacity:.75}#lRoom .dr.lock .dp{stroke:#8da2ba;filter:none;fill-opacity:.4;animation:none}#lRoom .dr.lock .dg{fill:#8da2ba}#lRoom .dr.lock .lk,#lRoom .dr.lock .nd{display:block}#lRoom .dr.lock .ar{display:none}#lRoom .dr:focus-visible .dp{stroke:#fff}
+#mOv.ae #mBtnMenu{display:none}
+#lFd{position:absolute;inset:0;background:#02060e;opacity:0;pointer-events:none;z-index:20}#lFd.go{animation:lfd .4s ease-out}@keyframes lfd{from{opacity:1}to{opacity:0}}
 #lPrompt{position:absolute;display:none;transform:translate(-50%,-100%);font-size:16px;padding:6px 16px;min-height:40px;white-space:nowrap}#lPrompt.lk{background:#24364d;color:#c9d6e6}
-@keyframes lfl{50%{opacity:.45}}#lBg .lfl{animation:lfl 5s steps(1) infinite}@keyframes lbub{to{transform:translateY(-70px);opacity:0}}#lBg .lbub{animation:lbub 3.2s linear infinite}#lBg .lb2{animation-delay:-1.1s}#lBg .lb3{animation-delay:-2.1s}#lPad{animation:lpd 3s ease-in-out infinite}#lAvF .lch{transform-box:fill-box;transform-origin:50% 100%}#lAv.mv #lAvF .lch{animation:lsw .36s steps(2) infinite}#lPick{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(5,9,20,.72)}#lPick .lpk{background:#0e1a2c;border:2px solid #35e0e8;border-radius:18px;padding:26px 30px;text-align:center}#lPick h3{margin:0 0 18px;font-size:24px;color:#eef4fb}#lPick .lpr{display:flex;gap:18px}#lPick .lpc{width:220px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px;background:#13233a;border:3px solid #34496a;border-radius:16px;color:#eef4fb;font:inherit;cursor:pointer;touch-action:manipulation}#lPick .lpc:hover,#lPick .lpc:focus-visible{border-color:#35e0e8;outline:none;transform:translateY(-3px)}#lPick .lpc b{font-size:19px}#lPick .lpc span{font-size:14px;color:#9fb4cf;line-height:1.4}@keyframes lsw{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}@keyframes lpd{50%{opacity:.7}}
+#lPad{animation:lpd 3s ease-in-out infinite}#lAvF .lch{transform-box:fill-box;transform-origin:50% 100%}#lAv.mv #lAvF .lch{animation:lsw .36s steps(2) infinite}@keyframes lsw{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}@keyframes lpd{50%{opacity:.7}}
 #lAv.mv #lAvB{animation:lbob .32s ease-in-out infinite}@keyframes lbob{50%{transform:translateY(-4px)}}
 .lmw1{animation:lmw1 2.2s linear infinite}.lmw2{animation:lmw2 2.2s linear infinite}@keyframes lmw1{0%{transform:translateX(-22px);opacity:0}25%,75%{opacity:1}100%{transform:translateX(22px);opacity:0}}@keyframes lmw2{0%{transform:translateX(22px);opacity:0}25%,75%{opacity:1}100%{transform:translateX(-22px);opacity:0}}
 #lWin{display:none;position:absolute;left:110px;top:100px;width:1220px;height:740px;background:var(--panel);border:2px solid var(--green);border-radius:20px;z-index:2;flex-direction:column;box-shadow:0 24px 70px #000b}#lWin.show{display:flex}
@@ -2132,7 +2135,7 @@ var scn='std';Object.keys(SCN).forEach(function(k){var b=document.createElement(
 function dsc(){$('#diffD').textContent=DL[diff][1];$('#scnD').textContent=SCN[scn].d;}dsc();
 var selCo=Object.keys(COMPANIES)[0],TAG=['추천 · 첫 플레이','','고난도'];Object.keys(COMPANIES).forEach(function(k,i){var c=COCO[k],b=document.createElement('button');b.className='co'+(i===0?' on':'');b.dataset.k=k;b.innerHTML='<span class="ic">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small>'+(TAG[i]?'<em class="tg'+(i===2?' hd':'')+'">'+TAG[i]+'</em>':'')+'</span>';b.onclick=function(){selCo=k;$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===k);});};$('#cos').appendChild(b);});
 function syncStart(){paintParts();$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===diff);});$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===scn);});$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===selCo);});dsc();}
-$('#goBtn').onclick=function(){if(partId==='alz')start(selCo);else mBegin(partId);};
+$('#goBtn').onclick=function(){if(partId==='alz')aeOpen(selCo);else mBegin(partId);};
 var AK='neuroinc.adv',selAdv=null;function advGet(){try{return JSON.parse(localStorage.getItem(AK)||'[]');}catch(e){return [];}}
 function advBox(){var a=advGet();selAdv=null;if(!a.length)return '<div class="rule dim">자문위원: 아직 없어요. 승리할 때마다 한 명이 합류해요.</div>';return '<div class="rule"><b>자문위원 선임</b> <span class="dim">한 명만 고를 수 있어요</span><div id="advs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+a.map(function(id){return ADVISORS[id]?'<button class="pill" data-a="'+id+'" title="'+ADVISORS[id].d+'">'+ADVISORS[id].ko+' · '+ADVISORS[id].d+'</button>':'';}).join('')+'</div></div>';}
 function advUnlock(){var a=advGet(),left=Object.keys(ADVISORS).filter(function(k){return a.indexOf(k)<0;});if(!left.length)return null;var k=left[Math.floor(Math.random()*left.length)];a.push(k);try{localStorage.setItem(AK,JSON.stringify(a));}catch(e){}return k;}
@@ -2472,7 +2475,7 @@ function mBestSet(id,score,grade){var b=mBest(),old=b[id],imp=!old||score>old.sc
 function mShown(id){return $('#'+id).classList.contains('show');}
 function mBlocked(){return !mr||['dlg','mBrief','mChap','mEnd','mMenu'].some(mShown);}
 function mView(){return MI.view(MI.cur(mr),mr.ev,MI.cx(mr));}
-function mClear(){labOff();
+function mClear(){aeOff();labOff();
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   mr=null;mvals={};mph='edit';mshown=null;mBusy=false;
   ['mOv','mBrief','mChap','mEnd','mMenu','dlg'].forEach(function(id){$('#'+id).classList.remove('show');});dlgB=[];dropTa();
@@ -2730,11 +2733,11 @@ function mMenuDo(k){
   else if(k==='help'&&mr.part.lab)dlg('도움말','방향키나 WASD로 걸어요. 장소 앞에서 E 키를 누르거나 장소를 눌러서 미션을 열어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.',[['알겠어요']]);
   else if(k==='help')dlg('도움말',(ROOM?'방에서는 방향키나 WASD로 걸어요. 장소 앞에서 E 키를 누르거나 장소를 눌러서 미션을 열어요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 방으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.',[['알겠어요']]);
   else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n수치는 교육용으로 단순화한 값이에요. 실제 공정이나 치료 판단에 쓰면 안 돼요.',[['닫기']]);}
-$('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(mr&&labOn()&&LB.win>=0){labClose();return;}mMenuDo('home');};
+$('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(AE.on){mHome();return;}if(mr&&labOn()&&LB.win>=0){labClose();return;}mMenuDo('home');};
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
-var ROOM=null,RTH={p2:'fac',p4:'gas'},RST=[120,270,470,620,820,970,1170,1280].map(function(x,i){return {x:x,y:i%2?470:260};});
-var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:''};
-var LST=[{x:190,y:560},{x:450,y:260},{x:720,y:560},{x:1000,y:250},{x:1235,y:540}],LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
+var ROOM=null,RTH={p2:'fac',p4:'gas'},LM={k:0,maps:[],S:[]};
+var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:'',nd:0};
+var LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
 var LC={B:'#35b8c8',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
 function LQ(i){return MI.lab.quests[i];}
 function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -2745,215 +2748,13 @@ function labIcon(i){var B=LC.B,D=LC.D,W=LC.W,L=LC.L,A=LC.A,G=LC.G,o='',k;
   if(i===2)return '<path d="M-10 -48 H10 V-20 L34 26 Q40 42 24 42 H-24 Q-40 42 -34 26 L-10 -20 Z" fill="'+L+'" fill-opacity=".22" stroke="'+B+'" stroke-width="3" stroke-linejoin="round"/><path d="M-26 12 H26 L34 26 Q40 42 24 42 H-24 Q-40 42 -34 26 Z" fill="'+L+'" fill-opacity=".7"/>';
   if(i===3)return '<path d="M-34 -46 V18 Q-34 42 -10 42 H10 Q34 42 34 18 V-46" fill="none" stroke="'+B+'" stroke-width="4" stroke-linecap="round"/><path d="M-30 -10 V18 Q-30 38 -10 38 H-1 V-10 Z" fill="'+L+'" fill-opacity=".5"/><path d="M30 -10 V18 Q30 38 10 38 H1 V-10 Z" fill="'+L+'" fill-opacity=".3"/><line x1="0" x2="0" y1="-14" y2="42" stroke="'+A+'" stroke-width="3" stroke-dasharray="5 4"/>';
   return '<rect x="-34" y="-44" width="68" height="90" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-13" y="-52" width="26" height="14" rx="5" fill="'+B+'"/><path d="M-20 -14 l8 8 l14 -16" fill="none" stroke="'+G+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 14h40M-20 28h26" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>';}
-// 연구실 배경: 10px 격자 픽셀아트 (SVG rect, crispEdges). 그림만 그리고 클릭은 받지 않아요
-function labBg(th){var o='',i,j,C=['#3fe08a','#3da5ff','#ff4fa8','#ffb454','#9b6bff','#35e0e8','#ff5a6a'];
-  function R(x,y,w,h,f,p,c){o+='<rect x="'+x*10+'" y="'+y*10+'" width="'+w*10+'" height="'+h*10+'" fill="'+f+'"'+(p?' opacity="'+p+'"':'')+(c?' class="'+c+'"':'')+'/>';}
-  function Q(pts,f,p){o+='<polygon points="'+pts+'" fill="'+f+'"'+(p?' opacity="'+p+'"':'')+'/>';}
-  function F(x,y,c,t){R(x,y+1,3,t-1,c);R(x+1,y,1,1,'#9fb4cf');R(x,y+1,1,t-1,'#fff',.35);R(x+2,y+t-1,1,1,'#000',.3);}
-  function P(x,y){R(x,y+4,4,3,'#6b3f5a');R(x,y+4,4,1,'#8d5a7c');R(x+1,y+1,1,3,'#2fa86a');R(x+2,y,1,4,'#3fe08a');R(x,y+2,1,1,'#3fe08a');R(x+3,y+1,1,2,'#2fa86a');R(x-1,y+1,1,1,'#3fe08a');R(x+4,y+2,1,1,'#3fe08a');}
-  function DESK(x,y,w){R(x,y,w,1,'#35e0e8',.9);R(x,y+1,w,4,'#17263f');R(x,y+5,w,1,'#0a1324');for(var k=0;k<Math.floor(w/6);k++){R(x+1+k*6,y+2,5,2,'#1d2f4d');R(x+3+k*6,y+2,1,1,'#35e0e8',.5);}}
-  // room shell: ceiling, back wall, angled side walls, floor
-  R(0,0,140,80,'#060b16');
-  R(18,4,104,36,'#0b1424');for(i=0;i<11;i++){R(18+i*10,4,1,36,'#091020');R(23+i*10,4,1,36,'#0e1b30');}
-  Q('0,0 180,40 180,400 0,560','#0a1222');Q('1400,0 1220,40 1220,400 1400,560','#0a1222');
-  Q('180,40 180,400 0,560 0,0','#35e0e8',.03);
-  for(i=0;i<5;i++){o+='<line x1="0" y1="'+(80+i*100)+'" x2="180" y2="'+(60+i*70)+'" stroke="#13223b" stroke-width="3"/><line x1="1400" y1="'+(80+i*100)+'" x2="1220" y2="'+(60+i*70)+'" stroke="#13223b" stroke-width="3"/>';}
-  Q('180,400 1220,400 1400,800 0,800','#08101f');
-  o+='<defs><radialGradient id="lFg" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#1f5f86" stop-opacity=".55"/><stop offset="1" stop-color="#08101f" stop-opacity="0"/></radialGradient></defs><polygon points="180,400 1220,400 1400,800 0,800" fill="url(#lFg)"/><g stroke="#2a5a8f" stroke-opacity=".5" stroke-width="2">';
-  for(i=-6;i<=20;i++)o+='<line x1="'+(180+i*65)+'" y1="400" x2="'+(700+(180+i*65-700)*2.7)+'" y2="800"/>';
-  [416,440,472,514,566,630,710].forEach(function(y){o+='<line x1="0" y1="'+y+'" x2="1400" y2="'+y+'"/>';});o+='</g>';
-  // ceiling pipes and lights
-  R(0,0,140,4,'#05091400'.slice(0,7));R(18,3,104,1,'#17263f');R(10,1,120,1,'#13223b');R(10,2,120,1,'#1d2f4d',.6);
-  R(40,0,14,1,'#cfeeff',.9);R(86,0,14,1,'#cfeeff',.9);R(64,0,12,1,'#35e0e8');R(26,0,4,1,'#ff5a6a',1,'lfl');R(112,0,4,1,'#ff5a6a',1,'lfl');
-  for(i=0;i<6;i++){R(20+i*20,4,2,3,'#1d2f4d');R(20+i*20,5,2,1,'#35e0e8',.7);}
-  R(2,4,2,40,'#17263f');R(2,4,1,40,'#2a4266');R(136,4,2,40,'#17263f');R(136,4,1,40,'#2a4266');for(i=0;i<5;i++){R(1,8+i*7,4,1,'#35e0e8',.7);R(135,8+i*7,4,1,'#ff4fa8',.6,'lfl');}
-  R(6,8,1,30,'#ff5a6a',.8,'lfl');R(133,10,1,26,'#35e0e8',.8);
-  // ---- 깊이 층: 벽 패널, 레일, 배관, 케이블, 바닥 광택, 접지 그림자 (정밀 px 좌표) ----
-  var gc={},ii,jj,kk;
-  function r(x,y,w,h,f,p){o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(p!=null&&p<1?' opacity="'+p+'"':'')+'/>';}
-  function GL(cx,cy,rx,ry,c,p){gc[c.slice(1)]=1;o+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#lg'+c.slice(1)+')" opacity="'+p+'"/>';}
-  function RF(x,y,w,h,c,p){gc[c.slice(1)]=1;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#lv'+c.slice(1)+')" opacity="'+p+'"/>';}
-  function BO(x,y){r(x,y,4,4,'#0a1324');r(x,y,3,3,'#5d7aa6');r(x,y,2,2,'#cfe0f5',.8);}
-  function BV(x,y,w,h){r(x,y,w,2,'#fff',.16);r(x,y,2,h,'#fff',.1);r(x,y+h-2,w,2,'#000',.35);r(x+w-2,y,2,h,'#000',.25);}
-  function SC(x,y,w,h,p){for(var k=0;k<h;k+=4)r(x,y+k,w,1,'#000',p||.22);}
-  function CAB(d,c,w){o+='<path d="'+d+'" fill="none" stroke="#050a14" stroke-width="'+(w+3)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1" transform="translate(-1 -1)"/>';}
-  function VENT(x,y,w,h){r(x,y,w,h,'#050a14');for(var k=3;k<h-3;k+=5)r(x+3,y+k,w-6,2,'#1d2f4d');BV(x,y,w,h);BO(x+2,y+2);BO(x+w-6,y+2);BO(x+2,y+h-6);BO(x+w-6,y+h-6);}
-  function HAZ(x,y,w,h){r(x,y,w,h,'#0c121e');var d='';for(var k=0;k<w;k+=h*2)d+='M'+(x+k)+' '+(y+h)+'l'+h+' 0 '+h+' -'+h+' -'+h+' 0z';o+='<path d="'+d+'" fill="#ffb454" opacity=".5"/>';r(x,y,w,1,'#fff',.12);}
-  // 천장 조명 원뿔
-  [[400,140,'#cfeeff'],[860,140,'#cfeeff'],[640,120,'#35e0e8']].forEach(function(l){o+='<polygon points="'+l[0]+',10 '+(l[0]+l[1])+',10 '+(l[0]+l[1]+70)+',360 '+(l[0]-70)+',360" fill="url(#lv'+l[2].slice(1)+')" opacity=".07"/>';gc[l[2].slice(1)]=1;GL(l[0]+l[1]/2,12,l[1]*.7,20,l[2],.55);});
-  // 뒤쪽 벽: 그라데이션, 패널 이음선, 레일, 볼트
-  o+='<rect x="180" y="40" width="1040" height="360" fill="url(#lWg)"/>';
-  for(ii=0;ii<8;ii++){jj=180+ii*130;r(jj,40,3,360,'#050a14',.75);r(jj+3,40,2,360,'#3a5680',.28);BO(jj+10,50);BO(jj+10,206);BO(jj+10,372);if(ii)BO(jj-14,50);}
-  r(180,192,1040,4,'#3a5680',.5);r(180,196,1040,8,'#08101e');r(180,204,1040,2,'#35e0e8',.16);r(180,336,1040,4,'#3a5680',.4);r(180,340,1040,40,'#060c1a',.55);r(180,340,1040,1,'#fff',.1);
-  o+='<rect x="180" y="40" width="1040" height="360" fill="url(#lNz)" opacity=".7"/>';
-  HAZ(180,384,1040,16);
-  // 천장 가까이 배관 다발과 수직 배관
-  r(180,52,1040,14,'#13223b');r(180,52,1040,3,'#3a5680');r(180,60,1040,2,'#fff',.07);r(180,63,1040,3,'#050a14',.8);
-  for(ii=0;ii<9;ii++){jj=200+ii*120;r(jj-6,48,12,22,'#233654');r(jj-6,48,12,2,'#5d7aa6');BO(jj-3,54);}
-  r(186,66,16,334,'#13223b');r(186,66,3,334,'#3a5680');r(199,66,3,334,'#050a14',.6);r(1198,66,16,334,'#13223b');r(1198,66,3,334,'#3a5680');r(1211,66,3,334,'#050a14',.6);
-  for(ii=0;ii<5;ii++){r(182,90+ii*62,24,6,'#233654');r(182,90+ii*62,24,2,'#7a96c0',.7);r(1194,90+ii*62,24,6,'#233654');r(1194,90+ii*62,24,2,'#7a96c0',.7);}
-  // 케이블 다발
-  CAB('M206 70 Q300 130 420 78 T560 66','#1b3a6a',5);CAB('M1194 74 Q1110 140 1000 70','#4a1b3a',5);CAB('M206 300 Q240 340 300 336','#5b4a1b',4);CAB('M1194 296 Q1160 330 1120 334','#1b4a4a',4);
-  VENT(214,372-10,40,22);
-  // 바닥: 광택과 질감
-  o+='<polygon points="180,400 1220,400 1400,800 0,800" fill="url(#lSh)"/><polygon points="180,400 1220,400 1400,800 0,800" fill="url(#lNz)" opacity=".55"/>';
-  r(180,398,1040,3,'#35e0e8',.3);r(180,401,1040,2,'#000',.5);
-  // 가구 접지 그림자와 바닥 반사 (테마별)
-  (th==='fac'?[[290,105],[480,112],[1010,118],[95,52],[1230,110],[740,150]]:th==='gas'?[[290,110],[825,66],[680,112],[1130,140],[110,70]]:[[330,170],[700,250],[1060,104],[1230,110],[110,70]]).forEach(function(s){GL(s[0],404,s[1],15,'#000000',.8);});
-  if(th==='fac'){RF(220,402,140,150,'#ff8a3d',.22);RF(400,402,160,170,'#35e0e8',.2);RF(920,402,180,170,'#ff8a3d',.22);RF(600,402,280,70,'#ffb454',.1);}
-  else if(th==='gas'){RF(200,402,190,160,'#3fe08a',.2);RF(580,402,200,170,'#3fe08a',.22);RF(800,402,90,110,'#35e0e8',.16);RF(1000,402,260,70,'#3fe08a',.09);}
-  else{RF(985,402,150,170,'#35e0e8',.24);RF(70,402,100,100,'#3da5ff',.16);RF(380,402,100,120,'#ff4fa8',.09);RF(600,402,200,150,'#9b6bff',.1);RF(500,402,400,60,'#3da5ff',.1);}
-  RF(400,402,140,260,'#cfeeff',.05);RF(860,402,140,260,'#cfeeff',.05);RF(640,402,120,300,'#35e0e8',.05);
-  if(!th){
-  // left wall: NEURO sign, monitor, desk, dome device
-  R(22,8,22,9,'#060b17');R(22,8,22,1,'#1d2f4d');R(22,16,22,1,'#1d2f4d');R(22,8,1,9,'#1d2f4d');R(43,8,1,9,'#1d2f4d');
-  R(23,10,5,5,'#ff4fa8',.25);R(25,10,1,5,'#ff5a6a');R(23,12,5,1,'#ff5a6a');R(24,11,1,1,'#ff5a6a');R(26,13,1,1,'#ff5a6a');R(26,11,1,1,'#ff5a6a');R(24,13,1,1,'#ff5a6a');
-  o+='<text x="290" y="146" font-size="28" font-weight="900" fill="#a9b9ff" font-family="Arial,sans-serif" letter-spacing="1">NEURO <tspan fill="#ff6f8f">INC.</tspan></text>';
-  R(24,19,17,10,'#17263f');R(25,20,15,8,'#0a1a2a');R(25,20,15,1,'#35e0e8',.5);for(i=0;i<4;i++)R(26+i*2,27-(i*2+2),1,i*2+2,'#3fe08a');R(34,22,3,4,'#35e0e8',.35);R(35,21,1,1,'#9fb4cf');R(34,24,3,2,'#3da5ff');R(31,29,3,2,'#0e1b30');
-  DESK(19,31,26);
-  R(6,30,12,1,'#35e0e8',.9);R(6,31,12,8,'#17263f');R(6,39,12,1,'#0a1324');R(7,33,10,2,'#1d2f4d');R(8,33,1,1,'#3fe08a');R(10,33,1,1,'#ff5a6a');
-  R(8,24,8,6,'#35e0e8',.12);R(9,23,6,1,'#cfeeff',.5);R(8,24,8,1,'#cfeeff',.45);R(8,25,1,5,'#35e0e8',.5);R(15,25,1,5,'#35e0e8',.5);R(10,26,3,2,'#3da5ff',.8,'lfl');R(11,25,1,1,'#cfeeff');R(7,30,10,1,'#9fb4cf');
-  P(44,26);
-  // center: big shelf cabinet
-  R(48,5,44,30,'#35e0e8',.07);R(49,6,42,29,'#0a1626');R(48,5,44,1,'#35e0e8');R(48,5,1,30,'#35e0e8');R(91,5,1,30,'#35e0e8');R(48,34,44,1,'#1d6f80');R(49,6,42,1,'#cfeeff',.25);
-  for(j=0;j<4;j++){var sy=12+j*6;R(49,sy,42,1,'#2a4266');R(49,sy+1,42,1,'#35e0e8',.5);for(i=0;i<10;i++){var t=3+((i*5+j*3)%3);if(j===0&&i>=4&&i<=6)continue;F(50+i*4+(j%2),sy-t,C[(i*3+j*2)%7],t);R(50+i*4+(j%2)-1,sy-t-1,5,t+1,C[(i*3+j*2)%7],.1);}}
-  R(65,7,10,5,'#35e0e8',.18);R(65,7,10,1,'#35e0e8');R(67,9,1,2,'#ff4fa8');R(69,8,2,3,'#3fe08a');R(72,9,1,2,'#3da5ff');
-  R(47,35,46,5,'#101c33');R(47,35,46,1,'#35e0e8',.6);for(i=0;i<7;i++){R(48+i*6,36,5,3,'#17263f');R(50+i*6,37,1,1,'#35e0e8',.5);}
-  // right: cylinder tank, control panels, desk, plant
-  R(97,10,18,30,'#35e0e8',.06);R(98,8,16,3,'#1d2f4d');R(98,8,16,1,'#35e0e8');R(98,36,16,4,'#1d2f4d');R(98,36,16,1,'#35e0e8');R(99,11,14,25,'#35e0e8',.24);R(100,12,3,23,'#cfeeff',.22);R(98,11,1,25,'#35e0e8');R(113,11,1,25,'#35e0e8');
-  R(105,20,2,1,'#cfeeff',.85);R(104,21,4,4,'#cfeeff',.7);R(105,25,2,1,'#cfeeff',.7);R(105,19,1,1,'#cfeeff',.85);
-  R(102,33,1,1,'#cfeeff',.9,'lbub');R(109,33,1,1,'#cfeeff',.9,'lbub lb2');R(106,33,1,1,'#cfeeff',.9,'lbub lb3');R(100,37,2,2,'#ff5a6a',1,'lfl');R(103,37,6,2,'#0a1a2a');R(104,37,4,1,'#3fe08a');
-  R(117,10,12,9,'#17263f');R(118,11,10,7,'#0a1a2a');for(i=0;i<5;i++)R(119+i*2,17-(i*3+1)%5-1,1,(i*3+1)%5+1,i%2?'#ffb454':'#35e0e8');R(118,11,10,1,'#3da5ff',.5);
-  R(117,21,12,8,'#17263f');R(118,22,10,6,'#0a1a2a');for(i=0;i<3;i++)for(j=0;j<2;j++)R(119+i*3,23+j*3,2,2,['#3fe08a','#35e0e8','#ff5a6a'][(i+j)%3],.8);
-  DESK(116,31,16);P(124,25);
-  // floor reflections under neon
-  for(i=0;i<8;i++){R(50+i*5,40,3,10+(i%3)*5,C[(i*3)%7],.1);R(50+i*5,40,1,6+(i%3)*3,C[(i*3)%7],.14);}
-  R(99,40,14,16,'#35e0e8',.08);R(101,40,3,12,'#cfeeff',.06);R(8,40,8,8,'#35e0e8',.06);R(24,40,16,6,'#3fe08a',.05);
-  }else rmWall(th,R,DESK,function(t){o+=t;});
-  // ---- 장비 위에 얹는 음영, 반사광, 볼트, 주사선, 빛번짐 ----
-  function VO(x,y,w,h,c){GL(x+w/2,y+h*.5,w*.95,h*.62,c,.22);r(x+8,y+22,5,h-44,'#fff',.2);r(x+14,y+22,2,h-44,'#fff',.1);r(x+w-13,y+22,5,h-44,'#000',.3);
-    for(var b=1;b<3;b++){var by=y+Math.round(h*b/3);r(x,by,w,5,'#050a14',.7);r(x,by+5,w,2,'#fff',.12);r(x,by-2,w,2,'#5d7aa6',.4);for(var k=x+8;k<x+w-8;k+=18)BO(k,by+1);}
-    o+='<ellipse cx="'+(x+w/2)+'" cy="'+(y+h*.5)+'" rx="'+(w*.17)+'" ry="'+(w*.17)+'" fill="#0a1324" stroke="#5d7aa6" stroke-width="3"/><ellipse cx="'+(x+w/2)+'" cy="'+(y+h*.5)+'" rx="'+(w*.11)+'" ry="'+(w*.11)+'" fill="none" stroke="'+c+'" stroke-opacity=".6" stroke-width="2"/>';
-    r(x+w+8,y+14,3,h-24,'#5d7aa6',.8);r(x+w+22,y+14,3,h-24,'#3a5680',.8);for(var m=y+22;m<y+h-14;m+=14)r(x+w+8,m,17,3,'#7a96c0',.7);}
-  function MON(x,y,w,h,c){BV(x,y,w,h);SC(x+4,y+4,w-8,h-8,.2);GL(x+w/2,y+h/2,w*.8,h*.9,c,.2);r(x+4,y+4,w-8,2,c,.5);for(var k=x+16;k<x+w-8;k+=24)r(k,y+6,1,h-12,c,.07);for(k=y+16;k<y+h-8;k+=20)r(x+6,k,w-12,1,c,.07);BO(x+3,y+3);BO(x+w-8,y+3);BO(x+3,y+h-8);BO(x+w-8,y+h-8);}
-  function GA(x,y,c){GL(x+25,y+25,42,42,c,.22);o+='<circle cx="'+(x+25)+'" cy="'+(y+25)+'" r="27" fill="none" stroke="#7a96c0" stroke-width="3"/><circle cx="'+(x+25)+'" cy="'+(y+25)+'" r="22" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>';for(var a=0;a<9;a++){var an=(a/8)*4.7+0.8;r(Math.round(x+25+Math.cos(an)*18)-1,Math.round(y+25+Math.sin(an)*18)-1,2,2,a>6?'#ff5a6a':'#cfeeff',.8);}r(x+6,y+6,16,2,'#fff',.4);r(x+6,y+6,2,10,'#fff',.3);}
-  if(!th){
-    for(jj=0;jj<4;jj++){kk=12+jj*6;GL(700,kk*10+8,230,16,'#35e0e8',.3);r(490,kk*10+4,420,3,'#000',.35);r(490,kk*10+14,420,6,'#000',.18);
-      for(ii=0;ii<10;ii++){var tt=3+((ii*5+jj*3)%3);if(jj===0&&ii>=4&&ii<=6)continue;var bx=(50+ii*4+(jj%2))*10;GL(bx+15,(kk-tt/2)*10,22,22,C[(ii*3+jj*2)%7],.32);r(bx+4,(kk-tt)*10+10,3,tt*10-14,'#fff',.42);r(bx+22,(kk-tt)*10+10,3,tt*10-14,'#000',.28);r(bx+6,(kk-tt)*10+2,18,3,'#cfeeff',.5);r(bx+6,kk*10-4,18,3,'#000',.3);}}
-    o+='<polygon points="500,60 610,60 550,340 490,340" fill="#fff" opacity=".055"/><polygon points="650,60 690,60 630,340 590,340" fill="#fff" opacity=".04"/>';BV(480,50,440,300);for(ii=0;ii<3;ii++)BO(484+ii*216,54);
-    MON(240,190,170,100,'#35e0e8');MON(1170,100,120,90,'#ffb454');MON(1170,210,120,80,'#3fe08a');
-    GL(330,125,160,60,'#ff4fa8',.14);BV(220,80,220,90);BO(224,84);BO(430,84);BO(224,160);BO(430,160);
-    GL(120,270,80,55,'#3da5ff',.3);o+='<ellipse cx="120" cy="300" rx="52" ry="8" fill="#3da5ff" opacity=".18"/>';
-    VO(980,80,160,320,'#35e0e8');r(990,180,140,3,'#cfeeff',.55);r(990,181,140,1,'#fff',.4);RF(990,183,140,60,'#cfeeff',.12);
-    r(1040,40,22,42,'#13223b');r(1040,40,4,42,'#5d7aa6');r(1058,40,4,42,'#000',.35);
-    r(60,300,120,6,'#000',.3);for(ii=0;ii<5;ii++)r(66+ii*22,322,16,3,'#35e0e8',.35);
-    r(1140,310,180,2,'#9ff6ff',.45);
-  }else if(th==='fac'){
-    VO(220,120,140,250,'#ff8a3d');VO(400,80,160,290,'#35e0e8');VO(920,60,180,310,'#ff8a3d');
-    GA(260,180,'#ffb454');GA(450,140,'#35e0e8');GA(960,120,'#ffb454');GA(1030,120,'#35e0e8');
-    MON(600,70,280,180,'#35e0e8');GL(740,16,170,24,'#ffb454',.4);
-    MON(1150,100,140,90,'#ffb454');MON(1150,210,140,80,'#3fe08a');
-    r(70,330,50,5,'#000',.4);r(70,352,50,5,'#000',.4);r(120,330,50,4,'#000',.3);GL(95,350,60,40,'#ff8a3d',.16);
-    r(1140,310,180,2,'#9ff6ff',.45);
-  }else{
-    for(ii=0;ii<4;ii++){jj=200+ii*50;r(jj+4,170,6,220,'#fff',.2);r(jj+30,170,6,220,'#000',.3);r(jj,230,40,6,'#000',.5);r(jj,232,40,2,'#fff',.2);r(jj+8,174,24,10,'#050a14');r(jj+14,176,12,3,'#ff5a6a');GL(jj+20,300,44,100,['#3fe08a','#35e0e8','#ffb454','#9b6bff'][ii],.2);}
-    r(190,250,210,7,'#233654');r(190,250,210,2,'#7a96c0',.7);r(190,310,210,7,'#233654');r(190,310,210,2,'#7a96c0',.7);
-    for(ii=0;ii<2;ii++){jj=800+ii*50;r(jj+4,230,6,160,'#fff',.2);r(jj+30,230,6,160,'#000',.3);GL(jj+20,320,44,80,ii?'#3fe08a':'#35e0e8',.2);}
-    GA(265,85,'#35e0e8');GL(290,110,70,60,'#35e0e8',.12);
-    VO(580,80,200,290,'#3fe08a');for(ii=0;ii<3;ii++)r(610,130+ii*70,140,2,'#3fe08a',.5);r(600,150,160,2,'#3fe08a',.3);
-    MON(960,70,300,190,'#3fe08a');
-    BV(70,320,100,70);SC(74,324,92,62,.25);GL(120,355,70,40,'#3fe08a',.14);
-    r(1000,310,260,2,'#9ff6ff',.45);
-  }
-  // 앞쪽 책상 위 플라스크 빛과 그림자
-  GL(110,664,120,16,'#000000',.6);GL(1270,664,140,16,'#000000',.6);GL(60,610,60,36,'#35e0e8',.12);GL(1290,605,80,30,'#9b6bff',.16);
-  // foreground desks with flasks, bottom corners
-  R(0,66,22,14,'#0e1a2e');R(0,66,22,1,'#35e0e8',.9);R(0,67,22,2,'#17263f');R(1,70,20,9,'#122038');for(i=0;i<3;i++){R(2+i*7,71,6,3,'#17263f');R(4+i*7,72,2,1,'#2a4266');}
-  for(i=0;i<5;i++){R(3+i*3,61,1,5,C[i]);R(3+i*3,60,1,1,'#9fb4cf');}R(18,62,3,4,'#9b6bff');R(19,60,1,2,'#9fb4cf');R(0,66,22,6,'#35e0e8',.04);
-  R(114,66,26,14,'#0e1a2e');R(114,66,26,1,'#35e0e8',.9);R(114,67,26,2,'#17263f');R(115,70,24,9,'#122038');for(i=0;i<4;i++){R(116+i*6,71,5,3,'#17263f');R(118+i*6,72,1,1,'#2a4266');}
-  R(118,61,4,5,'#9b6bff');R(119,59,2,2,'#9fb4cf');R(118,60,4,1,'#9b6bff',.4);R(125,62,3,4,'#3fe08a');R(126,60,1,2,'#9fb4cf');for(i=0;i<3;i++){R(131+i*2,61,1,5,C[(i+2)%7]);R(131+i*2,60,1,1,'#9fb4cf');}
-  for(i=0;i<5;i++){R(30+i*18,78,8,1,i%2?'#ff5a6a':'#35e0e8',.8);}
-  R(0,0,2,80,'#000',.35);R(138,0,2,80,'#000',.35);R(0,77,140,3,'#000',.25);
-  o+='<rect x="0" y="0" width="1400" height="800" fill="url(#lVg)"/>';
-  var dd='<linearGradient id="lWg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a30"/><stop offset=".6" stop-color="#0a1426"/><stop offset="1" stop-color="#070d1b"/></linearGradient><linearGradient id="lSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35e0e8" stop-opacity=".16"/><stop offset=".35" stop-color="#3da5ff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><radialGradient id="lVg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><pattern id="lNz" width="24" height="24" patternUnits="userSpaceOnUse"><rect x="3" y="5" width="2" height="2" fill="#fff" opacity=".05"/><rect x="14" y="2" width="2" height="2" fill="#000" opacity=".25"/><rect x="9" y="13" width="2" height="2" fill="#9fc4ff" opacity=".05"/><rect x="19" y="17" width="2" height="2" fill="#000" opacity=".2"/><rect x="5" y="20" width="2" height="2" fill="#000" opacity=".18"/><rect x="21" y="9" width="2" height="2" fill="#fff" opacity=".04"/></pattern>',c;
-  for(c in gc)dd+='<radialGradient id="lg'+c+'"><stop offset="0" stop-color="#'+c+'"/><stop offset=".45" stop-color="#'+c+'" stop-opacity=".35"/><stop offset="1" stop-color="#'+c+'" stop-opacity="0"/></radialGradient><linearGradient id="lv'+c+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#'+c+'"/><stop offset="1" stop-color="#'+c+'" stop-opacity="0"/></linearGradient>';
-  return '<g id="lBg" pointer-events="none" aria-hidden="true" shape-rendering="crispEdges"><defs>'+dd+'</defs>'+o+'</g>';}
-var LCH=[{n:'분자 몰리',d:'원자 셋을 데리고 다니는 보라색 분자예요.'},{n:'플라스크 봇',d:'몸속 용액이 찰랑이는 유리 로봇이에요.'},{n:'꼬마 연구원',d:'큰 안경을 쓴 신입 연구원이에요.'}];
-function labChar(i){var K='stroke="#141826" stroke-width="4" stroke-linejoin="round"';
-  if(i===0)return '<ellipse cx="-16" cy="14" rx="11" ry="6" fill="#6a45c4" '+K+'/><ellipse cx="16" cy="14" rx="11" ry="6" fill="#6a45c4" '+K+'/>'
-   +'<ellipse cx="0" cy="-34" rx="60" ry="18" fill="none" stroke="#35e0e8" stroke-width="3" opacity=".8" transform="rotate(-18 0 -34)"/>'
-   +'<circle cx="0" cy="-30" r="40" fill="#9b6bff" '+K+'/><path d="M-26 -52 a40 40 0 0 1 30 -14" fill="none" stroke="#c9b2ff" stroke-width="6" stroke-linecap="round"/>'
-   +'<rect x="-34" y="-48" width="68" height="8" rx="4" fill="#2b2f3a"/><circle cx="-15" cy="-38" r="13" fill="#cfeeff" '+K+'/><circle cx="15" cy="-38" r="13" fill="#cfeeff" '+K+'/>'
-   +'<circle cx="-13" cy="-36" r="5" fill="#141826"/><circle cx="17" cy="-36" r="5" fill="#141826"/><circle cx="-11" cy="-39" r="2" fill="#fff"/><circle cx="19" cy="-39" r="2" fill="#fff"/>'
-   +'<path d="M-8 -14 q8 7 16 0" fill="none" stroke="#141826" stroke-width="4" stroke-linecap="round"/>'
-   +'<circle cx="-56" cy="-20" r="9" fill="#ff5a6a" '+K+'/><circle cx="54" cy="-50" r="9" fill="#3fe08a" '+K+'/><circle cx="20" cy="-66" r="7" fill="#ffb454" '+K+'/>';
-  if(i===1)return '<rect x="-20" y="8" width="12" height="10" rx="4" fill="#4a5872" '+K+'/><rect x="8" y="8" width="12" height="10" rx="4" fill="#4a5872" '+K+'/>'
-   +'<path d="M-14 -78 h28 v26 l30 50 q6 14 -8 14 h-72 q-14 0 -8 -14 l30 -50 z" fill="#d9f4ff" fill-opacity=".9" '+K+'/>'
-   +'<path d="M-30 -26 q30 -10 60 0 l14 22 q6 14 -8 14 h-72 q-14 0 -8 -14 z" fill="#35e0e8"/><circle cx="-12" cy="-12" r="4" fill="#cfeeff"/><circle cx="10" cy="-4" r="3" fill="#cfeeff"/><circle cx="20" cy="-16" r="2.5" fill="#cfeeff"/>'
-   +'<path d="M-14 -78 h28 v26 l30 50 q6 14 -8 14 h-72 q-14 0 -8 -14 l30 -50 z" fill="none" '+K+'/><rect x="-19" y="-88" width="38" height="12" rx="4" fill="#ff7a4f" '+K+'/>'
-   +'<rect x="-15" y="-52" width="30" height="16" rx="6" fill="#141826"/><circle cx="-7" cy="-44" r="4" fill="#35e0e8"/><circle cx="7" cy="-44" r="4" fill="#35e0e8"/>'
-   +'<path d="M-40 -20 q-14 4 -16 16" fill="none" stroke="#141826" stroke-width="5" stroke-linecap="round"/><path d="M40 -20 q14 4 16 16" fill="none" stroke="#141826" stroke-width="5" stroke-linecap="round"/>';
-  return labSprite();}
-// 어른 연구원 픽셀 스프라이트: 3px 격자, 28x44칸. 발 바닥 y=18, 발 중심 x=0, 오른쪽을 봐요
-var LSP=null;
-function labSprite(){if(LSP)return LSP;
-  var W=28,H=44,P=3,g=[],y,x,k;for(y=0;y<H;y++){g.push([]);for(x=0;x<W;x++)g[y].push('');}
-  function S(x,y,c){if(x>=0&&x<W&&y>=0&&y<H)g[y][x]=c;}
-  function B(x0,y0,x1,y1,f){for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++)S(xx,yy,typeof f==='function'?f(xx,yy):f);}
-  function E(cx,cy,rx,ry,f){for(var yy=Math.floor(cy-ry);yy<=Math.ceil(cy+ry);yy++)for(var xx=Math.floor(cx-rx);xx<=Math.ceil(cx+rx);xx++)if(Math.pow((xx-cx)/rx,2)+Math.pow((yy-cy)/ry,2)<=1)S(xx,yy,f(xx,yy));}
-  var HR='#2a2126',HM='#3d2f38',HH='#6f5a68',SK='#f2cfb0',SD='#dcab8a',SS='#c28f72',CW='#ffffff',C1='#eef3f9',C2='#d3deec',C3='#aebfd6',C4='#8fa3bf',TR='#2f4466',TH='#46648f',TD='#1f2d45';
-  // 포니테일 (뒤)
-  for(y=5;y<=18;y++){var cx=8-Math.sin((y-5)/13*Math.PI)*1.6;for(x=Math.round(cx-1);x<=Math.round(cx+1);x++)S(x,y,x===Math.round(cx+1)?HM:(x===Math.round(cx-1)?HR:HM));}
-  S(9,6,HH);S(9,8,HH);S(8,12,HH);
-  // 다리와 신발
-  B(10,30,13,39,function(x){return x===10?TH:(x===13?TD:TR);});B(15,30,18,39,function(x){return x===15?TH:(x===18?TD:TR);});
-  B(10,36,13,36,'#243652');B(15,36,18,36,'#243652');
-  B(9,40,14,42,function(x,y){return y===42?'#c8d4e4':(y===40?'#5a6590':'#2a2e44');});
-  B(15,40,21,42,function(x,y){return y===42?'#e4ecf6':(y===40?'#7a86b4':'#343958');});S(21,41,'#f2f6fb');S(20,40,'#343958');
-  // 뒤쪽 팔 (왼쪽)
-  B(6,12,8,25,function(x,y){return y>=24?C4:(x===6?C2:C3);});B(6,26,8,28,function(x,y){return y===28?SS:SD;});
-  // 흰 가운
-  var L=function(r){return Math.round(10-(r-11)*0.13);},Rr=function(r){return Math.round(19+(r-11)*0.13);};
-  for(y=11;y<=30;y++){var l=L(y),rr=Rr(y);for(x=l;x<=rr;x++){var t=(x-l)/(rr-l),c=t<0.14?CW:(t<0.58?C1:(t<0.82?C2:C3));if(y>=20&&x===12)c=C3;if(y>=22&&x===18)c=C3;if(y===30)c=C3;if(y===29&&t>0.7)c=C4;S(x,y,c);}}
-  // 셔츠와 옷깃
-  for(y=11;y<=19;y++){var d=Math.floor((y-11)/3);B(14+d,y,17-d,y,y<14?'#8fb0cf':'#6f90b2');}
-  S(13,11,CW);S(13,12,CW);S(18,11,CW);S(18,12,CW);S(12,11,C2);S(19,11,C2);
-  B(16,20,16,30,C3);S(16,24,'#7a8fb0');S(16,27,'#7a8fb0');
-  // 주머니, 펜, 명찰
-  B(18,24,20,24,C3);B(18,24,18,28,C3);S(19,21,'#ff5a6a');S(19,22,'#ff5a6a');
-  B(19,16,20,19,'#3da5ff');S(19,16,'#9fd0ff');S(20,19,'#1f6ab8');S(19,15,'#6a7a90');
-  // 앞쪽 팔 (오른쪽)
-  B(20,12,23,25,function(x,y){return y>=24?C3:(x===20?C1:(x===23?C3:C2));});S(21,17,C3);S(21,19,C3);S(22,21,C3);
-  B(20,26,23,29,function(x,y){return y>=28?SS:(x===23?SD:SK);});S(21,29,SD);
-  // 목
-  B(14,10,17,11,function(x,y){return y===10?SS:SD;});
-  // 머리: 얼굴 살색 위에 윗머리, 뒷머리, 옆머리만 얹어요
-  E(15,5.2,5.4,4.5,function(x,y){return x>=19?SD:SK;});
-  for(y=1;y<=9;y++)for(x=9;x<=21;x++)if(g[y][x]&&(y<=4||x<=12||(x>=20&&y<=6)))S(x,y,(x<=10||y>=8)?HM:HR);
-  B(13,1,15,1,HH);B(12,2,14,2,HH);B(11,3,12,3,HH);S(16,2,'#4d3c47');S(15,3,'#4d3c47');
-  B(14,4,16,4,HM);B(10,5,11,8,HM);S(13,5,HR);S(14,5,HR);
-  // 얼굴
-  S(16,5,'#3b2c33');S(19,5,'#3b2c33');
-  S(16,6,'#141826');S(19,6,'#141826');S(15,6,'#fbf6f0');S(18,6,'#fbf6f0');
-  S(20,7,SS);S(16,8,'#eab8a0');S(17,9,'#b8645c');S(18,9,'#b8645c');S(13,7,'#e5b698');S(13,8,SD);
-  // 포니테일 끈
-  S(10,4,'#ff5a6a');S(10,5,'#ff5a6a');
-  // 윤곽선
-  var o2=[];for(y=0;y<H;y++){o2.push(g[y].slice());}
-  for(y=0;y<H;y++)for(x=0;x<W;x++)if(!g[y][x]){var nb=[[1,0],[-1,0],[0,1],[0,-1]].some(function(d){var yy=y+d[1],xx=x+d[0];return yy>=0&&yy<H&&xx>=0&&xx<W&&g[yy][xx]&&g[yy][xx]!=='#141826';});if(nb)o2[y][x]='#141826';}
-  var by={};for(y=0;y<H;y++){x=0;while(x<W){var c2=o2[y][x];if(!c2){x++;continue;}var x1=x;while(x1+1<W&&o2[y][x1+1]===c2)x1++;(by[c2]=by[c2]||[]).push('M'+(x-14)*P+' '+(y*P-114)+'h'+(x1-x+1)*P+'v'+P+'h-'+(x1-x+1)*P+'z');x=x1+1;}}
-  var out='<g shape-rendering="crispEdges">';for(k in by)out+='<path fill="'+k+'" d="'+by[k].join('')+'"/>';
-  return LSP=out+'</g>';}
+// 연구원 그림: art/hero.png (발 바닥 y=18, 발 중심 x=0, 오른쪽을 봐요)
+function labChar(){return '<image href="art/hero.png" x="-30" y="-168" width="60" height="186"/>';}
 
-function labPick(){var r=$('#lRoom'),h='<div id="lPick" role="dialog" aria-label="연구원 고르기"><div class="lpk"><h3>함께 연구할 캐릭터를 골라요</h3><div class="lpr">';
-  LCH.forEach(function(c,i){h+='<button class="lpc" data-c="'+i+'"><svg viewBox="-70 -100 140 124" width="140" height="124" aria-hidden="true">'+labChar(i)+'</svg><b>'+c.n+'</b><span>'+c.d+'</span></button>';});
-  r.insertAdjacentHTML('beforeend',h+'</div></div></div>');LB.pick=true;
-  $$('#lPick .lpc').forEach(function(b){b.onclick=function(){labSetChar(+b.dataset.c);};});var f=$('#lPick .lpc');if(f)f.focus();}
-function labSetChar(i){LB.ch=i;LB.pick=false;var f=$('#lAvF');if(f)f.innerHTML='<g class="lch">'+labChar(i)+'</g>';var p=$('#lPick');if(p)p.parentNode.removeChild(p);sfx('start');labNear();return i;}
 // ---------- 파트 2, 4 방: 연구실과 같은 걷는 방이에요. 장소 8곳이 미션 8개이고 순서대로 하나씩만 열려요. 판정과 점수는 그대로 MI 가 해요 ----------
 var RIC={p2:['flask','therm','cat','clock','eq','piston','graph','reactor'],p4:['gauge','pie','scale','hill','therm','cat','graph','reactor']};
 function labOn(){return !!(mr&&(mr.part.lab||ROOM));}
-function labSt(){return ROOM?RST:LST;}
+function labSt(){return LM.S;}
 function labCan(i){return ROOM?i===mr.idx:MI.lab.can(mr.lab,i);}
 function labDone(i){return ROOM?i<mr.idx:mr.lab.done[i];}
 function labLockTxt(i){return ROOM?'앞 미션을 먼저 끝내요':'연구 포인트 '+MI.lab.NEED[i]+'이 필요해요';}
@@ -2974,73 +2775,60 @@ function rmIcon(i){var B=LC.B,D=LC.D,W=LC.W,L=LC.L,A=LC.A,G=LC.G,k=RIC[mr.part.i
   if(k==='pie')return '<circle r="40" fill="#1d3150"'+S+'/><path d="M0 0V-40A40 40 0 0 1 38 12Z" fill="'+G+'"/><path d="M0 0L38 12A40 40 0 0 1 -22 33Z" fill="'+L+'"/><path d="M0 0L-22 33A40 40 0 0 1 0 -40Z" fill="'+A+'"/>';
   if(k==='scale')return '<path d="M0 -40V36M-26 38H26" fill="none" stroke="'+B+'" stroke-width="5" stroke-linecap="round"/><path d="M-42 -20H42" stroke="'+D+'" stroke-width="5" stroke-linecap="round"/><path d="M-42 -20L-54 8H-30ZM42 -20L30 8H54Z" fill="'+A+'" fill-opacity=".6" stroke="'+D+'" stroke-width="3" stroke-linejoin="round"/>';
   return '<path d="M-46 24H-24Q-8 24 -2 -18Q4 -44 12 -18Q18 28 34 28H46" fill="none" stroke="'+A+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -32V40H46" fill="none" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/><path d="M-24 -16H12" stroke="'+B+'" stroke-width="3" stroke-dasharray="4 4"/>';}
-// 방 배경 중간 부분(벽의 장비). 연구실 배경과 같은 10px 격자 픽셀아트예요
-function rmWall(th,R,DESK,T){var i,k;
-  function VES(x,y,w,h,g){R(x,y+2,w,h-4,'#233654');R(x,y+2,2,h-4,'#3a5680');R(x+w-2,y+2,2,h-4,'#14233b');R(x+1,y,w-2,2,'#2d4668');R(x+2,y-1,w-4,1,'#3a5680');R(x-1,y+h-2,w+2,2,'#17263f');
-    R(x,y+Math.floor(h/3),w,1,'#0e1b30');R(x,y+Math.floor(h*2/3),w,1,'#0e1b30');R(x+Math.floor(w/2)-2,y+4,4,6,g,.45);R(x+Math.floor(w/2)-1,y+5,1,4,'#fff',.4);R(x+1,y+h,2,Math.max(0,40-y-h),'#17263f');R(x+w-3,y+h,2,Math.max(0,40-y-h),'#17263f');}
-  function GAU(x,y,c){R(x,y,5,5,'#0a1324');R(x,y,5,1,'#9fb4cf');R(x,y+4,5,1,'#9fb4cf');R(x,y,1,5,'#9fb4cf');R(x+4,y,1,5,'#9fb4cf');R(x+2,y+1,1,2,c);R(x+3,y+1,1,1,c);R(x+1,y+3,1,1,'#ff5a6a');}
-  function PIPE(x,y,w,h){R(x,y,w,h,'#1d2f4d');R(x,y,w,1,'#3a5680');R(x,y,1,h,'#3a5680');}
-  function VAL(x,y){R(x,y,3,1,'#ff5a6a');R(x+1,y+1,1,2,'#9fb4cf');}
-  function CYL(x,y,h,c){R(x,y+3,4,h-3,c);R(x,y+3,1,h-3,'#fff',.3);R(x+3,y+3,1,h-3,'#000',.3);R(x,y+3,4,1,'#cfeeff',.4);R(x+1,y,2,3,'#9fb4cf');R(x+1,y-1,2,1,'#ff5a6a');R(x,y+8,4,1,'#0a1324');R(x,y+9,4,1,'#fff',.2);}
-  function PLATE(x,y,w,c){R(x,y,w,5,'#060b17');R(x,y,w,1,c);R(x,y+4,w,1,c);R(x,y,1,5,c);R(x+w-1,y,1,5,c);}
-  if(th==='fac'){
-    // 반응기 탱크 셋, 배관, 속도 그래프 모니터, 암모니아 합성식 간판
-    PIPE(28,5,82,1);PIPE(28,5,2,7);PIPE(47,5,2,3);PIPE(100,5,2,2);
-    VES(22,12,14,25,'#ff8a3d');GAU(26,18,'#ffb454');VES(40,8,16,29,'#35e0e8');GAU(45,14,'#35e0e8');PIPE(36,31,4,2);VAL(37,28);R(22,36,14,1,'#ff8a3d',.5,'lfl');
-    R(7,31,5,8,'#ff8a3d');R(7,31,5,1,'#ffb454');R(7,34,5,1,'#0a1324');R(7,37,5,1,'#0a1324');R(12,33,5,6,'#ffb454');R(12,33,5,1,'#fff',.4);R(12,36,5,1,'#0a1324');
-    R(60,7,28,18,'#17263f');R(61,8,26,16,'#0a1a2a');R(61,8,26,1,'#35e0e8',.5);R(63,10,1,12,'#9fb4cf');R(63,21,22,1,'#9fb4cf');
-    for(k=0;k<11;k++){R(65+k*2,11+Math.round(9*(1-Math.exp(-k/3.2))),2,1,'#ffb454');R(65+k*2,20-Math.round(8*(1-Math.exp(-k/3.5))),2,1,'#35e0e8',.9);}
-    R(62,0,24,3,'#060b17');R(62,3,24,1,'#35e0e8');R(62,0,1,3,'#35e0e8');R(85,0,1,3,'#35e0e8');
-    T('<text x="740" y="23" text-anchor="middle" font-size="17" font-weight="800" fill="#ffb454" font-family="Arial,sans-serif">N₂ + 3H₂ ⇌ 2NH₃</text>');
-    VES(92,6,18,31,'#ff8a3d');GAU(96,12,'#ffb454');GAU(103,12,'#35e0e8');R(92,36,18,1,'#ff8a3d',.8,'lfl');PIPE(88,31,4,2);VAL(89,28);
-    R(115,10,14,9,'#17263f');R(116,11,12,7,'#0a1a2a');for(i=0;i<5;i++)R(117+i*2,17-(i*3+1)%5-1,1,(i*3+1)%5+1,i%2?'#ffb454':'#35e0e8');R(116,11,12,1,'#ffb454',.5);
-    R(115,21,14,8,'#17263f');R(116,22,12,6,'#0a1a2a');for(i=0;i<3;i++)for(k=0;k<2;k++)R(117+i*3,23+k*3,2,2,['#3fe08a','#ffb454','#ff5a6a'][(i+k)%3],.8);
-    DESK(114,31,18);
-    R(22,40,14,6,'#ff8a3d',.08);R(40,40,16,6,'#35e0e8',.06);R(92,40,18,8,'#ff8a3d',.1);R(62,40,24,4,'#ffb454',.05);}
-  else{
-    // 가스 실린더, 압력계, 촉매 변환기 기둥, 에너지 도표 모니터
-    PIPE(46,5,60,1);PIPE(62,5,2,3);PIPE(92,5,2,5);
-    var d=[2,3,4,4,4,4,4,3,2],e=[1,2,3,3,3,3,3,2,1];for(i=0;i<9;i++){R(29-d[i],7+i,d[i]*2+1,1,'#9fb4cf');R(29-e[i],7+i,e[i]*2+1,1,'#0a1a2a');}
-    R(29,11,1,1,'#ffb454');R(30,10,1,1,'#ffb454');R(31,9,1,1,'#ffb454');R(32,8,1,1,'#ffb454');R(26,14,1,1,'#3fe08a');R(32,14,1,1,'#ff5a6a');R(28,10,3,3,'#35e0e8',.2);
-    var cc=['#3fe08a','#35e0e8','#ffb454','#9b6bff'];for(i=0;i<4;i++)CYL(20+i*5,17,22,cc[i]);R(20,25,19,1,'#17263f');R(20,31,19,1,'#17263f');
-    CYL(80,23,16,'#35e0e8');CYL(85,23,16,'#3fe08a');R(80,30,9,1,'#17263f');
-    PIPE(39,33,19,2);VAL(48,30);
-    R(58,8,20,29,'#233654');R(58,8,2,29,'#3a5680');R(76,8,2,29,'#14233b');R(60,6,16,2,'#2d4668');R(64,4,8,2,'#2d4668');R(65,3,6,1,'#cfeeff',.3);
-    for(i=0;i<3;i++)R(58,14+i*8,20,1,'#0e1b30');
-    R(61,16,14,5,'#3fe08a',.22);for(k=0;k<7;k++)R(62+k*2,17+(k%2)*2,1,1,'#3fe08a');R(61,24,14,5,'#35e0e8',.2);for(k=0;k<7;k++)R(63+k*2,25+(k%2)*2,1,1,'#35e0e8');
-    PLATE(62,31,12,'#3fe08a');T('<text x="680" y="344" text-anchor="middle" font-size="10" font-weight="900" fill="#3fe08a" font-family="Arial,sans-serif">CATALYST</text>');
-    R(56,37,24,2,'#17263f');R(58,36,20,1,'#35e0e8',.6,'lfl');
-    PIPE(78,10,14,2);PIPE(92,10,2,26);VAL(90,22);
-    R(96,7,30,19,'#17263f');R(97,8,28,17,'#0a1a2a');R(97,8,28,1,'#3fe08a',.5);R(100,10,1,13,'#9fb4cf');R(100,22,23,1,'#9fb4cf');R(101,18,7,1,'#35e0e8');
-    [[108,17],[109,15],[110,13],[111,12],[112,12],[113,12],[114,13],[115,15],[116,17],[117,19]].forEach(function(p){R(p[0],p[1],1,1,'#ffb454');});R(118,20,6,1,'#3fe08a');for(k=0;k<6;k++)R(101+k*2,12,1,1,'#ffb454',.6);R(122,18,1,4,'#ff5a6a');
-    R(110,26,4,2,'#17263f');DESK(100,31,26);R(104,28,3,2,'#3fe08a',.8,'lfl');R(110,28,3,2,'#35e0e8',.8);
-    R(7,32,10,7,'#17263f');R(7,32,10,1,'#35e0e8',.9);R(8,34,8,1,'#3fe08a',.6);R(8,36,8,1,'#0a1324');
-    R(20,40,19,6,'#3fe08a',.07);R(58,40,20,8,'#35e0e8',.08);R(96,40,30,4,'#3fe08a',.05);R(80,40,10,5,'#35e0e8',.06);}}
-function rmZones(){var o='',ch=mr.part.chapters||[];ch.forEach(function(c,k){var x=k*350+12;
-  o+='<rect x="'+x+'" y="156" width="326" height="576" rx="22" fill="#35e0e8" fill-opacity=".04" stroke="#35e0e8" stroke-opacity=".22" stroke-width="3" stroke-dasharray="3 10" pointer-events="none"/><text x="'+(x+163)+'" y="184" text-anchor="middle" font-size="16" font-weight="800" fill="#cfe0f2" stroke="#050b16" stroke-width="5" stroke-linejoin="round" paint-order="stroke" pointer-events="none">챕터 '+c.n+' '+gh(c.name.split(' (')[0])+'</text>';});return o;}
-function rmShow(i){LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
-function rmBack(i){var s=RST[i];LB.win=-1;LB.keys={};LB.tg=null;LB.open=-1;if(s)LB.pos={x:s.x,y:s.y+120};$('#mOv').classList.add('lr');labPaintRoom();labTop();labAv(false);labNear();var c=$('#lRoom .lst.cur');if(c)c.focus();}
+// ---------- 여러 지도: 방 하나에 장소를 다 넣으면 좁아서, 지도 몇 장으로 나눠요. 지도마다 그림 한 장, 장소 1~2곳, 양옆에 문이 있어요 ----------
+var LDY=560,LDX=[55,1345];
+function lmOf(i){for(var k=0;k<LM.maps.length;k++)if(LM.maps[k].st.indexOf(i)>=0)return k;return -1;}
+function lmHas(i){return LM.maps[LM.k].st.indexOf(i)>=0;}
+function lmDone(k){return LM.maps[k].st.every(function(i){return labDone(i);});}
+function lmInit(){var t=ROOM?ROOM.th:'lab',f;
+  LM.maps=ROOM?mr.part.chapters.map(function(c,k){var s=[],i;for(i=c.from;i<=c.to;i++)s.push(i);return {name:c.name,img:t+(k+1),st:s};})
+   :[['접수·계산 구역',[0,1]],['용액 제조실',[2]],['품질 검사실',[3,4]]].map(function(a,k){return {name:a[0],img:t+(k+1),st:a[1]};});
+  LM.S=[];LM.maps.forEach(function(m){m.st.forEach(function(i,j){LM.S[i]=m.st.length>1?{x:j?970:430,y:520}:{x:700,y:520};});});
+  f=lmOf(ROOM?mr.idx:mr.lab.done.indexOf(false));LM.k=Math.max(0,f);}
+function lmDoor(d){var x=LDX[d>0?1:0],a=d>0?'M-8 -92 l16 16 l-16 16':'M8 -92 l-16 16 l16 16';
+  return '<g class="dr" id="lDoor'+(d>0?'R':'L')+'" data-d="'+d+'" transform="translate('+x+' '+LDY+')" tabindex="0" role="button" aria-label="'+(d>0?'다음 장소로 가는 문':'앞 장소로 가는 문')+'">'
+   +'<ellipse class="dg" cx="0" cy="8" rx="46" ry="14"/><rect class="dp" x="-32" y="-150" width="64" height="158" rx="16"/>'
+   +'<path class="ar" d="'+a+'" fill="none" stroke="#cfeeff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+   +'<g class="lk" transform="translate(0 -84)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
+   +'<text class="nd" x="48" y="44" text-anchor="end">앞 장소를 먼저 끝내요</text></g>';}
+// 지도 이름표, 점 표시, 문 잠금을 지금 상태에 맞춰 다시 그려요
+function lmPaint(){var d=$('#lMapLb'),r=$('#lDoorR'),l=$('#lDoorL'),n=LM.maps.length,m=LM.maps[LM.k],w=Math.max(150,m.name.length*17+44),o,k;if(!d)return;
+  o='<rect x="'+(700-w/2)+'" y="12" width="'+w+'" height="34" rx="17" fill="#08101e" fill-opacity=".84" stroke="#35e0e8" stroke-opacity=".5" stroke-width="2"/><text x="700" y="35" text-anchor="middle" font-size="17" font-weight="800" fill="#eef4fb">'+gh(m.name)+'</text>';
+  for(k=0;k<n;k++)o+='<circle cx="'+(700+(k-(n-1)/2)*20)+'" cy="62" r="'+(k===LM.k?6:4.5)+'" fill="'+(k===LM.k?'#ffb454':(lmDone(k)?'#3fe08a':'none'))+'" stroke="'+(k===LM.k?'#fff':'#8da2ba')+'" stroke-width="2"/>';
+  d.innerHTML=o;l.setAttribute('display',LM.k>0?'inline':'none');r.setAttribute('display',LM.k<n-1?'inline':'none');r.setAttribute('class','dr'+(lmDone(LM.k)?'':' lock'));}
+function lmSet(k){var m=LM.maps[k];LM.k=k;$('#lMapImg').setAttribute('href','art/'+m.img+'.jpg');
+  $$('#lRoom .lst').forEach(function(g){g.setAttribute('display',m.st.indexOf(+g.dataset.s)>=0?'inline':'none');});lmPaint();}
+// 지도를 바꿔요. d>0 오른쪽 문으로 들어가면 새 지도 왼쪽 문에서, d<0 이면 오른쪽 문에서 나타나요. d=0 은 제자리(디버그, 장소 열기)
+function lmGo(k,d){var f=$('#lFd');if(!LM.maps[k]||k===LM.k)return k+1;lmSet(k);LB.tg=null;LB.open=-1;if(d)LB.pos={x:d>0?150:1250,y:LDY+20};
+  if(f&&!calm()){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+  labPaintRoom();labAv(false);labNear();return k+1;}
+function lmDoorGo(d){if(d>0&&!lmDone(LM.k)){LB.tg=null;LB.pos.x=1296;sfx('bad');note('앞 장소를 먼저 끝내요.');return null;}
+  if(d<0&&LM.k<1)return null;sfx('start');return lmGo(LM.k+d,d);}
+function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
+function rmBack(i){var s=labSt()[i],mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=-1;LB.keys={};LB.tg=null;LB.open=-1;if(s)LB.pos={x:s.x,y:s.y+120};$('#mOv').classList.add('lr');labPaintRoom();labTop();labAv(false);labNear();var c=$('#lRoom .lst.cur');if(c)c.focus();}
 function rmEnsure(){if(ROOM&&LB.win<0)rmShow(mr.idx);}
 function labRoomHtml(){
-  var S=labSt(),o='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="'+(ROOM?'공장':'연구실')+'">'+labBg(ROOM?ROOM.th:0)+(ROOM?rmZones():'')
-   +'<path d="'+S.map(function(s,i){return (i?'L':'M')+s.x+' '+(s.y+120);}).join('')+'" fill="none" stroke="#35e0e8" stroke-opacity=".28" stroke-width="8" stroke-dasharray="2 18" stroke-linecap="round"/>';
-  S.forEach(function(s,i){var tt=ROOM?mr.part.quests[i].title:MI.lab.PLACES[i];o+='<g class="lst" data-s="'+i+'" transform="translate('+s.x+' '+s.y+')" tabindex="0" role="button" aria-label="'+gh(tt)+'">'
+  var S=labSt(),o='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="'+(ROOM?'공장':'연구실')+'"><defs><linearGradient id="lDg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35e0e8" stop-opacity=".06"/><stop offset="1" stop-color="#35e0e8" stop-opacity=".6"/></linearGradient></defs>'
+   +'<g id="lBg" pointer-events="none" aria-hidden="true"><image id="lMapImg" href="art/'+LM.maps[LM.k].img+'.jpg" x="0" y="0" width="1400" height="796" preserveAspectRatio="xMidYMid slice"/></g>';
+  LM.maps.forEach(function(m){m.st.forEach(function(i){var s=S[i],tt=ROOM?mr.part.quests[i].title:MI.lab.PLACES[i];o+='<g class="lst" data-s="'+i+'" transform="translate('+s.x+' '+s.y+')" tabindex="0" role="button" aria-label="'+gh(tt)+'">'
    +'<rect class="pad" x="-96" y="-66" width="192" height="132" rx="18"/><g transform="translate(0 -2)">'+(ROOM?rmIcon(i):labIcon(i))+'</g>'
    +(ROOM?'<text class="nd" x="0" y="142">앞 미션을 먼저 끝내요</text>':MI.lab.NEED[i]?'<text class="nd" x="0" y="116">연구 포인트 '+MI.lab.NEED[i]+' 필요</text>':'')+'<circle class="nb" cx="-80" cy="-50" r="15"/><text class="nt" x="-80" y="-44">'+(i+1)+'</text><text class="sl" x="0" y="94">'+(ROOM?rmLbl(tt):gh(tt))+'</text>'
    +'<g class="lk" transform="translate(68 -48)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
    +(ROOM?'<g class="fl" transform="translate(68 -48)"><circle r="15" fill="#e0242b"/><path d="M-6 -6L6 6M6 -6L-6 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>':'')
-   +'<g class="dn" transform="translate(68 -48)"><circle r="15" fill="#3fe08a"/><path d="M-7 0 l5 6 l10 -12" fill="none" stroke="#05301a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>';});
-  return o+'<g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar(2)+'</g></g></g></g></g></svg>';}
+   +'<g class="dn" transform="translate(68 -48)"><circle r="15" fill="#3fe08a"/><path d="M-7 0 l5 6 l10 -12" fill="none" stroke="#05301a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>';});});
+  return o+lmDoor(-1)+lmDoor(1)+'<g id="lMapLb" pointer-events="none"></g><g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar()+'</g></g></g></g></g></svg><div id="lFd"></div>';}
 function labStart(){
   var ov=$('#mOv'),th=RTH[mr.part.id];ROOM=th?{th:th,ent:-1}:null;ov.classList.add('lr');
+  if(!ROOM)mr.lab=MI.lab.newState();
+  lmInit();
   if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
   $('#lRoom').innerHTML=labRoomHtml()+(ROOM?'':'<div id="lRP"></div>')+'<div id="lHint">방향키나 WASD로 걷고, 장소 앞에서 E 키를 눌러요. 화면을 누르면 그곳까지 걸어가요.</div><button class="btn" id="lPrompt"></button>';
-  LB.pos=ROOM?{x:120,y:690}:{x:250,y:690};LB.tg=null;LB.open=-1;LB.keys={};LB.win=-1;LB.res=null;LB.doc=false;LB.near=-1;LB.face=1;LB.busy=false;LB.pk='';LB.last=performance.now();
-  if(!ROOM)mr.lab=MI.lab.newState();
+  LB.pos={x:160,y:640};LB.tg=null;LB.open=-1;LB.keys={};LB.win=-1;LB.res=null;LB.doc=false;LB.near=-1;LB.face=1;LB.busy=false;LB.pk='';LB.last=performance.now();
   $$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s;g.onclick=function(e){e.stopPropagation();labGoTo(i);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labGoTo(i);}};});
   $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
   $('#lPrompt').onclick=function(){if(LB.near>=0)labOpen(LB.near);};
-  JX.walk(null);labPaintRoom();labTop();labAv(false);
+  $$('#lRoom .dr').forEach(function(g){var d=+g.dataset.d;g.onclick=function(e){e.stopPropagation();labWalk(LDX[d>0?1:0],LDY,-1);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labWalk(LDX[d>0?1:0],LDY,-1);}};});
+  lmSet(LM.k);JX.walk(null);labPaintRoom();labTop();labAv(false);
   cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);LB.pick=false;}
 function labOff(){ROOM=null;cancelAnimationFrame(LB.raf);LB.raf=0;LB.win=-1;LB.res=null;LB.tg=null;LB.keys={};var o=$('#mOv');if(o)o.classList.remove('lr');
   ['#lRoom','#lWin'].forEach(function(s){var e=$(s);if(e){e.innerHTML='';e.classList.remove('show');}});}
@@ -3048,11 +2836,12 @@ function labTop(){if(ROOM){mTop();return;}var s=mr.lab,d='',i;mr.pts=s.done.map(
   $('#mNo').textContent='장소 '+s.done.filter(Boolean).length+'/5 완료';
   for(i=0;i<5;i++)d+='<i class="'+(s.done[i]?'p':(MI.lab.can(s,i)?'c':''))+'"></i>';
   $('#mDots').innerHTML=d;$('#mScore').textContent='지금 점수 '+MI.lab.score(s)+'점';var rp=$('#lRP');if(rp)rp.textContent='연구 포인트 '+MI.lab.rp(s);}
-function labPaintRoom(){$$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s,nc='lst '+labCls(i);if((g.getAttribute('class')||'').indexOf('lock')>=0&&nc.indexOf('lock')<0)JX.unlock(g);g.setAttribute('class',nc);});LB.pk='';}
+function labPaintRoom(){$$('#lRoom .lst').forEach(function(g){var i=+g.dataset.s,nc='lst '+labCls(i);if((g.getAttribute('class')||'').indexOf('lock')>=0&&nc.indexOf('lock')<0)JX.unlock(g);g.setAttribute('class',nc);});LB.pk='';if(LM.maps.length)lmPaint();}
 function labAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+LB.pos.x+' '+LB.pos.y+')');$('#lAvF').setAttribute('transform','scale('+LB.face+' 1)');a.classList.toggle('mv',!!mv);JX.walk(!!mv,LB.pos.x,LB.pos.y,LB.face);}
-function labPlace(x,y){LB.pos.x=lcl(x,50,1350);LB.pos.y=lcl(y,110,750);}
-function labWalk(x,y,open){if(!labOn()||mBlocked()||LB.win>=0||LB.pick)return null;LB.tg={x:lcl(x,50,1350),y:lcl(y,110,750)};LB.open=open;return LB.tg;}
+function labPlace(x,y){LB.pos.x=lcl(x,50,1350);LB.pos.y=lcl(y,430,750);}
+function labWalk(x,y,open){if(!labOn()||mBlocked()||LB.win>=0||LB.pick)return null;LB.tg={x:lcl(x,50,1350),y:lcl(y,430,750)};LB.open=open;return LB.tg;}
 function labGoTo(i){if(!labOn()||mBlocked()||LB.win>=0||LB.pick)return null;var S=labSt();
+  if(lmOf(i)<0)return null;if(!lmHas(i))lmGo(lmOf(i),0);
   if(Math.hypot(S[i].x-LB.pos.x,S[i].y-LB.pos.y)<LNEAR){LB.tg=null;LB.open=-1;return labOpen(i);}
   return labWalk(S[i].x,S[i].y+120,i);}
 function labLoop(t){LB.raf=requestAnimationFrame(labLoop);var dt=Math.min(.05,Math.max(0,(t-LB.last)/1000));LB.last=t;labStep(dt);}
@@ -3065,17 +2854,21 @@ function labStep(dt){
   else if(LB.tg&&can){var vx=LB.tg.x-LB.pos.x,vy=LB.tg.y-LB.pos.y,d=Math.hypot(vx,vy);
     if(d<=step+1){labPlace(LB.tg.x,LB.tg.y);var o=LB.open;LB.tg=null;LB.open=-1;if(o>=0)labOpen(o);}
     else{labPlace(LB.pos.x+vx/d*step,LB.pos.y+vy/d*step);if(Math.abs(vx)>1)LB.face=vx>0?1:-1;mv=true;}}
+  if(can&&LB.pos.y>430&&LB.pos.y<700){if(LB.pos.x>=1310&&LM.k<LM.maps.length-1)lmDoorGo(1);else if(LB.pos.x<=90&&LM.k>0)lmDoorGo(-1);}
   labAv(mv);labNear();}
 function labNear(){
-  var S=labSt(),b=-1,bd=LNEAR,i,p=$('#lPrompt');if(!p)return;
-  for(i=0;i<S.length;i++){var d=Math.hypot(S[i].x-LB.pos.x,S[i].y-LB.pos.y);if(d<bd){bd=d;b=i;}}
+  var S=labSt(),b=-1,bd=LNEAR,i,j,d,nd=0,m=LM.maps[LM.k].st,p=$('#lPrompt');if(!p)return;
+  for(j=0;j<m.length;j++){i=m[j];d=Math.hypot(S[i].x-LB.pos.x,S[i].y-LB.pos.y);if(d<bd){bd=d;b=i;}}
   LB.near=b;
-  var hide=b<0||LB.win>=0||LB.pick||labDone(b)||mBlocked(),can=!hide&&labCan(b),key=hide?'x':b+':'+can;
+  if(b<0&&Math.abs(LB.pos.y-LDY)<130){if(LB.pos.x>1205&&LM.k<LM.maps.length-1)nd=1;else if(LB.pos.x<195&&LM.k>0)nd=-1;}
+  LB.nd=nd;
+  var hide=LB.win>=0||LB.pick||mBlocked()||(b<0?!nd:labDone(b)),can=hide?false:(nd?(nd<0||lmDone(LM.k)):labCan(b)),key=hide?'x':(nd?'d'+nd+can:b+':'+can);
   if(key===LB.pk)return;LB.pk=key;
   if(hide){p.style.display='none';return;}
-  p.style.display='block';p.style.left=S[b].x+'px';p.style.top=(S[b].y-76)+'px';p.textContent=can?'E 키로 열기':labLockTxt(b);p.classList.toggle('lk',!can);}
+  p.style.display='block';p.style.left=(nd?lcl(LDX[nd>0?1:0],130,1270):S[b].x)+'px';p.style.top=(nd?LDY-170:S[b].y-76)+'px';p.textContent=nd?(can?(nd>0?'E 키로 다음 장소로':'E 키로 앞 장소로'):'앞 장소를 먼저 끝내요'):(can?'E 키로 열기':labLockTxt(b));p.classList.toggle('lk',!can);}
 function labOpen(i){
   if(!labOn()||mBlocked()||LB.win>=0||LB.pick)return null;
+  if(lmOf(i)<0)return null;if(!lmHas(i))lmGo(lmOf(i),0);
   if(ROOM){if(i<mr.idx){note('이미 끝난 미션이에요.');return null;}if(i>mr.idx){sfx('bad');note('앞 미션을 먼저 끝내요.');return null;}sfx('start');return rmShow(i);}
   var s=mr.lab;
   if(s.done[i]){note('이미 끝난 장소예요.');return null;}
@@ -3184,7 +2977,7 @@ var LABDBG={get pos(){return {x:Math.round(LB.pos.x),y:Math.round(LB.pos.y)};},g
   get stations(){return labSt().map(function(s){return {x:s.x,y:s.y};});},
   step:function(ms){var t;for(t=ms||0;t>0;t-=50)labStep(Math.min(50,t)/1000);return this.pos;},
   key:function(k,down){LB.keys[k.length===1?k.toLowerCase():k]=!!down;return LB.keys;},
-  char:function(i){return labSetChar(i-1);},walk:function(i){return labGoTo(i-1);},open:function(i){return labOpen(i-1);},close:function(){labClose();return LB.win+1;},
+  char:function(i){return i;},walk:function(i){return labGoTo(i-1);},open:function(i){return labOpen(i-1);},close:function(){labClose();return LB.win+1;},
   load:function(){return labLoad();},measure:function(){return labMeasure();},
   submit:function(i,v){if(typeof i==='object'){v=i;i=LB.win>=0?LB.win+1:labDbgFirst();}return labDbgSub(i,v||{});},
   solve:function(i){i=i||labDbgFirst();if(!i||!mr)return null;var k=i-1;if(LB.win!==k){labClose();if(labOpen(k)==null)return null;}if(k===3&&!mr.lab.measured){labLoad();labMeasure();}return labDbgSub(i,LQ(k).ans);},
@@ -3193,7 +2986,7 @@ addEventListener('keydown',function(e){
   if(!labOn()||e.ctrlKey||e.metaKey||e.altKey||LB.win>=0||LB.pick||mBlocked())return;
   var k=e.key.length===1?e.key.toLowerCase():e.key;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].indexOf(k)>=0){LB.keys[k]=true;e.preventDefault();}
-  else if(k==='e'&&LB.near>=0)labOpen(LB.near);});
+  else if(k==='e'&&LB.near>=0)labOpen(LB.near);else if(k==='e'&&LB.nd)lmDoorGo(LB.nd);});
 addEventListener('keyup',function(e){var k=e.key.length===1?e.key.toLowerCase():e.key;delete LB.keys[k];});
 addEventListener('blur',function(){LB.keys={};});
 // Esc: 위에 있는 닫을 수 있는 창부터 닫아요. 사건 카드와 끝 화면은 닫지 않아요. [창 id, 닫는 함수]
@@ -3210,7 +3003,7 @@ addEventListener('keyup',function(e){if(e.code==='Space'&&spaceDown){spaceDown=f
 
 // ---------- HUD ----------
 function build(){
-  $('#gBg').innerHTML=labBg(0).replace(/id="(l[A-Za-z0-9]+)"/g,'id="g$1"').replace(/url\(#(l[A-Za-z0-9]+)\)/g,'url(#g$1)'); // 실험실 배경을 쓰되 id가 겹치지 않게 해요
+  $('#gBg').innerHTML='<image href="art/lab1.jpg" x="0" y="0" width="1400" height="796" preserveAspectRatio="xMidYMid slice"/>'; // 실험실 그림을 어둡게 깔아요
   $('#hudTop').innerHTML='<div class="gz"><div class="l">인지 기능 <b id="vCog"></b></div><div class="bar"><i id="bCog" style="background:var(--blue)"></i></div></div>'+
    '<div class="gz"><div class="l">신뢰도 <b id="vTr"></b></div><div class="bar"><i id="bTr" style="background:var(--green)"></i></div></div>'+
    '<div class="gz" title="뇌 전체 아밀로이드 평균. 20 미만이 목표"><div class="l">아밀로이드 <b id="vAmy"></b></div><div class="bar"><i id="bAmy" style="background:var(--amber)"></i></div></div>'+
@@ -3367,10 +3160,57 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
   gateSubmit:function(v){if(!gs)return null;if(gs.phase==='fail1')gateRetry();for(var k in v)gs.vals[k]=v[k];return gateMake();},
   gateRetry:function(){gateRetry();return gs?gs.phase:null;},gateClose:function(){closeGate();},
   get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
+// ---------- 알츠하이머 입구 지도: 시작 화면과 게임 사이에 걷는 방이 하나 있어요. 모니터에 닿으면 원래대로 start(회사)로 들어가요 ----------
+var AE={on:false,go:false,pos:{x:160,y:640},tg:null,open:false,keys:{},face:1,raf:0,last:0,co:null,pk:''},AEX=700,AEY=520;
+function aeNear(){return Math.hypot(AEX-AE.pos.x,AEY-AE.pos.y)<LNEAR;}
+function aeOff(){AE.on=false;AE.go=false;cancelAnimationFrame(AE.raf);AE.raf=0;AE.keys={};AE.tg=null;$('#mOv').classList.remove('ae');}
+function aeIcon(){var B=LC.B,D=LC.D,A=LC.A;
+  return '<rect x="-50" y="-46" width="100" height="72" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-42" y="-38" width="84" height="56" rx="4" fill="#061222"/>'
+   +'<path d="M-7 26L-11 40H11L7 26" fill="#1d3150" stroke="'+B+'" stroke-width="3" stroke-linejoin="round"/><path d="M-26 42H26" stroke="'+D+'" stroke-width="4" stroke-linecap="round"/>'
+   +'<path d="M0 -32C-8 -36 -22 -32 -22 -22C-30 -18 -28 -8 -22 -5C-24 4 -12 8 -6 3C-3 6 3 6 6 3C12 8 24 4 22 -5C28 -8 30 -18 22 -22C22 -32 8 -36 0 -32ZM0 -32V3M-12 -18C-8 -16 -8 -10 -12 -8M12 -18C8 -16 8 -10 12 -8" fill="none" stroke="'+A+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';}
+function aeAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+AE.pos.x+' '+AE.pos.y+')');$('#lAvF').setAttribute('transform','scale('+AE.face+' 1)');a.classList.toggle('mv',!!mv);JX.walk(!!mv,AE.pos.x,AE.pos.y,AE.face);
+  var n=aeNear(),p=$('#lPrompt');if(p)p.style.display=n?'block':'none';}
+function aeWalk(x,y,open){if(!AE.on||AE.go)return;AE.tg={x:lcl(x,50,1350),y:lcl(y,430,750)};AE.open=open;}
+function aeGo(now){if(!AE.on||AE.go)return;AE.go=true;AE.tg=null;sfx('start');var f=$('#lFd'),co=AE.co;
+  function run(){aeOff();mClear();start(co);}
+  if(now||calm()||!f){run();return;}f.style.transition='opacity .25s ease-in';f.style.opacity='1';setTimeout(run,260);}
+function aeLoop(t){if(!AE.on)return;AE.raf=requestAnimationFrame(aeLoop);var dt=Math.min(.05,Math.max(0,(t-AE.last)/1000));AE.last=t;aeStep(dt);}
+function aeStep(dt){if(!AE.on||AE.go)return;var k=AE.keys,dx=(k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0),dy=(k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0),step=LSPD*dt,mv=false,p=AE.pos,g=AE.tg;
+  if(dx||dy){AE.tg=null;AE.open=false;var l=Math.hypot(dx,dy);p.x=lcl(p.x+dx/l*step,50,1350);p.y=lcl(p.y+dy/l*step,430,750);if(dx)AE.face=dx>0?1:-1;mv=true;}
+  else if(g){var vx=g.x-p.x,vy=g.y-p.y,d=Math.hypot(vx,vy);
+    if(d<=step+1){p.x=g.x;p.y=g.y;AE.tg=null;var o=AE.open;AE.open=false;aeAv(false);if(o)aeGo();return;}
+    p.x+=vx/d*step;p.y+=vy/d*step;if(Math.abs(vx)>1)AE.face=vx>0?1:-1;mv=true;}
+  aeAv(mv);}
+function aeOpen(co){
+  var ov=$('#mOv');mClear();$('#start').classList.remove('show');AE.co=co;AE.on=true;AE.go=false;AE.tg=null;AE.open=false;AE.keys={};AE.face=1;AE.pos={x:160,y:640};
+  ov.classList.add('lr','ae','show');
+  if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
+  $('#lRoom').innerHTML='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="연구 본부"><g id="lBg" pointer-events="none" aria-hidden="true"><image href="art/lab1.jpg" x="0" y="0" width="1400" height="796" preserveAspectRatio="xMidYMid slice"/></g>'
+   +'<g class="lst cur" id="aeSt" transform="translate('+AEX+' '+AEY+')" tabindex="0" role="button" aria-label="뇌 분석 모니터"><rect class="pad" x="-96" y="-66" width="192" height="132" rx="18"/><g transform="translate(0 -2)">'+aeIcon()+'</g><text class="sl" x="0" y="94">뇌 분석 모니터</text></g>'
+   +'<g id="lMapLb" pointer-events="none"><rect x="625" y="12" width="150" height="34" rx="17" fill="#08101e" fill-opacity=".84" stroke="#35e0e8" stroke-opacity=".5" stroke-width="2"/><text x="700" y="35" text-anchor="middle" font-size="17" font-weight="800" fill="#eef4fb">연구 본부</text><circle cx="700" cy="62" r="6" fill="#ffb454" stroke="#fff" stroke-width="2"/></g>'
+   +'<g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar()+'</g></g></g></g></g></svg><div id="lFd"></div>'
+   +'<div id="lHint">방향키나 WASD로 걷고, 장소 앞에서 E 키를 눌러요. 화면을 누르면 그곳까지 걸어가요.</div><button class="btn" id="lPrompt">E 키로 열기</button>';
+  var pr=$('#lPrompt');pr.style.left=AEX+'px';pr.style.top=(AEY-76)+'px';pr.onclick=function(){if(aeNear())aeGo();};
+  $('#aeSt').onclick=function(e){e.stopPropagation();if(aeNear())aeGo();else aeWalk(AEX,AEY+120,true);};
+  $('#aeSt').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(aeNear())aeGo();else aeWalk(AEX,AEY+120,true);}};
+  $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();aeWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,false);};
+  $('#mNo').textContent='연구 본부';$('#mDots').innerHTML='';$('#mScore').textContent='';
+  JX.walk(null);aeAv(false);
+  var f=$('#lFd');if(f&&!calm()){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+  AE.last=performance.now();cancelAnimationFrame(AE.raf);AE.raf=requestAnimationFrame(aeLoop);}
+addEventListener('keydown',function(e){
+  if(!AE.on||AE.go||e.ctrlKey||e.metaKey||e.altKey||$('#dlg').classList.contains('show'))return;
+  var k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].indexOf(k)>=0){AE.keys[k]=true;e.preventDefault();}
+  else if(k==='e'&&aeNear())aeGo();});
+addEventListener('keyup',function(e){var k=e.key.length===1?e.key.toLowerCase():e.key;delete AE.keys[k];});
+addEventListener('blur',function(){AE.keys={};});
+window.__dbg.alzEntry=function(){return AE.on;};window.__dbg.alzGo=function(){if(!AE.on)return false;aeGo(true);return true;};
 // 미션 모드 디버그: start(파트 id) 브리핑 없이 시작, brief(파트 id) 브리핑까지, jump(n) n번 미션으로, submit({키:값}) 값 제출, solve() 정답 제출, event(id) 이벤트 지정(중간 미션은 'none'도 돼요), lines(['l1','l3']) 본 가동 의뢰 라인 지정, items(['철 촉매']) 보유 아이템 지정, next() 다음으로, chapterGo() 챕터 카드 닫기, end(점수 배열) 끝 화면, run 현재 진행
 window.__dbg.mission={start:function(id){return mBegin(id,true);},brief:function(id){return mBegin(id,false);},
-  jump:function(n){if(!mr||mr.part.lab)return null;$('#mEnd').classList.remove('show');MI.jumpTo(mr,n-1);mEnter();if(ROOM){var f=RST[mr.idx];LB.pos={x:f.x,y:f.y+120};rmShow(mr.idx);labPaintRoom();labTop();}return mr.idx+1;},
+  jump:function(n){if(!mr||mr.part.lab)return null;$('#mEnd').classList.remove('show');MI.jumpTo(mr,n-1);mEnter();if(ROOM){rmShow(mr.idx);var f=labSt()[mr.idx];LB.pos={x:f.x,y:f.y+120};labPaintRoom();labTop();}return mr.idx+1;},
   room:function(){return !!(mr&&LB.win<0&&$('#mOv').classList.contains('lr'));},
+  map:function(){return labOn()?LM.k+1:0;},goMap:function(n){if(!labOn()||LB.win>=0||n<1||n>LM.maps.length)return null;return lmGo(n-1,0);},
   trial:function(v){if(!mr)return null;rmEnsure();for(var k in v)mvals[k]=v[k];return mTrial();},submit:function(v){if(!mr)return null;if(mr.part.lab)return LABDBG.submit(v);rmEnsure();if(mph==='fail1'){mph='edit';mshown=null;}for(var k in v)mvals[k]=v[k];return mApply(MI.submit(mr,mvals));},
   solve:function(){if(mr&&mr.part.lab)return LABDBG.solve();return mr?this.submit(mView().ans):null;},
   event:function(id){if(!mr)return null;var e=MI.setEvent(mr,id);if(e)mEnter();return e?e.id:null;},
