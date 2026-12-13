@@ -769,7 +769,7 @@ function mChapter(ch){var nx=MI.chapterAt(mr.part,mr.idx);
    '<div class="bt" style="display:flex;justify-content:flex-end"><button class="btn" id="mChapGo">다음 챕터로</button></div>';
   sfx('done');$('#mChap').classList.add('show');$('#mChapGo').onclick=function(){$('#mChap').classList.remove('show');mEnter();};$('#mChapGo').focus();}
 function mResultText(){var o=mr.over,p=mr.part,L=['NEURO INC. 모의 심사','파트: '+p.name,'합계 '+o.score+'점, 등급 '+o.grade+', '+o.title];
-  p.quests.forEach(function(q,i){L.push((i+1)+'. '+q.title+': '+(mr.pts[i]>0?'통과':'미달'));});L.push('https://jaeho9158.github.io/neuro-inc/');return L.join('\n');}
+  p.quests.forEach(function(q,i){L.push((i+1)+'. '+q.title+': '+(mr.pts[i]>0?'통과':'미달'));});L.push('https://neuro-inc-game.vercel.app/');return L.join('\n');}
 function mCopy(btn){var tx=mResultText(),old=btn.textContent;
   function fb(){dlg('결과 복사','아래 글을 모두 골라 복사해 주세요.',[['닫기']]);var ta=document.createElement('textarea');ta.id='dlgTa';ta.className='cp';ta.readOnly=true;ta.value=tx;$('#dlgB').parentNode.insertBefore(ta,$('#dlgBtns'));ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}
   try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
@@ -1137,7 +1137,7 @@ function resultText(){var o=st.over,d=decList(),n=Math.max(0,st.log.length-d.bad
   '인지 '+Math.max(0,o.cognition).toFixed(0)+'%, 신뢰도 '+Math.max(0,o.trust).toFixed(0)+', 아밀로이드 '+o.amy.toFixed(0)+', 경쟁사 진행 '+Math.min(100,st.rival).toFixed(0)+'%',
   (st.trials?'임상 시험 '+st.trials+'번 중 '+(st.trialPassed||0)+'번 통과':'임상 시험 안 함')+', 좋은 선택 '+n+'개, 아쉬운 선택 '+d.bad.length+'개'];
   if(d.bad.length)L.push('아쉬웠던 선택: '+d.bad.slice(0,5).map(function(l){return decName(l)+'('+clean(l.pick)+')';}).join(', '));
-  L.push('https://jaeho9158.github.io/neuro-inc/');return L.join('\n');}
+  L.push('https://neuro-inc-game.vercel.app/');return L.join('\n');}
 function copyResult(btn){var tx=resultText(),old=btn.textContent;
   function fb(){dlg('결과 복사','아래 글을 모두 골라 복사해 주세요.',[['닫기']]);var ta=document.createElement('textarea');ta.id='dlgTa';ta.className='cp';ta.readOnly=true;ta.value=tx;$('#dlgB').parentNode.insertBefore(ta,$('#dlgBtns'));ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}
   try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
