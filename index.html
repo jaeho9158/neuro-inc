@@ -2787,12 +2787,15 @@ function labIcon(i){var B=LC.B,D=LC.D,W=LC.W,L=LC.L,A=LC.A,G=LC.G,o='',k;
   if(i===3)return '<path d="M-34 -46 V18 Q-34 42 -10 42 H10 Q34 42 34 18 V-46" fill="none" stroke="'+B+'" stroke-width="4" stroke-linecap="round"/><path d="M-30 -10 V18 Q-30 38 -10 38 H-1 V-10 Z" fill="'+L+'" fill-opacity=".5"/><path d="M30 -10 V18 Q30 38 10 38 H1 V-10 Z" fill="'+L+'" fill-opacity=".3"/><line x1="0" x2="0" y1="-14" y2="42" stroke="'+A+'" stroke-width="3" stroke-dasharray="5 4"/>';
   return '<rect x="-34" y="-44" width="68" height="90" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-13" y="-52" width="26" height="14" rx="5" fill="'+B+'"/><path d="M-20 -14 l8 8 l14 -16" fill="none" stroke="'+G+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 14h40M-20 28h26" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>';}
 // 연구원 그림: art/hero.png (발 바닥 y=18, 발 중심 x=0, 오른쪽을 봐요)
-var HS={n:8,cw:178.12,ax:73,step:22,idle:2},HF={x:null,y:null,d:0}; // walk sheet: frames, cell width/anchor (px of 320-high sheet), floor units per frame
-function labChar(){var h=186,k=h/320;return '<svg class="lhf" x="'+(-HS.ax*k)+'" y="-168" width="'+(HS.cw*k)+'" height="'+h+'" viewBox="'+(HS.idle*HS.cw)+' 0 '+HS.cw+' 320" overflow="hidden"><image href="art/walk.png" width="'+(HS.n*HS.cw)+'" height="320"/></svg>';}
+// walk sheets per direction: side (s), toward camera (f), away (b); cell width/anchor in px of a 320-high sheet, floor units per frame
+var HSS={s:{img:'walk',n:8,cw:178.12,ax:73,step:22,idle:2},f:{img:'walkf',n:8,cw:101.62,ax:49.9,step:15,idle:2},b:{img:'walkb',n:8,cw:109.25,ax:53.6,step:15,idle:2}},HF={x:null,y:null,d:0,dir:'s'};
+function heroSvg(S,f){var h=186,k=h/320;return '<svg class="lhf" data-d="'+S.img+'" x="'+(-S.ax*k)+'" y="-168" width="'+(S.cw*k)+'" height="'+h+'" viewBox="'+(f*S.cw)+' 0 '+S.cw+' 320" overflow="hidden"><image href="art/'+S.img+'.png" width="'+(S.n*S.cw)+'" height="320"/></svg>';}
+function labChar(){HF.dir='s';return heroSvg(HSS.s,HSS.s.idle);}
 function hk(y){return Math.max(.84,Math.min(1.06,.84+(y-430)/320*.22));} // farther from camera, smaller
-function heroFrame(mv){var a=$('#lAv'),m=a&&/translate\(([-\d.]+)[ ,]+([-\d.]+)/.exec(a.getAttribute('transform')||''),f=HS.idle;if(!m)return;var x=+m[1],y=+m[2];
-  if(mv&&HF.x!==null)HF.d+=Math.hypot(x-HF.x,y-HF.y)/hk(y);else if(!mv)HF.d=0;HF.x=x;HF.y=y; // frames follow distance walked so feet do not slide
-  if(mv)f=(Math.floor(HF.d/HS.step)+1)%HS.n;$$('#lAv .lhf').forEach(function(e){e.setAttribute('viewBox',(f*HS.cw)+' 0 '+HS.cw+' 320');});}
+function heroFrame(mv){var a=$('#lAv'),m=a&&/translate\(([-\d.]+)[ ,]+([-\d.]+)/.exec(a.getAttribute('transform')||'');if(!m)return;var x=+m[1],y=+m[2];
+  if(mv&&HF.x!==null){var dx=x-HF.x,dy=y-HF.y;HF.d+=Math.hypot(dx,dy)/hk(y);if(Math.abs(dx)+Math.abs(dy)>.5)HF.dir=Math.abs(dy)>Math.abs(dx)*1.2?(dy>0?'f':'b'):'s';}else if(!mv)HF.d=0;HF.x=x;HF.y=y; // frames follow distance walked so feet do not slide
+  var S=HSS[HF.dir],f=mv?(Math.floor(HF.d/S.step)+1)%S.n:S.idle;
+  $$('#lAv .lhf').forEach(function(e){if(e.getAttribute('data-d')!==S.img){e.outerHTML=heroSvg(S,f);return;}e.setAttribute('viewBox',(f*S.cw)+' 0 '+S.cw+' 320');});}
 
 // ---------- 파트 2, 4 방: 연구실과 같은 걷는 방이에요. 장소 8곳이 미션 8개이고 순서대로 하나씩만 열려요. 판정과 점수는 그대로 MI 가 해요 ----------
 var RIC={p2:['flask','therm','cat','clock','eq','piston','graph','reactor'],p4:['gauge','pie','scale','hill','therm','cat','graph','reactor']};
