@@ -381,6 +381,45 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #lAvS{transform-box:fill-box;transform-origin:50% 100%}#lAvS.sq{animation:jxsq .16s ease-out}@keyframes jxsq{50%{transform:scale(1.14,.84)}}
 .jxd{transform-box:fill-box;transform-origin:50% 50%;animation:jxd .5s ease-out forwards}@keyframes jxd{0%{opacity:.55;transform:scale(.6)}100%{opacity:0;transform:translateY(-6px) scale(1.9)}}
 @media (prefers-reduced-motion:reduce){.jxfl.on{animation:jxrfl .5s ease-out!important}#jxv.on{animation:jxv .3s ease-out!important}u.jg.up.on{animation:jxup .45s ease-out!important}.jxgf{animation:jxgf .6s ease-out!important}.jxmiss{animation:jxrf .5s ease-out!important}}
+/* 유리 패널 통일(시작 화면, 대화 상자, 미션 화면, 파트 3 창) */
+:root{--glass:rgba(10,18,32,.74);--glassB:color-mix(in srgb,var(--blue) 50%,transparent)}
+.card{background:var(--glass);border:1px solid var(--line2);border:1px solid var(--glassB);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 50px #0009}
+.card.red{border-color:var(--red)}.card .hd{background:rgba(224,36,43,.22);color:#fff;border-bottom:3px solid var(--red)}
+.ch,.co{background:rgba(24,39,64,.6)}
+#coach,#tip{background:var(--glass);border:1px solid var(--glassB);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#coach,#tip{right:340px;bottom:110px;width:400px}
+#start{background:linear-gradient(rgba(5,10,18,.8),rgba(5,10,18,.88)),url(art/lab1.jpg) center/cover no-repeat}
+#start .co{background:var(--glass);border:1px solid var(--glassB);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#start .co.on{border:2px solid var(--green)}
+#start .pill{background:rgba(10,18,32,.6);border-width:1px;border-color:var(--glassB);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#start .pill.on{background:rgba(63,224,138,.18);border-color:var(--green);border-width:2px}
+#start .row,#start .dsc,#start .fine,#start .sub{text-shadow:0 1px 6px #000}#start .row{color:#b9c9dc}
+#mBg{display:none;position:absolute;inset:-24px;z-index:0;background:var(--sea) center/cover no-repeat;filter:blur(6px)}
+#mBg::after{content:"";position:absolute;inset:0;background:rgba(5,10,18,.7)}
+#mOv:not(.lr) #mBg{display:block}#mOv{overflow:hidden}
+#mOv .mpn{background:var(--glass);border:1px solid var(--line2);border:1px solid var(--glassB);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:16px;z-index:1}
+#mLeft{width:410px}#mMid{left:450px;width:610px}#mRight{left:1080px}
+#mOv h2{font-size:28px}#mOv h3{font-size:22px}#mOv h4{font-size:16px}#mOv .kick{font-size:16px}
+#mOv .evb,#mOv .goal,#mOv ul,#mOv .facts,#mOv .sys .ev,#mOv .mi label,#mOv .mi .lb,#mOv .trc,#mOv .qr,#mOv .qr .hn,#mOv .ex,#mOv .lv,#mOv .gp.ph,#mOv .lgd,#mOv .dcl,#mOv .slr .u,#mOv .nr .u{font-size:16px}
+#mOv .mon,#mOv .qr .tag,#mOv .pill.lk small{font-size:15px}
+#mOv .sys .sn{font-size:18px}#mOv .opts .pill{font-size:16px}
+#mOv .btn.sm{font-size:16px}
+#mMid.cmp2 .mi label,#mMid.cmp2 .mi .lb,#mMid.cmp3 .mi label,#mMid.cmp3 .mi .lb,#mMid.cmp3 .opts .pill{font-size:16px}
+#mOv .facts,#mOv .gp,#mOv .art,#mOv .ex,#mOv .trc,#mOv .evb{background:rgba(5,10,18,.55)}
+#mOv .sys,#mOv .qr{background:rgba(24,39,64,.55)}
+#mOv .nr input[type=text]{background:rgba(5,10,18,.6)}
+#mOv .gp svg,#mOv .art svg{width:100%;height:auto}
+#mOv .res{margin:8px 0}#mOv .qr{margin:6px 0}
+.mEmpty{display:flex;align-items:center;justify-content:center;text-align:center;min-height:200px;margin:14px 0;padding:16px;border:2px dashed var(--line2);border-radius:14px;color:#c9d6e6;font-size:18px;font-weight:700;line-height:1.5}
+#lWin{background:var(--glass);border:1px solid var(--glassB);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#lWin{left:20px;top:50%;transform:translateY(-50%);width:1360px;height:auto;max-height:772px;font-size:16px}
+#lWin .lwh{font-size:26px;padding:12px 24px}#lWin .lwh .lwp{font-size:18px}#lWin .kick{font-size:16px}
+#lWin .lwb{flex:0 1 auto;grid-template-columns:380px 1fr 470px;gap:20px;padding:16px 24px 8px;min-height:380px}#lWin .lwb.res{grid-template-columns:380px 1fr}
+#lWin .lwf{border-top:0;padding:8px 24px 18px}
+#lWin .ldoc .paper{font-size:17px}#lWin .ldoc .paper h5{font-size:20px}
+#lWin .lmat h4,#lWin .lrow.hd{font-size:15px}#lWin .lmi,#lWin .dpr,#lWin .lrow,#lWin .lhn,#lWin .mi label,#lWin .mi .lb,#lWin .goal,#lWin ul,#lWin .ex,#lWin .res,#lWin .qr,#lWin .trc,#lWin .dim,#lWin .dcl{font-size:16px}
+#lWin .lmat,#lWin .lrow,#lWin .ex,#lWin .facts{background:rgba(5,10,18,.55)}
+#lWin h3{font-size:22px}#lWin h2{font-size:26px}
 </style>
 </head>
 <body>
