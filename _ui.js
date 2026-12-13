@@ -801,7 +801,7 @@ $('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(AE.on){mHome(
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
 var ROOM=null,RTH={p2:'fac',p4:'gas'},LM={k:0,maps:[],S:[]};
 var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:'',nd:0};
-var LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
+var LSPD=260,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
 var LC={B:'#35b8c8',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
 function LQ(i){return MI.lab.quests[i];}
 function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -813,7 +813,7 @@ function labIcon(i){var B=LC.B,D=LC.D,W=LC.W,L=LC.L,A=LC.A,G=LC.G,o='',k;
   if(i===3)return '<path d="M-34 -46 V18 Q-34 42 -10 42 H10 Q34 42 34 18 V-46" fill="none" stroke="'+B+'" stroke-width="4" stroke-linecap="round"/><path d="M-30 -10 V18 Q-30 38 -10 38 H-1 V-10 Z" fill="'+L+'" fill-opacity=".5"/><path d="M30 -10 V18 Q30 38 10 38 H1 V-10 Z" fill="'+L+'" fill-opacity=".3"/><line x1="0" x2="0" y1="-14" y2="42" stroke="'+A+'" stroke-width="3" stroke-dasharray="5 4"/>';
   return '<rect x="-34" y="-44" width="68" height="90" rx="9" fill="#1d3150" stroke="'+B+'" stroke-width="3"/><rect x="-13" y="-52" width="26" height="14" rx="5" fill="'+B+'"/><path d="M-20 -14 l8 8 l14 -16" fill="none" stroke="'+G+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 14h40M-20 28h26" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>';}
 // 연구원 그림: art/hero.png (발 바닥 y=18, 발 중심 x=0, 오른쪽을 봐요)
-var HS={n:8,cw:178.12,ax:73,step:20,idle:2},HF={x:null,y:null,d:0}; // walk sheet: frames, cell width/anchor (px of 320-high sheet), floor units per frame
+var HS={n:8,cw:178.12,ax:73,step:29,idle:2},HF={x:null,y:null,d:0}; // walk sheet: frames, cell width/anchor (px of 320-high sheet), floor units per frame
 function labChar(){var h=186,k=h/320;return '<svg class="lhf" x="'+(-HS.ax*k)+'" y="-168" width="'+(HS.cw*k)+'" height="'+h+'" viewBox="'+(HS.idle*HS.cw)+' 0 '+HS.cw+' 320" overflow="hidden"><image href="art/walk.png" width="'+(HS.n*HS.cw)+'" height="320"/></svg>';}
 function heroFrame(mv){var a=$('#lAv'),m=a&&/translate\(([-\d.]+)[ ,]+([-\d.]+)/.exec(a.getAttribute('transform')||''),f=HS.idle;if(!m)return;var x=+m[1],y=+m[2];
   if(mv&&HF.x!==null)HF.d+=Math.hypot(x-HF.x,y-HF.y);else if(!mv)HF.d=0;HF.x=x;HF.y=y; // frames follow distance walked so feet do not slide
