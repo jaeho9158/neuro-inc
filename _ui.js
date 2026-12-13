@@ -808,14 +808,14 @@ function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
 function lS(id,p,v){var e=document.getElementById(id);if(e)e.style[p]=v;}
 // 연구원 그림: art/hero.png (발 바닥 y=18, 발 중심 x=0, 오른쪽을 봐요)
 // walk sheets per direction: side (s), toward camera (f), away (b); cell width/anchor in px of a 320-high sheet, floor units per frame
-var HSG={g:{s:{img:'gwalk_s',n:8,cw:196.2,ax:97.7,step:22,idle:0},f:{img:'gwalk_f',n:8,cw:138,ax:68.1,step:15,idle:0},b:{img:'gwalk_b',n:8,cw:120.2,ax:70.1,step:15,idle:0},df:{img:'gwalk_df',n:8,cw:113.2,ax:54.9,step:19,idle:0},db:{img:'gwalk_db',n:8,cw:113,ax:59.5,step:19,idle:0}},b:{s:{img:'bwalk_s',n:8,cw:166.2,ax:81,step:22,idle:0},f:{img:'bwalk_f',n:8,cw:113.9,ax:56.8,step:15,idle:0},b:{img:'bwalk_b',n:8,cw:117.2,ax:51.6,step:15,idle:0},df:{img:'bwalk_df',n:8,cw:115.2,ax:57.5,step:19,idle:0},db:{img:'bwalk_db',n:8,cw:105.2,ax:49.5,step:19,idle:0}}},GEN=(function(){try{return localStorage.getItem('ni_gen')==='b'?'b':'g';}catch(e){return 'g';}})(),HF={x:null,y:null,d:0,dir:'f'};function HSS(){return HSG[GEN];}function genSync(){$$('#gens .pill').forEach(function(x){x.classList.toggle('on',x.dataset.g===GEN);x.onclick=function(){GEN=x.dataset.g;try{localStorage.setItem('ni_gen',GEN);}catch(e){}genSync();};});}genSync();
-function heroSvg(S,f){var h=186,k=h/320;return '<svg class="lhf" data-d="'+S.img+'" x="'+(-S.ax*k)+'" y="-168" width="'+(S.cw*k)+'" height="'+h+'" viewBox="'+(f*S.cw)+' 0 '+S.cw+' 320" overflow="hidden"><image href="art/'+S.img+'.png" width="'+(S.n*S.cw)+'" height="320"/></svg>';}
+var HSG={g:{s:{img:'gwalk_s',t:0,bt:320,n:8,cw:196.2,ax:97.7,step:22,idle:0},f:{img:'gwalk_f',t:1,bt:318,n:8,cw:138,ax:68.1,step:15,idle:0},b:{img:'gwalk_b',t:46,bt:319,n:8,cw:120.2,ax:70.1,step:15,idle:0},df:{img:'gwalk_df',t:57,bt:319,n:8,cw:113.2,ax:54.9,step:19,idle:0},db:{img:'gwalk_db',t:78,bt:319,n:8,cw:113,ax:59.5,step:19,idle:0}},b:{s:{img:'bwalk_s',t:0,bt:320,n:8,cw:166.2,ax:81,step:22,idle:0},f:{img:'bwalk_f',t:49,bt:266,n:8,cw:113.9,ax:56.8,step:15,idle:0},b:{img:'bwalk_b',t:74,bt:319,n:8,cw:117.2,ax:51.6,step:15,idle:0},df:{img:'bwalk_df',t:39,bt:251,n:8,cw:115.2,ax:57.5,step:19,idle:0},db:{img:'bwalk_db',t:81,bt:264,n:8,cw:105.2,ax:49.5,step:19,idle:0}}},GEN=(function(){try{return localStorage.getItem('ni_gen')==='b'?'b':'g';}catch(e){return 'g';}})(),HF={x:null,y:null,d:0,dir:'f'};function HSS(){return HSG[GEN];}['g','b'].forEach(function(g){Object.keys(HSG[g]).forEach(function(d){(new Image()).src='art/'+HSG[g][d].img+'.png';});});function genSync(){$$('#gens .pill').forEach(function(x){x.classList.toggle('on',x.dataset.g===GEN);x.onclick=function(){GEN=x.dataset.g;try{localStorage.setItem('ni_gen',GEN);}catch(e){}genSync();};});}genSync();
+function heroSvg(S,f){var H=168,ch=S.bt-S.t,k=H/ch;return '<svg class="lhf" data-d="'+S.img+'" x="'+(-S.ax*k)+'" y="'+(18-H)+'" width="'+(S.cw*k)+'" height="'+H+'" viewBox="'+(f*S.cw)+' '+S.t+' '+S.cw+' '+ch+'" overflow="hidden"><image href="art/'+S.img+'.png" width="'+(S.n*S.cw)+'" height="320"/></svg>';}
 function labChar(){HF.x=null;return heroSvg(HSS()[HF.dir],HSS()[HF.dir].idle);}
-function hk(y){return Math.max(.84,Math.min(1.06,.84+(y-430)/320*.22));} // farther from camera, smaller
+function hk(y){return 1;} // same size everywhere on the floor
 function heroFrame(mv){var a=$('#lAv'),m=a&&/translate\(([-\d.]+)[ ,]+([-\d.]+)/.exec(a.getAttribute('transform')||'');if(!m)return;var x=+m[1],y=+m[2];
-  if(mv&&HF.x!==null){var dx=x-HF.x,dy=y-HF.y;HF.d+=Math.hypot(dx,dy)/hk(y);if(Math.abs(dx)+Math.abs(dy)>.5){var an=Math.abs(Math.atan2(dy,Math.abs(dx)))*180/Math.PI;HF.dir=an<22.5?'s':an>67.5?(dy>0?'f':'b'):(dy>0?'df':'db');}}else if(!mv)HF.d=0;HF.x=x;HF.y=y; // frames follow distance walked so feet do not slide
+  if(mv&&HF.x!==null){var dx=x-HF.x,dy=y-HF.y;HF.d+=Math.hypot(dx,dy)/hk(y);if(Math.abs(dx)+Math.abs(dy)>.5){var an=Math.abs(Math.atan2(dy,Math.abs(dx)))*180/Math.PI,nd=an<22.5?'s':an>67.5?(dy>0?'f':'b'):(dy>0?'df':'db');if(nd!==HF.dir){HF.cn=(HF.cn||0)+1;if(HF.cn>2){HF.dir=nd;HF.cn=0;}}else HF.cn=0;}}else if(!mv)HF.d=0;HF.x=x;HF.y=y; // frames follow distance walked so feet do not slide
   var S=HSS()[HF.dir],f=mv?(Math.floor(HF.d/S.step)+1)%S.n:S.idle;
-  $$('#lAv .lhf').forEach(function(e){if(e.getAttribute('data-d')!==S.img){e.outerHTML=heroSvg(S,f);return;}e.setAttribute('viewBox',(f*S.cw)+' 0 '+S.cw+' 320');});}
+  $$('#lAv .lhf').forEach(function(e){if(e.getAttribute('data-d')!==S.img){e.outerHTML=heroSvg(S,f);return;}e.setAttribute('viewBox',(f*S.cw)+' '+S.t+' '+S.cw+' '+(S.bt-S.t));});}
 
 // ---------- 파트 2, 4 방: 연구실과 같은 걷는 방이에요. 장소 8곳이 미션 8개이고 순서대로 하나씩만 열려요. 판정과 점수는 그대로 MI 가 해요 ----------
 function labOn(){return !!(mr&&(mr.part.lab||ROOM));}
@@ -827,9 +827,9 @@ function labCls(i){if(ROOM)return i<mr.idx?(mr.pts[i]>0?'done':'fail'):(i===mr.i
 // ---------- 여러 지도: 방 하나에 장소를 다 넣으면 좁아서, 지도 몇 장으로 나눠요. 지도마다 그림 한 장, 장소 1~2곳, 양옆에 문이 있어요 ----------
 var LDY=560,LDX=[55,1345];
 // 장비 칸 [x,y,w,h]: 배경 그림에 그려진 장비 위치예요. 서는 자리는 칸 가운데 아래쪽이에요
-var EQB={lab:[[60,215,620,140],[920,195,95,160],[190,170,780,150],[225,65,290,290],[855,90,330,165]],
+var EQB={lab:[[60,215,345,140],[920,195,95,160],[190,170,780,150],[225,65,290,290],[855,90,330,165]],
  fac:[[265,130,490,230],[755,140,130,220],[455,60,340,300],[1095,80,210,280],[885,105,250,150],[380,30,380,360],[140,80,230,300],[720,60,230,320]],
- gas:[[460,70,220,250],[1160,80,180,135],[735,60,225,260],[135,75,300,225],[975,105,225,145],[600,20,180,390],[100,270,350,110],[820,270,470,110]]},AEB=[185,75,190,100];
+ gas:[[460,70,220,250],[1160,80,180,135],[735,60,225,260],[135,75,300,225],[975,105,225,145],[600,20,180,390],[100,270,350,110],[820,270,470,110]]},AEB=[960,50,300,250];
 function eqStand(b){return {x:Math.round(b[0]+b[2]/2),y:lcl(b[1]+b[3]+70,450,740)};}
 function eqW(t,px){var c=eqW.c||(eqW.c=document.createElement('canvas').getContext('2d')),w;c.font='800 '+px+'px '+getComputedStyle(document.body).fontFamily;w=c.measureText(t).width;return (w>0?w:t.length*px)*1.05;}
 // 이름표 크기와 자리: 장비 위(위쪽이 좁으면 아래)에 두고, 같은 쪽에서 겹치면 서로 밀어내요
