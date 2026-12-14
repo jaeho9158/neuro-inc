@@ -1226,7 +1226,7 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
   gateRetry:function(){gateRetry();return gs?gs.phase:null;},gateClose:function(){closeGate();},
   get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
 // ---------- 알츠하이머 입구 지도: 시작 화면과 게임 사이에 걷는 방이 하나 있어요. 모니터에 닿으면 원래대로 start(회사)로 들어가요 ----------
-var AE={on:false,go:false,pos:{x:160,y:640},tg:null,open:false,keys:{},face:1,raf:0,last:0,co:null,pk:''},AEX=280,AEY=450;
+var AE={on:false,go:false,pos:{x:160,y:640},tg:null,open:false,keys:{},face:1,raf:0,last:0,co:null,pk:''},AEX=eqStand(AEB).x,AEY=eqStand(AEB).y;
 function aeNear(){return Math.hypot(AEX-AE.pos.x,AEY-AE.pos.y)<LNEAR;}
 function aeOff(){AE.on=false;AE.go=false;cancelAnimationFrame(AE.raf);AE.raf=0;AE.keys={};AE.tg=null;$('#mOv').classList.remove('ae');}
 function aeAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+AE.pos.x+' '+AE.pos.y+')');$('#lAvF').setAttribute('transform','scale('+(AE.face*hk(AE.pos.y))+' '+hk(AE.pos.y)+')');a.classList.toggle('mv',!!mv);heroFrame(mv);JX.walk(!!mv,AE.pos.x,AE.pos.y,AE.face);

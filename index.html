@@ -33,7 +33,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 b,.b{font-weight:800}
 #stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--sea)}
 #game{position:absolute;inset:0}
-#brain{position:absolute;left:210px;right:350px;top:150px;bottom:150px;width:auto;height:auto}
+#brain{position:absolute;left:210px;right:350px;top:140px;bottom:185px;width:auto;height:auto}
 /* 실험실 배경과 홀로그램 모니터(장식, 클릭 통과) */
 #gBgW{position:absolute;left:0;top:64px;right:0;bottom:0;overflow:hidden;pointer-events:none}#gBgW svg{display:block;width:100%;height:100%}#gBgW::after{content:"";position:absolute;inset:0;background:rgba(5,10,18,.74)}
 #brMon,#brScan{position:absolute;left:192px;right:338px;top:150px;bottom:150px;border-radius:18px;pointer-events:none}
@@ -3210,7 +3210,7 @@ window.__dbg={get st(){return st;},simulate:simulate,get sfxLog(){return SFXLOG.
   gateRetry:function(){gateRetry();return gs?gs.phase:null;},gateClose:function(){closeGate();},
   get gate(){return gs?{id:gs.id,phase:gs.phase,tries:gs.g.tries,shown:gs.shown}:null;}};
 // ---------- 알츠하이머 입구 지도: 시작 화면과 게임 사이에 걷는 방이 하나 있어요. 모니터에 닿으면 원래대로 start(회사)로 들어가요 ----------
-var AE={on:false,go:false,pos:{x:160,y:640},tg:null,open:false,keys:{},face:1,raf:0,last:0,co:null,pk:''},AEX=280,AEY=450;
+var AE={on:false,go:false,pos:{x:160,y:640},tg:null,open:false,keys:{},face:1,raf:0,last:0,co:null,pk:''},AEX=eqStand(AEB).x,AEY=eqStand(AEB).y;
 function aeNear(){return Math.hypot(AEX-AE.pos.x,AEY-AE.pos.y)<LNEAR;}
 function aeOff(){AE.on=false;AE.go=false;cancelAnimationFrame(AE.raf);AE.raf=0;AE.keys={};AE.tg=null;$('#mOv').classList.remove('ae');}
 function aeAv(mv){var a=$('#lAv');if(!a)return;a.setAttribute('transform','translate('+AE.pos.x+' '+AE.pos.y+')');$('#lAvF').setAttribute('transform','scale('+(AE.face*hk(AE.pos.y))+' '+hk(AE.pos.y)+')');a.classList.toggle('mv',!!mv);heroFrame(mv);JX.walk(!!mv,AE.pos.x,AE.pos.y,AE.face);
