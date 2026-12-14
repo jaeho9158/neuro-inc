@@ -548,4 +548,11 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
   ok('E4 화면: 그림(ART) p2e 1에서 8, 난이도 줄 ni_p2diff(기본 어려움), 시작 버튼이 쉬움이면 p2e로 감, 방(RTH) p2e는 fac',[1,2,3,4,5,6,7,8].every(n=>ui.indexOf("T['p2e."+n+"']=")>=0)&&/ni_p2diff/.test(ui)&&/localStorage\.getItem\('ni_p2diff'\)==='easy'\?'easy':'hard'/.test(ui)&&/p2e:'fac'/.test(ui)&&/mBegin\(partId==='p2'&&P2D==='easy'\?'p2e':partId\)/.test(ui)&&/id="p2d"/.test(hd));
 }
 
+// 쉬운 버전 보강: 8개 모두 통과하면 끝 화면 글이 "모든 미션", 7개면 "거의 모든 미션"(어려운 버전도 같은 규칙), 문 안내는 미션 파트에서 "앞 미션"
+{const MI=E.MISSION,fin=(p,k)=>{const r=MI.newRun(MI.partById(p));r.pts=[1,1,1,1,1,1,1,1].map((x,i)=>i<k?1:0);return MI.finish(r).line;};
+ const ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8'),hd=fs.readFileSync(path.join(__dirname,'_head.html'),'utf8');
+ ok('E5 끝 화면 글: 8개 통과는 "모든 미션을 통과했어요", 7개는 "잘했어요"(쉬운, 어려운 둘 다)',/^모든 미션을 통과/.test(fin('p2e',8))&&/^모든 미션을 통과/.test(fin('p2',8))&&/^잘했어요/.test(fin('p2e',7))&&/^잘했어요/.test(fin('p2',7)));
+ ok('E5 문 안내: 방 미션 파트는 "앞 미션을 먼저 끝내요", 연구소(p3)는 "앞 장소"가 남아 있음',/ROOM\?'앞 미션을 먼저 끝내요\.':'앞 장소를 먼저 끝내요\.'/.test(ui)&&/연구 포인트 '\+MI\.lab\.NEED\[i\]\+'이 필요해요\. 앞 장소를 먼저 끝내요/.test(ui));
+ ok('E5 다시 그릴 때 전환 없이 현재 상태로 그리는 규칙(.art.nt)이 있음',/\.art\.nt \.tr\{transition:none/.test(hd)&&/classList\.add\('nt'\)/.test(ui));}
+
 console.log(fails ? '\n' + fails + ' FAILED' : '\nALL PASS'); process.exit(fails ? 1 : 0);

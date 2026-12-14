@@ -1375,8 +1375,8 @@ var Q2E = [
     req: ['처음 양을 골라요. 4칸이나 8칸이에요.', '도우미를 골라요. 없으면 6개월마다 절반, 느리게 도우미면 12개월마다 절반이에요.', '빨리 감기를 누르면 달력이 넘어가면서 게이지가 줄어요. 여름 폭염으로 타이머가 2배 빨라지면 시원한 창고 버튼으로 다시 맞춰요.'],
     inputs: [pick('amt', '처음 양', [[4, '4칸'], [8, '8칸']], { rr: true, lk: function (v) { return p2eN(v, 'ff') > 0; } }),
       pick('hp', '도우미', [['none', '없음 (6개월마다 절반)'], ['neg', '느리게 도우미 (12개월마다 절반)']], { rr: true, lk: function (v) { return p2eN(v, 'ff') > 0; } }),
-      { key: 'ff', type: 'act', label: '빨리 감기', l2: '이어서 빨리 감기', dis: function (v) { return p2eN(v, 'ff') >= 2; }, when: function (v) { return !!v.amt && !!v.hp; } },
-      { key: 'cool', type: 'act', label: '시원한 창고', when: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); } },
+      { key: 'ff', type: 'act', label: '빨리 감기', l2: '이어서 빨리 감기', dim: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); }, dis: function (v) { return p2eN(v, 'ff') >= 2; }, when: function (v) { return !!v.amt && !!v.hp; } },
+      { key: 'cool', type: 'act', pri: true, label: '시원한 창고', when: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); } },
       { key: 'again', type: 'act', label: '처음부터 다시 감기', when: function (v) { return p2eN(v, 'ff') > 0; } }],
     ans: { amt: 8, hp: 'neg', ff: 2, cool: 1, cl: 1 },
     check: function (v) {
@@ -1591,7 +1591,7 @@ var GRADES_M = [
   { g: 'F', min: 0, range: '0점에서 19점', ok: false, line: '거의 통과하지 못했어요. 불승인이에요. 미션마다 해설을 읽고 다시 해 봐요.' }];
 var DISCLAIMER_M = '이 결과는 게임 속 평가예요. 실제 공정의 안전이나 효율을 뜻하지 않아요.';
 function gradeOf(score) { for (var i = 0; i < GRADES_M.length; i++) if (score >= GRADES_M[i].min) return GRADES_M[i]; return GRADES_M[GRADES_M.length - 1]; }
-function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: run.part.easy && g.g === 'D' ? '기준을 많이 놓쳤어요. 불승인이에요. 힌트 카드를 다시 읽고 도전해요.' : g.line, title: g.ok ? '승인' : '불승인' }; }
+function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: s === 100 ? '모든 미션을 통과했어요. 의뢰한 곳이 결과를 승인했어요.' : run.part.easy && g.g === 'D' ? '기준을 많이 놓쳤어요. 불승인이에요. 힌트 카드를 다시 읽고 도전해요.' : g.line, title: g.ok ? '승인' : '불승인' }; }
 
 return { parts: PARTS, partById: partById, chapterAt: chapterAt, ptsPer: ptsPer, view: view, inputError: inputError, evalQ: evalQ, newRun: newRun, cur: cur, cx: cxOf, enter: enter, setEvent: setEvent, setLines: setLines,
   submit: submit, next: next, jumpTo: jumpTo, scoreOf: scoreOf, gradeOf: gradeOf, finish: finish, GRADES: GRADES_M, DISCLAIMER: DISCLAIMER_M, trialRun: trialRun, TRIALS: TRIALS,
