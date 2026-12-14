@@ -434,7 +434,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mMid.p4m .mi{display:block;margin:8px 0}#mMid.p4m .mi label,#mMid.p4m .mi .lb{width:auto;font-size:14px;margin-bottom:4px}#mMid.p4m .nr .u{min-width:70px;white-space:nowrap}#mMid.p4m .nr input[type=text]{height:42px;font-size:18px}
 #mMid.ezm .art svg{max-height:300px}#mOv .art.nt .tr{transition:none!important}#mOv .ezb.dm{opacity:.65}#mOv .ezb:not(.gh){font-weight:900}#mMid.ezm .art{padding:8px}#mMid.cmp2 .mi.ezpl,#mMid.cmp2 .mi.ezrg{display:block}
 #mLeft .hc{background:rgba(255,180,84,.14);border:2px solid var(--amber);border-radius:14px;padding:10px 14px;margin:0 0 12px}#mLeft .hc b{display:block;font-size:13px;color:var(--amber);margin-bottom:4px}#mLeft .hc p{margin:0;font-size:17px;line-height:1.55;font-weight:800}
-#mOv .ezb{width:100%;margin:8px 0;min-height:48px;font-size:17px}#mOv .ezb.on{border-color:var(--green);color:var(--green)}#mOv .ezb:disabled{opacity:.45;cursor:not-allowed}
+#mOv .ezb{width:100%;margin:8px 0;min-height:48px;font-size:17px}#mOv .ezb.nx{background:var(--green);color:#05301a;border-color:var(--green)}#mOv .ezb.big{min-height:66px;font-size:24px}#mOv .ezb:disabled{opacity:.45;cursor:not-allowed}
 #mMid .ezpl .cards,#mMid .ezpl .slots{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #mMid .ezc{min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid var(--blue);background:rgba(61,165,255,.12);color:var(--txt);font-weight:800;font-size:15.5px}#mMid .ezc.sel{background:var(--blue);color:#05182b}#mMid .ezc.used{opacity:.35}
 #mMid .ezs{flex:1;min-width:150px;min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:4px 8px;color:var(--dim);font-size:13.5px;background:rgba(5,10,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#mMid .ezs.on{border-style:solid;border-color:var(--green);color:var(--txt)}#mMid .ezs b{font-size:16.5px;color:var(--green)}#mMid .ezs.tg{border-color:var(--blue);color:var(--txt)}
@@ -444,6 +444,12 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 @keyframes ezbnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-62px)}}.ezbn{animation:ezbnc 1.1s ease-in-out both}
 @keyframes ezjig{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}.ezjg{animation:ezjig .35s ease-in-out infinite}
 @keyframes ezxf{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--w));opacity:0}}.ezx{animation:ezxf 1.2s linear infinite}
+#mMid .mi.nx{box-shadow:0 0 0 2px var(--amber);border-radius:12px;padding:4px 6px}#mMid .mkb.dm{opacity:.5}#mMid .mkb.nx{box-shadow:0 0 0 3px #3fe08a66}#mMid .rem{margin-top:10px;font-size:14px;color:var(--amber);font-weight:800}
+#mMid .ezc.sel{transform:translateY(-4px);box-shadow:0 0 0 3px var(--amber)}#mMid .ezhint{font-size:13px;margin:2px 0 4px}
+#mRight .nxb{position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 12px -4px var(--panel)}
+#mMid .sech{margin:14px 0 2px;padding-top:8px;border-top:2px solid var(--line2);font-size:13px;font-weight:900;color:var(--green)}
+#mMid.ezw .art{min-height:300px;display:flex;align-items:center}#mMid.ezw .art svg{max-height:330px}
+#mMid.ezm.cmp2 .mi{align-items:flex-start}#mMid.ezm.cmp2 .mi .lb,#mMid.ezm.cmp2 .mi label{padding-top:9px}
 </style>
 </head>
 <body>
@@ -1898,8 +1904,8 @@ var Q2E = [
     req: ['처음 양을 골라요. 4칸이나 8칸이에요.', '도우미를 골라요. 없으면 6개월마다 절반, 느리게 도우미면 12개월마다 절반이에요.', '빨리 감기를 누르면 달력이 넘어가면서 게이지가 줄어요. 여름 폭염으로 타이머가 2배 빨라지면 시원한 창고 버튼으로 다시 맞춰요.'],
     inputs: [pick('amt', '처음 양', [[4, '4칸'], [8, '8칸']], { rr: true, lk: function (v) { return p2eN(v, 'ff') > 0; } }),
       pick('hp', '도우미', [['none', '없음 (6개월마다 절반)'], ['neg', '느리게 도우미 (12개월마다 절반)']], { rr: true, lk: function (v) { return p2eN(v, 'ff') > 0; } }),
-      { key: 'ff', type: 'act', label: '빨리 감기', l2: '이어서 빨리 감기', dim: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); }, dis: function (v) { return p2eN(v, 'ff') >= 2; }, when: function (v) { return !!v.amt && !!v.hp; } },
-      { key: 'cool', type: 'act', pri: true, label: '시원한 창고', when: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); } },
+      { key: 'ff', type: 'act', label: '빨리 감기', l2: '이어서 빨리 감기', dis: function (v) { return p2eN(v, 'ff') >= 2; }, when: function (v) { return !!v.amt && !!v.hp; } },
+      { key: 'cool', type: 'act', label: '시원한 창고', when: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); } },
       { key: 'again', type: 'act', label: '처음부터 다시 감기', when: function (v) { return p2eN(v, 'ff') > 0; } }],
     ans: { amt: 8, hp: 'neg', ff: 2, cool: 1, cl: 1 },
     check: function (v) {
@@ -1913,7 +1919,7 @@ var Q2E = [
     req: ['레시피대로 공을 넣어요. 파란 공 N₂와 흰 공 H₂를 골라요.', '공이 원료 방과 제품 방을 오가는 것을 봐요. 양쪽 개수가 숫자로 나와요.', '개수가 멈춘 순간에 균형 버튼을 눌러요.'],
     inputs: [pick('n', '파란 공 N₂', [[1, '1개'], [2, '2개'], [3, '3개']], { rr: true }), pick('h', '흰 공 H₂', [[1, '1개'], [2, '2개'], [3, '3개'], [4, '4개']], { rr: true }),
       { key: 'go', type: 'act', label: '반응기 켜기', l2: '반응기 다시 켜기', when: function (v) { return !!v.n && !!v.h; } },
-      { key: 'eq', type: 'act', label: '균형!', when: function (v) { return p2eN(v, 'go') > 0; } },
+      { key: 'eq', type: 'act', big: true, label: '균형!', when: function (v) { return p2eN(v, 'go') > 0; } },
       pick('q', '균형이 되면 반응이 멈춘 걸까요?', [['o', 'O (멈췄어요)'], ['x', 'X (안 멈췄어요)']], { when: function (v) { return p2eN(v, 'eq') > 0; } })],
     ans: { n: 1, h: 3, go: 1, eq: 1, bt: 4, q: 'x' },
     check: function (v) {
@@ -1962,6 +1968,16 @@ var Q2E = [
     },
     after: '중간 온도, 높은 압력, 철 촉매, 빼내기 켬이 답이에요. 압력을 아주 높게 하면 비용 별이 빠져요. 별 3개로 계약에 성공했어요.' }
 ];
+P2E.pl = function (v, k, n) { var p = String(v && v[k] != null ? v[k] : '').split(','); return p.length === n && p.every(function (x) { return x && x !== '_'; }); };
+Q2E[0].need = function (v) { if (!p2eN(v, 'go')) return { m: '시작 버튼을 눌러 거품을 지켜봐요.', k: 'go' }; if (!P2E.pl(v, 'ord', 3)) return { m: '병 카드를 순서대로 놓아요.', k: 'ord' }; if (!p2eN(v, 'more')) return { m: '30초 더 지켜보기 버튼을 눌러요.', k: 'more' }; if (!v.tr) return { m: '거품이 어떻게 변하는지 골라요.', k: 'tr' }; return null; };
+Q2E[1].need = function (v) { return v.t ? null : { m: '온도 버튼을 골라요.', k: 't' }; };
+Q2E[2].need = function (v) { if (!P2E.pl(v, 'ord', 2)) return { m: '도우미 카드를 두 주문 카드에 놓아요.', k: 'ord' }; if (!(p2eN(v, 'run') > 0 && v.rs === v.ord)) return { m: '가동 버튼을 눌러 거품 양을 확인해요.', k: 'run' }; if (!v.q) return { m: 'O X 퀴즈에 답해요.', k: 'q' }; return null; };
+Q2E[3].need = function (v) { if (!v.amt) return { m: '처음 양을 골라요.', k: 'amt' }; if (!v.hp) return { m: '도우미를 골라요.', k: 'hp' }; if (p2eN(v, 'ff') < 1) return { m: '빨리 감기를 눌러요.', k: 'ff' }; if (p2eN(v, 'ff') < 2) return { m: '이어서 빨리 감기를 눌러요.', k: 'ff' }; return null; };
+Q2E[3].hl = function (v) { var n = Q2E[3].need(v); return n && n.k === 'ff' && p2eN(v, 'ff') === 1 && !p2eN(v, 'cool') ? 'cool' : (n ? n.k : null); };
+Q2E[4].need = function (v) { if (!v.n) return { m: '파란 공 N₂ 개수를 골라요.', k: 'n' }; if (!v.h) return { m: '흰 공 H₂ 개수를 골라요.', k: 'h' }; if (!p2eN(v, 'go')) return { m: '반응기 켜기를 눌러요.', k: 'go' }; if (!p2eN(v, 'eq')) return { m: '개수가 멈춘 순간에 균형! 버튼을 눌러요.', k: 'eq' }; if (!v.q) return { m: 'O X 퀴즈에 답해요.', k: 'q' }; return null; };
+Q2E[5].need = function (v) { if (p2eN(v, 'press') < 1) return { m: '피스톤 꾹 누르기를 눌러요.', k: 'press' }; if (!v.c) return { m: '눌러도 그대로인 반응을 골라요.', k: 'c' }; return null; };
+Q2E[6].need = function (v) { return v.T ? null : { m: '슬라이더를 움직여 온도를 골라요.', k: 'T' }; };
+Q2E[7].need = function (v) { var d = [['t', '온도'], ['p', '압력'], ['c', '도우미'], ['s', '빼내기']].filter(function (x) { return !v[x[0]]; })[0]; if (d) return { m: '다이얼 ' + d[1] + '을 골라요.', k: d[0] }; if (!(p2eN(v, 'run') > 0 && v.rs === [v.t, v.p, v.c, v.s].join('|'))) return { m: '가동 버튼을 눌러 별을 확인해요.', k: 'run' }; return null; };
 var P2E_PART = { id: 'p2e', easy: true, name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형 (쉬운 버전)', short: '반응 속도와 화학 평형 (쉬운 버전)', sub: '보고, 누르고, 맞혀라! 계산 없이 푸는 화학 공장', blurb: '거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요.',
   brief: '당신은 견습 공장 도우미예요. 시나리오는 소독약(과산화수소) 공장에서 시작해 비료(암모니아) 공장까지 이어지고, 난이도는 쉬움이에요. 거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요. 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
   flow: '거품 빠르기 비교, 온도로 빠르게, 도우미로 빠르게나 느리게, 절반 타이머, 왔다 갔다 균형, 누르면 균형 이동, 딱 맞는 조건 찾기',
@@ -1981,6 +1997,7 @@ var P4E = {
 };
 function p4eIn(n, k, l, u, mn, mx, ex) { var o = num(k, l, u, mn, mx); o.ex = ex; return o; }
 function p4eY(k, l) { return pick(k, l, [['up', '빨라져요'], ['no', '그대로예요'], ['dn', '느려져요']]); }
+function p4eSec(o, t) { o.sec = t; return o; }
 function p4eNs(o) { o.noSign = '나오는 열량은 부호 없이 적어요.'; return o; }
 var Q4E = [
   { id: 1, title: '탱크 압력과 공급 가능 여부',
@@ -1995,7 +2012,7 @@ var Q4E = [
       var o = [];
       P4E.CASES.forEach(function (c) {
         var k = c[0], P = c[2], p = parseNum(v['p' + k]), s = v['s' + k], t = c[1].slice(0, 3);
-        o.push(row(t + ' 압력 ' + fmt(p, 3) + ' atm', within(p, P - 0.05, P + 0.05), p < P - 0.05 ? '온도를 켈빈(300 K)으로 바꿨는지 봐요. RT는 24.6이에요.' : '압력은 몰수 · 24.6 ÷ 24.6, 곧 몰수(atm)예요.'));
+        o.push(row(t + ' 압력 ' + fmt(p, 3) + ' atm', within(p, P - 0.05, P + 0.05), p < P - 0.05 ? '온도를 켈빈(300 K)으로 바꿨는지 봐요. RT는 24.6이에요.' : '압력 = 몰수 · 24.6 ÷ 24.6이에요. 그 상태의 몰수를 다시 세어 봐요.'));
         o.push(row(t + ' 공급 판단: ' + P4E.JN[s], s === P4E.judge(P), '1.5 atm 이상 3.0 atm 이하인지 비교해 봐요.'));
       });
       return o;
@@ -2009,7 +2026,7 @@ var Q4E = [
     ans: { x: 0.5, a: 1.5, b: 0.75 },
     check: function (v) {
       var x = parseNum(v.x), a = parseNum(v.a), b = parseNum(v.b);
-      return [row('CO 몰분율 ' + fmt(x, 3), within(x, 0.495, 0.505), 'CO만으로 나누지 않아요. 전체 몰수 6.0 mol로 나눠요.'),
+      return [row('CO 몰분율 ' + fmt(x, 3), within(x, 0.495, 0.505), Math.abs(x - 2 / 3) < 0.01 ? 'N₂도 전체 몰수에 넣어요.' : (x > 0.9 ? '분모는 CO만의 몰수가 아니에요. 모든 기체의 몰수를 더해요.' : '분자는 CO의 몰수, 분모는 모든 기체의 몰수예요.')),
         row('CO 부분 압력 ' + fmt(a, 3) + ' atm', within(a, 1.48, 1.52), '부분 압력은 몰분율에 전체 압력 3.0 atm을 곱해요.'),
         row('O₂ 부분 압력 ' + fmt(b, 3) + ' atm', within(b, 0.74, 0.76), 'O₂의 몰수 1.5를 전체 몰수 6.0으로 나눈 몰분율부터 구해요.')];
     },
@@ -2023,9 +2040,9 @@ var Q4E = [
     ans: { a: 1.5, b: 3.0, c: 2.0, d: 1.5 },
     check: function (v) {
       var a = parseNum(v.a), b = parseNum(v.b), c = parseNum(v.c), d = Number(v.d);
-      return [row('(가) 필요한 O₂ ' + fmt(a, 3) + ' mol', within(a, 1.45, 1.55), 'CO 2 mol에 O₂ 1 mol이에요. 계수비로 절반을 구해요.'),
-        row('(나) 생기는 CO₂ ' + fmt(b, 3) + ' mol', within(b, 2.95, 3.05), 'CO와 CO₂의 계수가 같으니 몰수도 같아요.'),
-        row('(다) 반응하는 CO ' + fmt(c, 3) + ' mol', within(c, 1.95, 2.05), 'O₂가 먼저 다 쓰여요. O₂ 1.0 mol은 CO 2.0 mol과 반응해요.'),
+      return [row('(가) 필요한 O₂ ' + fmt(a, 3) + ' mol', within(a, 1.45, 1.55), '계수비 CO : O₂ = 2 : 1로 O₂의 몰수를 구해요.'),
+        row('(나) 생기는 CO₂ ' + fmt(b, 3) + ' mol', within(b, 2.95, 3.05), '계수비 CO : CO₂로 구해요.'),
+        row('(다) 반응하는 CO ' + fmt(c, 3) + ' mol', within(c, 1.95, 2.05), 'O₂가 먼저 다 쓰여요. 계수비 CO : O₂ = 2 : 1로 계산해요.'),
         row('(라) O₂ 공급 밸브 ' + fmt(d, 1) + ' mol', eq(d, 1.5), 'CO 3.0 mol과 계수비 2 : 1로 맞춰 설정해요.')];
     },
     after: '정답: (가) 1.5 mol, (나) 3.0 mol, (다) 2.0 mol(CO 1.0 mol 남음), (라) 1.5 mol이에요.\n이유: (다)에서는 O₂가 먼저 다 쓰이므로 O₂가 한계 반응물이에요.\n흔한 오답: (다)에서 CO 3.0 mol이 모두 반응한다고 쓰는 것이에요.' },
@@ -2049,13 +2066,13 @@ var Q4E = [
     facts: ['CO(g) + ½O₂(g) → CO₂(g)의 에너지 그래프예요. 반응물과 생성물의 높이 차이는 ΔH = -283 kJ이에요.', '활성화 에너지(Ea)는 촉매 없이 200 kJ, 촉매를 쓰면 120 kJ이에요.', '활성화 에너지(Ea): 반응이 일어나려면 넘어야 하는 에너지 장벽의 높이예요.', '유효 충돌: 에너지가 Ea 이상이고 방향이 맞아 실제 반응으로 이어지는 충돌이에요.'],
     req: ['그래프에서 봉우리 높이(Ea)를 읽어요.', '시작과 끝 높이의 차이(ΔH)를 따로 읽어요.', '촉매를 쓰기 전과 후를 비교해요.'],
     inputs: [pick('a', '촉매를 쓰면 반응이 지나는 길은?', [['new', 'Ea가 더 낮은 새 경로가 생겨요'], ['same', '같은 경로 그대로예요']]), p4eIn(0, 'b', 'Ea가 줄어든 크기', 'kJ', 0, 1000, '50'),
-      pick('c', '촉매를 쓰면 반응 엔탈피 ΔH는?', [['less', '더 작아져요'], ['same', '그대로예요(-283 kJ)'], ['more', '더 커져요']]),
+      pick('c', '촉매를 쓰면 반응 엔탈피 ΔH는?', [['less', '더 작아져요'], ['same', '그대로예요'], ['more', '더 커져요']]),
       pick('d', '같은 온도에서 유효 충돌은?', [['up', 'Ea 이상인 분자 비율이 늘어 유효 충돌이 늘어요'], ['down', '유효 충돌이 줄어요'], ['same', '유효 충돌이 그대로예요']])],
     ans: { a: 'new', b: 80, c: 'same', d: 'up' },
     check: function (v) {
       var b = parseNum(v.b);
       return [row('반응 경로: ' + (v.a === 'new' ? '새 경로가 생겨요' : '같은 경로예요'), v.a === 'new', '촉매는 Ea가 더 낮은 다른 길로 반응이 일어나게 해요.'),
-        row('Ea가 줄어든 크기 ' + fmt(b, 1) + ' kJ', within(b, 79, 81), '두 봉우리 높이의 차이를 구해요. 200에서 120을 빼요.'),
+        row('Ea가 줄어든 크기 ' + fmt(b, 1) + ' kJ', within(b, 79, 81), '두 봉우리 높이(Ea)의 차이를 구해요.'),
         row('반응 엔탈피: ' + { less: '더 작아져요', same: '그대로예요', more: '더 커져요' }[v.c], v.c === 'same', '촉매는 길만 바꿔요. 시작과 끝의 에너지 차이는 변할까요?'),
         row('유효 충돌: ' + { up: '늘어요', down: '줄어요', same: '그대로예요' }[v.d], v.d === 'up', '봉우리가 낮아지면 Ea 이상인 분자 비율이 어떻게 될까요?')];
     },
@@ -2064,14 +2081,14 @@ var Q4E = [
     goal: '두 촉매의 반응 속도를 비교하고, 속도식 v = k[CO]ᵐ[O₂]ⁿ의 차수 m과 n을 구해요.',
     facts: ['가상의 실험 자료예요. 300 K, O₂는 충분히 많아요.', '반응식: 2CO(g) + O₂(g) → 2CO₂(g)', '반응 속도 = (CO 농도 감소 ÷ 걸린 시간) ÷ CO의 계수 2', '반응 차수: 속도가 농도에 얼마나 민감한지 나타내는 지수예요. 반응식의 계수가 아니라 실험으로 정해요.', '농도 그래프(0초, 20초, 40초): 촉매 가 80, 40, 20 mM / 촉매 나 80, 20, 5 mM', '처음 속도 실험(촉매 나): 실험 1은 [CO] 20 mM, [O₂] 20 mM, 속도 1 / 실험 2는 [CO] 40 mM, [O₂] 20 mM, 속도 2 / 실험 3은 [CO] 40 mM, [O₂] 40 mM, 속도 2'],
     req: ['0초에서 20초 평균 속도: 가 (80 - 40) ÷ 20 ÷ 2, 나 (80 - 20) ÷ 20 ÷ 2예요.', '실험 1과 2: [CO]가 2배일 때 속도는 몇 배인지 봐요.', '실험 2와 3: [O₂]가 2배일 때 속도가 변했는지 봐요.'],
-    graph: { xmax: 40, xstep: 20, ymax: 100, ystep: 20, xl: '시간(초), 가상의 실험 자료', yl: 'CO 농도(mM)', lab: true, series: [{ name: '촉매 가', color: '#3da5ff', pts: [[0, 80], [20, 40], [40, 20]] }, { name: '촉매 나', color: '#ffb454', pts: [[0, 80], [20, 20], [40, 5]] }] },
+    graph: { xmax: 40, xstep: 20, ymax: 100, ystep: 20, xl: '시간(초), 가상의 실험 자료', yl: 'CO 농도(mM)', lab: true, series: [{ name: '촉매 가', color: '#3da5ff', lo: -9, pts: [[0, 80], [20, 40], [40, 20]] }, { name: '촉매 나', color: '#ffb454', lo: 18, nolab: [0], pts: [[0, 80], [20, 20], [40, 5]] }] },
     inputs: [p4eIn(0, 'a', '촉매 가의 반응 속도', 'mM/초', 0, 100, '0.5'), p4eIn(0, 'b', '촉매 나의 반응 속도', 'mM/초', 0, 100, '0.5'), p4eIn(0, 'm', 'CO의 차수 m', '', 0, 5, '2'), p4eIn(0, 'n', 'O₂의 차수 n', '', 0, 5, '2'),
       pick('k', '추가 문항: 같은 농도에서 처음 속도(k)는 나가 가의 몇 배일까요? (반감기는 가 20초, 나 10초예요)', [['1', '1배'], ['1.5', '1.5배'], ['2', '2배'], ['4', '4배']])],
     ans: { a: 1, b: 1.5, m: 1, n: 0, k: '2' },
     check: function (v) {
       var a = parseNum(v.a), b = parseNum(v.b), m = parseNum(v.m), n = parseNum(v.n);
-      return [row('촉매 가 ' + fmt(a, 3) + ' mM/초', within(a, 0.95, 1.05), '(80 - 40) ÷ 20 = 2에서 계수 2로 한 번 더 나눠요.'),
-        row('촉매 나 ' + fmt(b, 3) + ' mM/초', within(b, 1.45, 1.55), '(80 - 20) ÷ 20 = 3에서 계수 2로 한 번 더 나눠요.'),
+      return [row('촉매 가 ' + fmt(a, 3) + ' mM/초', within(a, 0.95, 1.05), '농도 감소 ÷ 걸린 시간을 구한 뒤 계수 2로 한 번 더 나눠요.'),
+        row('촉매 나 ' + fmt(b, 3) + ' mM/초', within(b, 1.45, 1.55), '농도 감소 ÷ 걸린 시간을 구한 뒤 계수 2로 한 번 더 나눠요.'),
         row('CO의 차수 ' + fmt(m, 2), eq(m, 1), '실험 1과 2는 O₂ 농도가 같아요. CO가 2배일 때 속도가 몇 배인지 봐요.'),
         row('O₂의 차수 ' + fmt(n, 2), eq(n, 0), '실험 2와 3은 CO 농도가 같아요. O₂가 2배일 때 속도가 변했는지 봐요.'),
         row('추가 문항: 나는 가의 ' + v.k + '배', v.k === '2', '반감기가 짧을수록 k가 커요. 가 20초와 나 10초를 비교해 봐요.')];
@@ -2081,45 +2098,45 @@ var Q4E = [
     goal: '농도, 촉매, 온도가 속도에 주는 영향을 구분하고, 속도 목표를 채우는 운전 조건을 골라요.',
     facts: ['속도 = k[CO]예요(CO에 대해 1차). 기준은 촉매 가, [CO] 20 mM, 300 K의 처음 속도이고 1배로 해요.', '속도 상수 k: 농도와 무관하고 온도와 촉매에 따라 달라지는 값이에요.', '계산은 300 K에서 해요. 온도는 계산하지 않고 영향만 골라요.', '목표: 기준 대비 처음 속도 8배 이상이에요. CO 80 mM은 약 2 atm이라 공급 가능 범위예요.'],
     req: ['계산 문항: 처음 속도는 농도 배수와 촉매 배수에 따라 정해져요.', '온도 영향 문항 6개는 계산 없이 골라요.', '원인 구분 문항 2개를 골라요.', '운전 조건: 처음 속도 = 농도 배수 · 촉매 배수예요.'],
-    inputs: [p4eIn(0, 'a', '[CO]를 20 mM에서 60 mM로 올리면 처음 속도는', '배', 0, 1000, '2.5'), p4eIn(0, 'b', '같은 농도에서 촉매 가를 나로 바꾸면 처음 속도는', '배', 0, 1000, '1.5'),
-      p4eY('t1', '온도 영향 1. 온도를 올리면 속도는?'), pick('t2', '온도 영향 2. 온도를 올리면 활성화 에너지는?', [['lo', '낮아져요'], ['no', '그대로예요(낮추는 것은 촉매)'], ['hi', '높아져요']]),
+    inputs: [p4eSec(p4eIn(0, 'a', '[CO]를 20 mM에서 60 mM로 올리면 처음 속도는', '배', 0, 1000, '2.5'), '계산 문항 (300 K 고정)'), p4eIn(0, 'b', '같은 농도에서 촉매 가를 나로 바꾸면 처음 속도는', '배', 0, 1000, '1.5'),
+      p4eSec(p4eY('t1', '온도 영향 1. 온도를 올리면 속도는?'), '온도 영향 선택 문항 (계산 없음)'), pick('t2', '온도 영향 2. 온도를 올리면 활성화 에너지는?', [['lo', '낮아져요'], ['no', '그대로예요'], ['hi', '높아져요']]),
       pick('t3', '온도 영향 3. 온도를 올리면 반응물과 생성물의 에너지 차이(ΔH)는?', [['hi', '커져요'], ['no', '그대로예요'], ['lo', '작아져요']]),
       pick('t4', '온도 영향 4. 온도를 올리면 빨라지는 이유는?', [['ea', 'Ea가 낮아져요'], ['ec', '에너지가 Ea 이상인 분자 비율이 늘어 유효 충돌이 늘어요'], ['dh', 'ΔH가 커져요']]),
       p4eY('t5', '온도 영향 5. 발열 반응이라도 온도를 올리면 속도는?'), pick('t6', '온도 영향 6. 속도 상수 k는 무엇에 따라 달라지나요?', [['c', '농도'], ['tc', '온도와 촉매'], ['ct', '농도와 온도']]),
-      pick('r1', '원인 구분: 농도를 높이면', [['n', '단위 부피당 분자 수가 늘어 충돌 횟수가 늘어요'], ['e', 'Ea가 낮아져 유효 충돌 비율이 늘어요'], ['k', '속도 상수 k가 커져요']]),
+      p4eSec(pick('r1', '원인 구분: 농도를 높이면', [['n', '단위 부피당 분자 수가 늘어 충돌 횟수가 늘어요'], ['e', 'Ea가 낮아져 유효 충돌 비율이 늘어요'], ['k', '속도 상수 k가 커져요']]), '원인 구분 문항'),
       pick('r2', '원인 구분: 촉매를 쓰면', [['n', '단위 부피당 분자 수가 늘어 충돌 횟수가 늘어요'], ['e', 'Ea가 낮아져 유효 충돌 비율이 늘어요'], ['k', '농도가 높아져요']]),
-      pick('k', '운전 조건 (목표: 처음 속도 8배 이상)', P4E.C7.map(function (x) { return [x[0], x[1]]; }))],
+      p4eSec(pick('k', '운전 조건 (목표: 처음 속도 8배 이상)', P4E.C7.map(function (x) { return [x[0], x[1]]; })), '운전 조건 문항')],
     ans: { a: 3, b: 2, t1: 'up', t2: 'no', t3: 'no', t4: 'ec', t5: 'up', t6: 'tc', r1: 'n', r2: 'e', k: 'nb80' },
     check: function (v) {
-      var a = parseNum(v.a), b = parseNum(v.b), r = P4E.rate(v.k), T = ['up', 'no', 'no', 'ec', 'up', 'tc'], H = ['온도를 올리면 분자의 에너지가 커져서 반응이 빨라져요.', '활성화 에너지를 낮추는 것은 촉매예요. 온도는 Ea를 바꾸지 않아요.', '온도는 시작과 끝의 에너지 차이(ΔH)를 바꾸지 않아요.', '온도를 올리면 에너지가 Ea 이상인 분자 비율이 늘어요. Ea와 ΔH는 그대로예요.', '발열 반응이라도 속도는 온도가 오르면 빨라져요.', 'k는 농도와 무관해요. 온도와 촉매에 따라 달라져요.'],
-        L = ['빨라져요', '그대로예요', '그대로예요', '유효 충돌이 늘어요', '빨라져요', '온도와 촉매'], o = [row('농도 20에서 60 mM: ' + fmt(a, 2) + '배', within(a, 2.95, 3.05), '속도는 CO 농도에 비례해요. 20 mM의 몇 배인지 봐요.'), row('촉매 가에서 나: ' + fmt(b, 2) + '배', within(b, 1.95, 2.05), '촉매 나는 k가 2배예요. 같은 농도에서 속도도 2배예요.')];
+      var a = parseNum(v.a), b = parseNum(v.b), r = P4E.rate(v.k), T = ['up', 'no', 'no', 'ec', 'up', 'tc'], H = ['온도를 올리면 분자의 에너지가 어떻게 되는지 생각해 봐요.', 'Ea를 바꾸는 것이 온도인지 촉매인지 미션 5를 떠올려 봐요.', '미션 4와 5에서 ΔH가 무엇으로 정해졌는지 떠올려 봐요.', '봉우리(Ea)와 ΔH가 그대로인데 속도가 달라지는 이유를 분자의 에너지 분포로 생각해 봐요.', '속도(빠르기)와 발열 여부는 서로 다른 문제예요.', '속도 상수 k의 뜻을 주어진 값에서 다시 읽어 봐요.'],
+        L = ['빨라져요', '그대로예요', '그대로예요', '유효 충돌이 늘어요', '빨라져요', '온도와 촉매'], o = [row('농도 20에서 60 mM: ' + fmt(a, 2) + '배', within(a, 2.95, 3.05), '속도는 CO 농도에 비례해요. 20 mM의 몇 배인지 봐요.'), row('촉매 가에서 나: ' + fmt(b, 2) + '배', within(b, 1.95, 2.05), '같은 농도에서는 속도가 k에 비례해요. 미션 6에서 비교한 두 촉매의 k를 떠올려 봐요.')];
       var lab = function (k, val) { var q = Q4E[6].inputs.filter(function (z) { return z.key === k; })[0], p = q && q.options.filter(function (z) { return String(z[0]) === String(val); })[0]; return p ? p[1] : '고르지 않았어요'; };
       T.forEach(function (x, i) { o.push(row('온도 영향 ' + (i + 1) + ': ' + lab('t' + (i + 1), v['t' + (i + 1)]), v['t' + (i + 1)] === x, H[i])); });
-      o.push(row('농도를 높이면: ' + lab('r1', v.r1), v.r1 === 'n', '농도는 단위 부피당 분자 수를 바꿔요. k는 그대로예요.'));
-      o.push(row('촉매를 쓰면: ' + lab('r2', v.r2), v.r2 === 'e', '촉매는 Ea를 낮춰요. 농도를 바꾸지 않아요.'));
+      o.push(row('농도를 높이면: ' + lab('r1', v.r1), v.r1 === 'n', '농도가 바꾸는 것이 분자 수인지 Ea인지 생각해 봐요.'));
+      o.push(row('촉매를 쓰면: ' + lab('r2', v.r2), v.r2 === 'e', '촉매가 바꾸는 것이 무엇이었는지 미션 5를 떠올려 봐요.'));
       o.push(row('고른 조건이 목표(8배 이상)를 ' + (r >= 8 - 1e-9 ? '채워요' : '못 채워요'), r >= 8 - 1e-9, '농도 배수와 촉매 배수를 곱해서 8배 이상인지 따져 봐요.'));
       return o;
     },
-    after: '정답: 촉매 나, 80 mM이에요. 3배, 2배, 온도 영향은 빨라져요, 그대로, 그대로, 유효 충돌이 늘어요, 빨라져요, 온도와 촉매예요.\n이유: 속도는 농도에 비례하고(1차), 촉매 나는 k가 2배예요. 4 · 2 = 8배라서 목표를 채워요. 가 60 mM은 3배, 가 80 mM은 4배, 나 20 mM은 2배, 나 60 mM은 6배예요.\n흔한 오답: 농도를 높이면 k가 커진다고 고르는 것이에요. k는 그대로이고 속도가 농도에 비례해 커져요.' },
+    after: '정답: 촉매 나, 80 mM이에요. 3배, 2배, 온도 영향은 빨라져요, 그대로, 그대로, 유효 충돌이 늘어요, 빨라져요, 온도와 촉매예요.\n이유: 속도는 농도에 비례하고(1차), 촉매 나는 k가 2배예요. 4 · 2 = 8배라서 목표를 채워요. 온도를 올려도 Ea는 그대로예요(Ea를 낮추는 것은 촉매예요). 가 60 mM은 3배, 가 80 mM은 4배, 나 20 mM은 2배, 나 60 mM은 6배예요.\n흔한 오답: 농도를 높이면 k가 커진다고 고르는 것이에요. k는 그대로이고 속도가 농도에 비례해 커져요.' },
   { id: 8, title: '최종 조건 결정',
     goal: '40초 뒤 남는 CO가 10 % 이하이면서 처음 [CO]가 충분히 높은 조건을 고르고, 남는 비율을 구해요.',
     facts: ['가상의 실험 자료예요. 300 K 고정이에요.', '반감기: 농도가 처음의 절반이 되는 시간이에요. 1차 반응은 반감기가 처음 농도와 무관해요.', '300 K 반감기: 촉매 가 20초, 촉매 나 10초', '남는 비율은 반으로 나누기로 구해요. 반감기 횟수 = 시간 ÷ 반감기예요.', '목표: 40초 뒤 남는 비율 10 % 이하, 처음 [CO] 80 mM 이상(생산량)'],
     req: ['40초 동안 반감기가 몇 번 지나는지 세요.', '100에서 시작해 그 횟수만큼 반으로 나눠요.', '촉매와 처음 농도를 골라요.'],
-    inputs: [pick('c', '촉매', [['a', '촉매 가'], ['b', '촉매 나']]), pick('x', '처음 [CO]', [['40', '40 mM'], ['80', '80 mM']]), p4eIn(0, 'p', '고른 촉매로 40초 뒤 남는 CO의 비율', '%', 0, 100, '6.25'),
-      pick('g', '보강 문항: 촉매 가로 목표를 채우려면 몇 초가 필요할까요?', [['40', '40초 (25 %)'], ['60', '60초 (12.5 %)'], ['80', '80초 (6.25 %)']]),
-      pick('h1', '온도 영향 1. 온도를 300 K보다 올리면 반감기는?', [['sh', '짧아져요'], ['no', '그대로예요'], ['lo', '길어져요']]), pick('h2', '온도 영향 2. 그때 40초 뒤 남는 CO의 비율은?', [['dn', '줄어요'], ['no', '그대로예요'], ['up', '늘어요']]),
-      pick('h3', '온도 영향 3. 안전 때문에 온도를 못 올릴 때 속도를 높이는 방법은?', [['cat', '더 효과적인 촉매 사용'], ['low', '처음 농도 낮추기'], ['time', '운전 시간 줄이기']]), pick('h4', '온도 영향 4. 처음 농도를 높이면 반감기는?', [['sh', '짧아져요'], ['no', '그대로예요(1차 반응)'], ['lo', '길어져요']])],
+    inputs: [p4eSec(pick('c', '촉매', [['a', '촉매 가'], ['b', '촉매 나']]), '선택지 (온도 선택지는 없어요)'), pick('x', '처음 [CO]', [['40', '40 mM'], ['80', '80 mM']]), p4eIn(0, 'p', '고른 촉매로 40초 뒤 남는 CO의 비율', '%', 0, 100, '6.25'),
+      p4eSec(pick('g', '보강 문항: 촉매 가로 목표를 채우려면 몇 초가 필요할까요?', [['40', '40초 (25 %)'], ['60', '60초 (12.5 %)'], ['80', '80초 (6.25 %)']]), '보강 문항'),
+      p4eSec(pick('h1', '온도 영향 1. 온도를 300 K보다 올리면 반감기는?', [['sh', '짧아져요'], ['no', '그대로예요'], ['lo', '길어져요']]), '온도 영향 선택 문항 (계산 없음)'), pick('h2', '온도 영향 2. 그때 40초 뒤 남는 CO의 비율은?', [['dn', '줄어요'], ['no', '그대로예요'], ['up', '늘어요']]),
+      pick('h3', '온도 영향 3. 안전 때문에 온도를 못 올릴 때 속도를 높이는 방법은?', [['cat', '더 효과적인 촉매 사용'], ['low', '처음 농도 낮추기'], ['time', '운전 시간 줄이기']]), pick('h4', '온도 영향 4. 처음 농도를 높이면 반감기는?', [['sh', '짧아져요'], ['no', '그대로예요'], ['lo', '길어져요']])],
     ans: { c: 'b', x: '80', p: 6.25, g: '80', h1: 'sh', h2: 'dn', h3: 'cat', h4: 'no' },
     check: function (v) {
       var r = P4E.remain(v.c), p = parseNum(v.p), ok = r <= 10 + 1e-9;
-      return [row('고른 조건이 남는 비율 목표(10 % 이하)를 ' + (ok ? '채워요' : '못 채워요'), ok, '반감기가 짧은 촉매를 골라요. 40 ÷ 반감기가 반으로 나누는 횟수예요.'),
+      return [row('고른 조건이 남는 비율 목표(10 % 이하)를 ' + (ok ? '채워요' : '못 채워요'), ok, '40초 동안 반감기가 몇 번 지나는지 세어 봐요.'),
         row('처음 [CO] ' + v.x + ' mM', Number(v.x) >= 80, '생산량을 위해 처음 농도는 80 mM 이상이어야 해요.'),
-        row('남는 비율 ' + fmt(p, 3) + ' %', within(p, r * 0.96, r * 1.12), p > 0 && p < r / 20 ? '단위가 %예요. 0.0625가 아니라 6.25처럼 적어요.' : '반으로 나누기를 횟수만큼 해요. 100, 50, 25처럼 이어 가요.'),
-        row('보강 문항: ' + v.g + '초', v.g === '80', '촉매 가는 20초마다 반으로 줄어요. 25 %에서 두 번 더 반으로 나눠 봐요.'),
-        row('온도 영향 1: ' + { sh: '짧아져요', no: '그대로예요', lo: '길어져요' }[v.h1], v.h1 === 'sh', '온도가 오르면 k가 커져서 반감기가 짧아져요.'),
-        row('온도 영향 2: ' + { dn: '줄어요', no: '그대로예요', up: '늘어요' }[v.h2], v.h2 === 'dn', '반감기가 짧아지면 같은 시간에 더 많이 반응해요.'),
-        row('온도 영향 3: ' + { cat: '더 효과적인 촉매 사용', low: '처음 농도 낮추기', time: '운전 시간 줄이기' }[v.h3], v.h3 === 'cat', '온도를 못 올릴 때는 Ea를 더 낮추는 촉매를 써요.'),
-        row('온도 영향 4: ' + { sh: '짧아져요', no: '그대로예요', lo: '길어져요' }[v.h4], v.h4 === 'no', '1차 반응의 반감기는 처음 농도와 무관해요.')];
+        row('남는 비율 ' + fmt(p, 3) + ' %', within(p, r * 0.96, r * 1.12), p > 0 && p < r / 20 ? '단위가 %예요. 0.0625가 아니라 6.25처럼 적어요.' : '100에서 시작해 반으로 나누기를 그 횟수만큼 이어 가요.'),
+        row('보강 문항: ' + v.g + '초', v.g === '80', '10 % 이하가 되는 첫 선택지를 찾아요. 촉매 가는 20초마다 반으로 줄어요.'),
+        row('온도 영향 1: ' + { sh: '짧아져요', no: '그대로예요', lo: '길어져요' }[v.h1], v.h1 === 'sh', '온도가 k에 주는 영향을 떠올려 봐요. k가 커지면 반감기는 어떻게 될까요?'),
+        row('온도 영향 2: ' + { dn: '줄어요', no: '그대로예요', up: '늘어요' }[v.h2], v.h2 === 'dn', '반감기가 바뀌면 40초 동안 반으로 나누는 횟수는 어떻게 될까요?'),
+        row('온도 영향 3: ' + { cat: '더 효과적인 촉매 사용', low: '처음 농도 낮추기', time: '운전 시간 줄이기' }[v.h3], v.h3 === 'cat', 'Ea를 낮추는 것이 무엇이었는지 떠올려 봐요.'),
+        row('온도 영향 4: ' + { sh: '짧아져요', no: '그대로예요', lo: '길어져요' }[v.h4], v.h4 === 'no', '주어진 값의 반감기 설명을 다시 읽어 봐요.')];
     },
     after: '정답: 촉매 나, 80 mM, 6.25 %예요. 보강 문항은 80초예요.\n이유: 40 ÷ 10 = 4번 반으로 나눠요. 100, 50, 25, 12.5, 6.25(%)예요. 촉매 가는 40 ÷ 20 = 2번이라 25 %로 미달이에요. 촉매 가로 10 % 이하가 되려면 정확히는 약 66초가 필요하고, 보강 문항의 80초가 그 뒤의 첫 선택지예요. 처음 농도를 40 mM에서 80 mM로 올려도 남는 비율은 같지만 반응한 양은 37.5 mM에서 75 mM로 2배가 돼요.\n흔한 오답: 6.25 대신 0.0625를 입력하는 것이에요. 단위가 %예요.' }
 ];
@@ -2189,7 +2206,9 @@ function inputError(w, values) {
   return '';
 }
 function evalQ(q, values, ev, cx) {
-  var w = view(q, ev, cx), bad = inputError(w, values);
+  var w = view(q, ev, cx), nd = w.need && w.need(values), bad;
+  if (nd) return { invalid: true, msg: '남은 단계: ' + nd.m, pass: false, rows: [] }; // 쉬운 버전: 아직 안 한 단계가 있으면 다음 단계만 알려 줘요
+  bad = inputError(w, values);
   if (bad) return { invalid: true, msg: bad, pass: false, rows: [] };
   if (w.needTrial && cx && cx.trials && !cx.trials.length) return { invalid: true, msg: '시험 가동을 한 번 이상 돌려 본 뒤에 시제품을 만들 수 있어요.', pass: false, rows: [] }; // 형식 오류라 미달로 안 세요
   var rows = w.check(values, ev || null, cx);
@@ -2882,8 +2901,8 @@ function mAct(k){if(!mr||mBusy||mph!=='edit'||mBlocked())return null;var q=mView
 function ezPv(i){var pv=String(mvals[i.key]==null?'':mvals[i.key]).split(',');return pv.length===i.slots.length?pv:i.slots.map(function(){return '_';});}
 function ezSel(){$$('#mMid [data-pc]').forEach(function(b){b.classList.toggle('sel',b.dataset.pc.split(':')[1]===EZ.sel);});$$('#mMid .ezs').forEach(function(b){b.classList.toggle('tg',!!EZ.sel);});}
 function ezInput(i,k,v){
-  if(i.type==='act'){var dn=+mvals[i.key]>0;return '<button class="btn '+(i.pri?'':'gh ')+'ezb'+(dn?' on':'')+(i.dim&&i.dim(mvals)?' dm':'')+'" data-a="'+k+'"'+(i.dis&&i.dis(mvals)?' disabled':'')+'>'+gh(dn&&i.l2?i.l2:i.label)+'</button>';}
-  if(i.type==='place'){var pv=ezPv(i);return '<div class="mi ezpl"><div class="lb">'+gh(i.label)+'</div><div class="cards">'+i.cards.map(function(c){var u=!i.reuse&&pv.indexOf(c[0])>=0;return '<button class="ezc'+(EZ.sel===c[0]?' sel':'')+(u?' used':'')+'" data-pc="'+k+':'+gh(c[0])+'"'+(u?' disabled':'')+'>'+gh(c[1])+'</button>';}).join('')+'</div><div class="slots">'+i.slots.map(function(s,x){var c=pv[x]!=='_'?i.cards.filter(function(y){return y[0]===pv[x];})[0]:null;return '<button class="ezs'+(c?' on':'')+'" data-ps="'+k+':'+x+'"><span>'+gh(s)+'</span>'+(c?'<b>'+gh(c[1])+'</b>':'')+'</button>';}).join('')+'</div></div>';}
+  if(i.type==='act'){var dn=+mvals[i.key]>0;return '<button class="btn '+(i.pri?'':'gh ')+'ezb'+(dn?' on':'')+(i.big?' big':'')+(i.dim&&i.dim(mvals)?' dm':'')+'" data-a="'+k+'"'+(i.dis&&i.dis(mvals)?' disabled':'')+'>'+gh(dn&&i.l2?i.l2:i.label)+'</button>';}
+  if(i.type==='place'){var pv=ezPv(i);return '<div class="mi ezpl" data-pl="'+k+'"><div class="lb">'+gh(i.label)+'</div><div class="cards">'+i.cards.map(function(c){var u=!i.reuse&&pv.indexOf(c[0])>=0;return '<button class="ezc'+(EZ.sel===c[0]?' sel':'')+(u?' used':'')+'" data-pc="'+k+':'+gh(c[0])+'"'+(u?' disabled':'')+'>'+gh(c[1])+'</button>';}).join('')+'</div><div class="dim ezhint">카드를 누른 다음 칸을 눌러요</div><div class="slots">'+i.slots.map(function(s,x){var c=pv[x]!=='_'?i.cards.filter(function(y){return y[0]===pv[x];})[0]:null;return '<button class="ezs'+(c?' on':'')+'" data-ps="'+k+':'+x+'"><span>'+gh(s)+'</span>'+(c?'<b>'+gh(c[1])+'</b>':'')+'</button>';}).join('')+'</div></div>';}
   return '<div class="mi sl ezrg"><label for="mi_'+k+'">'+gh(i.label)+' <b id="ezo_'+k+'">'+gh(v!=null&&i.ticks?i.ticks[v-1]:'')+'</b></label><input type="range" id="mi_'+k+'" data-r="'+k+'" min="'+i.min+'" max="'+i.max+'" step="1" value="'+gh(v==null?i.min:v)+'"><div class="ezk">'+i.ticks.map(function(t,x){return '<span>'+(x+1)+'칸</span>';}).join('')+'</div></div>';}
 function ezWire(lock){var q=mView();
   $$('#mMid [data-a]').forEach(function(b){if(lock||b.disabled){b.disabled=true;return;}b.onclick=function(){mAct(b.dataset.a);};});
@@ -2903,7 +2922,7 @@ function mClear(){aeOff();labOff();ezClear();EZ.sel=null;
 function mBegin(id,quiet){var p=MI.partById(id);if(!p)return null;if(st)resetUi();mClear();$('#start').classList.remove('show');mr=MI.newRun(p);if(p.lab||RTH[p.id])labStart();else mEnter();$('#mOv').classList.add('show');if(!quiet)mBrief();return mr;}
 function mBrief(){var p=mr.part,n=p.quests.length;
   $('#mBriefBox').innerHTML='<div class="logo" style="font-size:26px">의뢰 브리핑</div><h2>'+gh(p.name)+'</h2><p>'+gh(p.brief)+'</p>'+(p.flow?'<div class="rule"><b>핵심 흐름</b> '+gh(p.flow)+'</div>':'')+(p.easyRules?'<div class="rule"><b>쉬운 버전 규칙</b><br>'+p.easyRules.map(gh).join('<br>')+'</div>':'')+
-   (p.lab?'<div class="rule"><b>장소 5곳, 100점 만점이에요.</b> 점수는 장소마다 5점, 20점, 25점, 25점, 25점이에요. 틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎이고, 통과해야 다음 장소가 열려요. <b>60점 이상이면 프로젝트 성공</b>이에요.</div><div class="rule">장소를 통과하면 연구 포인트를 받고, 포인트가 모이면 다음 장소가 열려요. 화면 왼쪽 아래 조이스틱이나 방향키로 걷고, 장소 앞에서 열기 버튼이나 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요.</div>':'<div class="rule"><b>미션 '+n+'개, 100점 만점이에요.</b> 통과한 미션 수로 계산해요. 미션은 '+(p.easy?'보고, 누르고, 맞히는 순서로 풀어요. 틀려도 점수는 깎이지 않아요.':'개발, 품질 검증, 한 번 수정 순서로 풀어요.')+' <b>60점 이상이면 승인</b>이에요.'+(p.events?' 마지막 미션에서는 이벤트가 하나 생겨요.':'')+'</div>'+(ROOM?'<div class="rule">맵 '+mr.part.chapters.length+'개를 차례로 걸어 다녀요. 맵마다 미션 장소가 2곳씩 있어요. 화면 왼쪽 아래 조이스틱이나 방향키로 걷고, 장소 앞에서 열기 버튼이나 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요. 미션은 순서대로 하나씩 열려요. 맵의 장소를 모두 끝내면 오른쪽 문이 열려서 다음 맵으로 갈 수 있어요.</div>':''))+
+   (p.lab?'<div class="rule"><b>장소 5곳, 100점 만점이에요.</b> 점수는 장소마다 5점, 20점, 25점, 25점, 25점이에요. 틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎이고, 통과해야 다음 장소가 열려요. <b>60점 이상이면 프로젝트 성공</b>이에요.</div><div class="rule">장소를 통과하면 연구 포인트를 받고, 포인트가 모이면 다음 장소가 열려요. 화면 왼쪽 아래 조이스틱이나 방향키로 걷고, 장소 앞에서 열기 버튼이나 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요.</div>':'<div class="rule"><b>미션 '+n+'개, 100점 만점이에요.</b> 통과한 미션 수로 계산해요. 미션은 '+(p.card?'문제 카드를 보고 한 줄 암산으로 풀어요. 틀려도 점수는 깎이지 않아요.':(p.easy?'보고, 누르고, 맞히는 순서로 풀어요. 틀려도 점수는 깎이지 않아요.':'개발, 품질 검증, 한 번 수정 순서로 풀어요.'))+' <b>60점 이상이면 승인</b>이에요.'+(p.events?' 마지막 미션에서는 이벤트가 하나 생겨요.':'')+'</div>'+(ROOM?'<div class="rule">맵 '+mr.part.chapters.length+'개를 차례로 걸어 다녀요. 맵마다 미션 장소가 2곳씩 있어요. 화면 왼쪽 아래 조이스틱이나 방향키로 걷고, 장소 앞에서 열기 버튼이나 E 키로 미션을 열어요. 화면을 누르면 그곳까지 걸어가요. 미션은 순서대로 하나씩 열려요. 맵의 장소를 모두 끝내면 오른쪽 문이 열려서 다음 맵으로 갈 수 있어요.</div>':''))+
    '<div class="bt"><button class="btn gh" id="mBriefBack">처음 화면으로</button><button class="btn" id="mBriefGo">시작하기</button></div>';
   $('#mBrief').classList.add('show');$('#mBriefBack').onclick=mHome;$('#mBriefGo').onclick=function(){sfx('done');$('#mBrief').classList.remove('show');};$('#mBriefGo').focus();}
 function mHome(){mClear();$('#start').classList.add('show');syncStart();}
@@ -2922,6 +2941,12 @@ function mLeft(){if(mr.part.card){mLeftCard(mView());return;}var q=mView(),ch=MI
    (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+
    (mr.items.length?'<h4>보유 아이템</h4><div>'+mr.items.map(function(x){return '<span class="mon">'+gh(x)+'</span>';}).join('')+'</div>':'')+
    (q.system?'<h4>이 미션에 쓰는 시스템</h4><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>':'');}
+function ezHl(){if(!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,k=q.hl?q.hl(mvals):(nd?nd.k:null),mk=$('#mMk'),e;
+  $$('#mMid .nx').forEach(function(x){x.classList.remove('nx');});
+  if(mk)mk.classList.toggle('dm',!!nd);
+  if(!k){if(mk&&!nd)mk.classList.add('nx');return;}
+  e=$('#mMid [data-a="'+k+'"]');if(e){e.classList.add('nx');return;}
+  e=$('#mMid [data-pl="'+k+'"]')||$('#mMid [data-r="'+k+'"]')||$('#mMid [data-k="'+k+'"]');if(e){e=e.closest('.mi')||e;e.classList.add('nx');}}
 function mLeftCard(q){var ch=MI.chapterAt(mr.part,mr.idx),bx=function(t,a){return '<div class="cbox"><b>'+t+'</b>'+a.map(function(f){return '<p>'+gh(f)+'</p>';}).join('')+'</div>';};
   $('#mLeft').innerHTML=(ch?'<div class="kick">챕터 '+ch.n+'. '+gh(ch.name)+'</div>':'')+'<h2>'+gh(q.title)+'</h2>'+bx('목표',[q.goal])+bx('주어진 값과 공식',q.facts)+bx('풀이 순서',q.req.map(function(r,i){return (i+1)+'. '+r;}));}
 function mGraph(g,ov){
@@ -2930,7 +2955,7 @@ function mGraph(g,ov){
   for(i=0;i<=g.xmax+1e-9;i+=g.xstep)o+='<text x="'+X(i)+'" y="'+(y1+16)+'" font-size="11" fill="#8da2ba" text-anchor="middle">'+i+'</text>';
   o+='<text x="4" y="12" font-size="12" fill="#9fb4cf">'+gh(g.yl)+'</text><text x="'+x1+'" y="'+(y1+34)+'" font-size="12" fill="#9fb4cf" text-anchor="end">'+gh(g.xl)+'</text>';
   g.series.forEach(function(s){o+='<path d="'+s.pts.map(function(p,k){return (k?'L':'M')+X(p[0])+' '+Y(p[1]);}).join('')+'" fill="none" stroke="'+s.color+'" stroke-width="3"/>';
-    s.pts.forEach(function(p){o+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+s.color+'"/>'+(g.lab?'<text x="'+X(p[0])+'" y="'+(Y(p[1])-9)+'" font-size="12" fill="#eef4fb" text-anchor="middle">'+p[1]+'</text>':'');});});
+    s.pts.forEach(function(p,pi){o+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+s.color+'"/>'+(g.lab&&!(s.nolab&&s.nolab.indexOf(pi)>=0)?'<text x="'+X(p[0])+'" y="'+(Y(p[1])+(s.lo==null?-9:s.lo))+'" font-size="12" fill="#eef4fb" text-anchor="middle">'+p[1]+'</text>':'');});});
   (g.marks||[]).forEach(function(m){o+='<line x1="'+X(m.x)+'" x2="'+X(m.x)+'" y1="'+y0+'" y2="'+y1+'" stroke="#eef4fb" stroke-width="2" stroke-dasharray="5 4"/><text x="'+X(m.x)+'" y="'+(y0-6)+'" font-size="11" fill="#eef4fb" text-anchor="middle">'+gh(m.label)+'</text>';});
   return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+gh(g.yl)+' 그래프">'+o+(ov||'')+'</svg><div class="lgd">'+g.series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+gh(s.name)+'</span>';}).join('')+'</div></div>';}
 // ---------- 미션 그림 (코드로 그린 SVG). 미션 글에 이미 나온 장치와 낱말만 쓰고, 입력값에 따라 CSS 전환으로 움직여요. 값 계산은 엔진의 MISSION.live 가 해요 ----------
@@ -3068,15 +3093,15 @@ var EZs=function(cx,cy,r){var d='',i,a,q;for(i=0;i<10;i++){a=-Math.PI/2+i*Math.P
 // 1. 거품 경주
 T['p2e.1']={vb:176,s:[0,1,2].map(function(b){var k='abc'[b],x=12+b*142;return '<rect x="'+(x+22)+'" y="44" width="20" height="20" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="'+(x+4)+'" y="62" width="56" height="70" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'
     +bar('lq'+k,x+7,65,50,64,L,6,.5)+[0,1,2].map(function(j){return '<circle id="a_bb'+k+j+'" class="ezbub" cx="'+(x+18+j*13)+'" cy="'+(122-j*3)+'" r="3.5" fill="'+W+'" style="display:none"/>';}).join('')
-    +tx(x+77,54,'거품',D,'middle',10)+ezv('g'+k,10,x+70,132,14,6,1.2)+[0,1,2,3].map(function(w){return bar('hb'+k+w,x+92+w*11,60,8,72,A,1,.9);}).join('')+ln(x+90,133,x+134,133,B,2)
-    +tx(x+32,150,MI.p2e.BN[k],W,'middle',13)+tx(x+112,150,'10초마다',D,'middle',10);}).join('')+tx(217,22,'',A,'middle',16,'clk'),
-  u:function(m){var go=+m.go>0,more=+m.more>0,fin=more?3:0,ez=EZ.act,show=function(w,del){['a','b','c'].forEach(function(k){var bu=EZB.BUB[k],n=go?bu[w]:0,i;ezf('g'+k,10,n,L,del?.22:0);
-        for(i=0;i<4;i++){O('hb'+k+i,'transitionDelay','0s');sc('hb'+k+i,go&&i<=w?bu[i]/10:0);}
+    +ezv('g'+k,10,x+72,132,16,6,1.2)+'<g id="a_hg'+k+'" class="tr" style="opacity:0">'+[0,1,2,3].map(function(w){return bar('hb'+k+w,x+98+w*10,60,8,72,A,1,.9);}).join('')+ln(x+96,133,x+138,133,B,2)+'</g>'
+    +tx(x+32,152,MI.p2e.BN[k],W,'middle',14);}).join('')+tx(217,18,'',A,'middle',16,'clk')+tx(217,38,'병 옆 눈금: 10초 동안 생긴 거품',W,'middle',12.5,'lg1')+tx(217,172,'',A,'middle',12.5,'lg2'),
+  u:function(m){var go=+m.go>0,more=+m.more>0,fin=more?3:0,ez=EZ.act,show=function(w,del,hist){['a','b','c'].forEach(function(k){var bu=EZB.BUB[k],n=go?bu[w]:0,i;ezf('g'+k,10,n,L,del?.22:0);O('hg'+k,'opacity',go&&hist?1:0);
+        for(i=0;i<4;i++){O('hb'+k+i,'transitionDelay','0s');sc('hb'+k+i,go&&hist&&i<=w?bu[i]/10:0);}
         sc('lq'+k,go?[.9,.8,.62,.48][w]:1);
-        for(i=0;i<3;i++){O('bb'+k+i,'display',go&&i<Math.ceil(n/3)?'':'none');ezp('bb'+k+i,'--d',(3.4-n*.28)+'s');}});};
-    if(ez==='more'){show(0,0);X('clk','10초');[1,2,3].forEach(function(w){ezT(function(){show(w,0);X('clk',(w+1)*10+'초');},w*750);});return;}
-    if(ez==='go'){show(0,1);var s;for(s=0;s<=10;s++)(function(s){ezT(function(){X('clk',s+'초');},s*220);})(s);return;}
-    show(fin,0);X('clk',go?(more?'40초':'10초'):'시작을 눌러요');}};
+        for(i=0;i<3;i++){O('bb'+k+i,'display',go&&i<Math.ceil(n/3)?'':'none');ezp('bb'+k+i,'--d',(3.4-n*.28)+'s');}});X('lg2',hist?'주황 막대: 10초마다 생긴 거품':'');};
+    if(ez==='more'){show(0,0,true);X('clk','10초');[1,2,3].forEach(function(w){ezT(function(){show(w,0,true);X('clk',(w+1)*10+'초');},w*750);});return;}
+    if(ez==='go'){show(0,1,false);var s;for(s=0;s<=10;s++)(function(s){ezT(function(){X('clk',s+'초');},s*220);})(s);return;}
+    show(fin,0,more);X('clk',go?(more?'40초':'10초'):'시작을 눌러요');}};
 // 2. 따뜻한 방 실험
 T['p2e.2']={vb:196,s:thermo('tm',26,34,126)+tx(26,166,'온도',W,'middle',12)+'cnwh'.split('').map(function(k,i){return '<rect class="tr" id="a_cr'+k+'" x="'+(66+i*88)+'" y="4" width="82" height="26" rx="13" fill="'+P+'" stroke="'+B+'" stroke-width="2"/>'+tx(107+i*88,22,'',W,'middle',12,'ch'+k);}).join('')
     +'<path d="M176 160 C204 160 206 78 232 78 C258 78 262 160 290 160" fill="'+A+'" fill-opacity=".22" stroke="'+D+'" stroke-width="3"/>'+tx(232,70,'언덕',D,'middle',11)+ln(60,160,176,160,B,3)
@@ -3102,7 +3127,7 @@ T['p2e.3']={vb:176,s:[0,1].map(function(k){var x=8+k*214,h='M'+x+' 96 H'+(x+40)+
     [0,1].forEach(function(k){var v=o[k],ok=SC[v]!=null;O('hl'+k,'transform','scaleY('+(ok?SC[v]:1)+')');O('hl'+k,'opacity',ok?1:.4);X('hn'+k,ok?NM[v]:'카드를 놓아 봐요');
       ezf('gs'+k,10,run&&ok?GA[v]:0,run&&ok&&GA[v]>=6?G:L,EZ.act==='run'?.18:0);X('gt'+k,run&&ok?TX[v]:'');});}};
 // 4. 절반 타이머 유통기한
-T['p2e.4']={vb:176,s:ezv('c',8,34,148,48,11,2)+ln(26,122,96,122,A,2.5,null,' stroke-dasharray="5 4"')+tx(102,126,'출하 기준 2칸',A,'start',11)+tx(58,164,'소독약',D,'middle',11)
+T['p2e.4']={vb:176,s:ezv('c',8,34,148,48,11,2)+ln(26,122,96,122,A,2.5,null,' stroke-dasharray="5 4"')+tx(90,120,'출하 기준',A,'start',11)+tx(90,134,'2칸',A,'start',11)+tx(58,164,'소독약',D,'middle',11)
     +'<rect x="150" y="44" width="124" height="74" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><path d="M150 54 a10 10 0 0 1 10 -10 H264 a10 10 0 0 1 10 10 V62 H150Z" fill="'+R+'"/>'+tx(212,58,'달력',W,'middle',12)+tx(212,102,'0개월',W,'middle',24,'mo')
     +'<circle cx="338" cy="80" r="32" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+ln(338,80,338,54,A,3,'hd',' style="transform-origin:338px 80px"')+'<circle cx="338" cy="80" r="4" fill="'+W+'"/>'+tx(338,128,'타이머',D,'middle',11)+tx(338,144,'',A,'middle',11,'hl')
     +tx(212,150,'',W,'middle',15,'rd')+'<g id="a_hot" class="tr" style="opacity:0"><rect x="120" y="8" width="212" height="26" rx="13" fill="'+R+'"/>'+tx(226,26,'',W,'middle',13,'ht')+'</g>',
@@ -3117,11 +3142,11 @@ T['p2e.4']={vb:176,s:ezv('c',8,34,148,48,11,2)+ln(26,122,96,122,A,2.5,null,' str
 // 5. 왔다 갔다 균형 찾기
 T['p2e.5']={vb:200,s:'<rect x="14" y="44" width="170" height="104" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="250" y="44" width="170" height="104" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(99,38,'원료 방 (N₂, H₂)',W,'middle',13)+tx(335,38,'제품 방 (NH₃)',W,'middle',13)
     +[0,1,2,3,4,5,6,7].map(function(i){return ezBall('lb'+i,36+(i%4)*30,(i<4?62:84),i%4===0?L:W,7);}).join('')+[0,1,2,3,4,5].map(function(i){return ezBall('rb'+i,276+(i%3)*40,(i<3?64:88),'#b57cff',8);}).join('')
-    +tx(99,134,'',W,'middle',22,'nr')+tx(335,134,'',W,'middle',22,'np')
+    +tx(99,140,'',W,'middle',30,'nr')+tx(335,140,'',W,'middle',30,'np')
     +[0,1,2,3].map(function(j){return '<circle id="a_xf'+j+'" class="ezx" cx="184" cy="'+(64+j*16)+'" r="5" fill="'+A+'" style="--w:66px;animation-delay:'+(j*.3)+'s;display:none"/>';}).join('')+[0,1].map(function(j){return '<circle id="a_xr'+j+'" class="ezx" cx="250" cy="'+(72+j*24)+'" r="5" fill="#b57cff" style="--w:-66px;animation-delay:'+(.15+j*.4)+'s;display:none"/>';}).join('')
     +tx(217,166,'',W,'middle',12,'rf')+tx(217,184,'',W,'middle',12,'rr')+tx(14,18,'레시피: 파란 공 N₂ 1개에 흰 공 H₂ 3개',A,'start',12.5)+tx(420,18,'',D,'end',12,'tk')+tx(217,114,'',G,'middle',22,'bl'),
   u:function(m){var q=EZB.EQ,go=+m.go>0,eq=+m.eq>0,t0=m.t0,cn=+m.n||0,ch=+m.h||0,rn=cn||1,rh=ch||3,ef=Math.min(rn,rh/3)*4/(rn+rh),tot=6*(rn+rh),i,
-      sh=function(k){var np=Math.round(q.p[k]*ef),nr=tot-2*np,f=Math.round(q.f[k]*ef),r=Math.round(q.r[k]*ef);O('nr','fontSize','22px');X('nr',nr+'개');X('np',np+'개');X('rf','원료 방에서 제품 방으로 '+f+'개/초');X('rr','제품 방에서 원료 방으로 '+r+'개/초');
+      sh=function(k){var np=Math.round(q.p[k]*ef),nr=tot-2*np,f=Math.round(q.f[k]*ef),r=Math.round(q.r[k]*ef);O('nr','fontSize','30px');X('nr',nr+'개');X('np',np+'개');X('rf','원료 방에서 제품 방으로 '+f+'개/초');X('rr','제품 방에서 원료 방으로 '+r+'개/초');
         for(i=0;i<8;i++)O('lb'+i,'opacity',i<Math.ceil(nr/3)?1:.12);for(i=0;i<6;i++)O('rb'+i,'opacity',i<np?1:.12);
         for(i=0;i<4;i++)O('xf'+i,'display',i<Math.ceil(f/2)?'':'none');for(i=0;i<2;i++)O('xr'+i,'display',i<Math.ceil(r/2)?'':'none');};
     for(i=0;i<8;i++)O('lb'+i,'fill',i<cn?L:W);
@@ -3159,8 +3184,11 @@ T['p4e.1']={vb:158,s:'<rect x="24" y="30" width="120" height="90" rx="14" fill="
   +tx(196,138,'0',D)+tx(324,138,'4 atm',D)+tx(260,152,'공급 가능 범위는 1.5 atm 이상 3.0 atm 이하',G,'middle',11)
   +ln(260,120,260,70,A,4,'nd',' style="transform-origin:260px 120px;opacity:.4"')+'<circle cx="260" cy="120" r="5" fill="'+W+'"/>'+tx(260,46,'',A,'middle',14,'pv'),
   u:function(m){var p=!ng(m.pc)?m.pc:(!ng(m.pb)?m.pb:m.pa),w=!ng(m.pc)?'4.0 mol':(!ng(m.pb)?'1.0 mol':'2.0 mol');O('nd','opacity',ng(p)?.4:1);rot('nd',ng(p)?-90:cl(p/4,0,1)*180-90);X('tn',ng(p)?'2.0 mol':w);X('pv',ng(p)?'':p+' atm');}};
-T['p4e.2']=T['p4.2'];
-T['p4e.3']=Object.assign({},T['p4.3'],{s:T['p4.3'].s.replace('2CO + O₂ = 2CO₂','2CO(g) + O₂(g) → 2CO₂(g)')});
+T['p4e.2']={vb:162,s:[['CO','3.0 mol',40],['O₂','1.5 mol',100],['N₂','1.5 mol',160]].map(function(r){return '<rect x="'+(r[2]-26)+'" y="20" width="52" height="56" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(r[2],45,r[0],W,'middle',14)+tx(r[2],64,r[1],D,'middle',11);}).join('')+ln(40,80,40,96,B,3)+ln(100,80,100,96,B,3)+ln(160,80,160,96,B,3)
+  +'<rect x="16" y="96" width="170" height="44" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(101,115,'혼합 탱크',W,'middle',12)+tx(101,131,'6.0 mol, 3.0 atm',D,'middle',11)
+  +'<line x1="236" x2="420" y1="124" y2="124" stroke="'+B+'" stroke-width="3"/>'+[['xb','내','몰분율',262],['pa','CO','부분 압력',330],['pb','O₂','부분 압력',398]].map(function(r){return bar(r[0],r[3]-18,24,36,100,r[0]==='xb'?G:L,4,.85)+tx(r[3],138,r[1],D,'middle',10.5)+tx(r[3],151,r[2],D,'middle',10.5);}).join(''),
+  u:function(m){sc('xb',ng(m.x)?0:m.x);sc('pa',ng(m.a)?0:m.a/3);sc('pb',ng(m.b)?0:m.b/3);}};
+T['p4e.3']=Object.assign({},T['p4.3'],{s:T['p4.3'].s.replace('2CO + O₂ = 2CO₂','2CO(g) + O₂(g) → 2CO₂(g)')+tx(217,92,'',D,'middle',12.5,'ph'),u:function(m){T['p4.3'].u(m);X('ph',ng(m.a)&&ng(m.b)&&ng(m.c)&&ng(m.d)?'값을 넣으면 막대가 채워져요':'');}});
 T['p4e.4']={vb:174,s:[['C(s) + O₂(g)',22],['CO(g) + ½O₂(g)',54],['CO₂(g)',122]].map(function(r,i){return '<line x1="30" x2="'+(i===1?200:170)+'" y1="'+r[1]+'" y2="'+r[1]+'" stroke="'+B+'" stroke-width="3"/>'+tx(i===1?210:180,r[1]+4,r[0],W,'start',13);}).join('')
   +ln(60,22,60,54,D,3)+tx(54,42,'-111 kJ',D,'end',11)+ln(100,54,100,122,D,3,'p2',' style="opacity:.5"')+tx(94,92,'-283 kJ',A,'end',12)+ln(140,22,140,122,D,3,'p1',' style="opacity:.5"')+tx(134,72,'-394 kJ',D,'end',11)
   +tx(24,148,'경로 가: C(s)에서 CO₂(g)로 곧바로',L,'start',12)+tx(24,166,'경로 나: C(s)에서 CO(g)를 거쳐 CO₂(g)로',A,'start',12),
@@ -3168,23 +3196,25 @@ T['p4e.4']={vb:174,s:[['C(s) + O₂(g)',22],['CO(g) + ½O₂(g)',54],['CO₂(g)'
 T['p4e.5']={vb:192,s:'<line x1="40" y1="84" x2="236" y2="84" stroke="'+B+'" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="205" y1="169" x2="236" y2="169" stroke="'+B+'" stroke-width="1.5" stroke-dasharray="4 4"/>'
   +'<path d="M14 84 H40 C70 84 80 24 120 24 C160 24 175 169 205 169 H225" fill="none" stroke="'+D+'" stroke-width="3" stroke-linecap="round"/>'
   +'<path id="a_lo" class="tr" d="M14 84 H40 C70 84 84 48 120 48 C156 48 175 169 205 169 H225" fill="none" stroke="'+A+'" stroke-width="3" stroke-linecap="round"/>'
-  +tx(120,16,'Ea 200 kJ',D,'middle',11)+tx(120,42,'Ea 120 kJ',A,'middle',11)+tx(14,100,'반응물',D,'start',10.5)+tx(225,186,'생성물',D,'end',10.5)
+  +tx(244,16,'회색 선: 촉매 없음, Ea 200 kJ',D,'start',11.5)+tx(244,34,'주황 선: 촉매, Ea 120 kJ',A,'start',11.5)+tx(14,102,'반응물',D,'start',10.5)+tx(225,186,'생성물',D,'end',10.5)
   +ln(236,86,236,167,G,3)+tx(244,130,'ΔH = -283 kJ',G,'start',11.5)
-  +bar('dh',340,50,30,80,G,4,.8)+tx(355,150,'반응 엔탈피',D,'middle',10)+bar('ec',390,50,30,80,L,4,.8)+tx(405,150,'유효 충돌',D,'middle',10)+tx(380,40,'촉매',A,'middle',12),
-  u:function(m){O('lo','opacity',m.a==='same'?.25:1);sc('dh',{less:.5,same:.8,more:1}[m.c]||0);sc('ec',{up:1,same:.6,down:.3}[m.d]||0);}};
-T['p4e.6']=T['p4.6'];
+  +'<g id="a_bx" class="tr" style="opacity:0">'+bar('dh',340,50,30,80,G,4,.8)+tx(355,150,'반응 엔탈피',D,'middle',10)+bar('ec',390,50,30,80,L,4,.8)+tx(405,150,'유효 충돌',D,'middle',10)+'</g>',
+  u:function(m){O('lo','opacity',m.a==='same'?.25:1);O('bx','opacity',m.c||m.d?1:0);sc('dh',{less:.5,same:.8,more:1}[m.c]||0);sc('ec',{up:1,same:.6,down:.3}[m.d]||0);}};
+T['p4e.6']={vb:156,s:tx(14,12,'처음 속도(상대값), 촉매 나, 가상의 실험 자료',D,'start',11.5)+[[1,'실험 1','CO 20 mM, O₂ 20 mM'],[2,'실험 2','CO 40 mM, O₂ 20 mM'],[2,'실험 3','CO 40 mM, O₂ 40 mM']].map(function(r,i){var cx=[80,217,354][i],h=r[0]*40;return '<rect x="'+(cx-24)+'" y="'+(108-h)+'" width="48" height="'+h+'" rx="3" fill="'+L+'"/>'+tx(cx,102-h,String(r[0]),W,'middle',14)+tx(cx,126,r[1],W,'middle',12)+tx(cx,141,r[2],D,'middle',10.5);}).join('')+ln(30,108,420,108,B,3),u:function(){}};
 T['p4e.7']={vb:156,s:'<rect x="30" y="20" width="90" height="100" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+bar('cf',33,23,84,94,L,8,.55)+tx(75,138,'처음 CO 농도',D,'middle',11)+tx(75,152,'',W,'middle',12,'cl')
   +'<circle id="a_ck" class="tr" cx="190" cy="70" r="30" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(190,76,'',W,'middle',20,'cn')+tx(190,138,'촉매',D,'middle',11)
-  +[['xa','내 농도 배수',300],['xb','내 촉매 배수',380]].map(function(r){return bar(r[0],r[2]-16,24,32,100,r[0]==='xa'?G:A,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join(''),
-  u:function(m){var k=MI.p4e.C7.filter(function(x){return x[0]===m.k;})[0];sc('cf',k?k[3]/80:0);X('cl',k?k[3]+' mM':'');X('cn',k?(k[2]===1?'가':'나'):'');O('ck','fill',k?(k[2]===1?L:A):P);sc('xa',ng(m.a)?0:cl(m.a/8,0,1));sc('xb',ng(m.b)?0:cl(m.b/8,0,1));}};
+  +[['xa','내 농도 배수',300],['xb','내 촉매 배수',380]].map(function(r){return bar(r[0],r[2]-16,24,32,100,r[0]==='xa'?G:A,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join('')+tx(217,12,'',D,'middle',11.5,'bs'),
+  u:function(m){var k=MI.p4e.C7.filter(function(x){return x[0]===m.k;})[0],b=k||['base','',1,20];sc('cf',b[3]/80);X('cl',(k?'':'기준 ')+b[3]+' mM');X('cn',b[2]===1?'가':'나');O('ck','fill',b[2]===1?L:A);X('bs',k?'':'기준 조건: 촉매 가, 20 mM(속도 1배)');sc('xa',ng(m.a)?0:cl(m.a/8,0,1));sc('xb',ng(m.b)?0:cl(m.b/8,0,1));}};
 T['p4e.8']={s:'<rect x="40" y="20" width="110" height="100" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+bar('rc',44,24,102,92,A,10,.45)+bar('fd',44,24,102,92,G,10,.35)+tx(95,138,'반응기',D,'middle',11)
-  +tx(250,50,'촉매 가: 반감기 20초',L,'start',12)+'<circle id="a_cg" class="tr" cx="232" cy="46" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(250,84,'촉매 나: 반감기 10초',A,'start',12)+'<circle id="a_cn" class="tr" cx="232" cy="80" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(250,120,'300 K 고정, 가상의 실험 자료',D,'start',11),
-  u:function(m){O('rc','fill',m.c==='a'?L:A);sc('rc',m.c?1:0);sc('fd',ng(m.x)?0:m.x/80);O('cg','fill',m.c==='a'?L:P);O('cn','fill',m.c==='b'?A:P);}};
+  +tx(250,50,'촉매 가: 반감기 20초',L,'start',12)+'<circle id="a_cg" class="tr" cx="232" cy="46" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(250,84,'촉매 나: 반감기 10초',A,'start',12)+'<circle id="a_cn" class="tr" cx="232" cy="80" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(250,120,'300 K 고정, 가상의 실험 자료',D,'start',11)+tx(95,64,'',D,'middle',11.5,'ph')+tx(95,82,'',D,'middle',11.5,'ph2'),
+  u:function(m){X('ph',m.c||!ng(m.x)?'':'촉매와 처음 농도를');X('ph2',m.c||!ng(m.x)?'':'고르면 채워져요');O('rc','fill',m.c==='a'?L:A);sc('rc',m.c?1:0);sc('fd',ng(m.x)?0:m.x/80);O('cg','fill',m.c==='a'?L:P);O('cn','fill',m.c==='b'?A:P);}};
+
 return T;
 })();
 function mArtBox(A){return (A&&A.s?'<div class="art"><svg viewBox="0 0 434 '+(A.vb||150)+'" width="100%" aria-hidden="true">'+A.s+'</svg></div>':'')+(A&&A.ro?'<div class="lv" id="mLv"></div>':'');}
 function mLive(){var q=mView(),A=ART[mr.part.id+'.'+q.id];if(!A)return;var r=MI.live(mr.part.id,q.id,mvals,mr.ev),lv=$('#mLv');if(!r)return;if(lv)lv.textContent=mph==='edit'&&(q.liveAny||!MI.inputError(q,mvals))?r.line:'';if(A.u)A.u(r.m,mr.ev,mph,mr.sim);}
-function mInput(i){
+function mInput(i){var h=i.sec&&(!i.when||i.when(mvals))?'<div class="sech">'+gh(i.sec)+'</div>':'';return h+mInput0(i);}
+function mInput0(i){
   var v=mvals[i.key],k=gh(i.key);
   if(i.when&&!i.when(mvals))return '';
   if(i.type==='act'||i.type==='place'||i.type==='rng')return ezInput(i,k,v);
@@ -3192,8 +3222,8 @@ function mInput(i){
   if(i.type==='num')return '<div class="mi"><label for="mi_'+k+'">'+gh(i.label)+'</label><div class="nr"><input type="text" inputmode="decimal" autocomplete="off" id="mi_'+k+'" data-k="'+k+'" value="'+gh(v==null?'':v)+'" placeholder="'+(i.ex?'예: '+gh(i.ex)+(i.unit?' '+gh(i.unit):''):'쉼표 없이 숫자')+'"><span class="u">'+gh(i.unit)+'</span></div></div>';
   var lk=(i.lockOnSim&&mr.sim)||(i.lk&&i.lk(mvals));return '<div class="mi'+(i.rr?' tg':'')+'"><div class="lb">'+gh(i.label)+'</div><div class="opts">'+i.options.map(function(o){if(lk)return '<button class="pill lk'+(String(v)===String(o[0])?' on':'')+'" disabled aria-disabled="true" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';if(o[2])return '<button class="pill lk" disabled aria-disabled="true" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'<small>'+gh(o[2])+'</small></button>';return '<button class="pill'+(v!=null&&String(v)===String(o[0])?' on':'')+'" data-k="'+k+'" data-v="'+gh(o[0])+'">'+gh(o[1])+'</button>';}).join('')+'</div></div>';}
 function mMid(){ezClear();var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q.id];
-  $('#mMid').className=mr.part.card?'mpn cmp ezm p4m':mr.part.easy?'mpn cmp cmp2 ezm':q.lines?'mpn cmp':(mr.part.id==='p4'||mr.part.id==='p2'?'mpn cmp cmp2'+(mr.part.id==='p2'&&(q.id===8||q.id===1||q.id===5)?' cmp3':''):'mpn');$('#mMid').innerHTML='<h3>'+(mr.part.easy?'실험대':'개발')+'</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(function(){var gr=q.gf?q.gf(mvals,MI.cx(mr)):q.graph;return gr?mGraph(gr,A&&A.g):(q.gf?'<div class="gp ph">'+gh(q.gph)+'</div>':'');})()+mArtBox(A)+q.inputs.map(mInput).join('')+
-   (lock?'':((q.trial||q.simBtn)?'<div class="bts">':'')+(q.trial?'<button class="btn gh trb" id="mTr"'+(MI.TRIALS-mr.trialN<=0?' disabled':'')+'>'+mTrBtn()+'</button>':'')+(q.simBtn?'<button class="btn gh trb" id="mSim">'+gh(q.simBtn.label)+'</button>':'')+'<button class="btn mkb" id="mMk">'+(mr.part.easy?(mr.tries?'다시 확인하기':'확인하기'):(mr.tries?'고친 시제품 만들기':'시제품 만들기'))+'</button>'+((q.trial||q.simBtn)?'</div>':''));
+  $('#mMid').className=mr.part.card?'mpn cmp ezm p4m':mr.part.easy?'mpn cmp cmp2 ezm'+(mr.part.id==='p2e'?' ezw':''):q.lines?'mpn cmp':(mr.part.id==='p4'||mr.part.id==='p2'?'mpn cmp cmp2'+(mr.part.id==='p2'&&(q.id===8||q.id===1||q.id===5)?' cmp3':''):'mpn');$('#mMid').innerHTML='<h3>'+(mr.part.easy?'실험대':'개발')+'</h3>'+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(function(){var gr=q.gf?q.gf(mvals,MI.cx(mr)):q.graph;return gr?mGraph(gr,A&&A.g):(q.gf?'<div class="gp ph">'+gh(q.gph)+'</div>':'');})()+mArtBox(A)+q.inputs.map(mInput).join('')+
+   (lock?'':((q.trial||q.simBtn)?'<div class="bts">':'')+(q.trial?'<button class="btn gh trb" id="mTr"'+(MI.TRIALS-mr.trialN<=0?' disabled':'')+'>'+mTrBtn()+'</button>':'')+(q.simBtn?'<button class="btn gh trb" id="mSim">'+gh(q.simBtn.label)+'</button>':'')+(mr.part.easy&&q.need&&q.need(mvals)?'<div class="rem">남은 단계: '+gh(q.need(mvals).m)+'</div>':'')+'<button class="btn mkb" id="mMk">'+(mr.part.easy?(mr.tries?'다시 확인하기':'확인하기'):(mr.tries?'고친 시제품 만들기':'시제품 만들기'))+'</button>'+((q.trial||q.simBtn)?'</div>':''));
   $$('#mMid [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
     var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
@@ -3202,7 +3232,7 @@ function mMid(){ezClear();var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q
   $$('#mMid [data-d]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.d;mvals[k+'_d']=e.value;delete mvals[k];slUp(k);mLive();};});
   $$('#mMid [data-decl]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){mDeclare(b.dataset.decl);};});
   var mk=$('#mMk');if(mk)mk.onclick=mMake;var tb=$('#mTr');if(tb)tb.onclick=mTrial;var sb=$('#mSim');if(sb)sb.onclick=mSim;
-  if(mr.part.easy)ezWire(lock);
+  if(mr.part.easy){ezWire(lock);ezHl();}
   if(A){var sv=$('#mMid .art svg'),ar=$('#mMid .art'),nt=mr.part.easy&&(!EZ.act||EZ.act==='cool'||EZ.act==='again')&&ar;if(nt)ar.classList.add('nt');if(sv)sv.getBoundingClientRect();mLive();if(nt){if(sv)sv.getBoundingClientRect();ar.classList.remove('nt');}}}
 function slUp(k){var d=mvals[k+'_d'],o=$('#mo_'+k),s=$('#ms_'+k),q=mView(),u=(q.inputs.filter(function(x){return x.key===k;})[0]||{}).unit||'';if(o)o.textContent=d==null?'-':d;if(s)s.textContent=mvals[k]!=null?'선언한 시각 '+mvals[k]+u:'아직 선언 전이에요';}
 // 슬라이더 값 확정: 옮기기만 한 값(키_d)은 표시선만 움직이고, 선언 버튼을 눌러야 제출 값(키)이 돼요
@@ -3232,10 +3262,10 @@ function mTrial(){
 function mApply(r){
   if(r.invalid){note(r.msg);mRight();return r;}
   var s0=JX.sc();mshown=r;mph=r.pass?'passed':(r.retry?'fail1':'fail2');sfx(r.pass?'good':(r.retry?'bad':'fail'));
-  mTop();mMid();mRight();if(r.pass){burst($('#mScore'));JX.pass('#mRight .qr','#mRight .res.ok',s0);}else JX.miss('#mRight .qr.no');return r;}
+  mTop();mMid();mRight();if(r.pass){burst($('#mScore'));var nb=$('#mNx');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest'});JX.pass('#mRight .qr','#mRight .res.ok',s0);}else JX.miss('#mRight .qr.no');return r;}
 function mMake(){
   if(!mr||mBusy||mph!=='edit'||mBlocked())return;
-  var bad=MI.inputError(mView(),mvals);if(bad){note(bad);return;}if(mView().needTrial&&!mr.trialLog.length){note('시험 가동을 한 번 이상 돌려 본 뒤에 만들 수 있어요.');return;}
+  var nd0=mr.part.easy&&mView().need?mView().need(mvals):null;if(nd0){note('남은 단계: '+nd0.m);return;}var bad=MI.inputError(mView(),mvals);if(bad){note(bad);return;}if(mView().needTrial&&!mr.trialLog.length){note('시험 가동을 한 번 이상 돌려 본 뒤에 만들 수 있어요.');return;}
   sfx('start');mBusy=true;var mk=$('#mMk');if(mk)mk.disabled=true;
   $('#mRight').innerHTML='<h3>'+(mr.part.easy?'결과 확인':'품질 검증')+'</h3><p class="dim">'+(mr.part.easy?'확인하는 중이에요.':'시제품을 검증하는 중이에요.')+'</p>';
   var run=mr;setTimeout(function(){mBusy=false;if(mr!==run)return;mApply(MI.submit(mr,mvals));},calm()?0:600);}
@@ -3315,10 +3345,11 @@ var LDY=560,LDX=[55,1345];
 var EQB={lab:[[60,215,345,140],[920,195,95,160],[190,170,780,150],[225,65,290,290],[855,90,330,165]],
  fac:[[265,130,490,230],[755,140,130,220],[455,60,340,300],[1095,80,210,280],[885,105,250,150],[380,30,380,360],[140,80,230,300],[720,60,230,320]],
  gas:[[460,70,220,250],[1160,80,180,135],[735,60,225,260],[135,75,300,225],[975,105,225,145],[600,20,180,390],[100,270,350,110],[820,270,470,110]]},AEB=[960,50,300,250];
+EQB.gas4e=EQB.gas.slice();EQB.gas4e[5]=[600,56,180,354]; // 파트 4 쉬운 버전: 6번 장소 틀을 아래로 내려 지도 제목과 안 겹치게 해요
 function eqStand(b){return {x:Math.round(b[0]+b[2]/2),y:lcl(b[1]+b[3]+70,450,740)};}
 function eqW(t,px){var c=eqW.c||(eqW.c=document.createElement('canvas').getContext('2d')),w;c.font='800 '+px+'px '+getComputedStyle(document.body).fontFamily;w=c.measureText(t).width;return (w>0?w:t.length*px)*1.05;}
 // 이름표 크기와 자리: 장비 위(위쪽이 좁으면 아래)에 두고, 같은 쪽에서 겹치면 서로 밀어내요
-function eqLay(a){a.forEach(function(o){var b=o.b;o.w=Math.ceil(Math.max(eqW(o.title,17)+(o.num!=null?44:26),o.hint?eqW(o.hint,13)+26:0));o.cx=b[0]+b[2]/2;o.up=b[1]>=118;o.yt=o.up?b[1]-46:b[1]+b[3]+12;});
+function eqLay(a){a.forEach(function(o){var b=o.b;o.w=Math.ceil(Math.max(eqW(o.title,17)+(o.num!=null?44:26)+(o.pad||0),o.hint?eqW(o.hint,13)+26:0));o.cx=b[0]+b[2]/2;o.up=b[1]>=118;o.yt=o.up?b[1]-46:b[1]+b[3]+12;});
   a.slice().sort(function(p,q){return p.cx-q.cx;}).forEach(function(o,k,t){var p=t[k-1],d;if(p&&p.up===o.up&&(d=p.cx+p.w/2+10-(o.cx-o.w/2))>0){p.cx-=d/2;o.cx+=d/2;}});
   a.forEach(function(o){o.cx=lcl(o.cx,o.w/2+8,1392-o.w/2);});return a;}
 // 장소 하나: 장비 테두리, 서는 자리 표시, 이름표, 상태 배지. o={i,b,title,num,hint,w,cx,up,yt,fl}
@@ -3338,7 +3369,7 @@ function lmDone(k){return LM.maps[k].st.every(function(i){return labDone(i);});}
 function lmInit(){var t=ROOM?ROOM.th:'lab',f;
   LM.maps=ROOM?mr.part.chapters.map(function(c,k){var s=[],i;for(i=c.from;i<=c.to;i++)s.push(i);return {name:c.name,img:t+(k+1),st:s};})
    :[['접수·계산 구역',[0,1]],['용액 제조실',[2]],['품질 검사실',[3,4]]].map(function(a,k){return {name:a[0],img:t+(k+1),st:a[1]};});
-  LM.S=[];LM.maps.forEach(function(m){m.st.forEach(function(i){LM.S[i]=eqStand(EQB[t][i]);});});
+  LM.S=[];LM.maps.forEach(function(m){m.st.forEach(function(i){LM.S[i]=eqStand(EQB[ROOM&&ROOM.eq||t][i]);});});
   f=lmOf(ROOM?mr.idx:mr.lab.done.indexOf(false));LM.k=Math.max(0,f);}
 function lmDoor(d){var x=LDX[d>0?1:0],a=d>0?'M-8 -92 l16 16 l-16 16':'M8 -92 l-16 16 l16 16';
   return '<g class="dr" id="lDoor'+(d>0?'R':'L')+'" data-d="'+d+'" transform="translate('+x+' '+LDY+')" tabindex="0" role="button" aria-label="'+(d>0?'다음 장소로 가는 문':'앞 장소로 가는 문')+'">'
@@ -3365,10 +3396,10 @@ function rmEnsure(){if(ROOM&&LB.win<0)rmShow(mr.idx);}
 function labRoomHtml(){
   var o='<svg viewBox="0 0 1400 796" width="1400" height="796" id="lSvg" role="group" aria-label="'+(ROOM?'공장':'연구실')+'"><defs><linearGradient id="lDg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35e0e8" stop-opacity=".06"/><stop offset="1" stop-color="#35e0e8" stop-opacity=".6"/></linearGradient></defs>'
    +'<g id="lBg" pointer-events="none" aria-hidden="true"><image id="lMapImg" href="art/'+LM.maps[LM.k].img+'.jpg" x="0" y="0" width="1400" height="796" preserveAspectRatio="xMidYMid slice"/></g>';
-  LM.maps.forEach(function(m){o+=eqLay(m.st.map(function(i){return {i:i,b:EQB[ROOM?ROOM.th:'lab'][i],num:i+1,fl:!!ROOM,title:ROOM?mr.part.quests[i].title:MI.lab.PLACES[i],hint:ROOM?(i?'앞 미션을 먼저 끝내요':''):(MI.lab.NEED[i]?'연구 포인트 '+MI.lab.NEED[i]+' 필요':'')};})).map(eqHtml).join('');});
+  LM.maps.forEach(function(m){o+=eqLay(m.st.map(function(i){return {i:i,b:EQB[ROOM?ROOM.eq:'lab'][i],pad:ROOM&&mr.part.id==='p4e'?18:0,num:i+1,fl:!!ROOM,title:ROOM?mr.part.quests[i].title:MI.lab.PLACES[i],hint:ROOM?(i?'앞 미션을 먼저 끝내요':''):(MI.lab.NEED[i]?'연구 포인트 '+MI.lab.NEED[i]+' 필요':'')};})).map(eqHtml).join('');});
   return o+lmDoor(-1)+lmDoor(1)+'<g id="lMapLb" pointer-events="none"></g><g id="lDust"></g><g id="lAv"><g id="lPad" pointer-events="none"><ellipse cx="0" cy="17" rx="50" ry="16" fill="#35e0e8" opacity=".14"/><ellipse cx="0" cy="17" rx="46" ry="14" fill="#061222" stroke="#35e0e8" stroke-width="3"/><ellipse cx="0" cy="17" rx="32" ry="9" fill="none" stroke="#35e0e8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/></g><ellipse cx="0" cy="18" rx="19" ry="6" fill="#000" opacity=".4"/><g id="lAvS"><g id="lAvB"><g id="lAvF"><g class="lch">'+labChar()+'</g></g></g></g></g></svg><div id="lFd"></div>';}
 function labStart(){
-  var ov=$('#mOv'),th=RTH[mr.part.id];ROOM=th?{th:th,ent:-1}:null;ov.classList.add('lr');
+  var ov=$('#mOv'),th=RTH[mr.part.id];ROOM=th?{th:th,eq:mr.part.id==='p4e'?'gas4e':th,ent:-1}:null;ov.classList.add('lr');
   if(!ROOM)mr.lab=MI.lab.newState();
   lmInit();
   if(!$('#lRoom'))ov.insertAdjacentHTML('beforeend','<div id="lRoom"></div><div id="lWin"></div>');
