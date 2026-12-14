@@ -1303,7 +1303,149 @@ var LIVE = {
   'p4.7': function (v) { return mk({ a: nm(v, 'a'), b: nm(v, 'b'), c: pk(v, 'c'), k: pk(v, 'k') }, []); },
   'p4.8': function (v) { return mk({ c: pk(v, 'c'), t: pk(v, 't') === '' ? null : Number(v.t), x: pk(v, 'x') === '' ? null : Number(v.x), h: pk(v, 'h') }, []); }
 };
+for (var qi = 1; qi <= 8; qi++) LIVE['p2e.' + qi] = function (v) { return mk(Object.assign({}, v), []); }; // 쉬운 버전 그림은 입력값을 그대로 받아 움직여요
 function live(pid, qid, v, ev) { var f = LIVE[pid + '.' + qid]; return f ? f(v || {}, ev || null) : null; }
+
+// ---------- 파트 2 쉬운 버전 (id p2e). 계획서-파트2-쉬운버전.md 그대로: 시스템 4개, 미션 8개, 계산 없음, 힌트 카드, 무제한 재도전(점수를 깎지 않아요). 어려운 버전(p2)은 건드리지 않아요 ----------
+var P2E = {
+  CNT: { c: 2, n: 3, w: 6, h: 9 }, TN: { c: '차가움', n: '보통', w: '따뜻', h: '뜨거움' }, GOALN: 6,   // 미션 2: 온도별로 언덕을 넘는 공 수, 목표 6개
+  BUB: { a: [3, 2, 1, 1], b: [8, 5, 3, 2], c: [5, 3, 2, 1] }, BN: { a: '가 병', b: '나 병', c: '다 병' },  // 미션 1: 10초마다 거품 게이지 칸 수(10칸 중). 나, 다, 가 순서로 빨라요
+  SP: [1, 3, 6, 8, 10], YD: [10, 8, 6, 3, 1], GREEN: 5, TL: ['250도', '350도', '400~450도', '500도', '600도'],   // 미션 7: 5칸 슬라이더의 속도와 생산량 게이지(10칸 중), 5칸 이상이 초록
+  PUSH: [3, 5, 7, 9, 10], GOALP: 7,                                                                    // 미션 6: 피스톤을 누른 횟수별 제품 게이지 칸, 목표 7칸
+  EQ: { tick: 0.8, p: [0, 2, 4, 5, 6, 6, 6, 6, 6, 6], f: [8, 6, 5, 4, 3, 3, 3, 3, 3, 3], r: [0, 1, 2, 3, 3, 3, 3, 3, 3, 3], eqAt: 4, win: 3 },  // 미션 5: 제품 공 수, 정반응과 역반응 속도(개/초). 4번째 칸(3.2초)부터 숫자가 멈추고 3초 안에 눌러요
+  left: function (amt, hp, cool, ff) {                                                                 // 미션 4: 빨리 감기 횟수(ff)에 따른 남은 양(칸). 12개월까지 한 번, 24개월까지 두 번. 12개월 뒤 폭염이 오고 시원한 창고를 안 쓰면 반감기가 절반이에요
+    var h = hp === 'neg' ? 12 : 6, m = ff >= 2 ? 24 : (ff >= 1 ? 12 : 0), x = (Number(amt) || 0) * Math.pow(0.5, Math.min(m, 12) / h);
+    if (m > 12) x *= Math.pow(0.5, 12 / (cool ? h : h / 2));
+    return x;
+  },
+  at: function (amt, hp, cool, t) { var h = hp === 'neg' ? 12 : 6, a = Number(amt) || 0; return t <= 12 ? a * Math.pow(0.5, t / h) : a * Math.pow(0.5, 12 / h) * Math.pow(0.5, (t - 12) / (cool ? h : h / 2)); },
+  stars: function (v) {                                                                                // 미션 8: 별 3개. 생산량, 속도, 비용
+    var tY = { low: 3, mid: 2, high: 0 }[v.t], pY = { n: 0, h: 1, x: 2 }[v.p], pC = { n: 0, h: 1, x: 4 }[v.p], tS = { low: 0, mid: 2, high: 3 }[v.t], fe = v.c === 'fe', on = v.s === 'on';
+    return { prod: tY + pY + (on ? 2 : 0) >= 5, speed: tS + (fe ? 2 : 0) >= 4, cost: pC + (fe ? 1 : 0) + (on ? 1 : 0) <= 3 };
+  },
+  fmt: function (x) { return x < 1 ? '1칸 미만' : (Math.round(x * 10) / 10) + '칸'; }
+};
+function p2eN(v, k) { return Number(v && v[k]) || 0; }
+function p2ePl(v, k) { return String(v && v[k] != null ? v[k] : '').split(','); }
+var Q2E = [
+  { id: 1, title: '거품 경주', hint: '같은 시간 동안 거품이 많이 생기면 빠른 반응이야!',
+    goal: '소독약 병 3개 중 어느 병이 가장 빨리 분해되는지 알아내야 해요.',
+    req: ['시작 버튼을 누르면 병 3개에서 10초 동안 거품이 올라와요.', '거품 게이지를 보고 빠른 순서대로 병 카드를 놓아요.', '30초를 더 지켜보고, 거품이 점점 많아지는지 줄어드는지 골라요.'],
+    inputs: [{ key: 'go', type: 'act', label: '시작 (10초 동안 거품 보기)', l2: '다시 보기' },
+      { key: 'ord', type: 'place', label: '빠른 순서대로 병 카드를 놓아요', slots: ['가장 빠른 병', '두 번째', '가장 느린 병'], cards: [['a', '가 병'], ['b', '나 병'], ['c', '다 병']], when: function (v) { return p2eN(v, 'go') > 0; } },
+      { key: 'more', type: 'act', label: '30초 더 지켜보기', when: function (v) { return p2eN(v, 'go') > 0; } },
+      pick('tr', '거품이 점점 어떻게 되나요?', [['up', '점점 많아져요'], ['same', '계속 그대로예요'], ['down', '점점 줄어들어요']], { when: function (v) { return p2eN(v, 'more') > 0; } })],
+    ans: { go: 1, ord: 'b,c,a', more: 1, tr: 'down' },
+    check: function (v) {
+      var o = p2ePl(v, 'ord'), nm = o.map(function (k) { return P2E.BN[k]; }).join(', ');
+      return [row('시작 버튼으로 10초 동안 거품 보기', p2eN(v, 'go') > 0, '먼저 시작 버튼을 눌러서 거품을 지켜봐요.'),
+        row('빠른 순서: ' + nm, o.join() === 'b,c,a', '거품이 많이 생긴 병이 더 빨리 분해돼요. 거품 게이지 칸 수를 다시 비교해 봐요.'),
+        row('30초 더 지켜보기', p2eN(v, 'more') > 0, '30초 더 지켜보기 버튼을 눌러서 거품이 어떻게 변하는지 봐요.'),
+        row('거품의 변화: ' + { up: '점점 많아져요', same: '계속 그대로예요', down: '점점 줄어들어요' }[v.tr], v.tr === 'down', '남은 소독약이 줄어들면 거품도 줄어들어요. 10초마다 막대가 어떻게 변하는지 봐요.')];
+    },
+    after: '거품(산소)이 많이 생긴 나 병이 가장 빠르고, 다 병과 가 병이 그다음이에요. 시간이 지나 남은 소독약이 줄어들수록 거품도 줄어들어요.' },
+  { id: 2, title: '따뜻한 방 실험', hint: '따뜻하면 공이 신나서 언덕을 더 많이 넘어!',
+    goal: '10초 안에 공 6개를 언덕 너머로 보내야 분해가 끝나요.',
+    req: ['온도 버튼을 골라요. 차가움, 보통, 따뜻, 뜨거움이 있어요.', '언덕을 넘는 공의 개수를 자동으로 세어 줘요.', '목표를 채우는 가장 낮은 온도를 찾아요.'],
+    inputs: [pick('t', '온도', [['c', '차가움'], ['n', '보통'], ['w', '따뜻'], ['h', '뜨거움']], { rec: 'tried' })],
+    ans: { t: 'w' },
+    check: function (v) {
+      var n = P2E.CNT[v.t];
+      return [row('고른 온도 ' + P2E.TN[v.t] + ': 넘은 공 ' + n + '개', v.t === 'w', n < P2E.GOALN ? '공이 6개에 못 미쳐요. 더 따뜻한 온도를 골라 봐요.' : '공 6개는 넘었지만 더 낮은 온도로도 돼요. 가장 낮은 온도를 찾아요.')];
+    },
+    star: function (v) { return v.t === 'w'; },
+    after: '언덕 높이는 그대로예요. 따뜻하면 언덕을 넘을 만큼 힘센 공이 많아져요. 가장 낮은 온도로 성공해서 전기를 아낀 보너스로 별 1개를 받았어요.' },
+  { id: 3, title: '빠르게 도우미, 느리게 도우미', hint: '빠르게 도우미는 언덕을 낮추고, 느리게 도우미는 언덕을 높여. 도우미는 일이 끝나도 그대로 남아!',
+    goal: '"빨리 거품 내 주세요"(산소 발생기) 주문과 "오래 보관하게 해 주세요"(약국 소독약) 주문이 동시에 들어왔어요.',
+    req: ['도우미 카드(빠르게, 없음, 느리게)를 주문 카드에 놓아요.', '언덕 그림이 낮아지거나 높아지는 것을 봐요.', '가동 버튼을 누르고 거품 양으로 결과를 확인해요.'],
+    inputs: [{ key: 'ord', type: 'place', label: '도우미 카드를 주문 카드에 놓아요', reuse: true, slots: ['(가) 빨리 거품 내 주세요', '(나) 오래 보관하게 해 주세요'], cards: [['pos', '빠르게 도우미'], ['none', '도우미 없음'], ['neg', '느리게 도우미']] },
+      { key: 'run', type: 'act', label: '가동 (거품 양 확인)', when: function (v) { return p2ePl(v, 'ord').every(function (x) { return x === 'pos' || x === 'none' || x === 'neg'; }) && p2ePl(v, 'ord').length === 2; } },
+      pick('q', '도우미는 반응이 끝나면 사라져요. 맞을까요?', [['o', 'O (맞아요)'], ['x', 'X (아니에요)']], { when: function (v) { return p2eN(v, 'run') > 0; } })],
+    ans: { ord: 'pos,neg', run: 1, rs: 'pos,neg', q: 'x' },
+    check: function (v) {
+      var o = p2ePl(v, 'ord'), N = { pos: '빠르게 도우미', none: '도우미 없음', neg: '느리게 도우미' };
+      return [row('(가) 산소 발생기: ' + N[o[0]], o[0] === 'pos', '산소를 빨리 만들려면 언덕을 낮춰 주는 빠르게 도우미가 필요해요.'),
+        row('(나) 약국 소독약: ' + N[o[1]], o[1] === 'neg', '오래 보관하려면 반응을 늦추는 느리게 도우미가 필요해요.'),
+        row('가동해서 거품 양 확인', p2eN(v, 'run') > 0 && v.rs === v.ord, '가동 버튼을 눌러서 지금 카드의 거품 양을 확인해 봐요.'),
+        row('O X 퀴즈: ' + (v.q === 'x' ? 'X' : 'O'), v.q === 'x', '도우미는 일이 끝나도 그대로 남아 있어요.')];
+    },
+    after: '산소 발생기에는 언덕을 낮추는 빠르게 도우미(정촉매), 소독약에는 언덕을 높이는 느리게 도우미(부촉매)를 써요. 도우미는 반응이 끝나도 사라지지 않고 그대로 남아요.' },
+  { id: 4, title: '절반 타이머 유통기한', hint: '타이머가 한 번 울릴 때마다 남은 양이 딱 절반이 돼!',
+    goal: '소독약이 24개월 뒤에도 2칸 이상 남아 있어야 출하할 수 있어요.',
+    req: ['처음 양을 골라요. 4칸이나 8칸이에요.', '도우미를 골라요. 없으면 6개월마다 절반, 느리게 도우미면 12개월마다 절반이에요.', '빨리 감기를 누르면 달력이 넘어가면서 게이지가 줄어요. 여름 폭염으로 타이머가 2배 빨라지면 시원한 창고 버튼으로 다시 맞춰요.'],
+    inputs: [pick('amt', '처음 양', [[4, '4칸'], [8, '8칸']], { rr: true, lk: function (v) { return p2eN(v, 'ff') > 0; } }),
+      pick('hp', '도우미', [['none', '없음 (6개월마다 절반)'], ['neg', '느리게 도우미 (12개월마다 절반)']], { rr: true, lk: function (v) { return p2eN(v, 'ff') > 0; } }),
+      { key: 'ff', type: 'act', label: '빨리 감기', l2: '이어서 빨리 감기', dis: function (v) { return p2eN(v, 'ff') >= 2; }, when: function (v) { return !!v.amt && !!v.hp; } },
+      { key: 'cool', type: 'act', label: '시원한 창고', when: function (v) { return p2eN(v, 'ff') === 1 && !p2eN(v, 'cool'); } },
+      { key: 'again', type: 'act', label: '처음부터 다시 감기', when: function (v) { return p2eN(v, 'ff') > 0; } }],
+    ans: { amt: 8, hp: 'neg', ff: 2, cool: 1, cl: 1 },
+    check: function (v) {
+      var r = P2E.left(v.amt, v.hp, p2eN(v, 'cl') > 0, p2eN(v, 'ff')), rc = P2E.left(v.amt, v.hp, true, 2), hot = p2eN(v, 'cl') === 0 && rc >= 2 - 1e-9; // cl: 두 번째 빨리 감기를 누를 때 시원한 창고를 이미 눌렀는지
+      return [row('빨리 감기로 24개월까지 가기', p2eN(v, 'ff') >= 2, '빨리 감기를 두 번 눌러서 24개월까지 가 봐요.'),
+        row('24개월 뒤 남은 양 ' + P2E.fmt(r) + ' (2칸 이상 필요)', r >= 2 - 1e-9, hot ? '여름 폭염으로 타이머가 2배 빨라졌어요. 시원한 창고 버튼을 눌러 다시 맞춰요.' : '24개월 뒤 2칸이 안 남아요. 처음 양을 늘리거나 절반이 되는 시간을 늘려 봐요.')];
+    },
+    after: '8칸과 느리게 도우미를 고르면 12개월 뒤 4칸, 24개월 뒤 2칸이 남아요. 타이머가 울릴 때마다 남은 양이 딱 절반이 돼요. 폭염에는 시원한 창고로 타이머를 다시 맞춰요.' },
+  { id: 5, title: '왔다 갔다 균형 찾기', hint: '공은 계속 왔다 갔다 해. 그런데 양쪽 개수가 더 이상 안 변하면 그게 균형(평형)이야!',
+    goal: '비료 공장 반응기를 처음 켰어요. 균형이 되는 순간을 찾아야 해요.',
+    req: ['레시피대로 공을 넣어요. 파란 공 N₂와 흰 공 H₂를 골라요.', '공이 원료 방과 제품 방을 오가는 것을 봐요. 양쪽 개수가 숫자로 나와요.', '개수가 멈춘 순간에 균형 버튼을 눌러요.'],
+    inputs: [pick('n', '파란 공 N₂', [[1, '1개'], [2, '2개'], [3, '3개']], { rr: true }), pick('h', '흰 공 H₂', [[1, '1개'], [2, '2개'], [3, '3개'], [4, '4개']], { rr: true }),
+      { key: 'go', type: 'act', label: '반응기 켜기', l2: '반응기 다시 켜기', when: function (v) { return !!v.n && !!v.h; } },
+      { key: 'eq', type: 'act', label: '균형!', when: function (v) { return p2eN(v, 'go') > 0; } },
+      pick('q', '균형이 되면 반응이 멈춘 걸까요?', [['o', 'O (멈췄어요)'], ['x', 'X (안 멈췄어요)']], { when: function (v) { return p2eN(v, 'eq') > 0; } })],
+    ans: { n: 1, h: 3, go: 1, eq: 1, bt: 4, q: 'x' },
+    check: function (v) {
+      var bt = Number(v.bt), a = P2E.EQ.eqAt * P2E.EQ.tick, rec = Number(v.n) === 1 && Number(v.h) === 3;
+      return [row('레시피: N₂ ' + v.n + '개, H₂ ' + v.h + '개', rec, 'N₂ + 3H₂ ⇌ 2NH₃ 이니까 파란 공 1개에 흰 공 3개가 필요해요.'),
+        row('균형 버튼을 누른 순간', p2eN(v, 'eq') > 0 && bt >= a - 1e-9 && bt <= a + P2E.EQ.win + 1e-9,
+          p2eN(v, 'eq') === 0 ? '반응기를 켜고 개수가 멈춘 순간에 균형 버튼을 눌러요.' : (bt < a ? '아직 개수가 변하고 있어요. 숫자가 멈출 때까지 기다려요.' : '너무 늦게 눌렀어요. 반응기를 다시 켜고 숫자가 멈추는 순간에 눌러요.')),
+        row('O X 퀴즈: ' + (v.q === 'x' ? 'X' : 'O'), v.q === 'x', '균형이어도 공은 계속 움직여요. 양쪽으로 가는 빠르기가 같아졌을 뿐이에요.')];
+    },
+    after: 'N₂ + 3H₂ ⇌ 2NH₃ 예요. 균형이 되어도 공은 계속 움직여요. 양쪽으로 가는 빠르기가 같아졌을 뿐이에요.' },
+  { id: 6, title: '꾹 누르면 어디로?', hint: '꾹 누르면 좁아서 답답해! 그래서 공 개수가 적은 쪽으로 움직여.',
+    goal: '비료(암모니아)를 더 많이 만들어야 해요.',
+    req: ['피스톤을 꾹 눌러 압력을 올려요.', '왼쪽(공 4개)과 오른쪽(공 2개) 중 어느 쪽이 늘어나는지 봐요.', '반응 카드 2장 중 눌러도 그대로인 반응을 골라요.'],
+    inputs: [{ key: 'press', type: 'act', label: '피스톤 꾹 누르기' }, { key: 'rel', type: 'act', label: '피스톤 풀기', when: function (v) { return p2eN(v, 'press') > 0; } },
+      pick('c', '눌러도 그대로인 반응은?', [['nh', 'N₂ + 3H₂ ⇌ 2NH₃ (공 4개에서 2개로)'], ['hi', 'H₂ + I₂ ⇌ 2HI (공 2개에서 2개로)']], { when: function (v) { return p2eN(v, 'press') > 0; } })],
+    ans: { press: 2, c: 'hi' },
+    check: function (v) {
+      var p = Math.min(4, p2eN(v, 'press')), g = P2E.PUSH[p];
+      return [row('제품 게이지 ' + g + '칸 (목표 ' + P2E.GOALP + '칸)', g >= P2E.GOALP, '피스톤을 더 눌러서 제품 게이지를 목표선까지 채워요.'),
+        row('눌러도 그대로인 반응: ' + (v.c === 'hi' ? 'H₂ + I₂ ⇌ 2HI' : 'N₂ + 3H₂ ⇌ 2NH₃'), v.c === 'hi', '눌러도 그대로인 반응은 양쪽의 공 개수가 같은 반응이에요.')];
+    },
+    after: '누르면 공이 적은 오른쪽(암모니아)이 늘어나요. HI는 양쪽 공 수가 같아서 눌러도 변하지 않아요.' },
+  { id: 7, title: '빠르게? 많이? 온도 고르기', hint: '뜨거우면 빨라져. 그런데 암모니아는 열을 내는 반응이라 뜨거우면 덜 생겨. 중간을 찾아!',
+    goal: '암모니아를 빠르게도 만들고 많이도 만들어야 해요.',
+    req: ['온도 슬라이더를 움직여요. 5칸이에요.', '속도 게이지와 생산량 게이지를 함께 봐요.', '두 게이지가 모두 초록색이 되는 칸을 찾아요.'],
+    inputs: [{ key: 'T', type: 'rng', label: '온도 슬라이더', min: 1, max: 5, ticks: P2E.TL, need: '슬라이더를 움직여서 온도를 골라 주세요.' }],
+    ans: { T: 3 },
+    check: function (v) {
+      var i = Number(v.T) - 1, s = P2E.SP[i], y = P2E.YD[i];
+      return [row('속도 게이지 ' + (s >= P2E.GREEN ? '초록' : '초록 아님'), s >= P2E.GREEN, '너무 낮은 온도라 반응이 느려요. 온도를 올려 봐요.'),
+        row('생산량 게이지 ' + (y >= P2E.GREEN ? '초록' : '초록 아님'), y >= P2E.GREEN, '너무 뜨거워서 암모니아가 적게 생겨요. 온도를 내려 봐요.')];
+    },
+    after: '온도가 낮으면 많이 생기지만 너무 느리고, 높으면 빠르지만 적게 생겨요. 그래서 가운데 칸(약 400도에서 450도)이 답이에요.' },
+  { id: 8, title: '비료 공장 본 가동', hint: '만든 암모니아를 빼내면 빈자리를 채우려고 더 만들어져! 지금까지 모은 카드를 다 써 봐.',
+    goal: '첫 대량 주문이 들어왔어요. 별 3개를 받아야 계약에 성공해요.',
+    req: ['다이얼 4개를 골라요. 온도, 압력, 도우미, 빼내기예요.', '가동한 뒤 생산량 별, 속도 별, 비용 별을 확인해요.', '빠진 별을 보고 다이얼을 다시 맞춰요.'],
+    inputs: [pick('t', '온도', [['low', '낮음'], ['mid', '중간'], ['high', '높음']], { rr: true }), pick('p', '압력', [['n', '보통'], ['h', '높음'], ['x', '아주 높음']], { rr: true }), pick('c', '도우미', [['no', '없음'], ['fe', '철 촉매']], { rr: true }), pick('s', '빼내기', [['off', '끔'], ['on', '켬']], { rr: true }),
+      { key: 'run', type: 'act', label: '가동 (별 확인)', when: function (v) { return !!v.t && !!v.p && !!v.c && !!v.s; } }],
+    ans: { t: 'mid', p: 'h', c: 'fe', s: 'on', run: 1, rs: 'mid|h|fe|on' },
+    check: function (v) {
+      var s = P2E.stars(v);
+      return [row('가동해서 별 확인', p2eN(v, 'run') > 0 && v.rs === [v.t, v.p, v.c, v.s].join('|'), '가동 버튼을 눌러서 지금 다이얼의 별을 확인해 봐요.'),
+        row(s.prod ? '생산량 별을 받았어요' : '생산량 별이 없어요', s.prod, '온도는 낮을수록, 압력은 높을수록 많이 만들어지고, 빼내기를 켜면 더 만들어져요.'),
+        row(s.speed ? '속도 별을 받았어요' : '속도 별이 없어요', s.speed, '온도를 올리고 철 촉매를 넣으면 더 빨라져요.'),
+        row(s.cost ? '비용 별을 받았어요' : '비용 별이 없어요', s.cost, '압력을 너무 높이면 설비 비용이 많이 들어요.')];
+    },
+    after: '중간 온도, 높은 압력, 철 촉매, 빼내기 켬이 답이에요. 압력을 아주 높게 하면 비용 별이 빠져요. 별 3개로 계약에 성공했어요.' }
+];
+var P2E_PART = { id: 'p2e', easy: true, name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형 (쉬운 버전)', short: '반응 속도와 화학 평형 (쉬운 버전)', sub: '보고, 누르고, 맞혀라! 계산 없이 푸는 화학 공장', blurb: '거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요.',
+  brief: '당신은 견습 공장 도우미예요. 시나리오는 소독약(과산화수소) 공장에서 시작해 비료(암모니아) 공장까지 이어지고, 난이도는 쉬움이에요. 거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요. 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
+  flow: '거품 빠르기 비교, 온도로 빠르게, 도우미로 빠르게나 느리게, 절반 타이머, 왔다 갔다 균형, 누르면 균형 이동, 딱 맞는 조건 찾기',
+  easyRules: ['계산 없음: 숫자 대신 거품 수, 게이지 칸, 별점으로 비교해요.', '힌트 카드: 미션을 시작할 때 규칙을 한 줄로 보여 줘요.', '무제한 재도전: 틀려도 점수를 깎지 않고, 왜 틀렸는지 한 줄로 알려 줘요.'],
+  quests: Q2E, events: null,
+  chapters: [{ n: 1, name: '반응 속도 관찰 시스템 (반응 속도)', from: 0, to: 1 }, { n: 2, name: '도우미 연구 시스템 (촉매와 반감기)', from: 2, to: 3 }, { n: 3, name: '균형 관찰 시스템 (화학 평형)', from: 4, to: 5 }, { n: 4, name: '공장 운영 시스템 (평형과 반응 속도)', from: 6, to: 7 }] };
+Q2E.forEach(function (q) { q.explain = q.after; });
 
 // ---------- 파트 목록 ----------
 var PARTS = [
@@ -1321,7 +1463,7 @@ var PARTS = [
     quests: Q4, events: null,
     chapters: [{ n: 1, name: '물질 분석 시스템 (물질의 세 가지 상태)', from: 0, to: 1 }, { n: 2, name: '화학 반응 설계 시스템 (화학 변화의 자발성 및 에너지)', from: 2, to: 3 }, { n: 3, name: '촉매 연구 시스템 (반응 속도)', from: 4, to: 5 }, { n: 4, name: '반응 최적화 시스템 (반응 속도 및 용액의 성질)', from: 6, to: 7 }] }
 ];
-function partById(id) { return PARTS.filter(function (p) { return p.id === id; })[0] || null; }
+function partById(id) { return PARTS.concat([P2E_PART]).filter(function (p) { return p.id === id; })[0] || null; } // 쉬운 버전(p2e)은 파트 목록(PARTS)에 안 넣고 여기서만 찾아요
 function chapterAt(part, i) { return (part.chapters || []).filter(function (c) { return i >= c.from && i <= c.to; })[0] || null; }
 function ptsPer(part) { return Math.round(100 / part.quests.length); }
 
@@ -1337,6 +1479,13 @@ function inputError(w, values) {
   for (var i = 0; i < w.inputs.length; i++) {
     var inp = w.inputs[i], v = values ? values[inp.key] : undefined;
     if (inp.when && !inp.when(values || {})) continue;
+    if (inp.type === 'act') continue; // 누르는 버튼은 값이 아니라 눌렀는지만 판정이 봐요
+    if (inp.type === 'place') { // 카드 놓기: 칸마다 카드가 하나씩 있어야 해요(reuse 가 없으면 같은 카드를 두 번 못 놓아요)
+      var ps = String(v == null ? '' : v).split(',');
+      if (ps.length !== inp.slots.length || ps.some(function (x, k) { return !inp.cards.some(function (c) { return c[0] === x; }) || (!inp.reuse && ps.indexOf(x) !== k); })) return '카드를 모두 놓아 주세요.';
+      continue;
+    }
+    if (inp.type === 'rng') { var rn = parseNum(v); if (isNaN(rn) || rn < inp.min || rn > inp.max) return inp.need || '값을 골라 주세요.'; continue; }
     if (inp.type === 'slide') { // 슬라이더는 선언(확정)한 값만 받아요
       var sn = parseNum(v);
       if (isNaN(sn)) return inp.need || '값을 확정해 주세요.';
@@ -1358,7 +1507,7 @@ function evalQ(q, values, ev, cx) {
   if (bad) return { invalid: true, msg: bad, pass: false, rows: [] };
   if (w.needTrial && cx && cx.trials && !cx.trials.length) return { invalid: true, msg: '시험 가동을 한 번 이상 돌려 본 뒤에 시제품을 만들 수 있어요.', pass: false, rows: [] }; // 형식 오류라 미달로 안 세요
   var rows = w.check(values, ev || null, cx);
-  return { invalid: false, pass: rows.every(function (r) { return r.ok; }), rows: rows, after: w.after || '' };
+  return { invalid: false, pass: rows.every(function (r) { return r.ok; }), rows: rows, after: typeof w.after === 'function' ? w.after(values) : (w.after || '') };
 }
 
 // ---------- 진행 상태 ----------
@@ -1415,7 +1564,8 @@ function submit(run, values) {
   if (e.invalid) return e;
   run.tries++;
   var out = { invalid: false, pass: e.pass, rows: e.rows, tries: run.tries, retry: false };
-  if (e.pass) { run.pts[run.idx] = 1; run.settled = true; out.pts = run.pts[run.idx]; if (e.after) out.after = e.after; }
+  if (e.pass) { run.pts[run.idx] = 1; run.settled = true; out.pts = run.pts[run.idx]; if (e.after) out.after = e.after; if (q.star && q.star(values)) { run.stars = (run.stars || 0) + 1; out.star = true; } } // 보너스 별은 점수가 아니라 표시만 해요
+  else if (run.part.easy) out.retry = true; // 쉬운 버전: 틀려도 점수를 깎지 않고 몇 번이든 다시 해요
   else if (run.tries < TRIES_M) { out.retry = true; run.trialN = 0; run.sim = null; } // 첫 미달 뒤 다시 고칠 때 시험 가동을 새로 3번 돌릴 수 있어요(기록은 그대로)
   else { run.pts[run.idx] = 0; run.settled = true; out.pts = 0; out.explain = view(q, run.ev, cxOf(run)).explain; }
   return out;
@@ -1441,12 +1591,13 @@ var GRADES_M = [
   { g: 'F', min: 0, range: '0점에서 19점', ok: false, line: '거의 통과하지 못했어요. 불승인이에요. 미션마다 해설을 읽고 다시 해 봐요.' }];
 var DISCLAIMER_M = '이 결과는 게임 속 평가예요. 실제 공정의 안전이나 효율을 뜻하지 않아요.';
 function gradeOf(score) { for (var i = 0; i < GRADES_M.length; i++) if (score >= GRADES_M[i].min) return GRADES_M[i]; return GRADES_M[GRADES_M.length - 1]; }
-function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: g.line, title: g.ok ? '승인' : '불승인' }; }
+function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: run.part.easy && g.g === 'D' ? '기준을 많이 놓쳤어요. 불승인이에요. 힌트 카드를 다시 읽고 도전해요.' : g.line, title: g.ok ? '승인' : '불승인' }; }
 
 return { parts: PARTS, partById: partById, chapterAt: chapterAt, ptsPer: ptsPer, view: view, inputError: inputError, evalQ: evalQ, newRun: newRun, cur: cur, cx: cxOf, enter: enter, setEvent: setEvent, setLines: setLines,
   submit: submit, next: next, jumpTo: jumpTo, scoreOf: scoreOf, gradeOf: gradeOf, finish: finish, GRADES: GRADES_M, DISCLAIMER: DISCLAIMER_M, trialRun: trialRun, TRIALS: TRIALS,
   live: live,
   simRun: simRun, p2sim3: p2Sim3,
+  p2e: P2E,
   p2: { IV: P2_IV, iv: p2Iv, leftover: p5Leftover, P8Q: P8_Q, PS: P2_PS, TS: P2_TS, R425: P2_R425, R200: P2_R200, TFE: P2_TFE, TNO: P2_TNO, FEED: P2_FEED, BAND: P2_BAND, PASS8: P2_PASS8, hot: p2Hot, remain: p2Remain, lowest: p2Lowest, p3Info: p3Info, shelf: p4Shelf, shelfBest: p4Best, p6Net: p6Net, p6Best: p6Best, ratio: p7Ratio, time: p7Time, rate: p7Rate, rateBest: p7Best, p8Eq: p8Eq, p8Calc: p8Calc, p8Best: p8Best, p8Combos: p8Combos, p8Ans: p8Ans, EV: EV2, EV_HEAT: EV_HEAT },
   lab: { DISCLAIMER: '이 결과는 게임 속 평가예요. 실제 의료용 용액의 안전성을 판정하는 것은 아니에요.', RP: LAB_RP, NEED: LAB_NEED, rp: labRP, PTS: LAB_PTS, PEN: LAB_PEN, left: labLeft, PLACES: LAB_PLACES, GRADES: LAB_GRADES, quests: Q3, newState: labNew, can: labCan, submit: labSubmit, load: labLoad, measure: labMeasure, score: labScore, gradeOf: labGradeOf, finish: labFinish, live: labLive, vol: labVol, pct: pctWv, molar: molarOf, osm: osmOf },
   p4: { gasP: gasP, xCO: xCO, rate7: rate7b, remainOf: remainOf, halfOf: halfOf, DH_CO: DH_CO } };

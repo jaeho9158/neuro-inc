@@ -428,6 +428,20 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #lWin .lmat h4,#lWin .lrow.hd{font-size:15px}#lWin .lmi,#lWin .dpr,#lWin .lrow,#lWin .lhn,#lWin .mi label,#lWin .mi .lb,#lWin .goal,#lWin ul,#lWin .ex,#lWin .res,#lWin .qr,#lWin .trc,#lWin .dim,#lWin .dcl{font-size:16px}
 #lWin .lmat,#lWin .lrow,#lWin .ex,#lWin .facts{background:rgba(5,10,18,.55)}
 #lWin h3{font-size:22px}#lWin h2{font-size:26px}
+/* 파트 2 쉬운 버전 */
+#start:not(.p2s) .p2dRow{display:none}
+#mMid.ezm .art svg{max-height:236px}#mMid.ezm .art{padding:8px}#mMid.cmp2 .mi.ezpl,#mMid.cmp2 .mi.ezrg{display:block}
+#mLeft .hc{background:rgba(255,180,84,.14);border:2px solid var(--amber);border-radius:14px;padding:10px 14px;margin:0 0 12px}#mLeft .hc b{display:block;font-size:13px;color:var(--amber);margin-bottom:4px}#mLeft .hc p{margin:0;font-size:17px;line-height:1.55;font-weight:800}
+#mOv .ezb{width:100%;margin:8px 0;min-height:48px;font-size:17px}#mOv .ezb.on{border-color:var(--green);color:var(--green)}#mOv .ezb:disabled{opacity:.45;cursor:not-allowed}
+#mMid .ezpl .cards,#mMid .ezpl .slots{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+#mMid .ezc{min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid var(--blue);background:rgba(61,165,255,.12);color:var(--txt);font-weight:800;font-size:15.5px}#mMid .ezc.sel{background:var(--blue);color:#05182b}#mMid .ezc.used{opacity:.35}
+#mMid .ezs{flex:1;min-width:150px;min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:4px 8px;color:var(--dim);font-size:13.5px;background:rgba(5,10,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#mMid .ezs.on{border-style:solid;border-color:var(--green);color:var(--txt)}#mMid .ezs b{font-size:16.5px;color:var(--green)}#mMid .ezs.tg{border-color:var(--blue);color:var(--txt)}
+#mMid .ezrg label b{color:var(--green);margin-left:6px}#mMid .ezk{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);padding:0 4px}
+@keyframes ezrise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-52px);opacity:0}}
+.ezbub{animation:ezrise var(--d,1.6s) linear infinite}.ezbub:nth-of-type(2n){animation-delay:.5s}
+@keyframes ezbnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-62px)}}.ezbn{animation:ezbnc 1.1s ease-in-out both}
+@keyframes ezjig{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}.ezjg{animation:ezjig .35s ease-in-out infinite}
+@keyframes ezxf{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--w));opacity:0}}.ezx{animation:ezxf 1.2s linear infinite}
 </style>
 </head>
 <body>
@@ -469,6 +483,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
   <div class="lg"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="#0f1d2e" stroke="#e0242b" stroke-width="7"/><circle cx="48" cy="48" r="11" fill="#e0242b"/><g stroke="#e0242b" stroke-width="6" stroke-linecap="round"><path d="M48 37V18M48 59v19M37 48H18M59 48h19M40 40L27 27M56 56l13 13M56 40l13-13M40 56L27 69"/></g></svg><div class="logo">NEURO <i>INC.</i></div></div>
   <div class="sub">알츠하이머를 막는 약을 설계하세요</div>
   <div class="row"><span>파트</span><div class="pills" id="parts"></div></div><div class="dsc" id="partD"></div>
+   <div class="row p2dRow"><span>난이도</span><div class="pills" id="p2d"><button class="pill" data-d="easy">쉬움</button><button class="pill" data-d="hard">어려움</button></div></div><div class="dsc p2dRow" id="p2dD"></div>
    <div class="cfg alzOnly"><div class="row"><span>난이도</span><div class="pills" id="diffs"></div></div><div class="row"><span>시나리오</span><div class="pills" id="scns"></div></div></div>
   <div class="cfgD alzOnly"><div class="dsc" id="diffD"></div><div class="dsc" id="scnD"></div></div>
   <div id="cos" class="alzOnly"></div>
