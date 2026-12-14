@@ -8,6 +8,14 @@ const BANNED_G = new RegExp(BANNED.source, 'g');
 const HANGUL = /[가-힣]/;
 const TOKENS = [[/\b(RP|ARIA|DSMB|EVOLVE)\b/, '약어'], [/\b[ABC][1-7]\b/, '노드 코드'], [/\bX[1-5]\b/, '조합 코드']];
 const STR = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
+// 예외: 화살표(→)는 앞뒤에 상태 기호가 붙은 화학식이 있는 반응식(예: CO(g) → C(s))에서만 허용해요. 코드의 function(s) 같은 글자나 다른 글의 화살표는 그대로 막아요
+const FL = /[A-Z][A-Za-z₀-₉0-9]*\((?:g|s|l|aq)\)\s*$/, FR = /^\s*[0-9½]*\s*[A-Z][A-Za-z₀-₉0-9]*\((?:g|s|l|aq)\)/;
+function arrowOk(ch, i, str) { return FL.test(str.slice(0, i)) && FR.test(str.slice(i + 1)) ? '' : ch; }
+if (process.argv[2] === '--selftest') {
+  const T = [['2CO(g) + O₂(g) → 2CO₂(g)', true], ['CO(g) → C(s) + ½O₂(g)', true], ['function(s) → x', false], ['$(s) → 1', false], ['A → B', false], ['CO(g) → 값', false], ['처음 → 끝', false]];
+  const bad = T.filter(t => (t[0].replace(/→/g, arrowOk).indexOf('→') < 0) !== t[1]);
+  console.log(bad.length ? 'SELFTEST FAIL ' + bad.map(t => t[0]).join(' | ') : 'SELFTEST OK'); process.exit(bad.length ? 1 : 0);
+}
 let bad = 0;
 const out = (f, n, rule, s) => { bad++; console.log(f + ':' + n + ': ' + rule + ': ' + s.trim().slice(0, 90)); };
 for (const f of FILES) {
@@ -16,7 +24,8 @@ for (const f of FILES) {
   lines.forEach((ln, i) => {
     const n = i + 1;
     if (f === '_engine.js') { if (/^var NODES = \[/.test(ln)) inNodes = true; else if (inNodes && /^\];/.test(ln)) inNodes = false; }
-    const m = ln.match(BANNED_G); if (m) out(f, n, '깨진 글자 ' + m.join(''), ln);
+    // 예외: 상태 기호 (g) (s) (l) (aq)가 든 반응식 줄에서만 화살표(→)를 허용해요(파트 4 쉬운 버전 반응식). 다른 줄의 화살표는 그대로 막아요
+    const m = ln.replace(/→/g, arrowOk).match(BANNED_G); if (m) out(f, n, '깨진 글자 ' + m.join(''), ln);
     if (ln.indexOf('니다') >= 0) out(f, n, '격식체 니다', ln.slice(Math.max(0, ln.indexOf('니다') - 20)));
     if (inNodes) return;
     const segs = (ln.match(STR) || []).slice();

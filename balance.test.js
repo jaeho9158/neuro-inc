@@ -555,4 +555,34 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  ok('E5 문 안내: 방 미션 파트는 "앞 미션을 먼저 끝내요", 연구소(p3)는 "앞 장소"가 남아 있음',/ROOM\?'앞 미션을 먼저 끝내요\.':'앞 장소를 먼저 끝내요\.'/.test(ui)&&/연구 포인트 '\+MI\.lab\.NEED\[i\]\+'이 필요해요\. 앞 장소를 먼저 끝내요/.test(ui));
  ok('E5 다시 그릴 때 전환 없이 현재 상태로 그리는 규칙(.art.nt)이 있음',/\.art\.nt \.tr\{transition:none/.test(hd)&&/classList\.add\('nt'\)/.test(ui));}
 
+// ---------- 파트 4 쉬운 버전(p4e): 정답 8개 통과, 대표 오답 미달(한 줄 힌트), 무제한 재도전, 제목과 챕터 이름 그대로 ----------
+{const MI=E.MISSION,PE=MI.partById('p4e'),X=MI.p4e,Qe=n=>PE.quests[n-1],ev=(n,v)=>MI.evalQ(Qe(n),v,null,null),A=n=>Qe(n).ans;
+  const yes=(n,v)=>{const r=ev(n,v);return !r.invalid&&r.pass;},no=(n,v)=>{const r=ev(n,v);return !r.invalid&&!r.pass&&r.rows.filter(x=>!x.ok).every(x=>x.hint&&x.hint.indexOf('\n')<0);};
+  const w=(n,k,val)=>Object.assign({},A(n),{[k]:val});
+  ok('F0 p4e: 파트 목록은 p2, p3, p4 그대로, 챕터 4개 이름과 미션 8개 제목이 계획서와 같고 이벤트가 없음',MI.parts.map(p=>p.id).join()==='p2,p3,p4'&&PE.easy&&PE.quests.length===8&&PE.chapters.map(c=>c.name).join('|')==='기체의 성질|반응의 양적 관계와 에너지|촉매와 반응 속도|반응 속도 최적화'&&PE.chapters.every((c,i)=>c.from===i*2&&c.to===i*2+1)&&PE.quests.map(q=>q.title).join('|')==='탱크 압력과 공급 가능 여부|혼합 기체의 조성|반응물의 양적 관계|반응 엔탈피와 헤스 법칙|촉매의 역할|촉매에 따른 반응 속도와 차수|속도에 영향을 주는 요인|최종 조건 결정'&&!PE.events&&PE.name==='CATALYST: CHEMICAL PLANT (쉬운 버전)');
+  ok('F1 정답 8개가 모두 통과하고 해설이 정답, 이유, 흔한 오답 3줄이고 문제 카드 3칸(목표, 주어진 값, 풀이 순서) 글이 모두 있음',[1,2,3,4,5,6,7,8].every(n=>yes(n,A(n)))&&PE.quests.every(q=>{const L=q.after.split('\n');return L.length===3&&/^정답:/.test(L[0])&&/^이유:/.test(L[1])&&/^흔한 오답:/.test(L[2])&&q.goal&&q.facts.length&&q.req.length;}));
+  ok('F1 미션 1: 몰수가 곧 atm. (가) 2.0 범위 안, (나) 1.0 낮음, (다) 4.0 높음. 오답과 안 고른 칸',X.judge(2)==='ok'&&X.judge(1)==='low'&&X.judge(4)==='high'&&yes(1,A(1))&&no(1,w(1,'pa',0.2))&&no(1,w(1,'sb','ok'))&&no(1,w(1,'pc',2))&&no(1,w(1,'sc','ok'))&&no(1,w(1,'sa','low'))&&ev(1,{pa:2}).invalid);
+  ok('F1 미션 2: 0.5, 1.5 atm, 0.75 atm. CO만으로 나눈 1.0, 부분 압력 1.0은 미달',yes(2,{x:'0.5',a:'1.5',b:'0.75'})&&no(2,w(2,'x',1))&&no(2,w(2,'a',3))&&no(2,w(2,'b',1.5))&&no(2,w(2,'b',0.25)));
+  ok('F1 미션 3: 1.5, 3.0, 2.0 mol과 밸브 1.5. (다)에 3.0이나 밸브 3.0은 미달',no(3,w(3,'c',3))&&no(3,w(3,'a',3))&&no(3,w(3,'b',1.5))&&no(3,w(3,'d',3))&&no(3,w(3,'d',0.5)));
+  ok('F1 미션 4: 발열, 283, 566(CO 2.0 mol), 같아요. 394, 흡열, 849는 미달',no(4,w(4,'b',394))&&/반응 \(1\)의 값/.test(ev(4,w(4,'b',394)).rows[1].hint)&&no(4,w(4,'a','endo'))&&no(4,w(4,'c',283))&&no(4,w(4,'c',849))&&no(4,w(4,'d','dir'))&&yes(4,w(4,'b','282.5')));
+  ok('F1 미션 5: 새 경로, 80 kJ, 그대로(-283), 유효 충돌 늘어요. 120, ΔH 작아져요는 미달',no(5,w(5,'b',120))&&no(5,w(5,'c','less'))&&no(5,w(5,'a','same'))&&no(5,w(5,'d','same'))&&Qe(5).inputs[3].options[0][1].indexOf('Ea 이상')>=0);
+  ok('F1 미션 6: 1, 1.5 mM/초, 차수 1과 0, 추가 문항 2배. 계수로 안 나눈 2, 3, 차수 2는 미달, 그래프 값은 mM',yes(6,A(6))&&no(6,w(6,'a',2))&&no(6,w(6,'b',3))&&no(6,w(6,'m',2))&&no(6,w(6,'n',1))&&no(6,w(6,'k','1.5'))&&JSON.stringify(Qe(6).graph.series.map(s=>s.pts.map(p=>p[1])))==='[[80,40,20],[80,20,5]]'&&/가상의 실험 자료/.test(Qe(6).graph.xl));
+  ok('F1 미션 7: 3배, 2배, 온도 영향 6개, 원인 2개, 운전 조건은 촉매 나 80 mM(8배)만. 농도로 k가 커진다는 오답은 미달',['ga60','ga80','nb20','nb60','nb80'].map(k=>X.rate(k)).join()==='3,4,2,6,8'&&['ga60','ga80','nb20','nb60'].every(k=>no(7,w(7,'k',k)))&&yes(7,w(7,'k','nb80'))&&no(7,w(7,'r1','k'))&&no(7,w(7,'r2','n'))&&['t1','t2','t3','t4','t5','t6'].every(t=>Qe(7).inputs.find(i=>i.key===t).options.filter(o=>o[0]!==A(7)[t]).every(o=>no(7,w(7,t,o[0]))))&&Qe(7).inputs.filter(i=>/^t[1-6]$/.test(i.key)).length===6&&!/K당|켈빈 버튼|온도 버튼/.test(JSON.stringify(Qe(7).facts)));
+  ok('F1 미션 8: 촉매 나, 80 mM, 6~7 %(6.25), 보강 80초, 온도 영향 4개. 촉매 가는 25 %라 미달, 0.0625는 단위 힌트',X.remain('b')===6.25&&X.remain('a')===25&&yes(8,A(8))&&yes(8,w(8,'p','6'))&&yes(8,w(8,'p','7'))&&no(8,w(8,'p',0.0625))&&/단위가 %/.test(ev(8,w(8,'p',0.0625)).rows[2].hint)&&no(8,w(8,'p',8))&&no(8,w(8,'c','a'))&&no(8,w(8,'x','40'))&&no(8,w(8,'g','60'))&&['h1','h2','h3','h4'].every(t=>Qe(8).inputs.find(i=>i.key===t).options.filter(o=>o[0]!==A(8)[t]).every(o=>no(8,w(8,t,o[0]))))&&yes(8,Object.assign({},A(8),{c:'a',p:25}))===false);
+  ok('F2 틀려도 점수를 안 깎고 몇 번이든 다시, 8개 통과하면 100점 S',(()=>{const r=MI.newRun(PE);for(let i=0;i<5;i++){const o=MI.submit(r,w(1,'pa',9));if(o.invalid||o.pass||!o.retry||r.settled||MI.scoreOf(r)!==0)return false;}PE.quests.forEach((q,i)=>{MI.jumpTo(r,i);if(!MI.submit(r,q.ans).pass)throw new Error('m'+(i+1));});return MI.scoreOf(r)===100&&MI.finish(r).grade==='S'&&MI.finish(r).line.indexOf('모든 미션')===0;})());
+  const ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8'),hd=fs.readFileSync(path.join(__dirname,'_head.html'),'utf8');
+  ok('F3 화면: ni_p4diff 기본 어려움, 시작 버튼이 쉬움이면 p4e, 방 p4e는 gas, 그림 p4e 1에서 8, 입력칸 예시와 단위 칸',/localStorage\.getItem\('ni_p4diff'\)==='easy'\?'easy':'hard'/.test(ui)&&/partId==='p4'&&P4D==='easy'\)mBegin\('p4e'\)/.test(ui)&&/p4e:'gas'/.test(ui)&&[1,2,3,4,5,6,7,8].every(n=>ui.indexOf("T['p4e."+n+"']=")>=0)&&/id="p4d"/.test(hd)&&/예: /.test(ui)&&/\.nr \.u\{min-width/.test(hd));
+  ok('F4 글 규칙: 화살표는 상태 기호(g, s)가 든 반응식 줄에만 있고, 반응식에 등호가 없고 상태 기호가 붙음',(()=>{const en=fs.readFileSync(path.join(__dirname,'_engine.js'),'utf8').split('\n');const a=en.findIndex(l=>/^var P4E = /.test(l)),b=en.findIndex(l=>/^var P4E_PART/.test(l));return en.slice(a,b).every(l=>l.indexOf('→')<0||/\((?:g|s|l|aq)\)/.test(l))&&!/CO\(g\) \+ ½O₂\(g\) =|2CO\(g\) \+ O₂\(g\) =/.test(en.slice(a,b).join('\n'));})());
+}
+
+// 파트 4 쉬운 버전 보강: 틀린 선택은 고른 답을 그대로 적고, 음수 입력은 부호 안내, 화살표 예외는 상태 기호 화학식 사이에서만
+{const MI=E.MISSION,PE=MI.partById('p4e'),Qe=n=>PE.quests[n-1],ev=(n,v)=>MI.evalQ(Qe(n),v,null,null),A=n=>Qe(n).ans;
+ const r7=ev(7,Object.assign({},A(7),{t1:'dn',t4:'ea',r1:'k'})).rows,ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8');
+ ok('F5 미션 7: 틀리게 고르면 고른 답을 그대로 적음(빨라져요라고 적지 않음)',/느려져요/.test(r7[2].label)&&!r7[2].ok&&/Ea가 낮아져요/.test(r7[5].label)&&/속도 상수 k가 커져요/.test(r7[8].label)&&/빨라져요/.test(ev(7,A(7)).rows[2].label));
+ ok('F5 미션 4: -283 입력은 쉼표 오류가 아니라 부호 없이 적으라는 안내(정답 숫자 없음)',(()=>{const r=ev(4,Object.assign({},A(4),{b:'-283'}));return r.invalid&&/부호 없이/.test(r.msg)&&!/283/.test(r.msg);})());
+ ok('F5 해설: 미션 6에 촉매가 바뀌면 차수가 바뀔 수 있다는 말, 미션 8에 약 66초, 해설은 여전히 3줄',/차수가 바뀔 수도/.test(Qe(6).after)&&/약 66초/.test(Qe(8).after)&&PE.quests.every(q=>q.after.split('\n').length===3));
+ ok('F5 그림: p4e 5번은 에너지 비율(Ea 200:ΔH 283, 촉매 120)과 ΔH 표시가 따로이고 어려운 p4 5번 그림은 그대로, p2e 재시도 초기화는 p2e에만',/y=\"84\"/.test(ui)&&ui.indexOf("T['p4.5']={vb:164")>=0&&/mr\.part\.id==='p2e'&&MI\.cur\(mr\)\.id===5/.test(ui));
+ const cp=require('child_process').spawnSync(process.execPath,['check-copy.js','--selftest'],{cwd:__dirname,encoding:'utf8'});
+ ok('F5 check-copy 화살표 예외: 상태 기호 화학식 사이만 허용하고 function(s) 같은 코드는 막음(자체 검사)',cp.status===0&&/SELFTEST OK/.test(cp.stdout));}
+
 console.log(fails ? '\n' + fails + ' FAILED' : '\nALL PASS'); process.exit(fails ? 1 : 0);

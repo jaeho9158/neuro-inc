@@ -429,7 +429,9 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #lWin .lmat,#lWin .lrow,#lWin .ex,#lWin .facts{background:rgba(5,10,18,.55)}
 #lWin h3{font-size:22px}#lWin h2{font-size:26px}
 /* 파트 2 쉬운 버전 */
-#start:not(.p2s) .p2dRow{display:none}
+#start:not(.p2s) .p2dRow{display:none}#start:not(.p4s) .p4dRow{display:none}
+#mLeft .cbox{background:rgba(5,10,18,.55);border:2px solid var(--line2);border-radius:12px;padding:8px 12px;margin:0 0 10px}#mLeft .cbox b{display:block;font-size:13px;color:var(--green);margin-bottom:4px}#mLeft .cbox p{margin:3px 0;font-size:14px;line-height:1.55}
+#mMid.p4m .mi{display:block;margin:8px 0}#mMid.p4m .mi label,#mMid.p4m .mi .lb{width:auto;font-size:14px;margin-bottom:4px}#mMid.p4m .nr .u{min-width:70px;white-space:nowrap}#mMid.p4m .nr input[type=text]{height:42px;font-size:18px}
 #mMid.ezm .art svg{max-height:300px}#mOv .art.nt .tr{transition:none!important}#mOv .ezb.dm{opacity:.65}#mOv .ezb:not(.gh){font-weight:900}#mMid.ezm .art{padding:8px}#mMid.cmp2 .mi.ezpl,#mMid.cmp2 .mi.ezrg{display:block}
 #mLeft .hc{background:rgba(255,180,84,.14);border:2px solid var(--amber);border-radius:14px;padding:10px 14px;margin:0 0 12px}#mLeft .hc b{display:block;font-size:13px;color:var(--amber);margin-bottom:4px}#mLeft .hc p{margin:0;font-size:17px;line-height:1.55;font-weight:800}
 #mOv .ezb{width:100%;margin:8px 0;min-height:48px;font-size:17px}#mOv .ezb.on{border-color:var(--green);color:var(--green)}#mOv .ezb:disabled{opacity:.45;cursor:not-allowed}
@@ -484,6 +486,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
   <div class="sub">알츠하이머를 막는 약을 설계하세요</div>
   <div class="row"><span>파트</span><div class="pills" id="parts"></div></div><div class="dsc" id="partD"></div>
    <div class="row p2dRow"><span>난이도</span><div class="pills" id="p2d"><button class="pill" data-d="easy">쉬움</button><button class="pill" data-d="hard">어려움</button></div></div><div class="dsc p2dRow" id="p2dD"></div>
+   <div class="row p4dRow"><span>난이도</span><div class="pills" id="p4d"><button class="pill" data-d="easy">쉬움</button><button class="pill" data-d="hard">어려움</button></div></div><div class="dsc p4dRow" id="p4dD"></div>
    <div class="cfg alzOnly"><div class="row"><span>난이도</span><div class="pills" id="diffs"></div></div><div class="row"><span>시나리오</span><div class="pills" id="scns"></div></div></div>
   <div class="cfgD alzOnly"><div class="dsc" id="diffD"></div><div class="dsc" id="scnD"></div></div>
   <div id="cos" class="alzOnly"></div>

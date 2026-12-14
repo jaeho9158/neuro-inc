@@ -1304,6 +1304,11 @@ var LIVE = {
   'p4.8': function (v) { return mk({ c: pk(v, 'c'), t: pk(v, 't') === '' ? null : Number(v.t), x: pk(v, 'x') === '' ? null : Number(v.x), h: pk(v, 'h') }, []); }
 };
 for (var qi = 1; qi <= 8; qi++) LIVE['p2e.' + qi] = function (v) { return mk(Object.assign({}, v), []); }; // 쉬운 버전 그림은 입력값을 그대로 받아 움직여요
+LIVE['p4e.1'] = function (v) { return mk({ pa: nm(v, 'pa'), pb: nm(v, 'pb'), pc: nm(v, 'pc') }, []); };
+LIVE['p4e.2'] = LIVE['p4.2']; LIVE['p4e.3'] = LIVE['p4.3']; LIVE['p4e.5'] = LIVE['p4.5']; LIVE['p4e.6'] = LIVE['p4.6'];
+LIVE['p4e.4'] = function (v) { return mk({ a: pk(v, 'a'), d: pk(v, 'd') }, []); };
+LIVE['p4e.7'] = function (v) { return mk({ a: nm(v, 'a'), b: nm(v, 'b'), k: pk(v, 'k') }, []); };
+LIVE['p4e.8'] = function (v) { return mk({ c: pk(v, 'c'), x: pk(v, 'x') === '' ? null : Number(v.x) }, []); };
 function live(pid, qid, v, ev) { var f = LIVE[pid + '.' + qid]; return f ? f(v || {}, ev || null) : null; }
 
 // ---------- 파트 2 쉬운 버전 (id p2e). 계획서-파트2-쉬운버전.md 그대로: 시스템 4개, 미션 8개, 계산 없음, 힌트 카드, 무제한 재도전(점수를 깎지 않아요). 어려운 버전(p2)은 건드리지 않아요 ----------
@@ -1447,6 +1452,168 @@ var P2E_PART = { id: 'p2e', easy: true, name: 'CHEMICAL FACTORY: 반응 속도�
   chapters: [{ n: 1, name: '반응 속도 관찰 시스템 (반응 속도)', from: 0, to: 1 }, { n: 2, name: '도우미 연구 시스템 (촉매와 반감기)', from: 2, to: 3 }, { n: 3, name: '균형 관찰 시스템 (화학 평형)', from: 4, to: 5 }, { n: 4, name: '공장 운영 시스템 (평형과 반응 속도)', from: 6, to: 7 }] };
 Q2E.forEach(function (q) { q.explain = q.after; });
 
+// ---------- 파트 4 쉬운 버전 (id p4e). 계획서-파트4-쉬운버전.md 그대로: 온도 300 K 고정, 반응식은 화살표와 상태 기호, 농도는 mM, 계산기 없이 한 줄 암산. 문제 카드는 목표, 주어진 값과 공식, 풀이 순서 3칸이에요. 어려운 버전(p4)은 건드리지 않아요 ----------
+var P4E = {
+  RT: 24.6, CASES: [['a', '(가) 현재 압력', 2.0], ['b', '(나) CO 1.0 mol을 반응기로 보낸 뒤 압력', 1.0], ['c', '(다) CO 2.0 mol을 더 채운 뒤(총 4.0 mol) 압력', 4.0]],   // 미션 1: 온도와 부피가 일정해서 몰수가 곧 atm 값이에요
+  judge: function (P) { return P < SUP_LO - 1e-9 ? 'low' : (P > SUP_HI + 1e-9 ? 'high' : 'ok'); },
+  JN: { low: '낮아서 공급할 수 없어요', ok: '범위 안이라 공급할 수 있어요', high: '높아서 공급할 수 없어요' },
+  C7: [['ga60', '촉매 가, 처음 CO 60 mM', 1, 60], ['ga80', '촉매 가, 처음 CO 80 mM', 1, 80], ['nb20', '촉매 나, 처음 CO 20 mM', 2, 20], ['nb60', '촉매 나, 처음 CO 60 mM', 2, 60], ['nb80', '촉매 나, 처음 CO 80 mM', 2, 80]],   // 미션 7: 촉매 배수, 농도(mM). 속도 배수 = 촉매 배수 · 농도 ÷ 20
+  rate: function (k) { var x = P4E.C7.filter(function (y) { return y[0] === k; })[0]; return x ? x[2] * x[3] / 20 : NaN; },
+  HALF: { a: 20, b: 10 }, remain: function (c) { return 100 * Math.pow(0.5, 40 / P4E.HALF[c]); }               // 미션 8: 40초 뒤 남는 CO(%)
+};
+function p4eIn(n, k, l, u, mn, mx, ex) { var o = num(k, l, u, mn, mx); o.ex = ex; return o; }
+function p4eY(k, l) { return pick(k, l, [['up', '빨라져요'], ['no', '그대로예요'], ['dn', '느려져요']]); }
+function p4eNs(o) { o.noSign = '나오는 열량은 부호 없이 적어요.'; return o; }
+var Q4E = [
+  { id: 1, title: '탱크 압력과 공급 가능 여부',
+    goal: '저장 탱크의 CO 압력을 구하고, 공급 라인(1.5 atm 이상 3.0 atm 이하)에 보낼 수 있는지 판단해요.',
+    facts: ['탱크 CO 2.0 mol, 부피 24.6 L, 온도 27 ℃예요. 온도와 부피는 항상 일정해요.', 'PV = nRT, R = 0.082 atm·L/(mol·K)', 'T = 27 + 273 = 300 K, RT = 0.082 · 300 = 24.6 L·atm/mol', '(가)(나)(다)는 각각 처음 상태 CO 2.0 mol에서 따로 계산해요.'],
+    req: ['P = n · RT ÷ V = n · 24.6 ÷ 24.6 = n(atm)이에요.', '그래서 몰수가 곧 atm 값이에요.', '구한 압력이 1.5 atm 이상 3.0 atm 이하인지 비교해요.'],
+    inputs: [p4eIn(0, 'pa', '(가) 현재 압력', 'atm', 0, 100, '1.5'), pick('sa', '(가) 공급 판단', [['low', '낮아서 공급 불가'], ['ok', '범위 안, 공급 가능'], ['high', '높아서 공급 불가']]),
+      p4eIn(0, 'pb', '(나) CO 1.0 mol을 반응기로 보낸 뒤 압력', 'atm', 0, 100, '1.5'), pick('sb', '(나) 공급 판단', [['low', '낮아서 공급 불가'], ['ok', '범위 안, 공급 가능'], ['high', '높아서 공급 불가']]),
+      p4eIn(0, 'pc', '(다) CO 2.0 mol을 더 채운 뒤(총 4.0 mol) 압력', 'atm', 0, 100, '1.5'), pick('sc', '(다) 공급 판단', [['low', '낮아서 공급 불가'], ['ok', '범위 안, 공급 가능'], ['high', '높아서 공급 불가']])],
+    ans: { pa: 2.0, sa: 'ok', pb: 1.0, sb: 'low', pc: 4.0, sc: 'high' },
+    check: function (v) {
+      var o = [];
+      P4E.CASES.forEach(function (c) {
+        var k = c[0], P = c[2], p = parseNum(v['p' + k]), s = v['s' + k], t = c[1].slice(0, 3);
+        o.push(row(t + ' 압력 ' + fmt(p, 3) + ' atm', within(p, P - 0.05, P + 0.05), p < P - 0.05 ? '온도를 켈빈(300 K)으로 바꿨는지 봐요. RT는 24.6이에요.' : '압력은 몰수 · 24.6 ÷ 24.6, 곧 몰수(atm)예요.'));
+        o.push(row(t + ' 공급 판단: ' + P4E.JN[s], s === P4E.judge(P), '1.5 atm 이상 3.0 atm 이하인지 비교해 봐요.'));
+      });
+      return o;
+    },
+    after: '정답: (가) 2.0 atm으로 범위 안이라 공급 가능, (나) 1.0 atm으로 낮아서 공급 불가, (다) 4.0 atm으로 높아서 공급 불가예요.\n이유: 온도와 부피가 같으면 압력은 몰수에 비례해요. 이 탱크는 1.0 mol당 1.0 atm이에요. P = nRT/V에서 RT/V가 일정하기 때문이에요.\n흔한 오답: T를 27로 두고 계산하는 것이에요. 켈빈(300 K)으로 바꿔요.' },
+  { id: 2, title: '혼합 기체의 조성',
+    goal: '혼합 기체에서 CO의 몰분율과 CO와 O₂의 부분 압력을 구해요.',
+    facts: ['CO 3.0 mol, O₂ 1.5 mol, N₂ 1.5 mol이에요. N₂는 반응하지 않는 기체예요.', '전체 압력은 3.0 atm이에요.', '몰분율 = 그 기체의 몰수 ÷ 전체 몰수', '부분 압력 = 몰분율 · 전체 압력'],
+    req: ['전체 몰수 = 3.0 + 1.5 + 1.5 = 6.0 mol이에요.', 'CO의 몰분율을 구해요.', 'CO와 O₂의 부분 압력을 구해요.'],
+    inputs: [p4eIn(0, 'x', 'CO의 몰분율', '', 0, 1, '0.2'), p4eIn(0, 'a', 'CO의 부분 압력', 'atm', 0, 100, '2.5'), p4eIn(0, 'b', 'O₂의 부분 압력', 'atm', 0, 100, '2.5')],
+    ans: { x: 0.5, a: 1.5, b: 0.75 },
+    check: function (v) {
+      var x = parseNum(v.x), a = parseNum(v.a), b = parseNum(v.b);
+      return [row('CO 몰분율 ' + fmt(x, 3), within(x, 0.495, 0.505), 'CO만으로 나누지 않아요. 전체 몰수 6.0 mol로 나눠요.'),
+        row('CO 부분 압력 ' + fmt(a, 3) + ' atm', within(a, 1.48, 1.52), '부분 압력은 몰분율에 전체 압력 3.0 atm을 곱해요.'),
+        row('O₂ 부분 압력 ' + fmt(b, 3) + ' atm', within(b, 0.74, 0.76), 'O₂의 몰수 1.5를 전체 몰수 6.0으로 나눈 몰분율부터 구해요.')];
+    },
+    after: '정답: 몰분율 0.5, CO 1.5 atm, O₂ 0.75 atm이에요.\n이유: 부분 압력을 모두 더하면 전체 압력이 돼요. 1.5 + 0.75 + 0.75 = 3.0 atm이고, N₂도 0.75 atm이에요.\n흔한 오답: CO만으로 나누는 것이에요. 전체 몰수 6.0 mol로 나눠요.' },
+  { id: 3, title: '반응물의 양적 관계',
+    goal: '반응식의 계수비로 필요한 O₂, 생기는 CO₂, O₂가 부족할 때 반응하는 CO를 구하고 밸브를 설정해요.',
+    facts: ['반응식: 2CO(g) + O₂(g) → 2CO₂(g)', '계수비 = 몰수비이니 CO : O₂ : CO₂ = 2 : 1 : 2예요.', '한계 반응물은 먼저 다 쓰여서 생성량을 정하는 반응물이에요.', '공급하는 CO는 3.0 mol이에요. (다)에서만 O₂를 1.0 mol 공급해요.'],
+    req: ['(가) CO 3.0 mol에 필요한 O₂를 구해요.', '(나) 생기는 CO₂를 구해요.', '(다) O₂ 1.0 mol로 반응하는 CO를 구해요.', '(라) 계산한 양대로 O₂ 공급 밸브를 설정해요.'],
+    inputs: [p4eIn(0, 'a', '(가) CO 3.0 mol에 필요한 O₂', 'mol', 0, 100, '2.5'), p4eIn(0, 'b', '(나) 생기는 CO₂', 'mol', 0, 100, '2.5'), p4eIn(0, 'c', '(다) O₂ 1.0 mol로 반응하는 CO', 'mol', 0, 100, '2.5'),
+      pick('d', '(라) O₂ 공급 밸브', [[0.5, '0.5 mol'], [1.0, '1.0 mol'], [1.5, '1.5 mol'], [2.0, '2.0 mol'], [3.0, '3.0 mol']])],
+    ans: { a: 1.5, b: 3.0, c: 2.0, d: 1.5 },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b), c = parseNum(v.c), d = Number(v.d);
+      return [row('(가) 필요한 O₂ ' + fmt(a, 3) + ' mol', within(a, 1.45, 1.55), 'CO 2 mol에 O₂ 1 mol이에요. 계수비로 절반을 구해요.'),
+        row('(나) 생기는 CO₂ ' + fmt(b, 3) + ' mol', within(b, 2.95, 3.05), 'CO와 CO₂의 계수가 같으니 몰수도 같아요.'),
+        row('(다) 반응하는 CO ' + fmt(c, 3) + ' mol', within(c, 1.95, 2.05), 'O₂가 먼저 다 쓰여요. O₂ 1.0 mol은 CO 2.0 mol과 반응해요.'),
+        row('(라) O₂ 공급 밸브 ' + fmt(d, 1) + ' mol', eq(d, 1.5), 'CO 3.0 mol과 계수비 2 : 1로 맞춰 설정해요.')];
+    },
+    after: '정답: (가) 1.5 mol, (나) 3.0 mol, (다) 2.0 mol(CO 1.0 mol 남음), (라) 1.5 mol이에요.\n이유: (다)에서는 O₂가 먼저 다 쓰이므로 O₂가 한계 반응물이에요.\n흔한 오답: (다)에서 CO 3.0 mol이 모두 반응한다고 쓰는 것이에요.' },
+  { id: 4, title: '반응 엔탈피와 헤스 법칙',
+    goal: 'CO가 산소와 반응할 때 열이 나오는지 알아내고, CO 1 mol과 2.0 mol의 열량을 구하고, 두 경로를 비교해요.',
+    facts: ['ΔH는 반응식의 계수 기준 kJ예요. ΔH < 0이면 열을 내는 발열 반응, ΔH > 0이면 열을 흡수하는 흡열 반응이에요.', '(1) C(s) + O₂(g) → CO₂(g)  ΔH₁ = -394 kJ', '(2) C(s) + ½O₂(g) → CO(g)  ΔH₂ = -111 kJ', '구할 반응 (3) CO(g) + ½O₂(g) → CO₂(g)  ΔH₃ = ?', '헤스 법칙: 처음 물질과 나중 물질이 같으면 반응 경로가 달라도 ΔH의 합은 같아요.'],
+    req: ['(2)를 거꾸로 쓰면 CO(g) → C(s) + ½O₂(g)이고 ΔH = +111 kJ이에요.', '이것을 (1)과 더하면 (3)이 돼요. ΔH₃ = -394 + 111 = -283 kJ이에요.', '"나오는 열량"은 부호 없이 쓰고, 몰수만큼 곱해요.'],
+    inputs: [pick('a', 'CO(g) + ½O₂(g) → CO₂(g)는?', [['exo', '열을 내는 발열 반응'], ['endo', '열을 흡수하는 흡열 반응']]), p4eNs(p4eIn(0, 'b', 'CO 1 mol이 반응할 때 나오는 열량', 'kJ', 0, 5000, '100')), p4eNs(p4eIn(0, 'c', 'CO 2.0 mol이 반응할 때 나오는 열량', 'kJ', 0, 10000, '100')),
+      pick('d', '경로 가와 경로 나의 ΔH 합은?', [['same', '같아요'], ['dir', '경로 가가 더 커요'], ['via', '경로 나가 더 커요']])],
+    ans: { a: 'exo', b: 283, c: 566, d: 'same' },
+    check: function (v) {
+      var b = parseNum(v.b), c = parseNum(v.c);
+      return [row('CO의 산화: ' + (v.a === 'exo' ? '발열' : '흡열'), v.a === 'exo', 'ΔH₃의 부호를 봐요. 음수이면 열이 나와요.'),
+        row('CO 1 mol ' + fmt(b, 1) + ' kJ', within(b, 282, 284), Math.abs(b - 394) < 2 ? '394 kJ는 반응 (1)의 값이에요. CO에서 CO₂로 가는 값은 (1)에서 (2)를 뺀 값이에요.' : '(2)를 거꾸로 쓴 +111 kJ을 (1)의 -394 kJ에 더해요.'),
+        row('CO 2.0 mol ' + fmt(c, 1) + ' kJ', within(c, 564, 568), '1 mol의 열량에 몰수 2.0을 곱해요.'),
+        row('두 경로의 ΔH 합: ' + { same: '같아요', dir: '경로 가가 더 커요', via: '경로 나가 더 커요' }[v.d], v.d === 'same', '헤스 법칙을 다시 읽어 봐요. 처음과 나중 물질이 같으면 어떨까요?')];
+    },
+    after: '정답: 발열, 283 kJ, 566 kJ, 같아요.\n이유: ΔH = -283 kJ는 부호가 있는 값이고, 나오는 열량은 부호 없이 283 kJ이에요. 2CO(g) + O₂(g) → 2CO₂(g)로 쓰면 ΔH = -566 kJ이에요. 경로 나의 합은 -111 + (-283) = -394 kJ이라서 경로 가와 같아요.\n흔한 오답: 394 kJ는 반응 (1)의 값을 그대로 쓴 것이에요. CO에서 CO₂로 가는 값은 (1)에서 (2)를 뺀 값이에요.' },
+  { id: 5, title: '촉매의 역할',
+    goal: '촉매를 쓰기 전과 후의 에너지 그래프를 비교해서 촉매가 하는 일을 구분해요.',
+    facts: ['CO(g) + ½O₂(g) → CO₂(g)의 에너지 그래프예요. 반응물과 생성물의 높이 차이는 ΔH = -283 kJ이에요.', '활성화 에너지(Ea)는 촉매 없이 200 kJ, 촉매를 쓰면 120 kJ이에요.', '활성화 에너지(Ea): 반응이 일어나려면 넘어야 하는 에너지 장벽의 높이예요.', '유효 충돌: 에너지가 Ea 이상이고 방향이 맞아 실제 반응으로 이어지는 충돌이에요.'],
+    req: ['그래프에서 봉우리 높이(Ea)를 읽어요.', '시작과 끝 높이의 차이(ΔH)를 따로 읽어요.', '촉매를 쓰기 전과 후를 비교해요.'],
+    inputs: [pick('a', '촉매를 쓰면 반응이 지나는 길은?', [['new', 'Ea가 더 낮은 새 경로가 생겨요'], ['same', '같은 경로 그대로예요']]), p4eIn(0, 'b', 'Ea가 줄어든 크기', 'kJ', 0, 1000, '50'),
+      pick('c', '촉매를 쓰면 반응 엔탈피 ΔH는?', [['less', '더 작아져요'], ['same', '그대로예요(-283 kJ)'], ['more', '더 커져요']]),
+      pick('d', '같은 온도에서 유효 충돌은?', [['up', 'Ea 이상인 분자 비율이 늘어 유효 충돌이 늘어요'], ['down', '유효 충돌이 줄어요'], ['same', '유효 충돌이 그대로예요']])],
+    ans: { a: 'new', b: 80, c: 'same', d: 'up' },
+    check: function (v) {
+      var b = parseNum(v.b);
+      return [row('반응 경로: ' + (v.a === 'new' ? '새 경로가 생겨요' : '같은 경로예요'), v.a === 'new', '촉매는 Ea가 더 낮은 다른 길로 반응이 일어나게 해요.'),
+        row('Ea가 줄어든 크기 ' + fmt(b, 1) + ' kJ', within(b, 79, 81), '두 봉우리 높이의 차이를 구해요. 200에서 120을 빼요.'),
+        row('반응 엔탈피: ' + { less: '더 작아져요', same: '그대로예요', more: '더 커져요' }[v.c], v.c === 'same', '촉매는 길만 바꿔요. 시작과 끝의 에너지 차이는 변할까요?'),
+        row('유효 충돌: ' + { up: '늘어요', down: '줄어요', same: '그대로예요' }[v.d], v.d === 'up', '봉우리가 낮아지면 Ea 이상인 분자 비율이 어떻게 될까요?')];
+    },
+    after: '정답: 새 경로, 80 kJ, 그대로(-283 kJ), 유효 충돌이 늘어요.\n이유: 촉매는 길만 바꾸므로 시작과 끝의 에너지 차이(ΔH)는 변하지 않아요. 역반응의 Ea도 같은 80 kJ 낮아지고(483 kJ에서 403 kJ), 평형 위치는 바뀌지 않아요. 충돌 횟수는 같지만 Ea 이상인 분자 비율이 늘어요.\n흔한 오답: ΔH가 작아진다고 고르는 것이에요. 이 미션은 방향만 묻고 속도 배수는 계산하지 않아요.' },
+  { id: 6, title: '촉매에 따른 반응 속도와 차수',
+    goal: '두 촉매의 반응 속도를 비교하고, 속도식 v = k[CO]ᵐ[O₂]ⁿ의 차수 m과 n을 구해요.',
+    facts: ['가상의 실험 자료예요. 300 K, O₂는 충분히 많아요.', '반응식: 2CO(g) + O₂(g) → 2CO₂(g)', '반응 속도 = (CO 농도 감소 ÷ 걸린 시간) ÷ CO의 계수 2', '반응 차수: 속도가 농도에 얼마나 민감한지 나타내는 지수예요. 반응식의 계수가 아니라 실험으로 정해요.', '농도 그래프(0초, 20초, 40초): 촉매 가 80, 40, 20 mM / 촉매 나 80, 20, 5 mM', '처음 속도 실험(촉매 나): 실험 1은 [CO] 20 mM, [O₂] 20 mM, 속도 1 / 실험 2는 [CO] 40 mM, [O₂] 20 mM, 속도 2 / 실험 3은 [CO] 40 mM, [O₂] 40 mM, 속도 2'],
+    req: ['0초에서 20초 평균 속도: 가 (80 - 40) ÷ 20 ÷ 2, 나 (80 - 20) ÷ 20 ÷ 2예요.', '실험 1과 2: [CO]가 2배일 때 속도는 몇 배인지 봐요.', '실험 2와 3: [O₂]가 2배일 때 속도가 변했는지 봐요.'],
+    graph: { xmax: 40, xstep: 20, ymax: 100, ystep: 20, xl: '시간(초), 가상의 실험 자료', yl: 'CO 농도(mM)', lab: true, series: [{ name: '촉매 가', color: '#3da5ff', pts: [[0, 80], [20, 40], [40, 20]] }, { name: '촉매 나', color: '#ffb454', pts: [[0, 80], [20, 20], [40, 5]] }] },
+    inputs: [p4eIn(0, 'a', '촉매 가의 반응 속도', 'mM/초', 0, 100, '0.5'), p4eIn(0, 'b', '촉매 나의 반응 속도', 'mM/초', 0, 100, '0.5'), p4eIn(0, 'm', 'CO의 차수 m', '', 0, 5, '2'), p4eIn(0, 'n', 'O₂의 차수 n', '', 0, 5, '2'),
+      pick('k', '추가 문항: 같은 농도에서 처음 속도(k)는 나가 가의 몇 배일까요? (반감기는 가 20초, 나 10초예요)', [['1', '1배'], ['1.5', '1.5배'], ['2', '2배'], ['4', '4배']])],
+    ans: { a: 1, b: 1.5, m: 1, n: 0, k: '2' },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b), m = parseNum(v.m), n = parseNum(v.n);
+      return [row('촉매 가 ' + fmt(a, 3) + ' mM/초', within(a, 0.95, 1.05), '(80 - 40) ÷ 20 = 2에서 계수 2로 한 번 더 나눠요.'),
+        row('촉매 나 ' + fmt(b, 3) + ' mM/초', within(b, 1.45, 1.55), '(80 - 20) ÷ 20 = 3에서 계수 2로 한 번 더 나눠요.'),
+        row('CO의 차수 ' + fmt(m, 2), eq(m, 1), '실험 1과 2는 O₂ 농도가 같아요. CO가 2배일 때 속도가 몇 배인지 봐요.'),
+        row('O₂의 차수 ' + fmt(n, 2), eq(n, 0), '실험 2와 3은 CO 농도가 같아요. O₂가 2배일 때 속도가 변했는지 봐요.'),
+        row('추가 문항: 나는 가의 ' + v.k + '배', v.k === '2', '반감기가 짧을수록 k가 커요. 가 20초와 나 10초를 비교해 봐요.')];
+    },
+    after: '정답: 촉매 가 1 mM/초, 촉매 나 1.5 mM/초, m = 1(1차), n = 0(0차), k는 나가 가의 2배예요.\n이유: 두 촉매가 같은 속도식(CO 1차, O₂ 0차)을 따른다고 확인된 자료이고, 달라지는 것은 속도 상수 k예요(촉매가 바뀌면 차수가 바뀔 수도 있어 실험으로 확인해야 해요). 평균 속도는 구간에 따라 달라지므로 촉매 비교는 반감기로 해요(평균 속도 비는 1.5배, k 비는 2배).\n흔한 오답: 평균 속도에서 계수 2로 나누는 것을 빠뜨리거나, 차수를 반응식 계수(2, 1)로 쓰는 것이에요.' },
+  { id: 7, title: '속도에 영향을 주는 요인',
+    goal: '농도, 촉매, 온도가 속도에 주는 영향을 구분하고, 속도 목표를 채우는 운전 조건을 골라요.',
+    facts: ['속도 = k[CO]예요(CO에 대해 1차). 기준은 촉매 가, [CO] 20 mM, 300 K의 처음 속도이고 1배로 해요.', '속도 상수 k: 농도와 무관하고 온도와 촉매에 따라 달라지는 값이에요.', '계산은 300 K에서 해요. 온도는 계산하지 않고 영향만 골라요.', '목표: 기준 대비 처음 속도 8배 이상이에요. CO 80 mM은 약 2 atm이라 공급 가능 범위예요.'],
+    req: ['계산 문항: 처음 속도는 농도 배수와 촉매 배수에 따라 정해져요.', '온도 영향 문항 6개는 계산 없이 골라요.', '원인 구분 문항 2개를 골라요.', '운전 조건: 처음 속도 = 농도 배수 · 촉매 배수예요.'],
+    inputs: [p4eIn(0, 'a', '[CO]를 20 mM에서 60 mM로 올리면 처음 속도는', '배', 0, 1000, '2.5'), p4eIn(0, 'b', '같은 농도에서 촉매 가를 나로 바꾸면 처음 속도는', '배', 0, 1000, '1.5'),
+      p4eY('t1', '온도 영향 1. 온도를 올리면 속도는?'), pick('t2', '온도 영향 2. 온도를 올리면 활성화 에너지는?', [['lo', '낮아져요'], ['no', '그대로예요(낮추는 것은 촉매)'], ['hi', '높아져요']]),
+      pick('t3', '온도 영향 3. 온도를 올리면 반응물과 생성물의 에너지 차이(ΔH)는?', [['hi', '커져요'], ['no', '그대로예요'], ['lo', '작아져요']]),
+      pick('t4', '온도 영향 4. 온도를 올리면 빨라지는 이유는?', [['ea', 'Ea가 낮아져요'], ['ec', '에너지가 Ea 이상인 분자 비율이 늘어 유효 충돌이 늘어요'], ['dh', 'ΔH가 커져요']]),
+      p4eY('t5', '온도 영향 5. 발열 반응이라도 온도를 올리면 속도는?'), pick('t6', '온도 영향 6. 속도 상수 k는 무엇에 따라 달라지나요?', [['c', '농도'], ['tc', '온도와 촉매'], ['ct', '농도와 온도']]),
+      pick('r1', '원인 구분: 농도를 높이면', [['n', '단위 부피당 분자 수가 늘어 충돌 횟수가 늘어요'], ['e', 'Ea가 낮아져 유효 충돌 비율이 늘어요'], ['k', '속도 상수 k가 커져요']]),
+      pick('r2', '원인 구분: 촉매를 쓰면', [['n', '단위 부피당 분자 수가 늘어 충돌 횟수가 늘어요'], ['e', 'Ea가 낮아져 유효 충돌 비율이 늘어요'], ['k', '농도가 높아져요']]),
+      pick('k', '운전 조건 (목표: 처음 속도 8배 이상)', P4E.C7.map(function (x) { return [x[0], x[1]]; }))],
+    ans: { a: 3, b: 2, t1: 'up', t2: 'no', t3: 'no', t4: 'ec', t5: 'up', t6: 'tc', r1: 'n', r2: 'e', k: 'nb80' },
+    check: function (v) {
+      var a = parseNum(v.a), b = parseNum(v.b), r = P4E.rate(v.k), T = ['up', 'no', 'no', 'ec', 'up', 'tc'], H = ['온도를 올리면 분자의 에너지가 커져서 반응이 빨라져요.', '활성화 에너지를 낮추는 것은 촉매예요. 온도는 Ea를 바꾸지 않아요.', '온도는 시작과 끝의 에너지 차이(ΔH)를 바꾸지 않아요.', '온도를 올리면 에너지가 Ea 이상인 분자 비율이 늘어요. Ea와 ΔH는 그대로예요.', '발열 반응이라도 속도는 온도가 오르면 빨라져요.', 'k는 농도와 무관해요. 온도와 촉매에 따라 달라져요.'],
+        L = ['빨라져요', '그대로예요', '그대로예요', '유효 충돌이 늘어요', '빨라져요', '온도와 촉매'], o = [row('농도 20에서 60 mM: ' + fmt(a, 2) + '배', within(a, 2.95, 3.05), '속도는 CO 농도에 비례해요. 20 mM의 몇 배인지 봐요.'), row('촉매 가에서 나: ' + fmt(b, 2) + '배', within(b, 1.95, 2.05), '촉매 나는 k가 2배예요. 같은 농도에서 속도도 2배예요.')];
+      var lab = function (k, val) { var q = Q4E[6].inputs.filter(function (z) { return z.key === k; })[0], p = q && q.options.filter(function (z) { return String(z[0]) === String(val); })[0]; return p ? p[1] : '고르지 않았어요'; };
+      T.forEach(function (x, i) { o.push(row('온도 영향 ' + (i + 1) + ': ' + lab('t' + (i + 1), v['t' + (i + 1)]), v['t' + (i + 1)] === x, H[i])); });
+      o.push(row('농도를 높이면: ' + lab('r1', v.r1), v.r1 === 'n', '농도는 단위 부피당 분자 수를 바꿔요. k는 그대로예요.'));
+      o.push(row('촉매를 쓰면: ' + lab('r2', v.r2), v.r2 === 'e', '촉매는 Ea를 낮춰요. 농도를 바꾸지 않아요.'));
+      o.push(row('고른 조건이 목표(8배 이상)를 ' + (r >= 8 - 1e-9 ? '채워요' : '못 채워요'), r >= 8 - 1e-9, '농도 배수와 촉매 배수를 곱해서 8배 이상인지 따져 봐요.'));
+      return o;
+    },
+    after: '정답: 촉매 나, 80 mM이에요. 3배, 2배, 온도 영향은 빨라져요, 그대로, 그대로, 유효 충돌이 늘어요, 빨라져요, 온도와 촉매예요.\n이유: 속도는 농도에 비례하고(1차), 촉매 나는 k가 2배예요. 4 · 2 = 8배라서 목표를 채워요. 가 60 mM은 3배, 가 80 mM은 4배, 나 20 mM은 2배, 나 60 mM은 6배예요.\n흔한 오답: 농도를 높이면 k가 커진다고 고르는 것이에요. k는 그대로이고 속도가 농도에 비례해 커져요.' },
+  { id: 8, title: '최종 조건 결정',
+    goal: '40초 뒤 남는 CO가 10 % 이하이면서 처음 [CO]가 충분히 높은 조건을 고르고, 남는 비율을 구해요.',
+    facts: ['가상의 실험 자료예요. 300 K 고정이에요.', '반감기: 농도가 처음의 절반이 되는 시간이에요. 1차 반응은 반감기가 처음 농도와 무관해요.', '300 K 반감기: 촉매 가 20초, 촉매 나 10초', '남는 비율은 반으로 나누기로 구해요. 반감기 횟수 = 시간 ÷ 반감기예요.', '목표: 40초 뒤 남는 비율 10 % 이하, 처음 [CO] 80 mM 이상(생산량)'],
+    req: ['40초 동안 반감기가 몇 번 지나는지 세요.', '100에서 시작해 그 횟수만큼 반으로 나눠요.', '촉매와 처음 농도를 골라요.'],
+    inputs: [pick('c', '촉매', [['a', '촉매 가'], ['b', '촉매 나']]), pick('x', '처음 [CO]', [['40', '40 mM'], ['80', '80 mM']]), p4eIn(0, 'p', '고른 촉매로 40초 뒤 남는 CO의 비율', '%', 0, 100, '6.25'),
+      pick('g', '보강 문항: 촉매 가로 목표를 채우려면 몇 초가 필요할까요?', [['40', '40초 (25 %)'], ['60', '60초 (12.5 %)'], ['80', '80초 (6.25 %)']]),
+      pick('h1', '온도 영향 1. 온도를 300 K보다 올리면 반감기는?', [['sh', '짧아져요'], ['no', '그대로예요'], ['lo', '길어져요']]), pick('h2', '온도 영향 2. 그때 40초 뒤 남는 CO의 비율은?', [['dn', '줄어요'], ['no', '그대로예요'], ['up', '늘어요']]),
+      pick('h3', '온도 영향 3. 안전 때문에 온도를 못 올릴 때 속도를 높이는 방법은?', [['cat', '더 효과적인 촉매 사용'], ['low', '처음 농도 낮추기'], ['time', '운전 시간 줄이기']]), pick('h4', '온도 영향 4. 처음 농도를 높이면 반감기는?', [['sh', '짧아져요'], ['no', '그대로예요(1차 반응)'], ['lo', '길어져요']])],
+    ans: { c: 'b', x: '80', p: 6.25, g: '80', h1: 'sh', h2: 'dn', h3: 'cat', h4: 'no' },
+    check: function (v) {
+      var r = P4E.remain(v.c), p = parseNum(v.p), ok = r <= 10 + 1e-9;
+      return [row('고른 조건이 남는 비율 목표(10 % 이하)를 ' + (ok ? '채워요' : '못 채워요'), ok, '반감기가 짧은 촉매를 골라요. 40 ÷ 반감기가 반으로 나누는 횟수예요.'),
+        row('처음 [CO] ' + v.x + ' mM', Number(v.x) >= 80, '생산량을 위해 처음 농도는 80 mM 이상이어야 해요.'),
+        row('남는 비율 ' + fmt(p, 3) + ' %', within(p, r * 0.96, r * 1.12), p > 0 && p < r / 20 ? '단위가 %예요. 0.0625가 아니라 6.25처럼 적어요.' : '반으로 나누기를 횟수만큼 해요. 100, 50, 25처럼 이어 가요.'),
+        row('보강 문항: ' + v.g + '초', v.g === '80', '촉매 가는 20초마다 반으로 줄어요. 25 %에서 두 번 더 반으로 나눠 봐요.'),
+        row('온도 영향 1: ' + { sh: '짧아져요', no: '그대로예요', lo: '길어져요' }[v.h1], v.h1 === 'sh', '온도가 오르면 k가 커져서 반감기가 짧아져요.'),
+        row('온도 영향 2: ' + { dn: '줄어요', no: '그대로예요', up: '늘어요' }[v.h2], v.h2 === 'dn', '반감기가 짧아지면 같은 시간에 더 많이 반응해요.'),
+        row('온도 영향 3: ' + { cat: '더 효과적인 촉매 사용', low: '처음 농도 낮추기', time: '운전 시간 줄이기' }[v.h3], v.h3 === 'cat', '온도를 못 올릴 때는 Ea를 더 낮추는 촉매를 써요.'),
+        row('온도 영향 4: ' + { sh: '짧아져요', no: '그대로예요', lo: '길어져요' }[v.h4], v.h4 === 'no', '1차 반응의 반감기는 처음 농도와 무관해요.')];
+    },
+    after: '정답: 촉매 나, 80 mM, 6.25 %예요. 보강 문항은 80초예요.\n이유: 40 ÷ 10 = 4번 반으로 나눠요. 100, 50, 25, 12.5, 6.25(%)예요. 촉매 가는 40 ÷ 20 = 2번이라 25 %로 미달이에요. 촉매 가로 10 % 이하가 되려면 정확히는 약 66초가 필요하고, 보강 문항의 80초가 그 뒤의 첫 선택지예요. 처음 농도를 40 mM에서 80 mM로 올려도 남는 비율은 같지만 반응한 양은 37.5 mM에서 75 mM로 2배가 돼요.\n흔한 오답: 6.25 대신 0.0625를 입력하는 것이에요. 단위가 %예요.' }
+];
+Q4E.forEach(function (q) { q.explain = q.after; });
+var P4E_PART = { id: 'p4e', easy: true, card: true, name: 'CATALYST: CHEMICAL PLANT (쉬운 버전)', short: '화학 공정 플랜트 (쉬운 버전)', sub: '한 줄 암산으로 촉매 반응 공정을 완성해요', blurb: '일산화 탄소를 이산화 탄소로 바꾸는 정화 공정을 계산기 없이 시스템 4개로 완성해요.',
+  brief: '당신은 신입 화학공정 엔지니어예요. 시나리오는 표준 화학 생산라인, 난이도는 쉬움이에요. 일산화 탄소(CO)를 이산화 탄소(CO₂)로 바꾸는 교육용 정화 공정을 만드는 의뢰예요. 기체의 성질, 반응의 양적 관계와 에너지, 촉매와 반응 속도, 반응 속도 최적화의 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
+  flow: '기체의 압력과 조성, 반응물의 양과 에너지, 촉매의 작용 원리, 반응 속도 분석, 최적 조건 결정',
+  easyRules: ['온도는 300 K(27 ℃)로 고정이에요. 반응식은 화살표와 상태 기호로 쓰고, 농도는 mM(1 mM = 0.001 M)로 써요.', '모든 계산은 계산기 없이 한 줄 암산으로 나와요.', '문제 카드는 목표, 주어진 값과 공식, 풀이 순서 3칸이에요.', '틀려도 점수를 깎지 않고, 왜 틀렸는지 한 줄로 알려 줘요.'],
+  dLine: '기준을 많이 놓쳤어요. 불승인이에요. 문제 카드의 풀이 순서를 다시 읽고 도전해요.',
+  quests: Q4E, events: null,
+  chapters: [{ n: 1, name: '기체의 성질', from: 0, to: 1 }, { n: 2, name: '반응의 양적 관계와 에너지', from: 2, to: 3 }, { n: 3, name: '촉매와 반응 속도', from: 4, to: 5 }, { n: 4, name: '반응 속도 최적화', from: 6, to: 7 }] };
+
 // ---------- 파트 목록 ----------
 var PARTS = [
   { id: 'p2', name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형', short: '반응 속도와 화학 평형', sub: '빠르게 만들까, 많이 만들까? 교과 개념으로 속도와 수율을 모두 잡아요!', blurb: '과산화 수소의 분해 속도와 암모니아 합성의 평형을 시스템 4개로 풀어요.',
@@ -1463,7 +1630,7 @@ var PARTS = [
     quests: Q4, events: null,
     chapters: [{ n: 1, name: '물질 분석 시스템 (물질의 세 가지 상태)', from: 0, to: 1 }, { n: 2, name: '화학 반응 설계 시스템 (화학 변화의 자발성 및 에너지)', from: 2, to: 3 }, { n: 3, name: '촉매 연구 시스템 (반응 속도)', from: 4, to: 5 }, { n: 4, name: '반응 최적화 시스템 (반응 속도 및 용액의 성질)', from: 6, to: 7 }] }
 ];
-function partById(id) { return PARTS.concat([P2E_PART]).filter(function (p) { return p.id === id; })[0] || null; } // 쉬운 버전(p2e)은 파트 목록(PARTS)에 안 넣고 여기서만 찾아요
+function partById(id) { return PARTS.concat([P2E_PART, P4E_PART]).filter(function (p) { return p.id === id; })[0] || null; } // 쉬운 버전(p2e)은 파트 목록(PARTS)에 안 넣고 여기서만 찾아요
 function chapterAt(part, i) { return (part.chapters || []).filter(function (c) { return i >= c.from && i <= c.to; })[0] || null; }
 function ptsPer(part) { return Math.round(100 / part.quests.length); }
 
@@ -1479,6 +1646,7 @@ function inputError(w, values) {
   for (var i = 0; i < w.inputs.length; i++) {
     var inp = w.inputs[i], v = values ? values[inp.key] : undefined;
     if (inp.when && !inp.when(values || {})) continue;
+    if (inp.noSign && /^\s*-/.test(String(v == null ? '' : v))) return inp.noSign; // 부호 없이 적는 칸
     if (inp.type === 'act') continue; // 누르는 버튼은 값이 아니라 눌렀는지만 판정이 봐요
     if (inp.type === 'place') { // 카드 놓기: 칸마다 카드가 하나씩 있어야 해요(reuse 가 없으면 같은 카드를 두 번 못 놓아요)
       var ps = String(v == null ? '' : v).split(',');
@@ -1591,13 +1759,13 @@ var GRADES_M = [
   { g: 'F', min: 0, range: '0점에서 19점', ok: false, line: '거의 통과하지 못했어요. 불승인이에요. 미션마다 해설을 읽고 다시 해 봐요.' }];
 var DISCLAIMER_M = '이 결과는 게임 속 평가예요. 실제 공정의 안전이나 효율을 뜻하지 않아요.';
 function gradeOf(score) { for (var i = 0; i < GRADES_M.length; i++) if (score >= GRADES_M[i].min) return GRADES_M[i]; return GRADES_M[GRADES_M.length - 1]; }
-function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: s === 100 ? '모든 미션을 통과했어요. 의뢰한 곳이 결과를 승인했어요.' : run.part.easy && g.g === 'D' ? '기준을 많이 놓쳤어요. 불승인이에요. 힌트 카드를 다시 읽고 도전해요.' : g.line, title: g.ok ? '승인' : '불승인' }; }
+function finish(run) { var s = scoreOf(run), g = gradeOf(s); return { score: s, grade: g.g, approved: g.ok, line: s === 100 ? '모든 미션을 통과했어요. 의뢰한 곳이 결과를 승인했어요.' : run.part.easy && g.g === 'D' ? (run.part.dLine || '기준을 많이 놓쳤어요. 불승인이에요. 힌트 카드를 다시 읽고 도전해요.') : g.line, title: g.ok ? '승인' : '불승인' }; }
 
 return { parts: PARTS, partById: partById, chapterAt: chapterAt, ptsPer: ptsPer, view: view, inputError: inputError, evalQ: evalQ, newRun: newRun, cur: cur, cx: cxOf, enter: enter, setEvent: setEvent, setLines: setLines,
   submit: submit, next: next, jumpTo: jumpTo, scoreOf: scoreOf, gradeOf: gradeOf, finish: finish, GRADES: GRADES_M, DISCLAIMER: DISCLAIMER_M, trialRun: trialRun, TRIALS: TRIALS,
   live: live,
   simRun: simRun, p2sim3: p2Sim3,
-  p2e: P2E,
+  p2e: P2E, p4e: P4E,
   p2: { IV: P2_IV, iv: p2Iv, leftover: p5Leftover, P8Q: P8_Q, PS: P2_PS, TS: P2_TS, R425: P2_R425, R200: P2_R200, TFE: P2_TFE, TNO: P2_TNO, FEED: P2_FEED, BAND: P2_BAND, PASS8: P2_PASS8, hot: p2Hot, remain: p2Remain, lowest: p2Lowest, p3Info: p3Info, shelf: p4Shelf, shelfBest: p4Best, p6Net: p6Net, p6Best: p6Best, ratio: p7Ratio, time: p7Time, rate: p7Rate, rateBest: p7Best, p8Eq: p8Eq, p8Calc: p8Calc, p8Best: p8Best, p8Combos: p8Combos, p8Ans: p8Ans, EV: EV2, EV_HEAT: EV_HEAT },
   lab: { DISCLAIMER: '이 결과는 게임 속 평가예요. 실제 의료용 용액의 안전성을 판정하는 것은 아니에요.', RP: LAB_RP, NEED: LAB_NEED, rp: labRP, PTS: LAB_PTS, PEN: LAB_PEN, left: labLeft, PLACES: LAB_PLACES, GRADES: LAB_GRADES, quests: Q3, newState: labNew, can: labCan, submit: labSubmit, load: labLoad, measure: labMeasure, score: labScore, gradeOf: labGradeOf, finish: labFinish, live: labLive, vol: labVol, pct: pctWv, molar: molarOf, osm: osmOf },
   p4: { gasP: gasP, xCO: xCO, rate7: rate7b, remainOf: remainOf, halfOf: halfOf, DH_CO: DH_CO } };
