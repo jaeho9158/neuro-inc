@@ -607,7 +607,8 @@ function mLeft(){if(mr.part.card){mLeftCard(mView());return;}var q=mView(),ch=MI
    (q.system?'<h4>이 미션에 쓰는 시스템</h4><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+(q.system.links?q.system.links.map(function(l){return '<div class="ev dim">'+gh(l)+'</div>';}).join(''):'')+'</div>':'');}
 function ezUp(){if(!mr||!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,r=$('#mMid .rem'),mk=$('#mMk');
   if(nd){if(!r&&mk){r=document.createElement('div');r.className='rem';mk.parentNode.insertBefore(r,mk);}if(r)r.textContent='남은 단계: '+nd.m;}else if(r)r.parentNode.removeChild(r);ezHl();ezFit();}
-function ezFit(){var m=$('#mMid');if(!m||!mr||!mr.part.easy)return;m.classList.remove('tight','tight2','tight3');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight2');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight3');} // 한 화면에 안 들어가면 그림과 간격을 줄이고, 그래도 넘치면 질문을 두 칸으로 나눠요
+function gFit(){var m=$('#mMid');if(!m||!mr||mr.part.easy)return;m.classList.remove('g1','g2');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('g1');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('g2');} // 그림을 크게 그리고, 넘치면 한 단계씩 줄여요
+function ezFit(){var m=$('#mMid');if(!m||!mr||!mr.part.easy)return;m.classList.remove('tight','tight2','tight2s','tight3');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight2');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight2s');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight3');} // 한 화면에 안 들어가면 그림과 간격을 줄이고, 그래도 넘치면 질문을 두 칸으로 나눠요
 function ezHl(){if(!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,k=q.hl?q.hl(mvals):(nd?nd.k:null),mk=$('#mMk'),e;
   $$('#mMid .nx').forEach(function(x){x.classList.remove('nx');});
   if(mk)mk.classList.toggle('dm',!!nd);
@@ -744,9 +745,9 @@ T['p4.7']={s:'<rect x="30" y="20" width="90" height="100" rx="12" fill="'+P+'" s
   +[['xa','내 농도 배',330],['xb','내 온도 배',390]].map(function(r){return bar(r[0],r[2]-16,24,32,100,r[0]==='xa'?G:A,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join(''),
   u:function(m){var k=KC[m.k];sc('cf',k?k[0]/.6:0);sc('tm',k?cl((k[1]-290)/60,0,1):0);sc('xa',ng(m.a)?0:m.a/4);sc('xb',ng(m.b)?0:m.b/4);}};
 
-T['p4.8']={s:'<rect x="40" y="20" width="110" height="100" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+bar('rc',44,24,102,92,A,10,.45)+bar('fd',44,24,102,92,G,10,.35)+tx(95,138,'반응기',D,'middle',11)
-  +thermo('tm',220,20,112)+'<line x1="200" x2="242" y1="52" y2="52" stroke="'+R+'" stroke-width="2" stroke-dasharray="4 3"/>'+tx(250,56,'안전 330 K',R,'start',11)+tx(220,138,'온도',D,'middle',11)
-  +tx(350,50,'촉매 가',L,'start',12)+'<circle id="a_cg" class="tr" cx="332" cy="46" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(350,84,'촉매 나',A,'start',12)+'<circle id="a_cn" class="tr" cx="332" cy="80" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>',
+T['p4.8']={s:'<rect x="40" y="20" width="110" height="100" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+bar('rc',44,24,102,92,A,10,.45)+bar('fd',44,24,102,92,G,10,.35)+tx(95,138,'반응기',D,'middle',15)
+  +thermo('tm',220,20,112)+'<line x1="200" x2="242" y1="52" y2="52" stroke="'+R+'" stroke-width="2" stroke-dasharray="4 3"/>'+tx(250,56,'안전 330 K',R,'start',14)+tx(220,138,'온도',D,'middle',15)
+  +tx(350,50,'촉매 가',L,'start',16)+'<circle id="a_cg" class="tr" cx="332" cy="46" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(350,84,'촉매 나',A,'start',16)+'<circle id="a_cn" class="tr" cx="332" cy="80" r="7" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>',
   u:function(m){O('rc','fill',m.c==='a'?L:A);sc('rc',m.c?1:0);sc('fd',ng(m.x)?0:m.x);sc('tm',ng(m.t)?0:cl((m.t-290)/60,0,1));O('cg','fill',m.c==='a'?L:P);O('cn','fill',m.c==='b'?A:P);}};
 // 파트 2 쉬운 버전 그림(p2e.1에서 p2e.8). 입력과 버튼으로 바뀐 값(mvals)을 그대로 따라 움직여요. 움직임은 CSS 전환과 짧은 시간 틀로만 하고, 통과 여부는 그리지 않아요
 var EZs=function(cx,cy,r){var d='',i,a,q;for(i=0;i<10;i++){a=-Math.PI/2+i*Math.PI/5;q=i%2?r*.45:r;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1);}return d+'Z';},
@@ -899,7 +900,7 @@ function mMid(){ezClear();var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q
   $$('#mMid [data-d]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.d;mvals[k+'_d']=e.value;delete mvals[k];slUp(k);mLive();};});
   $$('#mMid [data-decl]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){mDeclare(b.dataset.decl);};});
   var mk=$('#mMk');if(mk)mk.onclick=mMake;var tb=$('#mTr');if(tb)tb.onclick=mTrial;var sb=$('#mSim');if(sb)sb.onclick=mSim;
-  if(mr.part.easy){ezWire(lock);ezHl();ezFit();}
+  if(mr.part.easy){ezWire(lock);ezHl();ezFit();}else{gFit();requestAnimationFrame(gFit);}
   if(A){var sv=$('#mMid .art svg'),ar=$('#mMid .art'),nt=mr.part.easy&&(!EZ.act||EZ.act==='cool'||EZ.act==='again')&&ar;if(nt)ar.classList.add('nt');if(sv)sv.getBoundingClientRect();mLive();if(nt){if(sv)sv.getBoundingClientRect();ar.classList.remove('nt');}}}
 function slUp(k){var d=mvals[k+'_d'],o=$('#mo_'+k),s=$('#ms_'+k),q=mView(),u=(q.inputs.filter(function(x){return x.key===k;})[0]||{}).unit||'';if(o)o.textContent=d==null?'-':d;if(s)s.textContent=mvals[k]!=null?'선언한 시각 '+mvals[k]+u:'아직 선언 전이에요';}
 // 슬라이더 값 확정: 옮기기만 한 값(키_d)은 표시선만 움직이고, 선언 버튼을 눌러야 제출 값(키)이 돼요
