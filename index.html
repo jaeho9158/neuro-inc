@@ -3498,7 +3498,7 @@ function labWin(){
   if(go)go.onclick=labGo;
   if(dc)dc.onclick=function(){LB.doc=true;labWin();var g=$('#lwGo');if(g)g.focus();};
   if(ms)ms.onclick=labMeasure;var ld=$('#lwLd');if(ld)ld.onclick=labLoad;
-  if(nx)nx.onclick=function(){labClose();if(mr.lab.over){mr.over=mr.lab.over;mShowEnd();}else{sfx('done');note('다음 장소가 열렸어요: '+MI.lab.PLACES[mr.lab.done.indexOf(false)]);}};
+  if(nx)nx.onclick=function(){labClose();if(mr.lab.over){mr.over=mr.lab.over;mShowEnd();}else{sfx('done');var nx=mr.lab.done.indexOf(false);note('다음 장소로 가요: '+MI.lab.PLACES[nx]);labGoTo(nx);}};
   if(rt)rt.onclick=function(){if(res.redo>=0){labClose();note(MI.lab.PLACES[res.redo]+'부터 다시 해요.');}else{LB.res=null;labWin();var f=$('#lWin [data-k]');if(f)f.focus();}};
   $$('#lWin [data-k]').forEach(function(e){var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
     if(e.tagName==='BUTTON'){e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];$$('#lWin [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});labUpd();};}
