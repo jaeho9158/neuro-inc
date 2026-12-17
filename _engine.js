@@ -101,13 +101,13 @@ var EVENTS=[
    var r=rawApoe4(st);st.trust-=r?14:3;st.rp+=10;return r?'APOE4 환자에게서 추가 사례가 나와 신뢰도가 크게 떨어졌어요.':'큰 문제 없이 지나갔지만 신뢰도가 조금 깎였어요.';}},
  {id:'rival_data',min:25,max:95,ok:function(){return true;},
   title:'경쟁사 임상 결과 발표',text:'경쟁사가 3상 중간 결과를 학회에서 공개했어요. 시장의 시선이 쏠려요.',
-  ch:[{l:'우리 데이터를 조기 공개',d:'경쟁사 진척 -12. 데이터가 약하면 역풍'},{l:'안전성 데이터 보강',d:'신뢰도 +5, 경쟁은 그대로'},{l:'연구비 증액·가속',d:'연구점수 +40, 6개월간 부작용 위험 1.25배'}],
+  ch:[{l:'우리 데이터를 조기 공개',d:'경쟁사 진척 -12. 데이터가 약하면 역풍'},{l:'안전성 데이터 보강',d:'신뢰도 +5, 경쟁은 그대로'},{l:'연구비 증액·가속',d:'연구점수 +40, 26주간 부작용 위험 1.25배'}],
   best:function(st){return st.cognition>=85?0:(st.trust<70?1:2);},
   why:function(st,b){return b===0?'인지 기능이 잘 유지되고 있어 데이터가 강해요. 먼저 공개하면 유리해요.':b===1?'신뢰도가 낮을 때 서두르면 안전성 우려가 커져요. 안전성 근거부터 쌓으세요.':'데이터도 신뢰도도 어중간하면 자원을 늘려 속도를 내는 편이 나아요.';},
   act:function(st,i){
    if(i===0){if(st.cognition>=85){st.rival=Math.max(0,st.rival-12);st.trust+=3;return '선점에 성공해 경쟁사 진척을 늦췄어요.';}st.trust-=10;return '데이터가 약해 역풍을 맞았어요.';}
    if(i===1){st.trust+=5;return '안전성 근거를 보강했어요.';}
-   st.rp+=40;st.ariaBuff={mul:1.25,until:st.week+26};return '자원을 늘렸지만 6개월간 부작용 위험이 올라가요.';}},
+   st.rp+=40;st.ariaBuff={mul:1.25,until:st.week+26};return '자원을 늘렸지만 26주간 부작용 위험이 올라가요.';}},
  {id:'fast_approval',min:55,max:125,ok:function(st){return amyAvg(st)<48;},
   title:'규제당국 조건부 승인 제안',text:'규제당국이 확증 시험을 조건으로 가속(조건부) 승인을 제안했어요.',
   ch:[{l:'조건부 승인 수락',d:'연구점수 +30, 신뢰도 +10, 경쟁사 -15, 환자군이 넓어져 부작용 위험 1.15배(영구)'},{l:'정식 승인까지 대기',d:'변화 없음'}],
@@ -418,7 +418,7 @@ function step(st,dt){
   else if(st.cognition<25) st.over={win:false,why:'인지 기능 25% 미만'};
   else if(st.week>=K.TOTAL_WEEKS){
     if(st.cognition>=K.GRADE.WIN_COG&&amy<K.GRADE.WIN_AMY){var g=(st.cognition>=K.GRADE.S_COG&&st.trust>=K.GRADE.S_TRUST&&st.combos.indexOf('X5')>=0)?'S':st.cognition>=K.GRADE.A_COG?'A':'B';if(st.rivalWon&&g!=='B')g='B';st.over={win:true,grade:g,why:'36개월 완주'};}
-    else st.over={win:false,why:'36개월이 끝났지만 목표(인지 기능 50% 이상, 아밀로이드 20 미만)에 못 미쳤어요'};
+    else st.over={win:false,why:'156주가 끝났지만 목표(인지 기능 50% 이상, 아밀로이드 20 미만)에 못 미쳤어요'};
   }
   if(st.over){st.over.amy=amy;st.over.cognition=st.cognition;st.over.trust=st.trust;st.over.week=st.week;}
 }
@@ -470,8 +470,8 @@ var EVOS = {
   '기체 압력 계산기': ['기체 상수', '양(mol)', '압력'],
   '액체 압력 전달기': ['부피', '압력', '물']   // 펌프는 액체 약을 밀어내서 기체용 압축 마스터 대신 써요
 };
-function sys(name, evoNames) {
-  return { name: name, evos: evoNames.map(function (n) { return { name: n, mons: EVOS[n].slice() }; }) };
+function sys(name, evoNames, links) {
+  return { name: name, links: links || null, evos: evoNames.map(function (n) { return { name: n, mons: EVOS[n].slice() }; }) };
 }
 
 // ---------- 판정에 쓰는 순수 함수 ----------
@@ -520,7 +520,7 @@ var QUESTS = [
     ans: { v: 250 },
     check: function (v) {
       var x = parseNum(v.v), c = concOf(x);
-      return [row('지금 농도 ' + fmt(c, 3) + ' M (목표 0.20 M)', within(x, 240, 260), x < 240 ? '너무 진해요. 부피를 늘려요.' : '너무 묽어요. 부피를 줄여요.')];
+      return [row('지금 농도 ' + c.toFixed(2) + ' M (목표 0.20 M)', within(x, 240, 260), x < 240 ? '너무 진해요. 부피를 늘려요.' : '너무 묽어요. 부피를 줄여요.')];
     },
     explain: '정답: 250 mL. 0.20 M = 0.050 mol ÷ 부피(L)이니, 부피 = 0.050 ÷ 0.20 = 0.25 L, 즉 250 mL예요.' },
 
@@ -601,7 +601,7 @@ var QUESTS = [
     goal: '산소 1 mol을 담을 용기를 골라요. 안전하면서 가장 작은 용기여야 해요.',
     req: ['용기 안 압력이 3.0 기압 이하여야 해요.', '안전한 용기 중 가장 작은 것을 골라요.'],
     rules: ['압력 P = nRT ÷ V로 구해요. 용기가 작을수록 압력이 높아져요.', '안전하다는 건 보관 최고 온도에서 압력이 한계를 넘지 않는다는 뜻이에요.'],
-    facts: ['산소 n = 1 mol', '보관 최고 온도 40℃ = 313 K', 'R = 0.082, 압력 한계 3.0 기압'],
+    facts: ['산소 n = 1 mol', '보관 최고 온도 40℃ = 313 K', 'R = 0.082 atm·L/(mol·K), 압력 한계 3.0 기압'],
     system: sys('산소 생산·저장 시스템', ['산소 생성 슬라임', '압축 마스터', '빵빵몬', '기체 압력 계산기']),
     inputs: [{ key: 'v', type: 'choice', label: '용기 부피', options: [[5, '5 L'], [8, '8 L'], [10, '10 L'], [12, '12 L']] }],
     ans: { v: 10 },
@@ -632,7 +632,7 @@ var QUESTS = [
     goal: '바깥 농도가 290 mOsm/L일 때, 물이 펌프 안으로 들어와 약을 밀어내도록 펌프 안 용액의 농도를 골라요.',
     req: ['물이 펌프 안으로 들어오는 농도를 골라요.'],
     facts: ['삼투: 물은 묽은 쪽에서 진한 쪽으로 반투막을 지나가요.', '펌프 바깥 농도는 290 mOsm/L이에요.'],
-    system: sys('삼투 방출 펌프', ['삼투 현상 실험', '삼투압', '액체 압력 전달기']),
+    system: sys('삼투 방출 펌프', ['삼투 현상 실험', '삼투압', '압축 마스터'], ['삼투 현상 실험, 결과가 원인이 된다, 압축 마스터. 들어온 물이 펌프 안을 채워 압력이 커지고 그 압력이 약을 밀어내요.']),
     inputs: [{ key: 'c', type: 'choice', label: '펌프 안 용액 농도', options: [[150, '150 mOsm/L'], [290, '290 mOsm/L'], [600, '600 mOsm/L']] }],
     ans: { c: 600 },
     check: function (v) {
@@ -644,6 +644,10 @@ var QUESTS = [
 
 // ---------- 판정 ----------
 // 입력이 비었거나 형식이 틀리면 메시지를 돌려줘요(시도로 세지 않아요). 괜찮으면 빈 문자열
+function numMsg(v) { // 숫자 칸 오류: 비었는지, 음수인지, 쉼표인지, 글자인지 알려 줘요
+  var s = String(v == null ? '' : v).trim();
+  return s === '' ? '숫자를 적어 주세요.' : (/^-/.test(s) ? '음수는 적지 않아요.' : (/,/.test(s) ? '쉼표 없이 적어 주세요.' : '숫자만 적어 주세요.'));
+}
 function inputError(q, values) {
   for (var i = 0; i < q.inputs.length; i++) {
     var inp = q.inputs[i], v = values ? values[inp.key] : undefined;
@@ -651,7 +655,7 @@ function inputError(q, values) {
       if (!inp.options.some(function (o) { return String(o[0]) === String(v); })) return '하나를 골라 주세요.';
     } else {
       var n = parseNum(v);
-      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
+      if (isNaN(n)) return numMsg(v);
       if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
     }
   }
@@ -852,7 +856,7 @@ var Q2 = [
   { id: 3, title: '촉매에 따른 반응 속도 비교',
     goal: '산소 발생기 의뢰와 약국 소독약 의뢰가 동시에 들어왔어요. 의뢰 카드마다 촉매 스위치를 골라서 동시에 가동해요.',
     req: ['산소 발생기 의뢰와 약국 소독약 의뢰에 알맞은 촉매 스위치를 골라요.', '촉매가 반응이 끝난 뒤에 어떻게 되는지 골라요.'],
-    facts: ['(가) 산소 발생기 의뢰: 과산화수소를 빨리 분해해서 산소를 얻어야 해요.', '(나) 약국 소독약 의뢰: 과산화수소를 천천히 분해시켜서 오래 보관해야 해요.', '정촉매는 활성화 에너지가 낮은 경로를 열어 반응을 빠르게 하고, 부촉매는 반응을 느리게 해요.', '정촉매는 KI, 부촉매는 묽은 인산이에요.', '그림의 에너지 그래프에서 촉매를 쓰기 전과 후의 경로를 비교해요.'],
+    facts: ['(가) 산소 발생기 의뢰: 과산화수소를 빨리 분해해서 산소를 얻어야 해요.', '(나) 약국 소독약 의뢰: 과산화수소를 천천히 분해시켜서 오래 보관해야 해요.', '정촉매는 활성화 에너지가 낮은 경로를 열어 반응을 빠르게 하고, 부촉매는 반응을 느리게 해요.', '정촉매는 KI예요.', '그림의 에너지 그래프에서 촉매를 쓰기 전과 후의 경로를 비교해요.'],
     inputs: [pick('a', '(가) 산소 발생기 의뢰', [['pos', '정촉매 (KI)'], ['none', '없음'], ['neg', '부촉매']]), pick('b', '(나) 약국 소독약 의뢰', [['pos', '정촉매 (KI)'], ['none', '없음'], ['neg', '부촉매']]),
       pick('c', '촉매는 반응이 끝난 뒤', [['gone', '다 써서 없어져요'], ['stay', '그대로 남아요'], ['half', '절반만 남아요']])],
     ans: { a: 'pos', b: 'neg', c: 'stay' },
@@ -1007,10 +1011,10 @@ var Q3 = [
 
   { id: 2, title: '용질 양 계산', goal: '목표 농도의 용액을 만들기 위해 필요한 NaCl의 질량을 계산해요.',
     req: ['NaCl을 골라요.', '용액 부피를 mL로 적어요.', '목표 농도가 되는 NaCl의 질량을 적어요.'],
-    facts: ['농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) · 100', '목표 농도는 0.9%이고, 최종 용액 부피는 1 L예요.'],
+    facts: ['농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) × 100', '목표 농도는 0.9%이고, 최종 용액 부피는 1 L예요.'],
     inputs: [pick('m', '재료', [['nacl', 'NaCl (염화 나트륨)'], ['sugar', '설탕'], ['glucose', '포도당']]), num('V', '용액 부피', 'mL', 1, 5000), num('g', 'NaCl 질량', 'g', 0, 1000)],
     ans: { m: 'nacl', V: 1000, g: 9 },
-    how: '필요한 질량(g) = 목표 농도(%) · 용액 부피(mL) ÷ 100 이에요. 입력한 질량으로 만든 농도를 목표와 비교해 봐요.',
+    how: '필요한 질량(g) = 목표 농도(%) × 용액 부피(mL) ÷ 100 이에요. 입력한 질량으로 만든 농도를 목표와 비교해 봐요.',
     check: function (v) {
       var V = parseNum(v.V), g = parseNum(v.g), c = pctWv(g, V);
       return [
@@ -1021,7 +1025,7 @@ var Q3 = [
 
   { id: 3, title: '용액 제조', goal: '용질을 녹여 최종 용액 부피를 맞추고, 목표 농도의 NaCl 용액을 만들어요.',
     req: ['용매로 물을 써요.', '목표 농도와 최종 용액 부피에 맞게 용액을 만들어요.'],
-    facts: ['질량/부피 퍼센트 농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) · 100', '농도 조절 다이얼은 눈금선의 부피(mL)를 정해요.', '목표는 0.9% NaCl 용액 1 L예요.'],
+    facts: ['질량/부피 퍼센트 농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) × 100', '농도 조절 다이얼은 눈금선의 부피(mL)를 정해요.', '목표는 0.9% NaCl 용액이에요.'],
     inputs: [pick('s', '용매', [['water', '물'], ['ethanol', '에탄올'], ['oil', '식용유']]), num('g', '제조대에 놓을 NaCl 질량', 'g', 0, 1000),
       pick('how', '제조 방법', [['wf', '눈금선까지 물을 먼저 붓고, 그 물에 NaCl을 녹여요'], ['fill', 'NaCl을 먼저 녹이고, 눈금선까지 물을 더해요']]), num('V', '농도 조절 다이얼 (눈금선 부피)', 'mL', 100, 3000)],
     ans: { s: 'water', g: 9, how: 'fill', V: 1000 },
@@ -1033,7 +1037,7 @@ var Q3 = [
         rowx('NaCl ' + fmt(g, 2) + ' g', within(g, GOAL_G - 0.05, GOAL_G + 0.05), g < GOAL_G ? '용질이 모자라요.' : '용질이 너무 많아요.', '계산실에서 구한 질량', fmt(g, 2) + ' g', cmpTxt(g, GOAL_G, 0.05, '질량이')),
         rowx('제조 방법', v.how === 'fill', '물 부피와 용액 부피는 달라요. 녹인 뒤 용액 전체의 부피가 목표가 되어야 해요.', '녹인 뒤 용액 부피가 1 L', v.how === 'fill' ? 'NaCl을 먼저 녹이고 물을 더함' : '물을 먼저 붓고 NaCl을 녹임', v.how === 'fill' ? '용액 부피가 눈금선과 같아요' : '용액 부피가 눈금선보다 커졌어요'),
         rowx('최종 용액 부피 ' + fmt(vol, 1) + ' mL', eq(vol, GOAL_ML), '최종 용액 부피가 목표와 달라요.', '1,000 mL', fmt(vol, 1) + ' mL', cmpTxt(vol, GOAL_ML, 1e-9, '부피가')),
-        rowx('농도 ' + fmt(c, 3) + '%', within(c, 0.898, 0.902), c < 0.898 ? '농도가 목표보다 낮아요.' : '농도가 목표보다 높아요.', '0.9%', fmt(c, 3) + '%', cmpTxt(c, GOAL_PCT, 0.002, '농도가'))];
+        rowx('농도 ' + fmt(c, 4) + '%', within(c, 0.898, 0.902), c < 0.898 ? '농도가 목표보다 낮아요.' : '농도가 목표보다 높아요.', '0.9%', fmt(c, 4) + '%', cmpTxt(c, GOAL_PCT, 0.002, '농도가'))];
     } },
 
   { id: 4, title: '삼투 농도 확인', goal: '만든 용액의 삼투 농도를 측정하고, 허용 범위와 비교해 적합한지 판정해요.',
@@ -1060,7 +1064,7 @@ var Q3 = [
       var c = pctWv(mm.g, mm.vol), T = osmOf(mm.g, mm.vol), st = function (k, l) { var r = rowx(l, false, '', '', '', ''); r.redo = k; return r; };
       var rs = [rowx('NaCl 질량', within(mm.g, GOAL_G - 0.05, GOAL_G + 0.05), '용액 제조실에서 다시 만들어요.', '9 g', fmt(mm.g, 2) + ' g', within(mm.g, GOAL_G - 0.05, GOAL_G + 0.05) ? '적합' : '부적합'),
         rowx('최종 용액 부피', eq(mm.vol, GOAL_ML), '용액 제조실에서 다시 만들어요.', '1 L', fmt(mm.vol / 1000, 3) + ' L', eq(mm.vol, GOAL_ML) ? '적합' : '부적합'),
-        rowx('질량/부피 퍼센트 농도', within(c, 0.898, 0.902), '용액 제조실에서 다시 만들어요.', '0.9%', fmt(c, 3) + '%', within(c, 0.898, 0.902) ? '적합' : '부적합'),
+        rowx('질량/부피 퍼센트 농도', within(c, 0.898, 0.902), '용액 제조실에서 다시 만들어요.', '0.9%', fmt(c, 4) + '%', within(c, 0.898, 0.902) ? '적합' : '부적합'),
         rowx('삼투 농도', T >= OSM_LO && T <= OSM_HI, '삼투압 검사실에서 다시 확인해요.', '270~310 mOsm/L', '약 ' + T + ' mOsm/L', T >= OSM_LO && T <= OSM_HI ? '적합' : '부적합')];
       rs[0].redo = rs[1].redo = rs[2].redo = 2; rs[3].redo = 3;
       return rs;
@@ -1109,7 +1113,7 @@ function labLive(v) { // 다이얼을 돌릴 때 보이는 지금 농도. 3단�
   var g = v && v.g != null ? parseNum(v.g) : NaN, V = v && v.V != null ? parseNum(v.V) : NaN, how = v && v.how != null ? String(v.how) : '';
   if (isNaN(g) || isNaN(V) || !how) return { vol: isNaN(V) ? null : V, pct: null, line: '' };
   var vol = labVol(g, V, how), c = pctWv(g, vol);
-  return { vol: vol, pct: c, line: '지금 용액 ' + fmt(vol, 1) + ' mL, 농도 ' + fmt(c, 3) + '%' };
+  return { vol: vol, pct: c, line: '지금 용액 ' + fmt(vol, 1) + ' mL, 농도 ' + fmt(c, 4) + '%' };
 }
 
 // ---------- 파트 4. CATALYST: CHEMICAL PLANT (CO의 산화 반응을 쓰는 교육용 정화 공정 모형. 시스템 4개, 미션 8개) ----------
@@ -1453,7 +1457,7 @@ Q2E[3].hl = function (v) { var n = Q2E[3].need(v); return n && n.k === 'ff' && p
 Q2E[4].need = function (v) { if (!v.n) return { m: '파란 공 N₂ 개수를 골라요.', k: 'n' }; if (!v.h) return { m: '흰 공 H₂ 개수를 골라요.', k: 'h' }; if (!p2eN(v, 'go')) return { m: '반응기 켜기를 눌러요.', k: 'go' }; if (!p2eN(v, 'eq')) return { m: '개수가 멈춘 순간에 균형! 버튼을 눌러요.', k: 'eq' }; if (!v.q) return { m: 'O X 퀴즈에 답해요.', k: 'q' }; return null; };
 Q2E[5].need = function (v) { if (p2eN(v, 'press') < 1) return { m: '피스톤 꾹 누르기를 눌러요.', k: 'press' }; if (!v.c) return { m: '눌러도 그대로인 반응을 골라요.', k: 'c' }; return null; };
 Q2E[6].need = function (v) { return v.T ? null : { m: '슬라이더를 움직여 온도를 골라요.', k: 'T' }; };
-Q2E[7].need = function (v) { var d = [['t', '온도'], ['p', '압력'], ['c', '도우미'], ['s', '빼내기']].filter(function (x) { return !v[x[0]]; })[0]; if (d) return { m: '다이얼 ' + d[1] + '을 골라요.', k: d[0] }; if (!(p2eN(v, 'run') > 0 && v.rs === [v.t, v.p, v.c, v.s].join('|'))) return { m: '가동 버튼을 눌러 별을 확인해요.', k: 'run' }; return null; };
+Q2E[7].need = function (v) { var d = [['t', '온도'], ['p', '압력'], ['c', '도우미'], ['s', '빼내기']].filter(function (x) { return !v[x[0]]; })[0]; if (d) return { m: '다이얼 ' + d[1] + ((d[1].charCodeAt(d[1].length - 1) - 0xAC00) % 28 ? '을' : '를') + ' 골라요.', k: d[0] }; if (!(p2eN(v, 'run') > 0 && v.rs === [v.t, v.p, v.c, v.s].join('|'))) return { m: '가동 버튼을 눌러 별을 확인해요.', k: 'run' }; return null; };
 var P2E_PART = { id: 'p2e', easy: true, name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형 (쉬운 버전)', short: '반응 속도와 화학 평형 (쉬운 버전)', sub: '보고, 누르고, 맞혀라! 계산 없이 푸는 화학 공장', blurb: '거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요.',
   brief: '당신은 견습 공장 도우미예요. 시나리오는 소독약(과산화수소) 공장에서 시작해 비료(암모니아) 공장까지 이어지고, 난이도는 쉬움이에요. 거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요. 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
   flow: '거품 빠르기 비교, 온도로 빠르게, 도우미로 빠르게나 느리게, 절반 타이머, 왔다 갔다 균형, 누르면 균형 이동, 딱 맞는 조건 찾기',
@@ -1627,7 +1631,7 @@ var P4E_PART = { id: 'p4e', easy: true, card: true, name: 'CATALYST: CHEMICAL PL
 
 // ---------- 파트 목록 ----------
 var PARTS = [
-  { id: 'p2', name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형', short: '반응 속도와 화학 평형', sub: '빠르게 만들까, 많이 만들까? 교과 개념으로 속도와 수율을 모두 잡아요!', blurb: '과산화 수소의 분해 속도와 암모니아 합성의 평형을 시스템 4개로 풀어요.',
+  { id: 'p2', name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형', short: '반응 속도와 화학 평형', sub: '빠르게 만들까, 많이 만들까? 교과 개념으로 속도와 수율을 모두 잡아요!', blurb: '과산화수소의 분해 속도와 암모니아 합성의 평형을 시스템 4개로 풀어요.',
     brief: '당신은 신입 화학공정 엔지니어예요. 시나리오는 소독용 과산화수소 라인에서 시작해 암모니아 플랜트까지 이어지고, 난이도는 보통이에요. 과산화수소와 암모니아 생산 의뢰를 받아 반응 속도와 평형 원리로 생산 조건을 정하고 최적의 품질을 달성해요. 반응 속도 분석, 촉매 연구, 평형 분석, 공정 최적화의 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
     flow: '반응 속도 측정, 온도·촉매로 속도 조절, 동적 평형 이해, 평형 이동, 속도와 수율의 균형, 최적 조건 결정',
     quests: Q2, events: EV2,
@@ -1653,6 +1657,10 @@ function view(q, ev, cx) {
   o.explain = typeof q.explain === 'function' ? q.explain(ev || null, cx) : q.explain;
   return o;
 }
+function numMsg(v) { // 숫자 칸 오류: 비었는지, 음수인지, 쉼표인지, 글자인지 알려 줘요
+  var s = String(v == null ? '' : v).trim();
+  return s === '' ? '숫자를 적어 주세요.' : (/^-/.test(s) ? '음수는 적지 않아요.' : (/,/.test(s) ? '쉼표 없이 적어 주세요.' : '숫자만 적어 주세요.'));
+}
 function inputError(w, values) {
   for (var i = 0; i < w.inputs.length; i++) {
     var inp = w.inputs[i], v = values ? values[inp.key] : undefined;
@@ -1675,7 +1683,7 @@ function inputError(w, values) {
       if (!inp.options.some(function (o) { return !o[2] && String(o[0]) === String(v); })) return '하나를 골라 주세요.'; // o[2] 가 있으면 잠긴 선택지예요
     } else {
       var n = parseNum(v);
-      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
+      if (isNaN(n)) return numMsg(v);
       if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
     }
   }
@@ -1702,14 +1710,15 @@ function cur(run) { return run.part.quests[run.idx]; }
 function cxOf(run) { return { items: run.items, lines: run.lines, trials: run.trialLog, sim: run.sim }; }
 function enter(run) { run.trialN = 0; run.trialLog = []; run.sim = null; // 미션을 열 때: 최종 미션이면 이벤트를 하나 무작위로 고르고, 이벤트가 있는 중간 미션은 절반 확률로 걸려요. 본 가동 의뢰가 요구하는 라인도 여기서 정해요
   var q = cur(run), ev = run.part.events;
-  run.ev = q.final && ev && ev.length ? ev[Math.min(ev.length - 1, Math.floor(run.rnd() * ev.length))] : (!q.final && q.evs && run.rnd() < 0.5 ? q.evs[0] : null);
+  run.ev = q.final && ev && ev.length ? ev[Math.min(ev.length - 1, Math.floor(run.rnd() * ev.length))] : null;
+  run.evPend = !q.final && q.evs && run.rnd() < 0.5 ? q.evs[0] : null; // 중간 미션 이벤트: 먼저 보통 조건으로 설계하고, 통과하면 이벤트가 닥쳐서 다시 설계해요
   run.lines = q.lines ? LINE_SETS[Math.min(LINE_SETS.length - 1, Math.floor(run.rnd() * LINE_SETS.length))].slice() : null;
 }
 function setEvent(run, id) { // 최종 미션은 파트 이벤트 중에서, 이벤트가 있는 중간 미션은 그 미션의 이벤트나 'none'(없음)을 지정해요
   var q = cur(run), pool = q.final ? (run.part.events || []) : (q.evs || []), e = pool.filter(function (x) { return x.id === id; })[0];
   if (!e && id === 'none' && !q.final && q.evs) e = { id: 'none' };
   if (!e) return null;
-  run.ev = e.id === 'none' ? null : e; run.trialN = 0; run.trialLog = []; run.tries = 0; run.settled = false; run.over = null; return e;
+  run.ev = e.id === 'none' ? null : e; run.evPend = null; run.trialN = 0; run.trialLog = []; run.tries = 0; run.settled = false; run.over = null; return e;
 }
 function setLines(run, ks) { // 최종 미션의 요구 라인을 2개나 3개로 지정해요
   var q = cur(run), ok = !!q.lines && ks && ks.length >= 2 && ks.length <= 3 && ks.every(function (k, i) { return /^l[1-3]$/.test(k) && ks.indexOf(k) === i; });
@@ -1743,6 +1752,10 @@ function submit(run, values) {
   if (run.over || run.settled) return { invalid: true, msg: '이미 끝난 미션이에요.', pass: false, rows: [] };
   var q = cur(run), e = evalQ(q, values, run.ev, cxOf(run));
   if (e.invalid) return e;
+  if (e.pass && run.evPend && !run.ev) { // 보통 조건 설계를 통과하면 이벤트가 닥쳐요. 점수와 제출 횟수는 아직 아니고, 이벤트 조건으로 다시 설계해요
+    run.ev = run.evPend; run.evPend = null; run.trialN = 0; run.sim = null;
+    return { invalid: false, pass: false, rows: e.rows, tries: run.tries, retry: true, event: run.ev };
+  }
   run.tries++;
   var out = { invalid: false, pass: e.pass, rows: e.rows, tries: run.tries, retry: false };
   if (e.pass) { run.pts[run.idx] = 1; run.settled = true; out.pts = run.pts[run.idx]; if (e.after) out.after = e.after; if (q.star && q.star(values)) { run.stars = (run.stars || 0) + 1; out.star = true; } } // 보너스 별은 점수가 아니라 표시만 해요

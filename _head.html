@@ -33,7 +33,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 b,.b{font-weight:800}
 #stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--sea)}
 #game{position:absolute;inset:0}
-#brain{position:absolute;left:210px;right:350px;top:140px;bottom:185px;width:auto;height:auto}
+#brain{position:absolute;left:210px;right:350px;top:160px;bottom:185px;width:auto;height:auto}
 /* 실험실 배경과 홀로그램 모니터(장식, 클릭 통과) */
 #gBgW{position:absolute;left:0;top:64px;right:0;bottom:0;overflow:hidden;pointer-events:none}#gBgW svg{display:block;width:100%;height:100%}#gBgW::after{content:"";position:absolute;inset:0;background:rgba(5,10,18,.74)}
 #brMon,#brScan{position:absolute;left:192px;right:338px;top:150px;bottom:150px;border-radius:18px;pointer-events:none}
@@ -437,7 +437,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mOv .ezb{width:100%;margin:8px 0;min-height:48px;font-size:17px}#mOv .ezb.nx{background:var(--green);color:#05301a;border-color:var(--green)}#mOv .ezb.big{min-height:66px;font-size:24px}#mOv .ezb:disabled{opacity:.45;cursor:not-allowed}
 #mMid .ezpl .cards,#mMid .ezpl .slots{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #mMid .ezc{min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid var(--blue);background:rgba(61,165,255,.12);color:var(--txt);font-weight:800;font-size:15.5px}#mMid .ezc.sel{background:var(--blue);color:#05182b}#mMid .ezc.used{opacity:.35}
-#mMid .ezs{flex:1;min-width:150px;min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:4px 8px;color:var(--dim);font-size:13.5px;background:rgba(5,10,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#mMid .ezs.on{border-style:solid;border-color:var(--green);color:var(--txt)}#mMid .ezs b{font-size:16.5px;color:var(--green)}#mMid .ezs.tg{border-color:var(--blue);color:var(--txt)}
+#mMid .ezs{flex:1;min-width:150px;min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:4px 8px;color:var(--dim);font-size:13.5px;background:rgba(5,10,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#mMid .ezs.on{border-style:solid;border-color:#7d93b4;background:rgba(125,147,180,.16);color:var(--txt)}#mMid .ezs b{font-size:16.5px;color:var(--txt)}#mMid .ezs.tg{border-color:var(--blue);color:var(--txt)}
 #mMid .ezrg label b{color:var(--green);margin-left:6px}#mMid .ezk{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);padding:0 4px}
 @keyframes ezrise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-52px);opacity:0}}
 .ezbub{animation:ezrise var(--d,1.6s) linear infinite}.ezbub:nth-of-type(2n){animation-delay:.5s}
@@ -450,6 +450,11 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mMid .sech{margin:14px 0 2px;padding-top:8px;border-top:2px solid var(--line2);font-size:13px;font-weight:900;color:var(--green)}
 #mMid.ezw .art{min-height:300px;display:flex;align-items:center}#mMid.ezw .art svg{max-height:330px}
 #mMid.ezm.cmp2 .mi{align-items:flex-start}#mMid.ezm.cmp2 .mi .lb,#mMid.ezm.cmp2 .mi label{padding-top:9px}
+#lRoom:has(+ #lWin.show) .joy,#lRoom:has(+ #lWin.show) #lPrompt{display:none} /* 장소 창이 열려 있는 동안은 조이스틱을 숨겨요 */
+#lWin .lrow:not(.hd){color:var(--txt)}#lWin .lrow>*{min-width:0;overflow-wrap:anywhere}#lWin .lwc{overflow-x:hidden}
+#mMid.tight .art{min-height:0!important;padding:4px;margin:4px 0}#mMid.tight .art svg{max-height:150px}#mMid.tight .mi{margin:5px 0}#mMid.tight .ezb{min-height:40px;margin:4px 0}#mMid.tight .ezc{min-height:38px}#mMid.tight .ezs{min-height:48px}#mMid.tight h3{margin-bottom:2px}#mMid.tight .nr input[type=text]{height:36px}#mMid.tight .opts .pill{min-height:34px}#mMid.tight .sech{margin:8px 0 2px;padding-top:4px}#mMid.tight .mkb{margin-top:8px;padding:10px}
+#mMid.tight2 .art svg{max-height:96px}#mMid.tight2 .gp svg{max-height:110px}#mMid.p4m.tight2{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start}#mMid.p4m.tight2>h3,#mMid.p4m.tight2>.art,#mMid.p4m.tight2>.gp,#mMid.p4m.tight2>.sech,#mMid.p4m.tight2>.rem,#mMid.p4m.tight2>.mkb,#mMid.p4m.tight2>.facts{grid-column:1/-1}#mMid.p4m.tight2 .mi{margin:3px 0}#mMid.p4m.tight2 .opts{gap:5px}#mMid.p4m.tight2 .opts .pill{padding:1px 10px;font-size:13px}#mMid.p4m.tight2 .mi label,#mMid.p4m.tight2 .mi .lb{font-size:13px;margin-bottom:2px}
+#mMid.tight3>h3{display:none}#mMid.tight3 .art svg{max-height:64px}#mMid.tight3 .mkb{margin-top:4px;padding:8px}#mMid.tight3 .sech{margin:4px 0 0;padding-top:2px;font-size:12px}#mMid.tight3 .mi{margin:1px 0}
 </style>
 </head>
 <body>
@@ -498,7 +503,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
   <div id="cos" class="alzOnly"></div>
   <div class="row"><span>캐릭터</span><div class="pills" id="gens"><button class="pill" data-g="g">여자 연구원</button><button class="pill" data-g="b">남자 연구원</button></div></div>
   <button class="btn big" id="goBtn">시작하기</button>
-  <p class="fine">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
+  <p class="fine" id="fineTx">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
  </div></div>
 <div class="ov" id="brief"><div class="card"><div class="in" id="briefBox"></div></div></div>
 <div id="coach"></div>

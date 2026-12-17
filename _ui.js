@@ -119,7 +119,7 @@ function dlg(title,body,btns){dropTa();$('#dlgT').textContent=title;$('#dlgB').t
   btns.forEach(function(b,i){var e=document.createElement('button');e.className='btn'+(b[2]?' gh':'');e.textContent=b[0];e.onclick=function(){dlgClose(i);};box.appendChild(e);});
   $('#dlg').classList.add('show');box.firstChild.focus();}
 function dlgClose(i){$('#dlg').classList.remove('show');dropTa();var b=dlgB[i];dlgB=[];if(b&&b[1])b[1]();}
-function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||(gateEl&&gateEl.classList.contains('show'))||$('#quizOv').classList.contains('show');}
+function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||(gateEl&&gateEl.classList.contains('show'))||$('#quizOv').classList.contains('show')||['evoOv','labOv','pick','trOv','menu','brief'].some(function(id){var e=document.getElementById(id);return e&&e.classList.contains('show');});}
 function smallOpen(){return $('#small').classList.contains('show');}
 function blocked(){return !st||$$('.ov.show').length>0;} // 게임이 없거나 창이 열려 있으면 HUD 버튼은 아무 일도 안 해요
 // [쉬운 이름, 무슨 일을 하나, 좋은 점, 대가]
@@ -141,7 +141,7 @@ B7:['타우 막는 약 추가','아밀로이드를 지워도 타우는 계속 �
 C1:['정기 MRI 촬영','뇌 부종은 겉으로 안 보여요. MRI로 일찍 찾으면 신뢰도 피해가 줄어요.','부작용 조기 발견, 피해 -60%','연구점수 소모'],
 C2:['APOE4 유전자 검사','APOE4 유전자가 있으면 부작용 위험이 훨씬 높아요. 미리 가려내 위험을 줄여요.','고위험 환자 위험 제거','연구점수 소모'],
 C3:['혈액으로 조기 진단','혈액 검사(p-tau217)로 환자를 일찍 찾아 덜 진행된 상태로 시작해요.','병 진행 단계 -1, 연구점수 +10%','없음'],
-C4:['천천히 늘려 투여','용량을 서서히 올려 혈관이 적응하게 해요.','부작용 위험 -35%','첫 6개월은 효과 -20%'],
+C4:['천천히 늘려 투여','용량을 서서히 올려 혈관이 적응하게 해요.','부작용 위험 -35%','첫 26주는 효과 -20%'],
 C5:['이상 시 자동 감량','부작용이 나오면 자동으로 약을 줄이고 피해도 반으로 줄여요.','부작용 피해 -50%','없음'],
 C6:['규제 패스트트랙','허가 심사를 앞당겨요. 경쟁사 진척도 늦춰요.','연구점수 +20%, 경쟁사 -8','없음'],
 C7:['환자 모집 확대','환자를 많이 모아요. 연구는 빨라지지만 드문 부작용도 더 드러나요.','연구점수 +30%','부작용 위험 +15%']};
@@ -193,12 +193,13 @@ var DL={easy:['쉬움','부작용·타우가 느리고 경쟁사가 늦어요'],
 Object.keys(DIFF).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===diff?' on':'');b.textContent=DL[k][0];b.title=DL[k][1];b.dataset.d=k;b.onclick=function(){diff=k;$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===k);});dsc();};$('#diffs').appendChild(b);});
 // 파트 줄: 알츠하이머는 원래 게임, 나머지 셋은 미션 모드예요. 미션 파트는 난이도, 시나리오, 회사 줄을 숨겨요
 var P2D=(function(){try{return localStorage.getItem('ni_p2diff')==='easy'?'easy':'hard';}catch(e){return 'hard';}})(); // 파트 2 난이도(쉬움, 어려움). 기본은 어려움이에요
+var FINE0=null; // 시작 화면 맨 아래 글: 알츠하이머에만 실제 사례 안내를 보여 줘요
 var P4D=(function(){try{return localStorage.getItem('ni_p4diff')==='easy'?'easy':'hard';}catch(e){return 'hard';}})(); // 파트 4 난이도(쉬움, 어려움). 기본은 어려움이에요
 function p4dSync(){$$('#p4d .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===P4D);x.onclick=function(){P4D=x.dataset.d;try{localStorage.setItem('ni_p4diff',P4D);}catch(e){}paintParts();};});$('#p4dD').textContent=P4D==='easy'?'한 줄 암산으로 풀어요. 틀려도 점수가 깎이지 않아요.':'교과 개념으로 계산해서 풀어요.';}
 function p2dSync(){$$('#p2d .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===P2D);x.onclick=function(){P2D=x.dataset.d;try{localStorage.setItem('ni_p2diff',P2D);}catch(e){}paintParts();};});$('#p2dD').textContent=P2D==='easy'?'계산 없이 보고, 누르고, 맞혀요. 틀려도 점수가 깎이지 않아요.':'교과 개념으로 계산해서 풀어요.';}
 var partId='alz',PARTS=[['alz','알츠하이머 치료제','알츠하이머를 막는 약을 설계하세요','']].concat(MISSION.parts.map(function(p){return [p.id,p.short||p.name,p.sub,p.blurb];}));
 function paintParts(){var box=$('#parts');box.innerHTML='';PARTS.forEach(function(p){var b=document.createElement('button');b.className='pill'+(p[0]===partId?' on':'');b.textContent=p[1];b.dataset.p=p[0];b.onclick=function(){partId=p[0];syncStart();var f=$('#parts [data-p="'+p[0]+'"]');if(f)f.focus();};box.appendChild(b);});
-  $('#start').classList.toggle('mp',partId!=='alz');var c=PARTS.filter(function(p){return p[0]===partId;})[0],ez=partId==='p2'&&P2D==='easy'?MISSION.partById('p2e'):(partId==='p4'&&P4D==='easy'?MISSION.partById('p4e'):null);$('#start .sub').textContent=ez?ez.sub:c[2];$('#partD').textContent=ez?ez.blurb:c[3];$('#start').classList.toggle('p2s',partId==='p2');$('#start').classList.toggle('p4s',partId==='p4');p2dSync();p4dSync();}paintParts();
+  $('#start').classList.toggle('mp',partId!=='alz');var c=PARTS.filter(function(p){return p[0]===partId;})[0],ez=partId==='p2'&&P2D==='easy'?MISSION.partById('p2e'):(partId==='p4'&&P4D==='easy'?MISSION.partById('p4e'):null);$('#start .sub').textContent=ez?ez.sub:c[2];$('#partD').textContent=ez?ez.blurb:c[3];var fn=$('#fineTx');if(fn){if(FINE0===null)FINE0=fn.textContent;fn.textContent=partId==='alz'?FINE0:'수치는 교육용으로 단순화한 값이에요.';}$('#start').classList.toggle('p2s',partId==='p2');$('#start').classList.toggle('p4s',partId==='p4');p2dSync();p4dSync();}paintParts();
 var scn='std';Object.keys(SCN).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===scn?' on':'');b.textContent=SCN[k].ko;b.title=SCN[k].d;b.dataset.s=k;b.onclick=function(){scn=k;$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===k);});dsc();};$('#scns').appendChild(b);});
 function dsc(){$('#diffD').textContent=DL[diff][1];$('#scnD').textContent=SCN[scn].d;}dsc();
 var selCo=Object.keys(COMPANIES)[0],TAG=['추천 · 첫 플레이','','고난도'];Object.keys(COMPANIES).forEach(function(k,i){var c=COCO[k],b=document.createElement('button');b.className='co'+(i===0?' on':'');b.dataset.k=k;b.innerHTML='<span class="ic">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small>'+(TAG[i]?'<em class="tg'+(i===2?' hd':'')+'">'+TAG[i]+'</em>':'')+'</span>';b.onclick=function(){selCo=k;$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===k);});};$('#cos').appendChild(b);});
@@ -373,7 +374,7 @@ function gateGraph(pts){
   return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="시간에 따른 농도 그래프(M)">'+g+'</svg></div>';}
 function paintGate(){
   var q=gs.q,id=gs.id,c=nodeCost(st,id).rp,lock=gs.phase!=='edit',r=gs.shown,done=gs.g.settled;
-  var left='<h3>시스템 카드</h3><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>';
+  var left='<h3>시스템 카드</h3><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+(q.system.links?q.system.links.map(function(l){return '<div class="ev dim">'+gh(l)+'</div>';}).join(''):'')+'</div>';
   var mid='<h3>'+gh(q.title)+'</h3><div class="goal">'+gh(q.goal)+'</div><h4>요구 조건</h4><ul>'+q.req.map(function(x){return '<li>'+gh(x)+'</li>';}).join('')+'</ul>'+
    (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?gateGraph(q.graph):'')+
    q.inputs.map(gateInput).join('')+(lock?'':'<button class="btn mkb" id="gMk">'+(gs.g.tries?'고쳐서 다시 내기':'시제품 만들기')+'</button>');
@@ -477,14 +478,16 @@ document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.t
   var fc=trialForecast(st);if(fc.pass){doTrial();return;}
   dlg('지금 시험하면 통과하기 어려워요',(fc.first?'시작할 때와 비교해 ':'지난 시험과 비교해 ')+(fc.gain<=0?'나아진 게 없어요. 통과하려면 +'+Math.round(fc.need*100)+'%가 필요해요.':'지금 개선 폭은 '+pc(fc.gain)+'예요. 통과하려면 +'+Math.round(fc.need*100)+'%가 필요해요.')+(fc.rep.key==='ok'?'':'\n가장 약한 곳: '+fc.rep.ko+'.')+'\n미통과여도 연구점수 '+eul(K.TRIAL_CONSOL)+' 받지만 다음 시험까지 '+eul(K.TRIAL_CD+'주')+' 기다려야 해요.',[['그만두기',null,1],['그래도 시험하기',doTrial]]);}});
 // ---------- 이벤트 ----------
+var evT=0;
 function showEvent(){
-  var ev=EVENTS.filter(function(e){return e.id===st.event.id;})[0];resumeAfter=!st.paused;st.paused=true;evOpen=true;sfx('alert');
+  var ev=EVENTS.filter(function(e){return e.id===st.event.id;})[0];resumeAfter=!st.paused;st.paused=true;evOpen=true;evT=performance.now();sfx('alert');
   $('#evHd').textContent='속보 · '+ev.title;
   $('#evBox').innerHTML='<p style="font-size:16px;margin-top:0">'+ev.text+'</p>'+(ev.real?'<div class="rule"><b>실제 배경</b> '+ev.real+' <span class="dim">(이 게임의 수치·결과는 가상)</span></div>':'')+
    ev.ch.map(function(c,i){return '<button class="ch" data-i="'+i+'">'+c.l+'<small>'+c.d+'</small></button>';}).join('');
   
   $('#event').classList.add('show');
   $$('#evBox [data-i]').forEach(function(b){b.onclick=function(){
+    if(performance.now()-evT<400)return; // 사건 카드가 막 떴을 때 커서 아래 선택지가 눌리지 않게 해요
     var i=+b.dataset.i,best=st.event.best;resolveEvent(st,i);var lg=st.log[st.log.length-1];
     $('#evBox').innerHTML='<h2 class="'+(lg.good?'good':'bad')+'">'+(lg.good?'좋은 선택이었어요':'아쉬운 선택이었어요')+'</h2><p>'+clean(st.news[0])+'</p>'+
       (lg.good?'':'<div class="rule"><b>이번 상황의 정답</b> '+lg.best+'<br>'+lg.why+'</div>')+'<div style="text-align:right"><button class="btn" id="evOk">계속</button></div>';
@@ -566,7 +569,7 @@ function ezInput(i,k,v){
   return '<div class="mi sl ezrg"><label for="mi_'+k+'">'+gh(i.label)+' <b id="ezo_'+k+'">'+gh(v!=null&&i.ticks?i.ticks[v-1]:'')+'</b></label><input type="range" id="mi_'+k+'" data-r="'+k+'" min="'+i.min+'" max="'+i.max+'" step="1" value="'+gh(v==null?i.min:v)+'"><div class="ezk">'+i.ticks.map(function(t,x){return '<span>'+(x+1)+'칸</span>';}).join('')+'</div></div>';}
 function ezWire(lock){var q=mView();
   $$('#mMid [data-a]').forEach(function(b){if(lock||b.disabled){b.disabled=true;return;}b.onclick=function(){mAct(b.dataset.a);};});
-  $$('#mMid [data-r]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.r,inp=q.inputs.filter(function(x){return x.key===k;})[0],o=$('#ezo_'+k);mvals[k]=e.value;if(o&&inp.ticks)o.textContent=inp.ticks[e.value-1];mLive();};});
+  $$('#mMid [data-r]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.r,inp=q.inputs.filter(function(x){return x.key===k;})[0],o=$('#ezo_'+k);mvals[k]=e.value;if(o&&inp.ticks)o.textContent=inp.ticks[e.value-1];mLive();ezUp();};});
   $$('#mMid [data-pc]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){var c=b.dataset.pc.split(':')[1];EZ.sel=EZ.sel===c?null:c;ezSel();};});
   $$('#mMid [data-ps]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){var a=b.dataset.ps.split(':'),k=a[0],x=+a[1],inp=q.inputs.filter(function(y){return y.key===k;})[0],pv=ezPv(inp);
     if(EZ.sel){var c=EZ.sel;pv=pv.map(function(z,j){return !inp.reuse&&z===c?'_':z;});pv[x]=c;EZ.sel=null;}else if(pv[x]!=='_')pv[x]='_';else return;
@@ -600,7 +603,10 @@ function mLeft(){if(mr.part.card){mLeftCard(mView());return;}var q=mView(),ch=MI
    '<h4>'+(mr.part.easy?'플레이 순서':'요구 조건')+'</h4><ul>'+q.req.map(function(r){return '<li>'+gh(r)+'</li>';}).join('')+'</ul>'+
    (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+
    (mr.items.length?'<h4>보유 아이템</h4><div>'+mr.items.map(function(x){return '<span class="mon">'+gh(x)+'</span>';}).join('')+'</div>':'')+
-   (q.system?'<h4>이 미션에 쓰는 시스템</h4><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>':'');}
+   (q.system?'<h4>이 미션에 쓰는 시스템</h4><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+(q.system.links?q.system.links.map(function(l){return '<div class="ev dim">'+gh(l)+'</div>';}).join(''):'')+'</div>':'');}
+function ezUp(){if(!mr||!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,r=$('#mMid .rem'),mk=$('#mMk');
+  if(nd){if(!r&&mk){r=document.createElement('div');r.className='rem';mk.parentNode.insertBefore(r,mk);}if(r)r.textContent='남은 단계: '+nd.m;}else if(r)r.parentNode.removeChild(r);ezHl();ezFit();}
+function ezFit(){var m=$('#mMid');if(!m||!mr||!mr.part.easy)return;m.classList.remove('tight','tight2','tight3');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight2');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight3');} // 한 화면에 안 들어가면 그림과 간격을 줄이고, 그래도 넘치면 질문을 두 칸으로 나눠요
 function ezHl(){if(!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,k=q.hl?q.hl(mvals):(nd?nd.k:null),mk=$('#mMk'),e;
   $$('#mMid .nx').forEach(function(x){x.classList.remove('nx');});
   if(mk)mk.classList.toggle('dm',!!nd);
@@ -887,12 +893,12 @@ function mMid(){ezClear();var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q
   $$('#mMid [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
     var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
-    if(e.tagName==='BUTTON'){if(e.disabled)return;e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];if(inp.rec&&String(mvals[inp.rec]||'').indexOf(o[0])<0)mvals[inp.rec]=(mvals[inp.rec]||'')+o[0];if(inp.rr){mMid();return;}$$('#mMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});mLive();};}
-    else{e.oninput=function(){mvals[inp.key]=e.value;mLive();};e.onkeydown=function(ev){if(ev.key==='Enter')mMake();};}});
+    if(e.tagName==='BUTTON'){if(e.disabled)return;e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];if(inp.rec&&String(mvals[inp.rec]||'').indexOf(o[0])<0)mvals[inp.rec]=(mvals[inp.rec]||'')+o[0];if(inp.rr){mMid();return;}$$('#mMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});mLive();if(mr.part.easy)ezUp();};}
+    else{e.oninput=function(){mvals[inp.key]=e.value;mLive();if(mr.part.easy)ezUp();};e.onkeydown=function(ev){if(ev.key==='Enter')mMake();};}});
   $$('#mMid [data-d]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.d;mvals[k+'_d']=e.value;delete mvals[k];slUp(k);mLive();};});
   $$('#mMid [data-decl]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){mDeclare(b.dataset.decl);};});
   var mk=$('#mMk');if(mk)mk.onclick=mMake;var tb=$('#mTr');if(tb)tb.onclick=mTrial;var sb=$('#mSim');if(sb)sb.onclick=mSim;
-  if(mr.part.easy){ezWire(lock);ezHl();}
+  if(mr.part.easy){ezWire(lock);ezHl();ezFit();}
   if(A){var sv=$('#mMid .art svg'),ar=$('#mMid .art'),nt=mr.part.easy&&(!EZ.act||EZ.act==='cool'||EZ.act==='again')&&ar;if(nt)ar.classList.add('nt');if(sv)sv.getBoundingClientRect();mLive();if(nt){if(sv)sv.getBoundingClientRect();ar.classList.remove('nt');}}}
 function slUp(k){var d=mvals[k+'_d'],o=$('#mo_'+k),s=$('#ms_'+k),q=mView(),u=(q.inputs.filter(function(x){return x.key===k;})[0]||{}).unit||'';if(o)o.textContent=d==null?'-':d;if(s)s.textContent=mvals[k]!=null?'선언한 시각 '+mvals[k]+u:'아직 선언 전이에요';}
 // 슬라이더 값 확정: 옮기기만 한 값(키_d)은 표시선만 움직이고, 선언 버튼을 눌러야 제출 값(키)이 돼요
@@ -921,6 +927,7 @@ function mTrial(){
   sfx('start');mRight();var b=$('#mTr');if(b){b.textContent=mTrBtn();if(r.left<=0)b.disabled=true;}return r;}
 function mApply(r){
   if(r.invalid){note(r.msg);mRight();return r;}
+  if(r.event){sfx('bad');mph='edit';mshown=null;mPaint();dlg('이벤트: '+r.event.ko,r.event.line,[['다시 설계하기']]);return r;} // 보통 조건 설계를 통과하면 이벤트가 닥쳐요
   var s0=JX.sc();mshown=r;mph=r.pass?'passed':(r.retry?'fail1':'fail2');sfx(r.pass?'good':(r.retry?'bad':'fail'));
   mTop();mMid();mRight();if(r.pass){burst($('#mScore'));var nb=$('#mNx');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest'});JX.pass('#mRight .qr','#mRight .res.ok',s0);}else JX.miss('#mRight .qr.no');return r;}
 function mMake(){
@@ -976,7 +983,7 @@ $('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(AE.on){mHome(
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
 var ROOM=null,RTH={p2:'fac',p2e:'fac',p4:'gas',p4e:'gas'},LM={k:0,maps:[],S:[]};
 var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:'',nd:0};
-var LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
+var LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','제조 시작','결과 확인','최종 승인'];
 var LC={B:'#35b8c8',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
 function LQ(i){return MI.lab.quests[i];}
 function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -1038,19 +1045,20 @@ function lmDoor(d){var x=LDX[d>0?1:0],a=d>0?'M-8 -92 l16 16 l-16 16':'M8 -92 l-1
    +'<g class="lk" transform="translate(0 -84)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
    +'<text class="nd" x="48" y="44" text-anchor="end">'+(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요')+'</text></g>';}
 // 지도 이름표, 점 표시, 문 잠금을 지금 상태에 맞춰 다시 그려요
+function doorNeed(){if(ROOM)return '';var m=LM.maps[LM.k+1],i=m?m.st[0]:-1;return i>=0&&MI.lab.NEED[i]?' · 연구 포인트 '+MI.lab.NEED[i]+' 필요':'';}
 function lmPaint(){var d=$('#lMapLb'),r=$('#lDoorR'),l=$('#lDoorL'),n=LM.maps.length,m=LM.maps[LM.k],w=Math.max(150,m.name.length*17+44),o,k;if(!d)return;
   o='<rect x="'+(700-w/2)+'" y="12" width="'+w+'" height="34" rx="17" fill="#08101e" fill-opacity=".84" stroke="#35e0e8" stroke-opacity=".5" stroke-width="2"/><text x="700" y="35" text-anchor="middle" font-size="17" font-weight="800" fill="#eef4fb">'+gh(m.name)+'</text>';
   for(k=0;k<n;k++)o+='<circle cx="'+(700+(k-(n-1)/2)*20)+'" cy="62" r="'+(k===LM.k?6:4.5)+'" fill="'+(k===LM.k?'#ffb454':(lmDone(k)?'#3fe08a':'none'))+'" stroke="'+(k===LM.k?'#fff':'#8da2ba')+'" stroke-width="2"/>';
-  d.innerHTML=o;l.setAttribute('display',LM.k>0?'inline':'none');r.setAttribute('display',LM.k<n-1?'inline':'none');r.setAttribute('class','dr'+(lmDone(LM.k)?'':' lock'));}
+  d.innerHTML=o;l.setAttribute('display',LM.k>0?'inline':'none');r.setAttribute('display',LM.k<n-1?'inline':'none');r.setAttribute('class','dr'+(lmDone(LM.k)?'':' lock'));var dn=r.querySelector('.nd');if(dn)dn.textContent=(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요')+doorNeed();}
 function lmSet(k){var m=LM.maps[k];LM.k=k;$('#lMapImg').setAttribute('href','art/'+m.img+'.jpg');$('#mBg').style.backgroundImage='url(art/'+m.img+'.jpg)';
   $$('#lRoom .lst').forEach(function(g){g.setAttribute('display',m.st.indexOf(+g.dataset.s)>=0?'inline':'none');});lmPaint();}
 // 지도를 바꿔요. d>0 오른쪽 문으로 들어가면 새 지도 왼쪽 문에서, d<0 이면 오른쪽 문에서 나타나요. d=0 은 제자리(디버그, 장소 열기)
 function lmGo(k,d){var f=$('#lFd');if(!LM.maps[k]||k===LM.k)return k+1;lmSet(k);LB.tg=null;LB.open=-1;if(d)LB.pos={x:d>0?150:1250,y:LDY+20};
   if(f&&!calm()){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
   labPaintRoom();labAv(false);labNear();return k+1;}
-function lmDoorGo(d){if(d>0&&!lmDone(LM.k)){LB.tg=null;LB.pos.x=1296;sfx('bad');note(ROOM?'앞 미션을 먼저 끝내요.':'앞 장소를 먼저 끝내요.');return null;}
+function lmDoorGo(d){if(d>0&&!lmDone(LM.k)){LB.tg=null;LB.pos.x=1296;sfx('bad');note(ROOM?'앞 미션을 먼저 끝내요.':'앞 장소를 먼저 끝내요'+doorNeed()+'.');return null;}
   if(d<0&&LM.k<1)return null;sfx('start');return lmGo(LM.k+d,d);}
-function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
+function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();ezFit();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
 function rmBack(i){var s=labSt()[i],mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=-1;LB.keys={};LB.tg=null;LB.open=-1;if(s)LB.pos={x:s.x,y:s.y};$('#mOv').classList.add('lr');labPaintRoom();labTop();labAv(false);labNear();var c=$('#lRoom .lst.cur');if(c)c.focus();}
 function rmEnsure(){if(ROOM&&LB.win<0)rmShow(mr.idx);}
 function labRoomHtml(){
@@ -1069,7 +1077,8 @@ function labStart(){
   $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
   $('#lPrompt').onclick=function(){if(LB.near>=0)labOpen(LB.near);};
   $$('#lRoom .dr').forEach(function(g){var d=+g.dataset.d;g.onclick=function(e){e.stopPropagation();labWalk(LDX[d>0?1:0],LDY,-1);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labWalk(LDX[d>0?1:0],LDY,-1);}};});
-  lmSet(LM.k);JX.walk(null);labPaintRoom();labTop();labAv(false);
+  (function(){var av=$('#lAv'),f=$('#lRoom .lst');if(av&&f&&f.parentNode===av.parentNode)f.parentNode.insertBefore(av,f);})(); // 장소 이름표가 연구원 그림에 가려지지 않게, 연구원을 장소 아래 층에 둬요
+lmSet(LM.k);JX.walk(null);labPaintRoom();labTop();labAv(false);
   cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);LB.pick=false;}
 function labOff(){ROOM=null;cancelAnimationFrame(LB.raf);LB.raf=0;LB.win=-1;LB.res=null;LB.tg=null;LB.keys={};var o=$('#mOv');if(o)o.classList.remove('lr');
   ['#lRoom','#lWin'].forEach(function(s){var e=$(s);if(e){e.innerHTML='';e.classList.remove('show');}});}
@@ -1106,7 +1115,7 @@ function labNear(){
   var hide=LB.win>=0||LB.pick||mBlocked()||(b<0?!nd:labDone(b)),can=hide?false:(nd?(nd<0||lmDone(LM.k)):labCan(b)),key=hide?'x':(nd?'d'+nd+can:b+':'+can);
   if(key===LB.pk)return;LB.pk=key;
   if(hide){p.style.display='none';return;}
-  p.style.display='block';p.style.left=(nd?lcl(LDX[nd>0?1:0],130,1270):S[b].x)+'px';p.style.top=(nd?LDY-210:S[b].y+36)+'px';p.textContent=nd?(can?(nd>0?'E 키로 다음 장소로':'E 키로 앞 장소로'):(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요')):(can?'E 키로 열기':labLockTxt(b));p.classList.toggle('lk',!can);}
+  p.style.display='block';p.style.left=(nd?lcl(LDX[nd>0?1:0],130,1270):S[b].x)+'px';p.style.top=(nd?LDY-210:S[b].y+36)+'px';p.textContent=nd?(can?(nd>0?'E 키로 다음 장소로':'E 키로 앞 장소로'):(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요'+doorNeed())):(can?'E 키로 열기':labLockTxt(b));p.classList.toggle('lk',!can);}
 function labOpen(i){
   if(!labOn()||mBlocked()||LB.win>=0||LB.pick)return null;
   if(lmOf(i)<0)return null;if(!lmHas(i))lmGo(lmOf(i),0);
@@ -1123,7 +1132,7 @@ function labClose(){
   LB.win=-1;LB.res=null;LB.busy=false;var w=$('#lWin');w.classList.remove('show');w.innerHTML='';LB.pk='';LB.keys={};labNear();}
 function labWin(){
   var i=LB.win,q=LQ(i),res=LB.res,w=$('#lWin');
-  w.innerHTML='<div class="lwh"><span class="kick" style="margin:0">장소 '+(i+1)+'/5</span><b>'+gh(MI.lab.PLACES[i])+'</b><span class="lwp">이 장소 '+MI.lab.left(mr.lab,i)+'점'+(MI.lab.RP[i]?', 보상 연구 포인트 '+MI.lab.RP[i]:'')+(mr.lab.miss[i]?' (틀려서 '+MI.lab.PEN*mr.lab.miss[i]+'점 깎였어요)':'')+'</span><button class="rbtn sm" id="lwX" title="닫기 (Esc)" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+  w.innerHTML='<div class="lwh"><span class="kick" style="margin:0">장소 '+(i+1)+'/5</span><b>'+gh(MI.lab.PLACES[i])+'</b><span class="lwp">이 장소 '+MI.lab.left(mr.lab,i)+'점'+(mr.lab.miss[i]?' (점수 '+(MI.lab.PTS[i]-MI.lab.left(mr.lab,i))+'점 깎였어요)':'')+(MI.lab.RP[i]?', 보상 연구 포인트 '+MI.lab.RP[i]:'')+'</span><button class="rbtn sm" id="lwX" title="닫기 (Esc)" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
    +'<div class="lwb'+(res?' res':'')+'"><div class="lwc" id="lwL">'+labLeft(q,i)+'</div>'+(res?'':'<div class="lwc" id="lwM">'+labMid(q,i)+'</div>')+'<div class="lwc" id="lwR">'+(res?labRes(res,i):labIn(q,i))+'</div></div>'
    +(res?'':'<div class="lwf"><button class="btn" id="lwGo"'+(i===0&&!LB.doc?' disabled':'')+'>'+LGO[i]+'</button></div>');
   $('#lwX').onclick=labClose;
@@ -1177,7 +1186,7 @@ function labMid(q,i){
 function labCalc(){var B=LC.B,D=LC.D,W=LC.W,P=LC.P,G=LC.G,bx=function(x,w){return '<rect x="'+x+'" y="62" width="'+w+'" height="30" rx="6" fill="#0b1626" stroke="'+LC.A+'" stroke-width="2.5" stroke-dasharray="5 3"/>';};
   return '<div class="art"><svg viewBox="0 0 400 130" aria-hidden="true"><rect x="10" y="6" width="380" height="118" rx="16" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="26" y="16" width="348" height="12" rx="4" fill="'+G+'" opacity=".25"/><text x="200" y="48" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle">농도 계산기</text>'
    +'<text x="30" y="84" font-size="15" fill="'+D+'">농도(%) =</text>'+bx(118,70)+'<text x="200" y="83" font-size="18" font-weight="800" fill="'+D+'" text-anchor="middle">÷</text>'+bx(212,70)+'<text id="l_cg" x="153" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text id="l_cv" x="247" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text x="290" y="84" font-size="15" fill="'+D+'">· 100</text><text x="153" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용질의 질량(g)</text><text x="247" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용액의 부피(mL)</text></svg></div>';}
-function labMeasTxt(){var m=mr.lab.data.made,M=MI.lab.molar(m.g,m.vol);return 'NaCl '+(Math.round(M*1000)/1000)+' M, 이온 2개로 나뉘어요<br>'+(Math.round(M*1000)/1000)+' · 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 약 '+MI.lab.osm(m.g,m.vol)+' mOsm/L';}
+function labMeasTxt(){var m=mr.lab.data.made,M=MI.lab.molar(m.g,m.vol);return 'NaCl '+(Math.round(M*1000)/1000)+' M, 이온 2개로 나뉘어요<br>'+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 약 '+MI.lab.osm(m.g,m.vol)+' mOsm/L';}
 function labVis(){var on=!!(mr&&mr.lab.loaded);lS('l_pt','opacity',on?1:0);lS('l_tk','opacity',on?1:.35);}
 function labLoad(){var r=MI.lab.load(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var b=$('#lwLd'),m=$('#lwMeas'),e=$('#lwMv');if(b)b.disabled=true;if(m)m.disabled=false;if(e)e.textContent='용액을 넣었어요. 측정 버튼을 눌러요';labVis();return r;}
 function labMeasure(){if(!mr.lab.loaded){note(mr.lab.data.made?'먼저 용액 넣기 버튼을 눌러요.':'먼저 용액을 만들어요.');return null;}var r=MI.lab.measure(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var e=$('#lwMv');if(e)e.innerHTML=labMeasTxt();return r;}
@@ -1193,7 +1202,7 @@ function labRes(r,i){
   var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3><div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
    +r.rows.map(function(x){return '<div class="lrow '+(x.ok?'ok':'no')+'"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span><span class="r">'+gh(x.r)+'</span></div>'+(!x.ok&&x.hint?'<div class="lhn">'+gh(x.hint)+'</div>':'');}).join('')+'</div>';
   if(r.pass){var m=mr.lab.data.made,M=m?MI.lab.molar(m.g,m.vol):0;
-    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp:'')+'을 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' · 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
+    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp:'')+'을 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
   return o+'<div class="ex"><b>풀이 힌트</b><br>'+gh(r.how)+'</div><div class="res no">'+(r.pen?'틀려서 '+r.pen+'점이 깎였어요.':'이미 0점이라 더 깎이지 않아요.')+' 이 장소에서 받을 수 있는 점수는 '+r.left+'점이에요. 통과할 때까지 다시 해도 돼요.'+(r.redo>=0?' '+gh(MI.lab.PLACES[r.redo])+'부터 다시 해야 해요.':'')+'</div><button class="btn nxb" id="lwRt">다시 계산하기</button>';}
 function labGo(){
   if(LB.win<0||LB.busy||mBlocked())return;
@@ -1267,7 +1276,7 @@ function paint(){
   seenAria=st.ariaCount;
   var d=st.drug,dv=derive(st),am=amyAvg(st);
   var rv=String(Math.floor(st.rp));if($('#rp').textContent!==rv){var rd=+rv-(+$('#rp').textContent||0);$('#rp').textContent=rv;JX.rp(rd);}
-  $('#date').innerHTML='<b>'+(st.week/4.33).toFixed(1)+'개월</b> / 36개월';
+  $('#date').innerHTML='<b>'+Math.floor(st.week)+'주</b> / '+K.TOTAL_WEEKS+'주';
   $('#vCog').textContent=Math.max(0,st.cognition).toFixed(0)+'%';$('#bCog').style.width=Math.max(0,st.cognition)+'%';
   $('#vTr').textContent=Math.max(0,st.trust).toFixed(0);$('#bTr').style.width=Math.max(0,Math.min(100,st.trust))+'%';
   $('#vAmy').textContent=am.toFixed(0)+' (목표 20 미만)';$('#bAmy').style.width=am+'%';
@@ -1336,19 +1345,19 @@ function copyResult(btn){var tx=resultText(),old=btn.textContent;
   try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
 function rivalPill(o){var c,t;if(st.rivalWon){c=' rd';t='경쟁사가 먼저 승인';}else if(o.win){c=' bl';t='경쟁사보다 먼저 승인';}else{c='';t='경쟁사 진행 '+Math.min(100,Math.round(st.rival))+'%';}return '<span class="pill m'+c+'">'+t+'</span>';}
 function gradeText(){var g=K.GRADE,x5=COMBOS.filter(function(c){return c.id==='X5';})[0].name;
-  return '승리하려면 36개월을 채우고 인지 기능 '+g.WIN_COG+'% 이상, 아밀로이드 '+g.WIN_AMY+' 미만이어야 해요. S는 인지 기능 '+g.S_COG+'% 이상, 신뢰도 '+g.S_TRUST+' 이상에 「'+x5+'」 조합까지 만든 경우예요. A는 인지 기능 '+g.A_COG+'% 이상이에요. 그 밖의 승리는 B예요. 경쟁사가 먼저 승인받으면 최고 B예요.';}
+  return '승리하려면 156주를 채우고 인지 기능 '+g.WIN_COG+'% 이상, 아밀로이드 '+g.WIN_AMY+' 미만이어야 해요. S는 인지 기능 '+g.S_COG+'% 이상, 신뢰도 '+g.S_TRUST+' 이상에 「'+x5+'」 조합까지 만든 경우예요. A는 인지 기능 '+g.A_COG+'% 이상이에요. 그 밖의 승리는 B예요. 경쟁사가 먼저 승인받으면 최고 B예요.';}
 function showEnd(){
   var o=st.over,best=null;if(o.shown)return;o.shown=1;try{best=JSON.parse(localStorage.getItem(BK)||'null');}catch(e){}
   var rank={S:4,A:3,B:2},sc=o.win?rank[o.grade]*1000+Math.round(o.cognition):0,nb=best&&best.sc>=sc?best:{sc:sc,grade:o.win?o.grade:'-',cog:Math.round(o.cognition)};
   if(sc>0&&(!best||sc>best.sc))try{localStorage.setItem(BK,JSON.stringify(nb));}catch(e){}
   var sn=seenMark(o.win),ach=achievements(st),done=ach.filter(function(x){return x.ok;}),left=ach.filter(function(x){return !x.ok;}),nr=nextRun(sn,ach),d=decList();
-  var cards=d.all.map(function(l){var g=l.good;return '<div class="card dc '+(g?'g':'b')+'"><div class="rbtn sm">'+(g?'맞음':'아쉬움')+'</div><div><b>'+monthsOf(l)+'개월 · '+decName(l)+', '+clean(l.pick)+'</b><div>'+(g?'상황에 맞는 선택이었어요.':(l.best?'정답은 '+clean(l.best)+'. ':'')+clean(l.why))+'</div></div></div>';}).join('');
+  var cards=d.all.map(function(l){var g=l.good;return '<div class="card dc '+(g?'g':'b')+'"><div class="rbtn sm">'+(g?'맞음':'아쉬움')+'</div><div><b>'+Math.max(1,Math.round(l.week))+'주 · '+decName(l)+', '+clean(l.pick)+'</b><div>'+(g?'상황에 맞는 선택이었어요.':(l.best?'정답은 '+clean(l.best)+'. ':'')+clean(l.why))+'</div></div></div>';}).join('');
   var nk=o.win?advUnlock():null,second=o.win?(nk?'<div class="card adv"><b class="warn">'+ADVISORS[nk].ko+'</b>이 합류했어요. 다음 판 시작할 때 선임할 수 있어요 ('+ADVISORS[nk].d+').</div>':''):'<div class="card"><b class="warn">다음엔?</b> '+(st.profile==='advanced'?'이 환자들은 타우가 이미 퍼져 있어요. 항타우 약을 일찍 준비하세요.':st.profile==='apoe4'?'이 환자들은 부작용에 약해요. 유전자 검사와 낮은 투여량이 핵심이에요.':'이 환자들은 반응이 좋아요. 찌꺼기를 강하게 지우되 MRI는 꼭 두세요.')+'</div>';
   var cog=Math.max(0,o.cognition).toFixed(0)+'%';
-  $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'36개월 완주, 승리':'패배')+'</div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
+  $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'156주 완주, 승리':'패배')+'</div><div class="why"><b>시스템 관문 '+GATE.passed(st)+'/'+GATE.total+' 통과</b></div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
    '<div class="sub">'+PROFILES[st.profile].ko+' · '+DIFF[st.diff].ko+' · '+COMPANIES[st.company].name+' · '+SCN[st.scn].ko+'</div>'+
    '<div class="prow"><span class="pill m on">인지 '+cog+'</span><span class="pill m">신뢰도 '+Math.max(0,o.trust).toFixed(0)+'</span><span class="pill m">아밀로이드 '+o.amy.toFixed(0)+'</span>'+rivalPill(o)+'</div></div></div>'+second+
-   '<div class="rule"><b>시스템 관문 '+GATE.passed(st)+'/'+GATE.total+' 통과</b></div>'+
+   
    '<div class="prow"><span class="dim" style="font-size:14px">달성한 도전</span>'+(done.length?done.map(function(a){return '<span class="pill s on">'+a.ko+'</span>';}).join(''):'<span class="dim" style="font-size:14px">아직 없어요</span>')+'</div>'+
    (left.length?'<details><summary>남은 도전 '+left.length+'개</summary><div style="margin-top:6px">'+left.map(function(a){return a.ko;}).join(' · ')+'</div></details>':'')+'<details><summary>등급 기준</summary><div style="margin-top:6px">'+gradeText()+'</div></details>'+(nr?'<div class="rule"><b>다음 판은?</b> '+nr+'</div>':'')+
    '<h3>결정 기록 · 정답과 비교</h3><div class="list">'+(cards||'<div class="rule">이번 판에는 결정 기록이 없어요.</div>')+'</div>'+

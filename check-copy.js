@@ -25,7 +25,7 @@ for (const f of FILES) {
     const n = i + 1;
     if (f === '_engine.js') { if (/^var NODES = \[/.test(ln)) inNodes = true; else if (inNodes && /^\];/.test(ln)) inNodes = false; }
     // 예외: 상태 기호 (g) (s) (l) (aq)가 든 반응식 줄에서만 화살표(→)를 허용해요(파트 4 쉬운 버전 반응식). 다른 줄의 화살표는 그대로 막아요
-    const m = ln.replace(/→/g, arrowOk).match(BANNED_G); if (m) out(f, n, '깨진 글자 ' + m.join(''), ln);
+    const m = ln.replace(/→/g, arrowOk).replace(/ × /g, ' ').match(BANNED_G); // 띄어 쓴 곱셈 기호( × )는 공식 글에서 허용해요(파트 3 농도 공식) if (m) out(f, n, '깨진 글자 ' + m.join(''), ln);
     if (ln.indexOf('니다') >= 0) out(f, n, '격식체 니다', ln.slice(Math.max(0, ln.indexOf('니다') - 20)));
     if (inNodes) return;
     const segs = (ln.match(STR) || []).slice();

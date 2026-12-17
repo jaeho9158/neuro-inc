@@ -218,11 +218,11 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  ok('G1 관문 10개가 지정한 개발 항목에 하나씩 붙음',ids.length===10&&ids.every(k=>M[k]===want[k]&&E.NODE[k])&&new Set(ids.map(k=>M[k])).size===10);
  ok('G1 관문 제목이 순서대로 맞음',ids.every(k=>G.questFor(k).title===title[M[k]-1]));
  ok('G1 시스템 카드: 진화형 2~4개, 각 진화형에 케미몬 있음',G.quests.every(q=>q.system.name&&q.system.evos.length>=2&&q.system.evos.length<=4&&q.system.evos.every(e=>e.mons.length>0)));
- {const plan={A7:['등장 수액 설계기',['삼투압','삼투 현상 실험','소금제설사','식염수 삼투기']],B1:['농도 다이얼',['끓는점 오름 시럽','설탕물 농도차에 따른 증기 압력 내림']],B2:['촉매 종류에 따른 반응 속도 비교',['정촉매와 반응속도 실험','부촉매와 반응속도 실험']],B3:['활성화 에너지 조절 반응 가속기',['에너지언덕','촉매와 유효충돌','볼츠만 부스터']],B4:['분해 속도계',['오산화 이질소 분해 반응의 반감기','평균 속도 측정기']],C6:['유통기한 타이머',['오산화 이질소 분해 반응의 반감기','볼츠만 부스터','남은 양 타이머']],B5:['열-산소 순환 반응로',['열수 생성자','산소 생성 슬라임']],A2:['산소 생산·저장 시스템',['산소 생성 슬라임','압축 마스터','빵빵몬','기체 압력 계산기']],C7:['증기압력 기반 끓는점 설정기',['물과 설탕물의 증기 압력 비교','끊는점 계산기','소금제설사']],A3:['삼투 방출 펌프',['삼투 현상 실험','삼투압','액체 압력 전달기']]};
+ {const plan={A7:['등장 수액 설계기',['삼투압','삼투 현상 실험','소금제설사','식염수 삼투기']],B1:['농도 다이얼',['끓는점 오름 시럽','설탕물 농도차에 따른 증기 압력 내림']],B2:['촉매 종류에 따른 반응 속도 비교',['정촉매와 반응속도 실험','부촉매와 반응속도 실험']],B3:['활성화 에너지 조절 반응 가속기',['에너지언덕','촉매와 유효충돌','볼츠만 부스터']],B4:['분해 속도계',['오산화 이질소 분해 반응의 반감기','평균 속도 측정기']],C6:['유통기한 타이머',['오산화 이질소 분해 반응의 반감기','볼츠만 부스터','남은 양 타이머']],B5:['열-산소 순환 반응로',['열수 생성자','산소 생성 슬라임']],A2:['산소 생산·저장 시스템',['산소 생성 슬라임','압축 마스터','빵빵몬','기체 압력 계산기']],C7:['증기압력 기반 끓는점 설정기',['물과 설탕물의 증기 압력 비교','끊는점 계산기','소금제설사']],A3:['삼투 방출 펌프',['삼투 현상 실험','삼투압','압축 마스터']]};
   ok('G8 시스템 카드 이름과 진화형 목록이 계획서 4장과 같음(진화형 순서까지)',Object.keys(plan).every(k=>{const s=G.questFor(k).system;return s.name===plan[k][0]&&s.evos.map(e=>e.name).join('|')===plan[k][1].join('|');}));
   const evm=k=>G.questFor(k).system.evos.map(e=>e.name+':'+e.mons.join(',')).join('|');
   ok('G8 새 진화형 네 개: 식염수 삼투기(삼투 현상, 염화나트륨, 반투막), 평균 속도 측정기(평균 반응 속도, 초기 농도, 반응속도), 남은 양 타이머(반감기, 초기 농도, 온도), 기체 압력 계산기(기체 상수, 양(mol), 압력)',/식염수 삼투기:삼투 현상,염화나트륨,반투막/.test(evm('A7'))&&/평균 속도 측정기:평균 반응 속도,초기 농도,반응속도/.test(evm('B4'))&&/남은 양 타이머:반감기,초기 농도,온도/.test(evm('C6'))&&/기체 압력 계산기:기체 상수,양\(mol\),압력/.test(evm('A2')));
-  ok('G8 삼투 방출 펌프 카드: 삼투 현상 실험(U자관, 반투막, 설탕(설탕물)), 삼투압(몰랄 농도, 판트호프 법칙, 반투막), 액체 압력 전달기(부피, 압력, 물)이고 압축 마스터는 없음, 산소 생산·저장 시스템은 압축 마스터를 그대로 씀',evm('A3')==='삼투 현상 실험:U자관,반투막,설탕(설탕물)|삼투압:몰랄 농도,판트호프 법칙,반투막|액체 압력 전달기:부피,압력,물'&&!evm('A3').includes('압축 마스터')&&/압축 마스터/.test(evm('A2')));
+  ok('G8 삼투 방출 펌프 카드: 삼투 현상 실험(U자관, 반투막, 설탕(설탕물)), 삼투압(몰랄 농도, 판트호프 법칙, 반투막), 압축 마스터(압력, 부피, 이상 기체 방정식)이고(계획서 E-019 + E-004 + E-013), 연결 줄에 압축 마스터가 있고, 산소 생산·저장 시스템도 압축 마스터를 씀',evm('A3')==='삼투 현상 실험:U자관,반투막,설탕(설탕물)|삼투압:몰랄 농도,판트호프 법칙,반투막|압축 마스터:압력,부피,이상 기체 방정식'&&/압축 마스터/.test(evm('A2'))&&G.questFor('A3').system.links[0].indexOf('삼투 현상 실험, 결과가 원인이 된다, 압축 마스터')===0);
   ok('G8 분해 속도계에는 정촉매 실험이 없음, 옛 시스템 이름은 어디에도 없음',!evm('B4').includes('정촉매')&&!G.quests.some(q=>/^(촉매 스위치|에너지 언덕 가속기|산소 생산 라인|끓는점 설정기|산소 생산·저장)$/.test(q.system.name)));
   const qz=G.questFor('C7'),q5=G.questFor('B4'),all=JSON.stringify(G.quests.map(q=>[q.goal,q.facts,q.inputs.map(i=>i.label),q.explain]));
   ok('G8 저온 운반 액체는 설탕(포도당 없음), 분해 속도 문제는 약 성분(과산화 수소 없음), 계산·정답은 그대로(설탕 1.0 mol/kg, 0.05 M/분)',/설탕/.test(qz.goal)&&!/포도당/.test(JSON.stringify([qz.goal,qz.facts,qz.inputs,qz.explain]))&&/약 성분/.test(q5.goal)&&!/과산화/.test(JSON.stringify([q5.goal,q5.facts,q5.explain]))&&qz.ans.m===1.0&&q5.ans.r===0.05&&all.indexOf('S-0')<0);}
@@ -380,10 +380,10 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
   ok('R2 힌트 방향만: 2-3은 반대로 고르라는 말이 없고, 2-7은 철 촉매가 시간을 두 배로 한다는 말이 없음',!/반대로/.test(dig(pass('p2',3,{a:'neg',b:'pos',c:'stay'})))&&!/두 배/.test(dig(pass('p2',7,{t:425,c:'no',k:'no'}))));}
  // E1 이벤트: 미션 4 폭염은 들어갈 때 절반 확률(난수 < 0.5), 최종 미션 8은 3개 중 하나, 그 밖의 미션은 없음, 지정(setEvent)과 'none'
  {const r=rnd=>MI.newRun(P('p2'),()=>rnd);
-  const at=(rnd,n)=>{const x=r(rnd);MI.jumpTo(x,n-1);return x.ev?x.ev.id:null;};
+  const at=(rnd,n)=>{const x=r(rnd);MI.jumpTo(x,n-1);return (x.ev||x.evPend)?(x.ev||x.evPend).id:null;};
   ok('E1 난수 0.49면 미션 4는 폭염(heat), 0.5와 0.9면 없음, 미션 1에서 3과 5에서 7은 늘 없음, 미션 8은 난수 0.1, 0.4, 0.9에 전기, 냉각기, 철 촉매',at(0.49,4)==='heat'&&at(0.5,4)===null&&at(0.9,4)===null&&[1,2,3,5,6,7].every(n=>at(0.1,n)===null)&&at(0.1,8)==='power'&&at(0.4,8)==='cooler'&&at(0.9,8)==='iron');
   ok('E1 지정: 미션 4에서 heat, none이 되고 다른 이벤트는 안 됨, 미션 8에서는 전기, 냉각기, 철 촉매 셋만 되고 heat는 안 됨, 이벤트 없는 미션에서는 모두 안 됨',(()=>{const x=r(0.9);MI.jumpTo(x,3);const okA=MI.setEvent(x,'heat').id==='heat'&&x.ev.id==='heat'&&MI.setEvent(x,'none')&&x.ev===null&&MI.setEvent(x,'power')===null&&MI.setEvent(x,'urgent')===null;MI.jumpTo(x,7);const okB=['power','cooler','iron'].every(id=>MI.setEvent(x,id)&&x.ev.id===id)&&MI.setEvent(x,'heat')===null&&MI.setEvent(x,'rush')===null&&MI.setEvent(x,'urgent')===null;MI.jumpTo(x,0);return okA&&okB&&MI.setEvent(x,'heat')===null;})());
-  let hit=0;for(let k=0;k<1000;k++){const x=MI.newRun(P('p2'),()=>(k+0.5)/1000);MI.jumpTo(x,3);if(x.ev)hit++;}
+  let hit=0;for(let k=0;k<1000;k++){const x=MI.newRun(P('p2'),()=>(k+0.5)/1000);MI.jumpTo(x,3);if(x.ev||x.evPend)hit++;}
   ok('E1 미션 4에 들어갈 때 폭염이 걸리는 비율이 50%(균등 난수 1000개 중 '+hit+'개)',hit===500);}
  // E2 폭염 안내: 35℃와 반감기 절반, 이벤트 글이 미션 글에 정답을 말하지 않음
  {const heat=MI.p2.EV_HEAT,w=MI.view(Q('p2',4),heat);
@@ -552,7 +552,7 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
 {const MI=E.MISSION,fin=(p,k)=>{const r=MI.newRun(MI.partById(p));r.pts=[1,1,1,1,1,1,1,1].map((x,i)=>i<k?1:0);return MI.finish(r).line;};
  const ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8'),hd=fs.readFileSync(path.join(__dirname,'_head.html'),'utf8');
  ok('E5 끝 화면 글: 8개 통과는 "모든 미션을 통과했어요", 7개는 "잘했어요"(쉬운, 어려운 둘 다)',/^모든 미션을 통과/.test(fin('p2e',8))&&/^모든 미션을 통과/.test(fin('p2',8))&&/^잘했어요/.test(fin('p2e',7))&&/^잘했어요/.test(fin('p2',7)));
- ok('E5 문 안내: 방 미션 파트는 "앞 미션을 먼저 끝내요", 연구소(p3)는 "앞 장소"가 남아 있음',/ROOM\?'앞 미션을 먼저 끝내요\.':'앞 장소를 먼저 끝내요\.'/.test(ui)&&/연구 포인트 '\+MI\.lab\.NEED\[i\]\+'이 필요해요\. 앞 장소를 먼저 끝내요/.test(ui));
+ ok('E5 문 안내: 방 미션 파트는 "앞 미션을 먼저 끝내요", 연구소(p3)는 "앞 장소"가 남아 있음',/ROOM\?'앞 미션을 먼저 끝내요\.':'앞 장소를 먼저 끝내요'\+doorNeed\(\)/.test(ui)&&/연구 포인트 '\+MI\.lab\.NEED\[i\]\+'이 필요해요\. 앞 장소를 먼저 끝내요/.test(ui));
  ok('E5 다시 그릴 때 전환 없이 현재 상태로 그리는 규칙(.art.nt)이 있음',/\.art\.nt \.tr\{transition:none/.test(hd)&&/classList\.add\('nt'\)/.test(ui));}
 
 // ---------- 파트 4 쉬운 버전(p4e): 정답 8개 통과, 대표 오답 미달(한 줄 힌트), 무제한 재도전, 제목과 챕터 이름 그대로 ----------
@@ -584,5 +584,26 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  ok('F5 그림: p4e 5번은 에너지 비율(Ea 200:ΔH 283, 촉매 120)과 ΔH 표시가 따로이고 어려운 p4 5번 그림은 그대로, p2e 재시도 초기화는 p2e에만',/y=\"84\"/.test(ui)&&ui.indexOf("T['p4.5']={vb:164")>=0&&/mr\.part\.id==='p2e'&&MI\.cur\(mr\)\.id===5/.test(ui));
  const cp=require('child_process').spawnSync(process.execPath,['check-copy.js','--selftest'],{cwd:__dirname,encoding:'utf8'});
  ok('F5 check-copy 화살표 예외: 상태 기호 화학식 사이만 허용하고 function(s) 같은 코드는 막음(자체 검사)',cp.status===0&&/SELFTEST OK/.test(cp.stdout));}
+
+// ---------- 검토 반영: 폭염 흐름(먼저 보통 설계, 통과하면 이벤트, 다시 설계), 숫자 오류 문구 ----------
+{const MI=E.MISSION,P2=MI.partById('p2'),ans=P2.quests[3].ans,heatAns=Object.assign({},ans,{e:12});
+ const r=MI.newRun(P2,()=>0.1);MI.jumpTo(r,3);
+ ok('R6 폭염 흐름: 들어갈 때는 보통 조건(ev 없음, 대기 중)이고, 보통 설계를 통과하면 점수 없이 이벤트가 걸리고 제출 횟수는 그대로',r.ev===null&&r.evPend&&r.evPend.id==='heat'&&(()=>{const o=MI.submit(r,ans);return !o.pass&&o.retry&&o.event.id==='heat'&&r.tries===0&&!r.settled&&r.ev.id==='heat'&&r.pts[3]===undefined;})());
+ ok('R6 폭염 뒤에는 폭염 조건으로 다시 설계해야 통과(보통 정답 24개월 예상은 미달, 12개월 예상은 통과)',(()=>{const a=MI.submit(r,ans);const b=MI.submit(r,heatAns);return !a.pass&&b.pass&&r.settled;})());
+ ok('R6 이벤트가 없으면 보통 설계로 바로 통과하고, setEvent 로 지정하면 처음부터 폭염',(()=>{const x=MI.newRun(P2,()=>0.9);MI.jumpTo(x,3);const o=MI.submit(x,ans);const y=MI.newRun(P2,()=>0.9);MI.jumpTo(y,3);MI.setEvent(y,'heat');return o.pass&&y.ev.id==='heat'&&!y.evPend;})());
+ const ie=(v,k)=>MI.inputError({inputs:[{key:'x',type:'num',min:0,max:10}]},{x:v});
+ ok('C1 숫자 칸 오류 문구: 비어 있으면 숫자를 적어 달라, 음수, 쉼표, 글자, 범위 밖을 구분',ie('')==='숫자를 적어 주세요.'&&ie('-3')==='음수는 적지 않아요.'&&ie('1,5')==='쉼표 없이 적어 주세요.'&&ie('abc')==='숫자만 적어 주세요.'&&/사이의 숫자/.test(ie('99'))&&ie('5')==='');
+ ok('H1 H2 파트 2 3번 미션에 계획서에 없는 부촉매 이름이 없고 소개 글은 과산화수소',!/묽은 인산/.test(JSON.stringify(P2.quests[2].facts))&&/과산화수소의/.test(P2.blurb)&&!/과산화 수소/.test(P2.blurb));}
+
+// ---------- 검토 반영 2: 파트 3, 알츠하이머, 쉬운 버전 화면 ----------
+{const MI=E.MISSION,ui=fs.readFileSync(path.join(__dirname,'_ui.js'),'utf8'),hd=fs.readFileSync(path.join(__dirname,'_head.html'),'utf8'),en=fs.readFileSync(path.join(__dirname,'_engine.js'),'utf8');
+ const L3=MI.lab.quests;
+ ok('R7 파트 3: 제조 시작 버튼, 점수가 깎인 글은 그 장소 점수를 못 넘고 점수로 적음, 공식은 ×, 목표 글에 1 L 없음, 농도는 4자리',/'제조 시작'/.test(ui)&&/점수 '\+\(MI\.lab\.PTS\[i\]-MI\.lab\.left\(mr\.lab,i\)\)\+'점 깎였어요/.test(ui)&&/× 100/.test(L3[2].facts[0])&&!/1 L/.test(L3[2].facts.join('|'))&&/fmt\(c, 4\)/.test(en));
+ ok('R7 파트 3: 잠긴 문에 연구 포인트 안내(doorNeed), 조이스틱은 장소 창이 열리면 숨김, 연구원이 장소 이름표 아래 층',/function doorNeed/.test(ui)&&/#lRoom:has\(\+ #lWin\.show\) \.joy/.test(hd)&&/insertBefore\(av,f\)/.test(ui));
+ const water=MI.lab.vol(9,1000,'wf'),pc=9/water*100;
+ ok('R7 물 먼저 0.8976%: 4자리로 적으면 통과 범위(0.898 이상) 밖이라는 화면과 같음',Math.abs(pc-0.8976)<1e-4&&Number(pc.toFixed(4))<0.898);
+ ok('R7 알츠하이머: 주 단위(156주), 개월 표시 없음, 시스템 관문 n/10은 승패 줄(ttl 바로 아래), 열린 창에서 시간 멈춤, 사건 카드 클릭 지연',/'<b>'\+Math\.floor\(st\.week\)\+'주<\/b> \/ '\+K\.TOTAL_WEEKS\+'주'/.test(ui)&&/156주 완주, 승리/.test(ui)&&!/36개월 완주/.test(ui)&&/<\/div><div class="why"><b>시스템 관문 '\+GATE\.passed\(st\)/.test(ui)&&/\['evoOv','labOv','pick','trOv','menu','brief'\]/.test(ui)&&/performance\.now\(\)-evT<400/.test(ui)&&/26주간 부작용/.test(en)&&/156주가 끝났지만/.test(en));
+ ok('R7 알츠하이머: 카드 8에 R 단위, 카드 10은 압축 마스터와 연결 줄, 관문 농도는 같은 자릿수, 뇌 지도 틀은 목표 글 아래',/R = 0\.082 atm·L\/\(mol·K\)/.test(en)&&/c\.toFixed\(2\) \+ ' M \(목표 0\.20 M\)'/.test(en)&&/#brain\{position:absolute;left:210px;right:350px;top:160px/.test(hd));
+ ok('R7 쉬운 버전 화면: 한 화면에 넣는 ezFit(tight, tight2, tight3)과 남은 단계 줄 갱신(ezUp)과 슬롯 중립색, 조사 을/를',/function ezFit/.test(ui)&&/function ezUp/.test(ui)&&/\.tight3/.test(hd)&&/#mMid \.ezs\.on\{border-style:solid;border-color:#7d93b4/.test(hd)&&/% 28 \? '을' : '를'/.test(en));}
 
 console.log(fails ? '\n' + fails + ' FAILED' : '\nALL PASS'); process.exit(fails ? 1 : 0);

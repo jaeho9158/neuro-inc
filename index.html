@@ -33,7 +33,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 b,.b{font-weight:800}
 #stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--sea)}
 #game{position:absolute;inset:0}
-#brain{position:absolute;left:210px;right:350px;top:140px;bottom:185px;width:auto;height:auto}
+#brain{position:absolute;left:210px;right:350px;top:160px;bottom:185px;width:auto;height:auto}
 /* 실험실 배경과 홀로그램 모니터(장식, 클릭 통과) */
 #gBgW{position:absolute;left:0;top:64px;right:0;bottom:0;overflow:hidden;pointer-events:none}#gBgW svg{display:block;width:100%;height:100%}#gBgW::after{content:"";position:absolute;inset:0;background:rgba(5,10,18,.74)}
 #brMon,#brScan{position:absolute;left:192px;right:338px;top:150px;bottom:150px;border-radius:18px;pointer-events:none}
@@ -437,7 +437,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mOv .ezb{width:100%;margin:8px 0;min-height:48px;font-size:17px}#mOv .ezb.nx{background:var(--green);color:#05301a;border-color:var(--green)}#mOv .ezb.big{min-height:66px;font-size:24px}#mOv .ezb:disabled{opacity:.45;cursor:not-allowed}
 #mMid .ezpl .cards,#mMid .ezpl .slots{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #mMid .ezc{min-height:46px;padding:6px 14px;border-radius:12px;border:2px solid var(--blue);background:rgba(61,165,255,.12);color:var(--txt);font-weight:800;font-size:15.5px}#mMid .ezc.sel{background:var(--blue);color:#05182b}#mMid .ezc.used{opacity:.35}
-#mMid .ezs{flex:1;min-width:150px;min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:4px 8px;color:var(--dim);font-size:13.5px;background:rgba(5,10,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#mMid .ezs.on{border-style:solid;border-color:var(--green);color:var(--txt)}#mMid .ezs b{font-size:16.5px;color:var(--green)}#mMid .ezs.tg{border-color:var(--blue);color:var(--txt)}
+#mMid .ezs{flex:1;min-width:150px;min-height:62px;border:2px dashed var(--line2);border-radius:12px;padding:4px 8px;color:var(--dim);font-size:13.5px;background:rgba(5,10,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#mMid .ezs.on{border-style:solid;border-color:#7d93b4;background:rgba(125,147,180,.16);color:var(--txt)}#mMid .ezs b{font-size:16.5px;color:var(--txt)}#mMid .ezs.tg{border-color:var(--blue);color:var(--txt)}
 #mMid .ezrg label b{color:var(--green);margin-left:6px}#mMid .ezk{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);padding:0 4px}
 @keyframes ezrise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-52px);opacity:0}}
 .ezbub{animation:ezrise var(--d,1.6s) linear infinite}.ezbub:nth-of-type(2n){animation-delay:.5s}
@@ -450,6 +450,11 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mMid .sech{margin:14px 0 2px;padding-top:8px;border-top:2px solid var(--line2);font-size:13px;font-weight:900;color:var(--green)}
 #mMid.ezw .art{min-height:300px;display:flex;align-items:center}#mMid.ezw .art svg{max-height:330px}
 #mMid.ezm.cmp2 .mi{align-items:flex-start}#mMid.ezm.cmp2 .mi .lb,#mMid.ezm.cmp2 .mi label{padding-top:9px}
+#lRoom:has(+ #lWin.show) .joy,#lRoom:has(+ #lWin.show) #lPrompt{display:none} /* 장소 창이 열려 있는 동안은 조이스틱을 숨겨요 */
+#lWin .lrow:not(.hd){color:var(--txt)}#lWin .lrow>*{min-width:0;overflow-wrap:anywhere}#lWin .lwc{overflow-x:hidden}
+#mMid.tight .art{min-height:0!important;padding:4px;margin:4px 0}#mMid.tight .art svg{max-height:150px}#mMid.tight .mi{margin:5px 0}#mMid.tight .ezb{min-height:40px;margin:4px 0}#mMid.tight .ezc{min-height:38px}#mMid.tight .ezs{min-height:48px}#mMid.tight h3{margin-bottom:2px}#mMid.tight .nr input[type=text]{height:36px}#mMid.tight .opts .pill{min-height:34px}#mMid.tight .sech{margin:8px 0 2px;padding-top:4px}#mMid.tight .mkb{margin-top:8px;padding:10px}
+#mMid.tight2 .art svg{max-height:96px}#mMid.tight2 .gp svg{max-height:110px}#mMid.p4m.tight2{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start}#mMid.p4m.tight2>h3,#mMid.p4m.tight2>.art,#mMid.p4m.tight2>.gp,#mMid.p4m.tight2>.sech,#mMid.p4m.tight2>.rem,#mMid.p4m.tight2>.mkb,#mMid.p4m.tight2>.facts{grid-column:1/-1}#mMid.p4m.tight2 .mi{margin:3px 0}#mMid.p4m.tight2 .opts{gap:5px}#mMid.p4m.tight2 .opts .pill{padding:1px 10px;font-size:13px}#mMid.p4m.tight2 .mi label,#mMid.p4m.tight2 .mi .lb{font-size:13px;margin-bottom:2px}
+#mMid.tight3>h3{display:none}#mMid.tight3 .art svg{max-height:64px}#mMid.tight3 .mkb{margin-top:4px;padding:8px}#mMid.tight3 .sech{margin:4px 0 0;padding-top:2px;font-size:12px}#mMid.tight3 .mi{margin:1px 0}
 </style>
 </head>
 <body>
@@ -498,7 +503,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
   <div id="cos" class="alzOnly"></div>
   <div class="row"><span>캐릭터</span><div class="pills" id="gens"><button class="pill" data-g="g">여자 연구원</button><button class="pill" data-g="b">남자 연구원</button></div></div>
   <button class="btn big" id="goBtn">시작하기</button>
-  <p class="fine">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
+  <p class="fine" id="fineTx">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
  </div></div>
 <div class="ov" id="brief"><div class="card"><div class="in" id="briefBox"></div></div></div>
 <div id="coach"></div>
@@ -625,13 +630,13 @@ var EVENTS=[
    var r=rawApoe4(st);st.trust-=r?14:3;st.rp+=10;return r?'APOE4 환자에게서 추가 사례가 나와 신뢰도가 크게 떨어졌어요.':'큰 문제 없이 지나갔지만 신뢰도가 조금 깎였어요.';}},
  {id:'rival_data',min:25,max:95,ok:function(){return true;},
   title:'경쟁사 임상 결과 발표',text:'경쟁사가 3상 중간 결과를 학회에서 공개했어요. 시장의 시선이 쏠려요.',
-  ch:[{l:'우리 데이터를 조기 공개',d:'경쟁사 진척 -12. 데이터가 약하면 역풍'},{l:'안전성 데이터 보강',d:'신뢰도 +5, 경쟁은 그대로'},{l:'연구비 증액·가속',d:'연구점수 +40, 6개월간 부작용 위험 1.25배'}],
+  ch:[{l:'우리 데이터를 조기 공개',d:'경쟁사 진척 -12. 데이터가 약하면 역풍'},{l:'안전성 데이터 보강',d:'신뢰도 +5, 경쟁은 그대로'},{l:'연구비 증액·가속',d:'연구점수 +40, 26주간 부작용 위험 1.25배'}],
   best:function(st){return st.cognition>=85?0:(st.trust<70?1:2);},
   why:function(st,b){return b===0?'인지 기능이 잘 유지되고 있어 데이터가 강해요. 먼저 공개하면 유리해요.':b===1?'신뢰도가 낮을 때 서두르면 안전성 우려가 커져요. 안전성 근거부터 쌓으세요.':'데이터도 신뢰도도 어중간하면 자원을 늘려 속도를 내는 편이 나아요.';},
   act:function(st,i){
    if(i===0){if(st.cognition>=85){st.rival=Math.max(0,st.rival-12);st.trust+=3;return '선점에 성공해 경쟁사 진척을 늦췄어요.';}st.trust-=10;return '데이터가 약해 역풍을 맞았어요.';}
    if(i===1){st.trust+=5;return '안전성 근거를 보강했어요.';}
-   st.rp+=40;st.ariaBuff={mul:1.25,until:st.week+26};return '자원을 늘렸지만 6개월간 부작용 위험이 올라가요.';}},
+   st.rp+=40;st.ariaBuff={mul:1.25,until:st.week+26};return '자원을 늘렸지만 26주간 부작용 위험이 올라가요.';}},
  {id:'fast_approval',min:55,max:125,ok:function(st){return amyAvg(st)<48;},
   title:'규제당국 조건부 승인 제안',text:'규제당국이 확증 시험을 조건으로 가속(조건부) 승인을 제안했어요.',
   ch:[{l:'조건부 승인 수락',d:'연구점수 +30, 신뢰도 +10, 경쟁사 -15, 환자군이 넓어져 부작용 위험 1.15배(영구)'},{l:'정식 승인까지 대기',d:'변화 없음'}],
@@ -942,7 +947,7 @@ function step(st,dt){
   else if(st.cognition<25) st.over={win:false,why:'인지 기능 25% 미만'};
   else if(st.week>=K.TOTAL_WEEKS){
     if(st.cognition>=K.GRADE.WIN_COG&&amy<K.GRADE.WIN_AMY){var g=(st.cognition>=K.GRADE.S_COG&&st.trust>=K.GRADE.S_TRUST&&st.combos.indexOf('X5')>=0)?'S':st.cognition>=K.GRADE.A_COG?'A':'B';if(st.rivalWon&&g!=='B')g='B';st.over={win:true,grade:g,why:'36개월 완주'};}
-    else st.over={win:false,why:'36개월이 끝났지만 목표(인지 기능 50% 이상, 아밀로이드 20 미만)에 못 미쳤어요'};
+    else st.over={win:false,why:'156주가 끝났지만 목표(인지 기능 50% 이상, 아밀로이드 20 미만)에 못 미쳤어요'};
   }
   if(st.over){st.over.amy=amy;st.over.cognition=st.cognition;st.over.trust=st.trust;st.over.week=st.week;}
 }
@@ -994,8 +999,8 @@ var EVOS = {
   '기체 압력 계산기': ['기체 상수', '양(mol)', '압력'],
   '액체 압력 전달기': ['부피', '압력', '물']   // 펌프는 액체 약을 밀어내서 기체용 압축 마스터 대신 써요
 };
-function sys(name, evoNames) {
-  return { name: name, evos: evoNames.map(function (n) { return { name: n, mons: EVOS[n].slice() }; }) };
+function sys(name, evoNames, links) {
+  return { name: name, links: links || null, evos: evoNames.map(function (n) { return { name: n, mons: EVOS[n].slice() }; }) };
 }
 
 // ---------- 판정에 쓰는 순수 함수 ----------
@@ -1044,7 +1049,7 @@ var QUESTS = [
     ans: { v: 250 },
     check: function (v) {
       var x = parseNum(v.v), c = concOf(x);
-      return [row('지금 농도 ' + fmt(c, 3) + ' M (목표 0.20 M)', within(x, 240, 260), x < 240 ? '너무 진해요. 부피를 늘려요.' : '너무 묽어요. 부피를 줄여요.')];
+      return [row('지금 농도 ' + c.toFixed(2) + ' M (목표 0.20 M)', within(x, 240, 260), x < 240 ? '너무 진해요. 부피를 늘려요.' : '너무 묽어요. 부피를 줄여요.')];
     },
     explain: '정답: 250 mL. 0.20 M = 0.050 mol ÷ 부피(L)이니, 부피 = 0.050 ÷ 0.20 = 0.25 L, 즉 250 mL예요.' },
 
@@ -1125,7 +1130,7 @@ var QUESTS = [
     goal: '산소 1 mol을 담을 용기를 골라요. 안전하면서 가장 작은 용기여야 해요.',
     req: ['용기 안 압력이 3.0 기압 이하여야 해요.', '안전한 용기 중 가장 작은 것을 골라요.'],
     rules: ['압력 P = nRT ÷ V로 구해요. 용기가 작을수록 압력이 높아져요.', '안전하다는 건 보관 최고 온도에서 압력이 한계를 넘지 않는다는 뜻이에요.'],
-    facts: ['산소 n = 1 mol', '보관 최고 온도 40℃ = 313 K', 'R = 0.082, 압력 한계 3.0 기압'],
+    facts: ['산소 n = 1 mol', '보관 최고 온도 40℃ = 313 K', 'R = 0.082 atm·L/(mol·K), 압력 한계 3.0 기압'],
     system: sys('산소 생산·저장 시스템', ['산소 생성 슬라임', '압축 마스터', '빵빵몬', '기체 압력 계산기']),
     inputs: [{ key: 'v', type: 'choice', label: '용기 부피', options: [[5, '5 L'], [8, '8 L'], [10, '10 L'], [12, '12 L']] }],
     ans: { v: 10 },
@@ -1156,7 +1161,7 @@ var QUESTS = [
     goal: '바깥 농도가 290 mOsm/L일 때, 물이 펌프 안으로 들어와 약을 밀어내도록 펌프 안 용액의 농도를 골라요.',
     req: ['물이 펌프 안으로 들어오는 농도를 골라요.'],
     facts: ['삼투: 물은 묽은 쪽에서 진한 쪽으로 반투막을 지나가요.', '펌프 바깥 농도는 290 mOsm/L이에요.'],
-    system: sys('삼투 방출 펌프', ['삼투 현상 실험', '삼투압', '액체 압력 전달기']),
+    system: sys('삼투 방출 펌프', ['삼투 현상 실험', '삼투압', '압축 마스터'], ['삼투 현상 실험, 결과가 원인이 된다, 압축 마스터. 들어온 물이 펌프 안을 채워 압력이 커지고 그 압력이 약을 밀어내요.']),
     inputs: [{ key: 'c', type: 'choice', label: '펌프 안 용액 농도', options: [[150, '150 mOsm/L'], [290, '290 mOsm/L'], [600, '600 mOsm/L']] }],
     ans: { c: 600 },
     check: function (v) {
@@ -1168,6 +1173,10 @@ var QUESTS = [
 
 // ---------- 판정 ----------
 // 입력이 비었거나 형식이 틀리면 메시지를 돌려줘요(시도로 세지 않아요). 괜찮으면 빈 문자열
+function numMsg(v) { // 숫자 칸 오류: 비었는지, 음수인지, 쉼표인지, 글자인지 알려 줘요
+  var s = String(v == null ? '' : v).trim();
+  return s === '' ? '숫자를 적어 주세요.' : (/^-/.test(s) ? '음수는 적지 않아요.' : (/,/.test(s) ? '쉼표 없이 적어 주세요.' : '숫자만 적어 주세요.'));
+}
 function inputError(q, values) {
   for (var i = 0; i < q.inputs.length; i++) {
     var inp = q.inputs[i], v = values ? values[inp.key] : undefined;
@@ -1175,7 +1184,7 @@ function inputError(q, values) {
       if (!inp.options.some(function (o) { return String(o[0]) === String(v); })) return '하나를 골라 주세요.';
     } else {
       var n = parseNum(v);
-      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
+      if (isNaN(n)) return numMsg(v);
       if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
     }
   }
@@ -1376,7 +1385,7 @@ var Q2 = [
   { id: 3, title: '촉매에 따른 반응 속도 비교',
     goal: '산소 발생기 의뢰와 약국 소독약 의뢰가 동시에 들어왔어요. 의뢰 카드마다 촉매 스위치를 골라서 동시에 가동해요.',
     req: ['산소 발생기 의뢰와 약국 소독약 의뢰에 알맞은 촉매 스위치를 골라요.', '촉매가 반응이 끝난 뒤에 어떻게 되는지 골라요.'],
-    facts: ['(가) 산소 발생기 의뢰: 과산화수소를 빨리 분해해서 산소를 얻어야 해요.', '(나) 약국 소독약 의뢰: 과산화수소를 천천히 분해시켜서 오래 보관해야 해요.', '정촉매는 활성화 에너지가 낮은 경로를 열어 반응을 빠르게 하고, 부촉매는 반응을 느리게 해요.', '정촉매는 KI, 부촉매는 묽은 인산이에요.', '그림의 에너지 그래프에서 촉매를 쓰기 전과 후의 경로를 비교해요.'],
+    facts: ['(가) 산소 발생기 의뢰: 과산화수소를 빨리 분해해서 산소를 얻어야 해요.', '(나) 약국 소독약 의뢰: 과산화수소를 천천히 분해시켜서 오래 보관해야 해요.', '정촉매는 활성화 에너지가 낮은 경로를 열어 반응을 빠르게 하고, 부촉매는 반응을 느리게 해요.', '정촉매는 KI예요.', '그림의 에너지 그래프에서 촉매를 쓰기 전과 후의 경로를 비교해요.'],
     inputs: [pick('a', '(가) 산소 발생기 의뢰', [['pos', '정촉매 (KI)'], ['none', '없음'], ['neg', '부촉매']]), pick('b', '(나) 약국 소독약 의뢰', [['pos', '정촉매 (KI)'], ['none', '없음'], ['neg', '부촉매']]),
       pick('c', '촉매는 반응이 끝난 뒤', [['gone', '다 써서 없어져요'], ['stay', '그대로 남아요'], ['half', '절반만 남아요']])],
     ans: { a: 'pos', b: 'neg', c: 'stay' },
@@ -1531,10 +1540,10 @@ var Q3 = [
 
   { id: 2, title: '용질 양 계산', goal: '목표 농도의 용액을 만들기 위해 필요한 NaCl의 질량을 계산해요.',
     req: ['NaCl을 골라요.', '용액 부피를 mL로 적어요.', '목표 농도가 되는 NaCl의 질량을 적어요.'],
-    facts: ['농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) · 100', '목표 농도는 0.9%이고, 최종 용액 부피는 1 L예요.'],
+    facts: ['농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) × 100', '목표 농도는 0.9%이고, 최종 용액 부피는 1 L예요.'],
     inputs: [pick('m', '재료', [['nacl', 'NaCl (염화 나트륨)'], ['sugar', '설탕'], ['glucose', '포도당']]), num('V', '용액 부피', 'mL', 1, 5000), num('g', 'NaCl 질량', 'g', 0, 1000)],
     ans: { m: 'nacl', V: 1000, g: 9 },
-    how: '필요한 질량(g) = 목표 농도(%) · 용액 부피(mL) ÷ 100 이에요. 입력한 질량으로 만든 농도를 목표와 비교해 봐요.',
+    how: '필요한 질량(g) = 목표 농도(%) × 용액 부피(mL) ÷ 100 이에요. 입력한 질량으로 만든 농도를 목표와 비교해 봐요.',
     check: function (v) {
       var V = parseNum(v.V), g = parseNum(v.g), c = pctWv(g, V);
       return [
@@ -1545,7 +1554,7 @@ var Q3 = [
 
   { id: 3, title: '용액 제조', goal: '용질을 녹여 최종 용액 부피를 맞추고, 목표 농도의 NaCl 용액을 만들어요.',
     req: ['용매로 물을 써요.', '목표 농도와 최종 용액 부피에 맞게 용액을 만들어요.'],
-    facts: ['질량/부피 퍼센트 농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) · 100', '농도 조절 다이얼은 눈금선의 부피(mL)를 정해요.', '목표는 0.9% NaCl 용액 1 L예요.'],
+    facts: ['질량/부피 퍼센트 농도(%) = 용질의 질량(g) ÷ 용액의 부피(mL) × 100', '농도 조절 다이얼은 눈금선의 부피(mL)를 정해요.', '목표는 0.9% NaCl 용액이에요.'],
     inputs: [pick('s', '용매', [['water', '물'], ['ethanol', '에탄올'], ['oil', '식용유']]), num('g', '제조대에 놓을 NaCl 질량', 'g', 0, 1000),
       pick('how', '제조 방법', [['wf', '눈금선까지 물을 먼저 붓고, 그 물에 NaCl을 녹여요'], ['fill', 'NaCl을 먼저 녹이고, 눈금선까지 물을 더해요']]), num('V', '농도 조절 다이얼 (눈금선 부피)', 'mL', 100, 3000)],
     ans: { s: 'water', g: 9, how: 'fill', V: 1000 },
@@ -1557,7 +1566,7 @@ var Q3 = [
         rowx('NaCl ' + fmt(g, 2) + ' g', within(g, GOAL_G - 0.05, GOAL_G + 0.05), g < GOAL_G ? '용질이 모자라요.' : '용질이 너무 많아요.', '계산실에서 구한 질량', fmt(g, 2) + ' g', cmpTxt(g, GOAL_G, 0.05, '질량이')),
         rowx('제조 방법', v.how === 'fill', '물 부피와 용액 부피는 달라요. 녹인 뒤 용액 전체의 부피가 목표가 되어야 해요.', '녹인 뒤 용액 부피가 1 L', v.how === 'fill' ? 'NaCl을 먼저 녹이고 물을 더함' : '물을 먼저 붓고 NaCl을 녹임', v.how === 'fill' ? '용액 부피가 눈금선과 같아요' : '용액 부피가 눈금선보다 커졌어요'),
         rowx('최종 용액 부피 ' + fmt(vol, 1) + ' mL', eq(vol, GOAL_ML), '최종 용액 부피가 목표와 달라요.', '1,000 mL', fmt(vol, 1) + ' mL', cmpTxt(vol, GOAL_ML, 1e-9, '부피가')),
-        rowx('농도 ' + fmt(c, 3) + '%', within(c, 0.898, 0.902), c < 0.898 ? '농도가 목표보다 낮아요.' : '농도가 목표보다 높아요.', '0.9%', fmt(c, 3) + '%', cmpTxt(c, GOAL_PCT, 0.002, '농도가'))];
+        rowx('농도 ' + fmt(c, 4) + '%', within(c, 0.898, 0.902), c < 0.898 ? '농도가 목표보다 낮아요.' : '농도가 목표보다 높아요.', '0.9%', fmt(c, 4) + '%', cmpTxt(c, GOAL_PCT, 0.002, '농도가'))];
     } },
 
   { id: 4, title: '삼투 농도 확인', goal: '만든 용액의 삼투 농도를 측정하고, 허용 범위와 비교해 적합한지 판정해요.',
@@ -1584,7 +1593,7 @@ var Q3 = [
       var c = pctWv(mm.g, mm.vol), T = osmOf(mm.g, mm.vol), st = function (k, l) { var r = rowx(l, false, '', '', '', ''); r.redo = k; return r; };
       var rs = [rowx('NaCl 질량', within(mm.g, GOAL_G - 0.05, GOAL_G + 0.05), '용액 제조실에서 다시 만들어요.', '9 g', fmt(mm.g, 2) + ' g', within(mm.g, GOAL_G - 0.05, GOAL_G + 0.05) ? '적합' : '부적합'),
         rowx('최종 용액 부피', eq(mm.vol, GOAL_ML), '용액 제조실에서 다시 만들어요.', '1 L', fmt(mm.vol / 1000, 3) + ' L', eq(mm.vol, GOAL_ML) ? '적합' : '부적합'),
-        rowx('질량/부피 퍼센트 농도', within(c, 0.898, 0.902), '용액 제조실에서 다시 만들어요.', '0.9%', fmt(c, 3) + '%', within(c, 0.898, 0.902) ? '적합' : '부적합'),
+        rowx('질량/부피 퍼센트 농도', within(c, 0.898, 0.902), '용액 제조실에서 다시 만들어요.', '0.9%', fmt(c, 4) + '%', within(c, 0.898, 0.902) ? '적합' : '부적합'),
         rowx('삼투 농도', T >= OSM_LO && T <= OSM_HI, '삼투압 검사실에서 다시 확인해요.', '270~310 mOsm/L', '약 ' + T + ' mOsm/L', T >= OSM_LO && T <= OSM_HI ? '적합' : '부적합')];
       rs[0].redo = rs[1].redo = rs[2].redo = 2; rs[3].redo = 3;
       return rs;
@@ -1633,7 +1642,7 @@ function labLive(v) { // 다이얼을 돌릴 때 보이는 지금 농도. 3단�
   var g = v && v.g != null ? parseNum(v.g) : NaN, V = v && v.V != null ? parseNum(v.V) : NaN, how = v && v.how != null ? String(v.how) : '';
   if (isNaN(g) || isNaN(V) || !how) return { vol: isNaN(V) ? null : V, pct: null, line: '' };
   var vol = labVol(g, V, how), c = pctWv(g, vol);
-  return { vol: vol, pct: c, line: '지금 용액 ' + fmt(vol, 1) + ' mL, 농도 ' + fmt(c, 3) + '%' };
+  return { vol: vol, pct: c, line: '지금 용액 ' + fmt(vol, 1) + ' mL, 농도 ' + fmt(c, 4) + '%' };
 }
 
 // ---------- 파트 4. CATALYST: CHEMICAL PLANT (CO의 산화 반응을 쓰는 교육용 정화 공정 모형. 시스템 4개, 미션 8개) ----------
@@ -1977,7 +1986,7 @@ Q2E[3].hl = function (v) { var n = Q2E[3].need(v); return n && n.k === 'ff' && p
 Q2E[4].need = function (v) { if (!v.n) return { m: '파란 공 N₂ 개수를 골라요.', k: 'n' }; if (!v.h) return { m: '흰 공 H₂ 개수를 골라요.', k: 'h' }; if (!p2eN(v, 'go')) return { m: '반응기 켜기를 눌러요.', k: 'go' }; if (!p2eN(v, 'eq')) return { m: '개수가 멈춘 순간에 균형! 버튼을 눌러요.', k: 'eq' }; if (!v.q) return { m: 'O X 퀴즈에 답해요.', k: 'q' }; return null; };
 Q2E[5].need = function (v) { if (p2eN(v, 'press') < 1) return { m: '피스톤 꾹 누르기를 눌러요.', k: 'press' }; if (!v.c) return { m: '눌러도 그대로인 반응을 골라요.', k: 'c' }; return null; };
 Q2E[6].need = function (v) { return v.T ? null : { m: '슬라이더를 움직여 온도를 골라요.', k: 'T' }; };
-Q2E[7].need = function (v) { var d = [['t', '온도'], ['p', '압력'], ['c', '도우미'], ['s', '빼내기']].filter(function (x) { return !v[x[0]]; })[0]; if (d) return { m: '다이얼 ' + d[1] + '을 골라요.', k: d[0] }; if (!(p2eN(v, 'run') > 0 && v.rs === [v.t, v.p, v.c, v.s].join('|'))) return { m: '가동 버튼을 눌러 별을 확인해요.', k: 'run' }; return null; };
+Q2E[7].need = function (v) { var d = [['t', '온도'], ['p', '압력'], ['c', '도우미'], ['s', '빼내기']].filter(function (x) { return !v[x[0]]; })[0]; if (d) return { m: '다이얼 ' + d[1] + ((d[1].charCodeAt(d[1].length - 1) - 0xAC00) % 28 ? '을' : '를') + ' 골라요.', k: d[0] }; if (!(p2eN(v, 'run') > 0 && v.rs === [v.t, v.p, v.c, v.s].join('|'))) return { m: '가동 버튼을 눌러 별을 확인해요.', k: 'run' }; return null; };
 var P2E_PART = { id: 'p2e', easy: true, name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형 (쉬운 버전)', short: '반응 속도와 화학 평형 (쉬운 버전)', sub: '보고, 누르고, 맞혀라! 계산 없이 푸는 화학 공장', blurb: '거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요.',
   brief: '당신은 견습 공장 도우미예요. 시나리오는 소독약(과산화수소) 공장에서 시작해 비료(암모니아) 공장까지 이어지고, 난이도는 쉬움이에요. 거품, 게이지, 공의 움직임을 눈으로 보고 버튼을 골라 공장 주문을 해결해요. 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
   flow: '거품 빠르기 비교, 온도로 빠르게, 도우미로 빠르게나 느리게, 절반 타이머, 왔다 갔다 균형, 누르면 균형 이동, 딱 맞는 조건 찾기',
@@ -2151,7 +2160,7 @@ var P4E_PART = { id: 'p4e', easy: true, card: true, name: 'CATALYST: CHEMICAL PL
 
 // ---------- 파트 목록 ----------
 var PARTS = [
-  { id: 'p2', name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형', short: '반응 속도와 화학 평형', sub: '빠르게 만들까, 많이 만들까? 교과 개념으로 속도와 수율을 모두 잡아요!', blurb: '과산화 수소의 분해 속도와 암모니아 합성의 평형을 시스템 4개로 풀어요.',
+  { id: 'p2', name: 'CHEMICAL FACTORY: 반응 속도와 화학 평형', short: '반응 속도와 화학 평형', sub: '빠르게 만들까, 많이 만들까? 교과 개념으로 속도와 수율을 모두 잡아요!', blurb: '과산화수소의 분해 속도와 암모니아 합성의 평형을 시스템 4개로 풀어요.',
     brief: '당신은 신입 화학공정 엔지니어예요. 시나리오는 소독용 과산화수소 라인에서 시작해 암모니아 플랜트까지 이어지고, 난이도는 보통이에요. 과산화수소와 암모니아 생산 의뢰를 받아 반응 속도와 평형 원리로 생산 조건을 정하고 최적의 품질을 달성해요. 반응 속도 분석, 촉매 연구, 평형 분석, 공정 최적화의 시스템 4개를 거치며 시스템마다 미션 2개를 풀어요.',
     flow: '반응 속도 측정, 온도·촉매로 속도 조절, 동적 평형 이해, 평형 이동, 속도와 수율의 균형, 최적 조건 결정',
     quests: Q2, events: EV2,
@@ -2177,6 +2186,10 @@ function view(q, ev, cx) {
   o.explain = typeof q.explain === 'function' ? q.explain(ev || null, cx) : q.explain;
   return o;
 }
+function numMsg(v) { // 숫자 칸 오류: 비었는지, 음수인지, 쉼표인지, 글자인지 알려 줘요
+  var s = String(v == null ? '' : v).trim();
+  return s === '' ? '숫자를 적어 주세요.' : (/^-/.test(s) ? '음수는 적지 않아요.' : (/,/.test(s) ? '쉼표 없이 적어 주세요.' : '숫자만 적어 주세요.'));
+}
 function inputError(w, values) {
   for (var i = 0; i < w.inputs.length; i++) {
     var inp = w.inputs[i], v = values ? values[inp.key] : undefined;
@@ -2199,7 +2212,7 @@ function inputError(w, values) {
       if (!inp.options.some(function (o) { return !o[2] && String(o[0]) === String(v); })) return '하나를 골라 주세요.'; // o[2] 가 있으면 잠긴 선택지예요
     } else {
       var n = parseNum(v);
-      if (isNaN(n)) return '쉼표 없이 숫자로 적어 주세요.';
+      if (isNaN(n)) return numMsg(v);
       if (n < inp.min || n > inp.max) return inp.min + '에서 ' + inp.max + ' 사이의 숫자로 적어 주세요.';
     }
   }
@@ -2226,14 +2239,15 @@ function cur(run) { return run.part.quests[run.idx]; }
 function cxOf(run) { return { items: run.items, lines: run.lines, trials: run.trialLog, sim: run.sim }; }
 function enter(run) { run.trialN = 0; run.trialLog = []; run.sim = null; // 미션을 열 때: 최종 미션이면 이벤트를 하나 무작위로 고르고, 이벤트가 있는 중간 미션은 절반 확률로 걸려요. 본 가동 의뢰가 요구하는 라인도 여기서 정해요
   var q = cur(run), ev = run.part.events;
-  run.ev = q.final && ev && ev.length ? ev[Math.min(ev.length - 1, Math.floor(run.rnd() * ev.length))] : (!q.final && q.evs && run.rnd() < 0.5 ? q.evs[0] : null);
+  run.ev = q.final && ev && ev.length ? ev[Math.min(ev.length - 1, Math.floor(run.rnd() * ev.length))] : null;
+  run.evPend = !q.final && q.evs && run.rnd() < 0.5 ? q.evs[0] : null; // 중간 미션 이벤트: 먼저 보통 조건으로 설계하고, 통과하면 이벤트가 닥쳐서 다시 설계해요
   run.lines = q.lines ? LINE_SETS[Math.min(LINE_SETS.length - 1, Math.floor(run.rnd() * LINE_SETS.length))].slice() : null;
 }
 function setEvent(run, id) { // 최종 미션은 파트 이벤트 중에서, 이벤트가 있는 중간 미션은 그 미션의 이벤트나 'none'(없음)을 지정해요
   var q = cur(run), pool = q.final ? (run.part.events || []) : (q.evs || []), e = pool.filter(function (x) { return x.id === id; })[0];
   if (!e && id === 'none' && !q.final && q.evs) e = { id: 'none' };
   if (!e) return null;
-  run.ev = e.id === 'none' ? null : e; run.trialN = 0; run.trialLog = []; run.tries = 0; run.settled = false; run.over = null; return e;
+  run.ev = e.id === 'none' ? null : e; run.evPend = null; run.trialN = 0; run.trialLog = []; run.tries = 0; run.settled = false; run.over = null; return e;
 }
 function setLines(run, ks) { // 최종 미션의 요구 라인을 2개나 3개로 지정해요
   var q = cur(run), ok = !!q.lines && ks && ks.length >= 2 && ks.length <= 3 && ks.every(function (k, i) { return /^l[1-3]$/.test(k) && ks.indexOf(k) === i; });
@@ -2267,6 +2281,10 @@ function submit(run, values) {
   if (run.over || run.settled) return { invalid: true, msg: '이미 끝난 미션이에요.', pass: false, rows: [] };
   var q = cur(run), e = evalQ(q, values, run.ev, cxOf(run));
   if (e.invalid) return e;
+  if (e.pass && run.evPend && !run.ev) { // 보통 조건 설계를 통과하면 이벤트가 닥쳐요. 점수와 제출 횟수는 아직 아니고, 이벤트 조건으로 다시 설계해요
+    run.ev = run.evPend; run.evPend = null; run.trialN = 0; run.sim = null;
+    return { invalid: false, pass: false, rows: e.rows, tries: run.tries, retry: true, event: run.ev };
+  }
   run.tries++;
   var out = { invalid: false, pass: e.pass, rows: e.rows, tries: run.tries, retry: false };
   if (e.pass) { run.pts[run.idx] = 1; run.settled = true; out.pts = run.pts[run.idx]; if (e.after) out.after = e.after; if (q.star && q.star(values)) { run.stars = (run.stars || 0) + 1; out.star = true; } } // 보너스 별은 점수가 아니라 표시만 해요
@@ -2459,7 +2477,7 @@ function dlg(title,body,btns){dropTa();$('#dlgT').textContent=title;$('#dlgB').t
   btns.forEach(function(b,i){var e=document.createElement('button');e.className='btn'+(b[2]?' gh':'');e.textContent=b[0];e.onclick=function(){dlgClose(i);};box.appendChild(e);});
   $('#dlg').classList.add('show');box.firstChild.focus();}
 function dlgClose(i){$('#dlg').classList.remove('show');dropTa();var b=dlgB[i];dlgB=[];if(b&&b[1])b[1]();}
-function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||(gateEl&&gateEl.classList.contains('show'))||$('#quizOv').classList.contains('show');}
+function halted(){return PORT.matches||smallOpen()||$('#dlg').classList.contains('show')||(gateEl&&gateEl.classList.contains('show'))||$('#quizOv').classList.contains('show')||['evoOv','labOv','pick','trOv','menu','brief'].some(function(id){var e=document.getElementById(id);return e&&e.classList.contains('show');});}
 function smallOpen(){return $('#small').classList.contains('show');}
 function blocked(){return !st||$$('.ov.show').length>0;} // 게임이 없거나 창이 열려 있으면 HUD 버튼은 아무 일도 안 해요
 // [쉬운 이름, 무슨 일을 하나, 좋은 점, 대가]
@@ -2481,7 +2499,7 @@ B7:['타우 막는 약 추가','아밀로이드를 지워도 타우는 계속 �
 C1:['정기 MRI 촬영','뇌 부종은 겉으로 안 보여요. MRI로 일찍 찾으면 신뢰도 피해가 줄어요.','부작용 조기 발견, 피해 -60%','연구점수 소모'],
 C2:['APOE4 유전자 검사','APOE4 유전자가 있으면 부작용 위험이 훨씬 높아요. 미리 가려내 위험을 줄여요.','고위험 환자 위험 제거','연구점수 소모'],
 C3:['혈액으로 조기 진단','혈액 검사(p-tau217)로 환자를 일찍 찾아 덜 진행된 상태로 시작해요.','병 진행 단계 -1, 연구점수 +10%','없음'],
-C4:['천천히 늘려 투여','용량을 서서히 올려 혈관이 적응하게 해요.','부작용 위험 -35%','첫 6개월은 효과 -20%'],
+C4:['천천히 늘려 투여','용량을 서서히 올려 혈관이 적응하게 해요.','부작용 위험 -35%','첫 26주는 효과 -20%'],
 C5:['이상 시 자동 감량','부작용이 나오면 자동으로 약을 줄이고 피해도 반으로 줄여요.','부작용 피해 -50%','없음'],
 C6:['규제 패스트트랙','허가 심사를 앞당겨요. 경쟁사 진척도 늦춰요.','연구점수 +20%, 경쟁사 -8','없음'],
 C7:['환자 모집 확대','환자를 많이 모아요. 연구는 빨라지지만 드문 부작용도 더 드러나요.','연구점수 +30%','부작용 위험 +15%']};
@@ -2533,12 +2551,13 @@ var DL={easy:['쉬움','부작용·타우가 느리고 경쟁사가 늦어요'],
 Object.keys(DIFF).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===diff?' on':'');b.textContent=DL[k][0];b.title=DL[k][1];b.dataset.d=k;b.onclick=function(){diff=k;$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===k);});dsc();};$('#diffs').appendChild(b);});
 // 파트 줄: 알츠하이머는 원래 게임, 나머지 셋은 미션 모드예요. 미션 파트는 난이도, 시나리오, 회사 줄을 숨겨요
 var P2D=(function(){try{return localStorage.getItem('ni_p2diff')==='easy'?'easy':'hard';}catch(e){return 'hard';}})(); // 파트 2 난이도(쉬움, 어려움). 기본은 어려움이에요
+var FINE0=null; // 시작 화면 맨 아래 글: 알츠하이머에만 실제 사례 안내를 보여 줘요
 var P4D=(function(){try{return localStorage.getItem('ni_p4diff')==='easy'?'easy':'hard';}catch(e){return 'hard';}})(); // 파트 4 난이도(쉬움, 어려움). 기본은 어려움이에요
 function p4dSync(){$$('#p4d .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===P4D);x.onclick=function(){P4D=x.dataset.d;try{localStorage.setItem('ni_p4diff',P4D);}catch(e){}paintParts();};});$('#p4dD').textContent=P4D==='easy'?'한 줄 암산으로 풀어요. 틀려도 점수가 깎이지 않아요.':'교과 개념으로 계산해서 풀어요.';}
 function p2dSync(){$$('#p2d .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===P2D);x.onclick=function(){P2D=x.dataset.d;try{localStorage.setItem('ni_p2diff',P2D);}catch(e){}paintParts();};});$('#p2dD').textContent=P2D==='easy'?'계산 없이 보고, 누르고, 맞혀요. 틀려도 점수가 깎이지 않아요.':'교과 개념으로 계산해서 풀어요.';}
 var partId='alz',PARTS=[['alz','알츠하이머 치료제','알츠하이머를 막는 약을 설계하세요','']].concat(MISSION.parts.map(function(p){return [p.id,p.short||p.name,p.sub,p.blurb];}));
 function paintParts(){var box=$('#parts');box.innerHTML='';PARTS.forEach(function(p){var b=document.createElement('button');b.className='pill'+(p[0]===partId?' on':'');b.textContent=p[1];b.dataset.p=p[0];b.onclick=function(){partId=p[0];syncStart();var f=$('#parts [data-p="'+p[0]+'"]');if(f)f.focus();};box.appendChild(b);});
-  $('#start').classList.toggle('mp',partId!=='alz');var c=PARTS.filter(function(p){return p[0]===partId;})[0],ez=partId==='p2'&&P2D==='easy'?MISSION.partById('p2e'):(partId==='p4'&&P4D==='easy'?MISSION.partById('p4e'):null);$('#start .sub').textContent=ez?ez.sub:c[2];$('#partD').textContent=ez?ez.blurb:c[3];$('#start').classList.toggle('p2s',partId==='p2');$('#start').classList.toggle('p4s',partId==='p4');p2dSync();p4dSync();}paintParts();
+  $('#start').classList.toggle('mp',partId!=='alz');var c=PARTS.filter(function(p){return p[0]===partId;})[0],ez=partId==='p2'&&P2D==='easy'?MISSION.partById('p2e'):(partId==='p4'&&P4D==='easy'?MISSION.partById('p4e'):null);$('#start .sub').textContent=ez?ez.sub:c[2];$('#partD').textContent=ez?ez.blurb:c[3];var fn=$('#fineTx');if(fn){if(FINE0===null)FINE0=fn.textContent;fn.textContent=partId==='alz'?FINE0:'수치는 교육용으로 단순화한 값이에요.';}$('#start').classList.toggle('p2s',partId==='p2');$('#start').classList.toggle('p4s',partId==='p4');p2dSync();p4dSync();}paintParts();
 var scn='std';Object.keys(SCN).forEach(function(k){var b=document.createElement('button');b.className='pill'+(k===scn?' on':'');b.textContent=SCN[k].ko;b.title=SCN[k].d;b.dataset.s=k;b.onclick=function(){scn=k;$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===k);});dsc();};$('#scns').appendChild(b);});
 function dsc(){$('#diffD').textContent=DL[diff][1];$('#scnD').textContent=SCN[scn].d;}dsc();
 var selCo=Object.keys(COMPANIES)[0],TAG=['추천 · 첫 플레이','','고난도'];Object.keys(COMPANIES).forEach(function(k,i){var c=COCO[k],b=document.createElement('button');b.className='co'+(i===0?' on':'');b.dataset.k=k;b.innerHTML='<span class="ic">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small>'+(TAG[i]?'<em class="tg'+(i===2?' hd':'')+'">'+TAG[i]+'</em>':'')+'</span>';b.onclick=function(){selCo=k;$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===k);});};$('#cos').appendChild(b);});
@@ -2713,7 +2732,7 @@ function gateGraph(pts){
   return '<div class="gp"><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="시간에 따른 농도 그래프(M)">'+g+'</svg></div>';}
 function paintGate(){
   var q=gs.q,id=gs.id,c=nodeCost(st,id).rp,lock=gs.phase!=='edit',r=gs.shown,done=gs.g.settled;
-  var left='<h3>시스템 카드</h3><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>';
+  var left='<h3>시스템 카드</h3><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+(q.system.links?q.system.links.map(function(l){return '<div class="ev dim">'+gh(l)+'</div>';}).join(''):'')+'</div>';
   var mid='<h3>'+gh(q.title)+'</h3><div class="goal">'+gh(q.goal)+'</div><h4>요구 조건</h4><ul>'+q.req.map(function(x){return '<li>'+gh(x)+'</li>';}).join('')+'</ul>'+
    (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+(q.rules?'<h4>규칙</h4><div class="facts">'+q.rules.map(gh).join('<br>')+'</div>':'')+(q.graph?gateGraph(q.graph):'')+
    q.inputs.map(gateInput).join('')+(lock?'':'<button class="btn mkb" id="gMk">'+(gs.g.tries?'고쳐서 다시 내기':'시제품 만들기')+'</button>');
@@ -2817,14 +2836,16 @@ document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.t
   var fc=trialForecast(st);if(fc.pass){doTrial();return;}
   dlg('지금 시험하면 통과하기 어려워요',(fc.first?'시작할 때와 비교해 ':'지난 시험과 비교해 ')+(fc.gain<=0?'나아진 게 없어요. 통과하려면 +'+Math.round(fc.need*100)+'%가 필요해요.':'지금 개선 폭은 '+pc(fc.gain)+'예요. 통과하려면 +'+Math.round(fc.need*100)+'%가 필요해요.')+(fc.rep.key==='ok'?'':'\n가장 약한 곳: '+fc.rep.ko+'.')+'\n미통과여도 연구점수 '+eul(K.TRIAL_CONSOL)+' 받지만 다음 시험까지 '+eul(K.TRIAL_CD+'주')+' 기다려야 해요.',[['그만두기',null,1],['그래도 시험하기',doTrial]]);}});
 // ---------- 이벤트 ----------
+var evT=0;
 function showEvent(){
-  var ev=EVENTS.filter(function(e){return e.id===st.event.id;})[0];resumeAfter=!st.paused;st.paused=true;evOpen=true;sfx('alert');
+  var ev=EVENTS.filter(function(e){return e.id===st.event.id;})[0];resumeAfter=!st.paused;st.paused=true;evOpen=true;evT=performance.now();sfx('alert');
   $('#evHd').textContent='속보 · '+ev.title;
   $('#evBox').innerHTML='<p style="font-size:16px;margin-top:0">'+ev.text+'</p>'+(ev.real?'<div class="rule"><b>실제 배경</b> '+ev.real+' <span class="dim">(이 게임의 수치·결과는 가상)</span></div>':'')+
    ev.ch.map(function(c,i){return '<button class="ch" data-i="'+i+'">'+c.l+'<small>'+c.d+'</small></button>';}).join('');
   
   $('#event').classList.add('show');
   $$('#evBox [data-i]').forEach(function(b){b.onclick=function(){
+    if(performance.now()-evT<400)return; // 사건 카드가 막 떴을 때 커서 아래 선택지가 눌리지 않게 해요
     var i=+b.dataset.i,best=st.event.best;resolveEvent(st,i);var lg=st.log[st.log.length-1];
     $('#evBox').innerHTML='<h2 class="'+(lg.good?'good':'bad')+'">'+(lg.good?'좋은 선택이었어요':'아쉬운 선택이었어요')+'</h2><p>'+clean(st.news[0])+'</p>'+
       (lg.good?'':'<div class="rule"><b>이번 상황의 정답</b> '+lg.best+'<br>'+lg.why+'</div>')+'<div style="text-align:right"><button class="btn" id="evOk">계속</button></div>';
@@ -2906,7 +2927,7 @@ function ezInput(i,k,v){
   return '<div class="mi sl ezrg"><label for="mi_'+k+'">'+gh(i.label)+' <b id="ezo_'+k+'">'+gh(v!=null&&i.ticks?i.ticks[v-1]:'')+'</b></label><input type="range" id="mi_'+k+'" data-r="'+k+'" min="'+i.min+'" max="'+i.max+'" step="1" value="'+gh(v==null?i.min:v)+'"><div class="ezk">'+i.ticks.map(function(t,x){return '<span>'+(x+1)+'칸</span>';}).join('')+'</div></div>';}
 function ezWire(lock){var q=mView();
   $$('#mMid [data-a]').forEach(function(b){if(lock||b.disabled){b.disabled=true;return;}b.onclick=function(){mAct(b.dataset.a);};});
-  $$('#mMid [data-r]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.r,inp=q.inputs.filter(function(x){return x.key===k;})[0],o=$('#ezo_'+k);mvals[k]=e.value;if(o&&inp.ticks)o.textContent=inp.ticks[e.value-1];mLive();};});
+  $$('#mMid [data-r]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.r,inp=q.inputs.filter(function(x){return x.key===k;})[0],o=$('#ezo_'+k);mvals[k]=e.value;if(o&&inp.ticks)o.textContent=inp.ticks[e.value-1];mLive();ezUp();};});
   $$('#mMid [data-pc]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){var c=b.dataset.pc.split(':')[1];EZ.sel=EZ.sel===c?null:c;ezSel();};});
   $$('#mMid [data-ps]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){var a=b.dataset.ps.split(':'),k=a[0],x=+a[1],inp=q.inputs.filter(function(y){return y.key===k;})[0],pv=ezPv(inp);
     if(EZ.sel){var c=EZ.sel;pv=pv.map(function(z,j){return !inp.reuse&&z===c?'_':z;});pv[x]=c;EZ.sel=null;}else if(pv[x]!=='_')pv[x]='_';else return;
@@ -2940,7 +2961,10 @@ function mLeft(){if(mr.part.card){mLeftCard(mView());return;}var q=mView(),ch=MI
    '<h4>'+(mr.part.easy?'플레이 순서':'요구 조건')+'</h4><ul>'+q.req.map(function(r){return '<li>'+gh(r)+'</li>';}).join('')+'</ul>'+
    (q.facts?'<h4>계산에 쓰는 값</h4><div class="facts">'+q.facts.map(gh).join('<br>')+'</div>':'')+
    (mr.items.length?'<h4>보유 아이템</h4><div>'+mr.items.map(function(x){return '<span class="mon">'+gh(x)+'</span>';}).join('')+'</div>':'')+
-   (q.system?'<h4>이 미션에 쓰는 시스템</h4><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+'</div>':'');}
+   (q.system?'<h4>이 미션에 쓰는 시스템</h4><div class="sys"><div class="sn">'+gh(q.system.name)+'</div>'+q.system.evos.map(function(e){return '<div class="ev"><b>'+gh(e.name)+'</b>'+e.mons.map(function(m){return '<span class="mon">'+gh(m)+'</span>';}).join('')+'</div>';}).join('')+(q.system.links?q.system.links.map(function(l){return '<div class="ev dim">'+gh(l)+'</div>';}).join(''):'')+'</div>':'');}
+function ezUp(){if(!mr||!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,r=$('#mMid .rem'),mk=$('#mMk');
+  if(nd){if(!r&&mk){r=document.createElement('div');r.className='rem';mk.parentNode.insertBefore(r,mk);}if(r)r.textContent='남은 단계: '+nd.m;}else if(r)r.parentNode.removeChild(r);ezHl();ezFit();}
+function ezFit(){var m=$('#mMid');if(!m||!mr||!mr.part.easy)return;m.classList.remove('tight','tight2','tight3');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight2');if(m.scrollHeight<=m.clientHeight+1)return;m.classList.add('tight3');} // 한 화면에 안 들어가면 그림과 간격을 줄이고, 그래도 넘치면 질문을 두 칸으로 나눠요
 function ezHl(){if(!mr.part.easy||mph!=='edit')return;var q=mView(),nd=q.need?q.need(mvals):null,k=q.hl?q.hl(mvals):(nd?nd.k:null),mk=$('#mMk'),e;
   $$('#mMid .nx').forEach(function(x){x.classList.remove('nx');});
   if(mk)mk.classList.toggle('dm',!!nd);
@@ -3227,12 +3251,12 @@ function mMid(){ezClear();var q=mView(),lock=mph!=='edit',A=ART[mr.part.id+'.'+q
   $$('#mMid [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
     var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
-    if(e.tagName==='BUTTON'){if(e.disabled)return;e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];if(inp.rec&&String(mvals[inp.rec]||'').indexOf(o[0])<0)mvals[inp.rec]=(mvals[inp.rec]||'')+o[0];if(inp.rr){mMid();return;}$$('#mMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});mLive();};}
-    else{e.oninput=function(){mvals[inp.key]=e.value;mLive();};e.onkeydown=function(ev){if(ev.key==='Enter')mMake();};}});
+    if(e.tagName==='BUTTON'){if(e.disabled)return;e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];if(inp.rec&&String(mvals[inp.rec]||'').indexOf(o[0])<0)mvals[inp.rec]=(mvals[inp.rec]||'')+o[0];if(inp.rr){mMid();return;}$$('#mMid [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});mLive();if(mr.part.easy)ezUp();};}
+    else{e.oninput=function(){mvals[inp.key]=e.value;mLive();if(mr.part.easy)ezUp();};e.onkeydown=function(ev){if(ev.key==='Enter')mMake();};}});
   $$('#mMid [data-d]').forEach(function(e){if(lock){e.disabled=true;return;}e.oninput=function(){var k=e.dataset.d;mvals[k+'_d']=e.value;delete mvals[k];slUp(k);mLive();};});
   $$('#mMid [data-decl]').forEach(function(b){if(lock){b.disabled=true;return;}b.onclick=function(){mDeclare(b.dataset.decl);};});
   var mk=$('#mMk');if(mk)mk.onclick=mMake;var tb=$('#mTr');if(tb)tb.onclick=mTrial;var sb=$('#mSim');if(sb)sb.onclick=mSim;
-  if(mr.part.easy){ezWire(lock);ezHl();}
+  if(mr.part.easy){ezWire(lock);ezHl();ezFit();}
   if(A){var sv=$('#mMid .art svg'),ar=$('#mMid .art'),nt=mr.part.easy&&(!EZ.act||EZ.act==='cool'||EZ.act==='again')&&ar;if(nt)ar.classList.add('nt');if(sv)sv.getBoundingClientRect();mLive();if(nt){if(sv)sv.getBoundingClientRect();ar.classList.remove('nt');}}}
 function slUp(k){var d=mvals[k+'_d'],o=$('#mo_'+k),s=$('#ms_'+k),q=mView(),u=(q.inputs.filter(function(x){return x.key===k;})[0]||{}).unit||'';if(o)o.textContent=d==null?'-':d;if(s)s.textContent=mvals[k]!=null?'선언한 시각 '+mvals[k]+u:'아직 선언 전이에요';}
 // 슬라이더 값 확정: 옮기기만 한 값(키_d)은 표시선만 움직이고, 선언 버튼을 눌러야 제출 값(키)이 돼요
@@ -3261,6 +3285,7 @@ function mTrial(){
   sfx('start');mRight();var b=$('#mTr');if(b){b.textContent=mTrBtn();if(r.left<=0)b.disabled=true;}return r;}
 function mApply(r){
   if(r.invalid){note(r.msg);mRight();return r;}
+  if(r.event){sfx('bad');mph='edit';mshown=null;mPaint();dlg('이벤트: '+r.event.ko,r.event.line,[['다시 설계하기']]);return r;} // 보통 조건 설계를 통과하면 이벤트가 닥쳐요
   var s0=JX.sc();mshown=r;mph=r.pass?'passed':(r.retry?'fail1':'fail2');sfx(r.pass?'good':(r.retry?'bad':'fail'));
   mTop();mMid();mRight();if(r.pass){burst($('#mScore'));var nb=$('#mNx');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest'});JX.pass('#mRight .qr','#mRight .res.ok',s0);}else JX.miss('#mRight .qr.no');return r;}
 function mMake(){
@@ -3316,7 +3341,7 @@ $('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(AE.on){mHome(
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
 var ROOM=null,RTH={p2:'fac',p2e:'fac',p4:'gas',p4e:'gas'},LM={k:0,maps:[],S:[]};
 var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:'',nd:0};
-var LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','용액 제조','결과 확인','최종 승인'];
+var LSPD=380,LNEAR=150,LGO=['의뢰 수락','계산 확인','제조 시작','결과 확인','최종 승인'];
 var LC={B:'#35b8c8',D:'#8da2ba',W:'#eef4fb',G:'#3fe08a',L:'#3da5ff',A:'#ffb454',P:'#182740'};
 function LQ(i){return MI.lab.quests[i];}
 function lcl(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -3378,19 +3403,20 @@ function lmDoor(d){var x=LDX[d>0?1:0],a=d>0?'M-8 -92 l16 16 l-16 16':'M8 -92 l-1
    +'<g class="lk" transform="translate(0 -84)"><rect x="-13" y="-6" width="26" height="22" rx="5" fill="#8da2ba"/><path d="M-8 -6 V-12 a8 8 0 0 1 16 0 V-6" fill="none" stroke="#8da2ba" stroke-width="4"/></g>'
    +'<text class="nd" x="48" y="44" text-anchor="end">'+(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요')+'</text></g>';}
 // 지도 이름표, 점 표시, 문 잠금을 지금 상태에 맞춰 다시 그려요
+function doorNeed(){if(ROOM)return '';var m=LM.maps[LM.k+1],i=m?m.st[0]:-1;return i>=0&&MI.lab.NEED[i]?' · 연구 포인트 '+MI.lab.NEED[i]+' 필요':'';}
 function lmPaint(){var d=$('#lMapLb'),r=$('#lDoorR'),l=$('#lDoorL'),n=LM.maps.length,m=LM.maps[LM.k],w=Math.max(150,m.name.length*17+44),o,k;if(!d)return;
   o='<rect x="'+(700-w/2)+'" y="12" width="'+w+'" height="34" rx="17" fill="#08101e" fill-opacity=".84" stroke="#35e0e8" stroke-opacity=".5" stroke-width="2"/><text x="700" y="35" text-anchor="middle" font-size="17" font-weight="800" fill="#eef4fb">'+gh(m.name)+'</text>';
   for(k=0;k<n;k++)o+='<circle cx="'+(700+(k-(n-1)/2)*20)+'" cy="62" r="'+(k===LM.k?6:4.5)+'" fill="'+(k===LM.k?'#ffb454':(lmDone(k)?'#3fe08a':'none'))+'" stroke="'+(k===LM.k?'#fff':'#8da2ba')+'" stroke-width="2"/>';
-  d.innerHTML=o;l.setAttribute('display',LM.k>0?'inline':'none');r.setAttribute('display',LM.k<n-1?'inline':'none');r.setAttribute('class','dr'+(lmDone(LM.k)?'':' lock'));}
+  d.innerHTML=o;l.setAttribute('display',LM.k>0?'inline':'none');r.setAttribute('display',LM.k<n-1?'inline':'none');r.setAttribute('class','dr'+(lmDone(LM.k)?'':' lock'));var dn=r.querySelector('.nd');if(dn)dn.textContent=(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요')+doorNeed();}
 function lmSet(k){var m=LM.maps[k];LM.k=k;$('#lMapImg').setAttribute('href','art/'+m.img+'.jpg');$('#mBg').style.backgroundImage='url(art/'+m.img+'.jpg)';
   $$('#lRoom .lst').forEach(function(g){g.setAttribute('display',m.st.indexOf(+g.dataset.s)>=0?'inline':'none');});lmPaint();}
 // 지도를 바꿔요. d>0 오른쪽 문으로 들어가면 새 지도 왼쪽 문에서, d<0 이면 오른쪽 문에서 나타나요. d=0 은 제자리(디버그, 장소 열기)
 function lmGo(k,d){var f=$('#lFd');if(!LM.maps[k]||k===LM.k)return k+1;lmSet(k);LB.tg=null;LB.open=-1;if(d)LB.pos={x:d>0?150:1250,y:LDY+20};
   if(f&&!calm()){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
   labPaintRoom();labAv(false);labNear();return k+1;}
-function lmDoorGo(d){if(d>0&&!lmDone(LM.k)){LB.tg=null;LB.pos.x=1296;sfx('bad');note(ROOM?'앞 미션을 먼저 끝내요.':'앞 장소를 먼저 끝내요.');return null;}
+function lmDoorGo(d){if(d>0&&!lmDone(LM.k)){LB.tg=null;LB.pos.x=1296;sfx('bad');note(ROOM?'앞 미션을 먼저 끝내요.':'앞 장소를 먼저 끝내요'+doorNeed()+'.');return null;}
   if(d<0&&LM.k<1)return null;sfx('start');return lmGo(LM.k+d,d);}
-function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
+function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();ezFit();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
 function rmBack(i){var s=labSt()[i],mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=-1;LB.keys={};LB.tg=null;LB.open=-1;if(s)LB.pos={x:s.x,y:s.y};$('#mOv').classList.add('lr');labPaintRoom();labTop();labAv(false);labNear();var c=$('#lRoom .lst.cur');if(c)c.focus();}
 function rmEnsure(){if(ROOM&&LB.win<0)rmShow(mr.idx);}
 function labRoomHtml(){
@@ -3409,7 +3435,8 @@ function labStart(){
   $('#lSvg').onclick=function(e){var r=this.getBoundingClientRect();labWalk((e.clientX-r.left)/r.width*1400,(e.clientY-r.top)/r.height*796,-1);};
   $('#lPrompt').onclick=function(){if(LB.near>=0)labOpen(LB.near);};
   $$('#lRoom .dr').forEach(function(g){var d=+g.dataset.d;g.onclick=function(e){e.stopPropagation();labWalk(LDX[d>0?1:0],LDY,-1);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();labWalk(LDX[d>0?1:0],LDY,-1);}};});
-  lmSet(LM.k);JX.walk(null);labPaintRoom();labTop();labAv(false);
+  (function(){var av=$('#lAv'),f=$('#lRoom .lst');if(av&&f&&f.parentNode===av.parentNode)f.parentNode.insertBefore(av,f);})(); // 장소 이름표가 연구원 그림에 가려지지 않게, 연구원을 장소 아래 층에 둬요
+lmSet(LM.k);JX.walk(null);labPaintRoom();labTop();labAv(false);
   cancelAnimationFrame(LB.raf);LB.raf=requestAnimationFrame(labLoop);LB.pick=false;}
 function labOff(){ROOM=null;cancelAnimationFrame(LB.raf);LB.raf=0;LB.win=-1;LB.res=null;LB.tg=null;LB.keys={};var o=$('#mOv');if(o)o.classList.remove('lr');
   ['#lRoom','#lWin'].forEach(function(s){var e=$(s);if(e){e.innerHTML='';e.classList.remove('show');}});}
@@ -3446,7 +3473,7 @@ function labNear(){
   var hide=LB.win>=0||LB.pick||mBlocked()||(b<0?!nd:labDone(b)),can=hide?false:(nd?(nd<0||lmDone(LM.k)):labCan(b)),key=hide?'x':(nd?'d'+nd+can:b+':'+can);
   if(key===LB.pk)return;LB.pk=key;
   if(hide){p.style.display='none';return;}
-  p.style.display='block';p.style.left=(nd?lcl(LDX[nd>0?1:0],130,1270):S[b].x)+'px';p.style.top=(nd?LDY-210:S[b].y+36)+'px';p.textContent=nd?(can?(nd>0?'E 키로 다음 장소로':'E 키로 앞 장소로'):(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요')):(can?'E 키로 열기':labLockTxt(b));p.classList.toggle('lk',!can);}
+  p.style.display='block';p.style.left=(nd?lcl(LDX[nd>0?1:0],130,1270):S[b].x)+'px';p.style.top=(nd?LDY-210:S[b].y+36)+'px';p.textContent=nd?(can?(nd>0?'E 키로 다음 장소로':'E 키로 앞 장소로'):(ROOM?'앞 미션을 먼저 끝내요':'앞 장소를 먼저 끝내요'+doorNeed())):(can?'E 키로 열기':labLockTxt(b));p.classList.toggle('lk',!can);}
 function labOpen(i){
   if(!labOn()||mBlocked()||LB.win>=0||LB.pick)return null;
   if(lmOf(i)<0)return null;if(!lmHas(i))lmGo(lmOf(i),0);
@@ -3463,7 +3490,7 @@ function labClose(){
   LB.win=-1;LB.res=null;LB.busy=false;var w=$('#lWin');w.classList.remove('show');w.innerHTML='';LB.pk='';LB.keys={};labNear();}
 function labWin(){
   var i=LB.win,q=LQ(i),res=LB.res,w=$('#lWin');
-  w.innerHTML='<div class="lwh"><span class="kick" style="margin:0">장소 '+(i+1)+'/5</span><b>'+gh(MI.lab.PLACES[i])+'</b><span class="lwp">이 장소 '+MI.lab.left(mr.lab,i)+'점'+(MI.lab.RP[i]?', 보상 연구 포인트 '+MI.lab.RP[i]:'')+(mr.lab.miss[i]?' (틀려서 '+MI.lab.PEN*mr.lab.miss[i]+'점 깎였어요)':'')+'</span><button class="rbtn sm" id="lwX" title="닫기 (Esc)" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+  w.innerHTML='<div class="lwh"><span class="kick" style="margin:0">장소 '+(i+1)+'/5</span><b>'+gh(MI.lab.PLACES[i])+'</b><span class="lwp">이 장소 '+MI.lab.left(mr.lab,i)+'점'+(mr.lab.miss[i]?' (점수 '+(MI.lab.PTS[i]-MI.lab.left(mr.lab,i))+'점 깎였어요)':'')+(MI.lab.RP[i]?', 보상 연구 포인트 '+MI.lab.RP[i]:'')+'</span><button class="rbtn sm" id="lwX" title="닫기 (Esc)" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
    +'<div class="lwb'+(res?' res':'')+'"><div class="lwc" id="lwL">'+labLeft(q,i)+'</div>'+(res?'':'<div class="lwc" id="lwM">'+labMid(q,i)+'</div>')+'<div class="lwc" id="lwR">'+(res?labRes(res,i):labIn(q,i))+'</div></div>'
    +(res?'':'<div class="lwf"><button class="btn" id="lwGo"'+(i===0&&!LB.doc?' disabled':'')+'>'+LGO[i]+'</button></div>');
   $('#lwX').onclick=labClose;
@@ -3517,7 +3544,7 @@ function labMid(q,i){
 function labCalc(){var B=LC.B,D=LC.D,W=LC.W,P=LC.P,G=LC.G,bx=function(x,w){return '<rect x="'+x+'" y="62" width="'+w+'" height="30" rx="6" fill="#0b1626" stroke="'+LC.A+'" stroke-width="2.5" stroke-dasharray="5 3"/>';};
   return '<div class="art"><svg viewBox="0 0 400 130" aria-hidden="true"><rect x="10" y="6" width="380" height="118" rx="16" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="26" y="16" width="348" height="12" rx="4" fill="'+G+'" opacity=".25"/><text x="200" y="48" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle">농도 계산기</text>'
    +'<text x="30" y="84" font-size="15" fill="'+D+'">농도(%) =</text>'+bx(118,70)+'<text x="200" y="83" font-size="18" font-weight="800" fill="'+D+'" text-anchor="middle">÷</text>'+bx(212,70)+'<text id="l_cg" x="153" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text id="l_cv" x="247" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text x="290" y="84" font-size="15" fill="'+D+'">· 100</text><text x="153" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용질의 질량(g)</text><text x="247" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용액의 부피(mL)</text></svg></div>';}
-function labMeasTxt(){var m=mr.lab.data.made,M=MI.lab.molar(m.g,m.vol);return 'NaCl '+(Math.round(M*1000)/1000)+' M, 이온 2개로 나뉘어요<br>'+(Math.round(M*1000)/1000)+' · 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 약 '+MI.lab.osm(m.g,m.vol)+' mOsm/L';}
+function labMeasTxt(){var m=mr.lab.data.made,M=MI.lab.molar(m.g,m.vol);return 'NaCl '+(Math.round(M*1000)/1000)+' M, 이온 2개로 나뉘어요<br>'+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 약 '+MI.lab.osm(m.g,m.vol)+' mOsm/L';}
 function labVis(){var on=!!(mr&&mr.lab.loaded);lS('l_pt','opacity',on?1:0);lS('l_tk','opacity',on?1:.35);}
 function labLoad(){var r=MI.lab.load(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var b=$('#lwLd'),m=$('#lwMeas'),e=$('#lwMv');if(b)b.disabled=true;if(m)m.disabled=false;if(e)e.textContent='용액을 넣었어요. 측정 버튼을 눌러요';labVis();return r;}
 function labMeasure(){if(!mr.lab.loaded){note(mr.lab.data.made?'먼저 용액 넣기 버튼을 눌러요.':'먼저 용액을 만들어요.');return null;}var r=MI.lab.measure(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var e=$('#lwMv');if(e)e.innerHTML=labMeasTxt();return r;}
@@ -3533,7 +3560,7 @@ function labRes(r,i){
   var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3><div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
    +r.rows.map(function(x){return '<div class="lrow '+(x.ok?'ok':'no')+'"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span><span class="r">'+gh(x.r)+'</span></div>'+(!x.ok&&x.hint?'<div class="lhn">'+gh(x.hint)+'</div>':'');}).join('')+'</div>';
   if(r.pass){var m=mr.lab.data.made,M=m?MI.lab.molar(m.g,m.vol):0;
-    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp:'')+'을 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' · 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
+    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp:'')+'을 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
   return o+'<div class="ex"><b>풀이 힌트</b><br>'+gh(r.how)+'</div><div class="res no">'+(r.pen?'틀려서 '+r.pen+'점이 깎였어요.':'이미 0점이라 더 깎이지 않아요.')+' 이 장소에서 받을 수 있는 점수는 '+r.left+'점이에요. 통과할 때까지 다시 해도 돼요.'+(r.redo>=0?' '+gh(MI.lab.PLACES[r.redo])+'부터 다시 해야 해요.':'')+'</div><button class="btn nxb" id="lwRt">다시 계산하기</button>';}
 function labGo(){
   if(LB.win<0||LB.busy||mBlocked())return;
@@ -3607,7 +3634,7 @@ function paint(){
   seenAria=st.ariaCount;
   var d=st.drug,dv=derive(st),am=amyAvg(st);
   var rv=String(Math.floor(st.rp));if($('#rp').textContent!==rv){var rd=+rv-(+$('#rp').textContent||0);$('#rp').textContent=rv;JX.rp(rd);}
-  $('#date').innerHTML='<b>'+(st.week/4.33).toFixed(1)+'개월</b> / 36개월';
+  $('#date').innerHTML='<b>'+Math.floor(st.week)+'주</b> / '+K.TOTAL_WEEKS+'주';
   $('#vCog').textContent=Math.max(0,st.cognition).toFixed(0)+'%';$('#bCog').style.width=Math.max(0,st.cognition)+'%';
   $('#vTr').textContent=Math.max(0,st.trust).toFixed(0);$('#bTr').style.width=Math.max(0,Math.min(100,st.trust))+'%';
   $('#vAmy').textContent=am.toFixed(0)+' (목표 20 미만)';$('#bAmy').style.width=am+'%';
@@ -3676,19 +3703,19 @@ function copyResult(btn){var tx=resultText(),old=btn.textContent;
   try{navigator.clipboard.writeText(tx).then(function(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=old;},2000);},fb);}catch(e){fb();}}
 function rivalPill(o){var c,t;if(st.rivalWon){c=' rd';t='경쟁사가 먼저 승인';}else if(o.win){c=' bl';t='경쟁사보다 먼저 승인';}else{c='';t='경쟁사 진행 '+Math.min(100,Math.round(st.rival))+'%';}return '<span class="pill m'+c+'">'+t+'</span>';}
 function gradeText(){var g=K.GRADE,x5=COMBOS.filter(function(c){return c.id==='X5';})[0].name;
-  return '승리하려면 36개월을 채우고 인지 기능 '+g.WIN_COG+'% 이상, 아밀로이드 '+g.WIN_AMY+' 미만이어야 해요. S는 인지 기능 '+g.S_COG+'% 이상, 신뢰도 '+g.S_TRUST+' 이상에 「'+x5+'」 조합까지 만든 경우예요. A는 인지 기능 '+g.A_COG+'% 이상이에요. 그 밖의 승리는 B예요. 경쟁사가 먼저 승인받으면 최고 B예요.';}
+  return '승리하려면 156주를 채우고 인지 기능 '+g.WIN_COG+'% 이상, 아밀로이드 '+g.WIN_AMY+' 미만이어야 해요. S는 인지 기능 '+g.S_COG+'% 이상, 신뢰도 '+g.S_TRUST+' 이상에 「'+x5+'」 조합까지 만든 경우예요. A는 인지 기능 '+g.A_COG+'% 이상이에요. 그 밖의 승리는 B예요. 경쟁사가 먼저 승인받으면 최고 B예요.';}
 function showEnd(){
   var o=st.over,best=null;if(o.shown)return;o.shown=1;try{best=JSON.parse(localStorage.getItem(BK)||'null');}catch(e){}
   var rank={S:4,A:3,B:2},sc=o.win?rank[o.grade]*1000+Math.round(o.cognition):0,nb=best&&best.sc>=sc?best:{sc:sc,grade:o.win?o.grade:'-',cog:Math.round(o.cognition)};
   if(sc>0&&(!best||sc>best.sc))try{localStorage.setItem(BK,JSON.stringify(nb));}catch(e){}
   var sn=seenMark(o.win),ach=achievements(st),done=ach.filter(function(x){return x.ok;}),left=ach.filter(function(x){return !x.ok;}),nr=nextRun(sn,ach),d=decList();
-  var cards=d.all.map(function(l){var g=l.good;return '<div class="card dc '+(g?'g':'b')+'"><div class="rbtn sm">'+(g?'맞음':'아쉬움')+'</div><div><b>'+monthsOf(l)+'개월 · '+decName(l)+', '+clean(l.pick)+'</b><div>'+(g?'상황에 맞는 선택이었어요.':(l.best?'정답은 '+clean(l.best)+'. ':'')+clean(l.why))+'</div></div></div>';}).join('');
+  var cards=d.all.map(function(l){var g=l.good;return '<div class="card dc '+(g?'g':'b')+'"><div class="rbtn sm">'+(g?'맞음':'아쉬움')+'</div><div><b>'+Math.max(1,Math.round(l.week))+'주 · '+decName(l)+', '+clean(l.pick)+'</b><div>'+(g?'상황에 맞는 선택이었어요.':(l.best?'정답은 '+clean(l.best)+'. ':'')+clean(l.why))+'</div></div></div>';}).join('');
   var nk=o.win?advUnlock():null,second=o.win?(nk?'<div class="card adv"><b class="warn">'+ADVISORS[nk].ko+'</b>이 합류했어요. 다음 판 시작할 때 선임할 수 있어요 ('+ADVISORS[nk].d+').</div>':''):'<div class="card"><b class="warn">다음엔?</b> '+(st.profile==='advanced'?'이 환자들은 타우가 이미 퍼져 있어요. 항타우 약을 일찍 준비하세요.':st.profile==='apoe4'?'이 환자들은 부작용에 약해요. 유전자 검사와 낮은 투여량이 핵심이에요.':'이 환자들은 반응이 좋아요. 찌꺼기를 강하게 지우되 MRI는 꼭 두세요.')+'</div>';
   var cog=Math.max(0,o.cognition).toFixed(0)+'%';
-  $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'36개월 완주, 승리':'패배')+'</div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
+  $('#endBox').innerHTML='<div class="top"><div class="gr'+(o.win?'':' l')+'" id="endGrade">'+(o.win?o.grade:gl('x',92))+'</div><div><div class="ttl">'+(o.win?'156주 완주, 승리':'패배')+'</div><div class="why"><b>시스템 관문 '+GATE.passed(st)+'/'+GATE.total+' 통과</b></div>'+(o.win?'':'<div class="why">'+o.why+'</div>')+
    '<div class="sub">'+PROFILES[st.profile].ko+' · '+DIFF[st.diff].ko+' · '+COMPANIES[st.company].name+' · '+SCN[st.scn].ko+'</div>'+
    '<div class="prow"><span class="pill m on">인지 '+cog+'</span><span class="pill m">신뢰도 '+Math.max(0,o.trust).toFixed(0)+'</span><span class="pill m">아밀로이드 '+o.amy.toFixed(0)+'</span>'+rivalPill(o)+'</div></div></div>'+second+
-   '<div class="rule"><b>시스템 관문 '+GATE.passed(st)+'/'+GATE.total+' 통과</b></div>'+
+   
    '<div class="prow"><span class="dim" style="font-size:14px">달성한 도전</span>'+(done.length?done.map(function(a){return '<span class="pill s on">'+a.ko+'</span>';}).join(''):'<span class="dim" style="font-size:14px">아직 없어요</span>')+'</div>'+
    (left.length?'<details><summary>남은 도전 '+left.length+'개</summary><div style="margin-top:6px">'+left.map(function(a){return a.ko;}).join(' · ')+'</div></details>':'')+'<details><summary>등급 기준</summary><div style="margin-top:6px">'+gradeText()+'</div></details>'+(nr?'<div class="rule"><b>다음 판은?</b> '+nr+'</div>':'')+
    '<h3>결정 기록 · 정답과 비교</h3><div class="list">'+(cards||'<div class="rule">이번 판에는 결정 기록이 없어요.</div>')+'</div>'+
