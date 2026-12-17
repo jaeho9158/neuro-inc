@@ -231,8 +231,8 @@ ok('경쟁사: 어려움은 156주 안에 승인 / 쉬움은 못 함', rate('har
  const bad={A7:{g:5},B1:{v:100},B2:{a:'neg',b:'pos'},B3:{t:20,c:'no'},B4:{r:0.5},C6:{m:6},B5:{m:64},A2:{v:5},C7:{m:0.5},A3:{c:290}};
  ok('G2 대표 오답 10개 모두 미달',ids.every(k=>{const q=G.questFor(k),r=G.evalQuest(q,bad[k]);return !r.invalid&&!r.pass&&r.rows.some(x=>!x.ok&&x.hint);}));
  {const q=G.questFor('A7'),g=G.open(q);const r1=G.submit(g,{g:5}),r2=G.submit(g,{g:5}),r3=G.submit(g,q.ans);
-  ok('G3 첫 미달은 한 번 더, 두 번째 미달은 해설과 함께 끝, 끝난 뒤엔 못 냄',r1.retry&&!r1.explain&&!r2.retry&&r2.explain===q.explain&&g.settled&&!g.pass&&r3.invalid);
-  const g2=G.open(q);G.submit(g2,{g:5});const r4=G.submit(g2,q.ans);ok('G3 한 번 미달 뒤 고쳐서 통과해도 통과',r4.pass&&g2.pass);
+  ok('G3 첫 미달에 바로 해설과 함께 끝(계획서), 끝난 뒤엔 못 냄',!r1.retry&&r1.explain===q.explain&&g.settled&&!g.pass&&r2.invalid);
+  {const g2=G.open(q);const r4=G.submit(g2,q.ans);ok('G3 처음에 맞으면 통과',r4.pass&&g2.pass);}
   ok('G3 형식이 틀린 입력은 시도로 안 셈',(()=>{const g3=G.open(q),r=G.submit(g3,{g:'abc'});return r.invalid&&g3.tries===0;})());}
  const mk=()=>{const z=E.newState('antibody_house',1,'normal','early');z.rp=200;return z;};
  {const z=mk(),q=G.questFor('B1');ok('G4 처음엔 관문이 뜨고, 기록하면 다시 안 뜸',G.pending(z,'B1')===q&&G.pending(z,'A1')===null);

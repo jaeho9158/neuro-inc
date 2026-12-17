@@ -668,7 +668,7 @@ function evalQuest(q, values) {
   return { invalid: false, pass: rows.every(function (r) { return r.ok; }), rows: rows };
 }
 
-var MAP={A7:1,B1:2,B2:3,B3:4,B4:5,C6:6,B5:7,A2:8,C7:9,A3:10},TRIES=2;
+var MAP={A7:1,B1:2,B2:3,B3:4,B4:5,C6:6,B5:7,A2:8,C7:9,A3:10},TRIES=1; // 계획서: 틀리면 바로 해설을 보여 줘요
 function questFor(id){return MAP[id]?QUESTS[MAP[id]-1]:null;}
 function rec(st,id){return st.gates?st.gates[id]:undefined;}
 function pending(st,id){return questFor(id)&&!rec(st,id)?questFor(id):null;} // 아직 안 뜬 관문만
