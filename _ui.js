@@ -340,6 +340,7 @@ function onNodeGo(id){
 // ---------- 시스템 관문 창 (개발하기를 처음 누를 때 한 번. 열려 있는 동안 halted()가 시간을 멈춰요) ----------
 var gateEl=document.createElement('div');gateEl.className='ov';gateEl.id='gateOv';gateEl.innerHTML='<div class="card gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="in" id="gateBox"></div></div>';$('#stage').insertBefore(gateEl,$('#event'));
 var gs=null; // {id, q, g(관문 진행), vals, phase: edit|passed|fail1|fail2, shown, cont}
+function eul(n){return /[2459]$/.test(String(Math.round(n)))?'를':'을';} // 숫자 뒤 을/를(2, 4, 5, 9로 끝나면 를)
 function gh(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function gateLine(id){var q=GATE.questFor(id),r=GATE.result(st,id);if(!q)return '';
   return '<div class="dim" style="margin-top:3px">이 항목의 시스템: '+gh(q.system.name)+(r?(r==='pass'?' <b class="good">가동 중</b>':' <b class="warn">미가동</b>'):'')+'</div>';}
@@ -382,12 +383,12 @@ function paintGate(){
   if(!r)rt+='<p class="dim">'+(gs.g.tries?'한 번 더 고치는 중이에요. 다시 내면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 미달이면 힌트와 해설을 바로 보여 줘요.')+'</p>';
   else{
     rt+=r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
-    if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+GATE.reward(c)+'을 돌려받아요.</div>';
+    if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+GATE.reward(c)+eul(GATE.reward(c))+' 돌려받아요.</div>';
     else if(r.retry)rt+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="gRt">한 번 더 고치기</button>';
     else rt+='<div class="res no">미달이라 시스템이 <b>미가동</b>이에요. 보상은 없고 개발은 그대로 진행돼요.</div><div class="ex"><b>해설</b><br>'+gh(r.explain)+'</div>';
     if(done)rt+='<button class="btn nxb" id="gGo">개발 계속하기</button>';}
   $('#gateBox').innerHTML='<div class="gtop"><div><div class="gk">시스템 관문</div><h2 id="gateT">'+gh(EASY[id][0])+', 개발 전 점검</h2></div>'+(done?'':'<button class="btn gh" id="gSkip">건너뛰고 개발하기</button>')+'</div>'+
-   '<p class="gnote">문제를 풀어 시스템을 가동하면 개발 비용(연구점수 '+c+')의 절반인 '+GATE.reward(c)+'을 돌려받아요. 못 풀어도 개발은 그대로 진행돼요. 이 창이 열려 있는 동안 시간은 멈춰요.</p>'+
+   '<p class="gnote">문제를 풀어 시스템을 가동하면 개발 비용(연구점수 '+c+')의 절반인 '+GATE.reward(c)+eul(GATE.reward(c))+' 돌려받아요. 못 풀어도 개발은 그대로 진행돼요. 이 창이 열려 있는 동안 시간은 멈춰요.</p>'+
    '<div class="gcols"><div class="gpn" id="gLeft">'+left+'</div><div class="gpn" id="gMid">'+mid+'</div><div class="gpn" id="gRight">'+rt+'</div></div>';
   $$('#gateBox [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
@@ -1202,7 +1203,7 @@ function labRes(r,i){
   var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3><div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
    +r.rows.map(function(x){return '<div class="lrow '+(x.ok?'ok':'no')+'"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span><span class="r">'+gh(x.r)+'</span></div>'+(!x.ok&&x.hint?'<div class="lhn">'+gh(x.hint)+'</div>':'');}).join('')+'</div>';
   if(r.pass){var m=mr.lab.data.made,M=m?MI.lab.molar(m.g,m.vol):0;
-    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp:'')+'을 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
+    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp+eul(r.rp):'을')+' 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
   return o+'<div class="ex"><b>풀이 힌트</b><br>'+gh(r.how)+'</div><div class="res no">'+(r.pen?'틀려서 '+r.pen+'점이 깎였어요.':'이미 0점이라 더 깎이지 않아요.')+' 이 장소에서 받을 수 있는 점수는 '+r.left+'점이에요. 통과할 때까지 다시 해도 돼요.'+(r.redo>=0?' '+gh(MI.lab.PLACES[r.redo])+'부터 다시 해야 해요.':'')+'</div><button class="btn nxb" id="lwRt">다시 계산하기</button>';}
 function labGo(){
   if(LB.win<0||LB.busy||mBlocked())return;
