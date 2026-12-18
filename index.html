@@ -455,6 +455,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mMid.tight .art{min-height:0!important;padding:4px;margin:4px 0}#mMid.tight .art svg{max-height:150px}#mMid.tight .mi{margin:5px 0}#mMid.tight .ezb{min-height:40px;margin:4px 0}#mMid.tight .ezc{min-height:38px}#mMid.tight .ezs{min-height:48px}#mMid.tight h3{margin-bottom:2px}#mMid.tight .nr input[type=text]{height:36px}#mMid.tight .opts .pill{min-height:34px}#mMid.tight .sech{margin:8px 0 2px;padding-top:4px}#mMid.tight .mkb{margin-top:8px;padding:10px}
 #mMid.tight2 .art svg{max-height:200px}#mMid.tight2 .gp svg{max-height:220px}#mMid.tight2 .art svg,#mMid.tight2 .gp svg{display:block;width:100%}#mMid.tight2 .art,#mMid.tight2 .gp{min-height:auto!important}#mMid.tight2 .art svg{height:150px;max-height:none}#mMid.tight2 .gp svg{height:190px;max-height:none}#mMid.tight2s .art svg{height:115px}#mMid.tight2s .gp svg{height:140px}#mMid.tight3 .art{display:none}#mMid.tight3 .gp svg{height:120px}#mMid.p4m.tight2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start}#mMid.p4m.tight2>h3,#mMid.p4m.tight2>.art,#mMid.p4m.tight2>.gp,#mMid.p4m.tight2>.sech,#mMid.p4m.tight2>.rem,#mMid.p4m.tight2>.mkb,#mMid.p4m.tight2>.facts{grid-column:1/-1}#mMid.p4m.tight2 .mi{margin:3px 0}#mMid.p4m.tight2 .opts{gap:5px}#mMid.p4m.tight2 .opts .pill{padding:1px 10px;font-size:13px}#mMid.p4m.tight2 .mi label,#mMid.p4m.tight2 .mi .lb{font-size:13px;margin-bottom:2px}
 #mMid.tight3>h3{display:none}#mMid.tight3 .art svg{max-height:110px}#mMid.tight3 .gp svg{max-height:130px}#mMid.tight3 .mkb{margin-top:4px;padding:8px}#mMid.tight3 .sech{margin:4px 0 0;padding-top:2px;font-size:12px}#mMid.tight3 .mi{margin:1px 0}
+#start .gorow{display:flex;gap:12px;justify-content:center;align-items:center}#mTop .mhb{min-height:36px;padding:4px 14px;font-size:14px;margin-right:10px}
 </style>
 </head>
 <body>
@@ -502,7 +503,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
   <div class="cfgD alzOnly"><div class="dsc" id="diffD"></div><div class="dsc" id="scnD"></div></div>
   <div id="cos" class="alzOnly"></div>
   <div class="row"><span>캐릭터</span><div class="pills" id="gens"><button class="pill" data-g="g">여자 연구원</button><button class="pill" data-g="b">남자 연구원</button></div></div>
-  <button class="btn big" id="goBtn">시작하기</button>
+  <div class="gorow"><button class="btn big" id="goBtn">시작하기</button><button class="btn gh big" id="manBtn">설명서</button></div>
   <p class="fine" id="fineTx">수치는 교육용으로 단순화한 값이에요. 실제 치료 판단의 근거로 쓰지 마세요. 실제 사례는 2026년 11월까지 공개된 허가 기관과 학회 자료를 바탕으로 했어요(일부는 중간 결과예요).</p>
  </div></div>
 <div class="ov" id="brief"><div class="card"><div class="in" id="briefBox"></div></div></div>
@@ -1647,7 +1648,7 @@ function labLive(v) { // 다이얼을 돌릴 때 보이는 지금 농도. 3단�
 
 // ---------- 파트 4. CATALYST: CHEMICAL PLANT (CO의 산화 반응을 쓰는 교육용 정화 공정 모형. 시스템 4개, 미션 8개) ----------
 var R_GAS = 0.082, TANK_V = 24.6, TANK_C = 27, CO_TANK = 2.0, SUP_LO = 1.5, SUP_HI = 3.0;  // 기체 상수 atm·L/(mol·K)
-var MIX = { co: 3.0, o2: 1.5, n2: 1.5, P: 3.0 };                                            // 혼합 기체 원료(몰수, 전체 압력 atm)
+var MIX = { co: 3.0, o2: 0, n2: 3.0, P: 3.0 };                                            // 혼합 기체 원료(몰수, 전체 압력 atm)
 var HESS = { c_co2: 394, c_co: 111 };                                                        // 방출 열량 kJ (C + O2, C + 1/2 O2)
 var EA = { no: 200, cat: 120 }, DH_CO = HESS.c_co2 - HESS.c_co;                              // 활성화 에너지 kJ, CO 1 mol 의 방출 열량 283 kJ
 var T0 = 300, MAXT = 330, CAT_HALF = { a: 20, b: 10 }, GOAL_REMAIN = 10, RUN_S = 40;        // K, 안전 온도 K, 촉매별 반감기 초, 목표 남은 비율 %, 운전 시간 초
@@ -1674,19 +1675,19 @@ var Q4 = [
     explain: '정답: 2.0 atm이고 공급할 수 있어요. T = 27 + 273 = 300 K이고, P = nRT ÷ V = 2.0 · 0.082 · 300 ÷ 24.6 = 2.0 atm이에요. 1.5 atm에서 3.0 atm 사이라서 공급 라인이 받을 수 있어요.' },
 
   { id: 2, title: '혼합 기체의 조성 분석',
-    goal: '여러 기체가 섞인 원료에서 CO와 O₂의 몰분율과 부분 압력을 구해요.',
-    req: ['CO의 몰분율을 구해요.', 'CO의 부분 압력을 구해요.', 'O₂의 부분 압력을 구해요.'],
-    facts: ['원료 기체: CO 3.0 mol, O₂ 1.5 mol, N₂ 1.5 mol', '전체 압력은 3.0 atm이에요.', '몰분율 X = 그 기체의 몰수 ÷ 전체 몰수', '부분 압력 P = X · P(전체)'],
-    inputs: [num('x', 'CO의 몰분율', '', 0, 1), num('a', 'CO의 부분 압력', 'atm', 0, 100), num('b', 'O₂의 부분 압력', 'atm', 0, 100)],
-    ans: { x: 0.5, a: 1.5, b: 0.75 },
+    goal: '혼합 기체에서 CO의 몰분율과 CO, N₂의 부분 압력을 구해요.',
+    req: ['CO의 몰분율을 구해요.', 'CO의 부분 압력을 구해요.', 'N₂의 부분 압력을 구해요.'],
+    facts: ['원료 기체: CO 3.0 mol, N₂ 3.0 mol', 'N₂는 반응하지 않는 기체이고, 두 기체 사이에 화학 반응은 일어나지 않는다고 가정해요.', '전체 압력은 3.0 atm이에요.', '몰분율 X = 그 기체의 몰수 ÷ 전체 몰수', '부분 압력 P = X · P(전체)'],
+    inputs: [num('x', 'CO의 몰분율', '', 0, 1), num('a', 'CO의 부분 압력', 'atm', 0, 100), num('b', 'N₂의 부분 압력', 'atm', 0, 100)],
+    ans: { x: 0.5, a: 1.5, b: 1.5 },
     check: function (v) {
       var x = parseNum(v.x), a = parseNum(v.a), b = parseNum(v.b), n = MIX.co + MIX.o2 + MIX.n2, X = xCO();
       return [
         row('CO 몰분율 ' + fmt(x, 3), within(x, X - 0.005, X + 0.005), x > X + 0.005 ? '너무 커요. 분모는 모든 기체의 몰수를 더한 값이에요.' : '너무 작아요. 분자는 CO의 몰수예요.'),
         row('CO 부분 압력 ' + fmt(a, 3) + ' atm', within(a, MIX.P * X - 0.02, MIX.P * X + 0.02), a > MIX.P * X + 0.02 ? '너무 커요. 몰분율에 전체 압력을 곱해요.' : '너무 작아요. 부분 압력은 몰분율에 전체 압력을 곱한 값이에요.'),
-        row('O₂ 부분 압력 ' + fmt(b, 3) + ' atm', within(b, MIX.P * MIX.o2 / n - 0.01, MIX.P * MIX.o2 / n + 0.01), b > MIX.P * MIX.o2 / n + 0.01 ? '너무 커요. O₂의 몰분율부터 구해요.' : '너무 작아요. O₂의 몰수를 전체 몰수로 나눈 몰분율을 먼저 구해요.')];
+        row('N₂ 부분 압력 ' + fmt(b, 3) + ' atm', within(b, MIX.P * MIX.n2 / n - 0.01, MIX.P * MIX.n2 / n + 0.01), b > MIX.P * MIX.n2 / n + 0.01 ? '너무 커요. N₂의 몰분율부터 구해요.' : '너무 작아요. N₂의 몰수를 전체 몰수로 나눈 몰분율을 먼저 구해요.')];
     },
-    explain: '정답: X(CO) = 0.5, P(CO) = 1.5 atm, P(O₂) = 0.75 atm. 전체 몰수는 3.0 + 1.5 + 1.5 = 6.0 mol이에요. X(CO) = 3.0 ÷ 6.0 = 0.5이고, P(CO) = 0.5 · 3.0 = 1.5 atm이에요. X(O₂) = 1.5 ÷ 6.0 = 0.25이니 P(O₂) = 0.25 · 3.0 = 0.75 atm이에요.' },
+    explain: '정답: X(CO) = 0.5, P(CO) = 1.5 atm, P(N₂) = 1.5 atm. 전체 몰수는 3.0 + 3.0 = 6.0 mol이에요. X(CO) = 3.0 ÷ 6.0 = 0.5이고, P(CO) = 0.5 · 3.0 = 1.5 atm이에요. X(N₂) = 3.0 ÷ 6.0 = 0.5이니 P(N₂) = 0.5 · 3.0 = 1.5 atm이에요. 부분 압력을 더하면 전체 압력 3.0 atm이 돼요.' },
 
   { id: 3, title: '반응물의 양적 관계 설정',
     goal: '반응식의 계수비로 반응에 필요한 O₂의 양과 생기는 CO₂의 양을 구하고, 계산한 양대로 원료 공급을 설정해요.',
@@ -1778,22 +1779,21 @@ var Q4 = [
 
   { id: 8, title: '최종 반응 조건 결정 및 공정 평가',
     goal: '지금까지의 결과로 촉매와 반응 조건을 정하고, 반감기 자료로 반응이 얼마나 진행되는지 확인해 공정을 완성해요.',
-    req: ['40초 뒤 남는 CO의 비율이 목표 이하가 되는 촉매와 온도를 골라요.', '반응기의 안전 온도를 지켜요.', '생산량을 위해 처음 CO 농도를 충분히 높여요.', '선택한 조건에서 40초 뒤 남는 CO의 비율을 구하고, 농도가 반감기에 주는 영향을 골라요.'],
+    req: ['40초 뒤 남는 CO의 비율이 목표 이하가 되는 촉매와 온도를 골라요.', '반응기의 안전 온도를 지켜요.', '생산량을 위해 처음 CO 농도를 충분히 높여요.', '처음 농도가 반감기에 주는 영향을 골라요.'],
     facts: ['CO 농도가 처음 값의 절반이 되는 시간을 반감기라고 해요. 이 반응은 CO에 대해 1차예요.', '그래프: 300 K에서 처음 CO 농도 0.80 M의 시간에 따른 변화예요.', '온도가 10 K 오를 때마다 속도가 2배가 되어 반감기는 절반이 돼요.', '남는 비율(%) = 100 · (1/2)^(시간 ÷ 반감기)', '목표는 40초 뒤 남는 CO가 10% 이하이고, 반응기 안전 온도는 330 K 이하예요.', '생산량을 위해 처음 CO 농도는 0.80 M 이상이어야 해요.'],
     graph: { xmax: 40, xstep: 10, ymax: 1, ystep: 0.2, xl: '시간(초)', yl: 'CO 농도(M), 300 K', lab: true, series: [{ name: '촉매 가', color: '#3da5ff', pts: [[0, 0.8], [20, 0.4], [40, 0.2]] }, { name: '촉매 나', color: '#ffb454', pts: [[0, 0.8], [10, 0.4], [20, 0.2], [30, 0.1], [40, 0.05]] }] },
     inputs: [pick('c', '촉매', [['a', '촉매 가'], ['b', '촉매 나']]), pick('t', '온도', [[300, '300 K'], [310, '310 K'], [320, '320 K'], [330, '330 K'], [340, '340 K']]), pick('x', '처음 CO 농도', [[0.4, '0.40 M'], [0.8, '0.80 M']]),
-      num('p', '40초 뒤 남는 CO의 비율', '%', 0, 100), pick('h', '처음 농도를 높이면 반감기는?', [['up', '길어져요'], ['down', '짧아져요'], ['same', '그대로예요']])],
-    ans: { c: 'b', t: 300, x: 0.8, p: 6.25, h: 'same' },
+      pick('h', '처음 농도를 높이면 반감기는?', [['up', '길어져요'], ['down', '짧아져요'], ['same', '그대로예요']])],
+    ans: { c: 'b', t: 300, x: 0.8, h: 'same' },
     check: function (v) {
-      var T = Number(v.t), x = Number(v.x), r = remainOf(v.c, T), p = parseNum(v.p);
+      var T = Number(v.t), x = Number(v.x), r = remainOf(v.c, T);
       return [
         row('고른 조건이 남는 비율 목표(10% 이하)를 ' + (r <= GOAL_REMAIN + 1e-9 ? '채워요' : '못 채워요'), r <= GOAL_REMAIN + 1e-9, '목표에 못 미쳐요. 반감기를 줄이는 방법을 찾아봐요.'),
         row('온도 ' + T + ' K (안전 온도 이하)', T <= MAXT, '반응기가 너무 뜨거워요.'),
         row('처음 농도 ' + fmt(x, 2) + ' M', x >= 0.8 - 1e-9, '생산량이 모자라요. 처음 농도를 높여야 해요.'),
-        row('계산한 남는 비율 ' + fmt(p, 2) + '%', within(p, r - 0.3, r + 0.3), '선택한 조건의 반감기가 몇 초인지, 40초에 반감기가 몇 번 지나는지 세어 봐요.'),
         row('농도와 반감기: ' + { up: '길어져요', down: '짧아져요', same: '그대로예요' }[v.h], v.h === 'same', '1차 반응에서 반감기가 농도에 따라 달라지는지 그래프의 시간 간격을 봐요.')];
     },
-    explain: '정답 예: 촉매 나, 300 K, 처음 농도 0.80 M, 남는 비율 6.25%, 반감기는 그대로예요. 300 K에서 촉매 나의 반감기는 10초라서 40초에 4번 지나고, 100 · (1/2)^4 = 6.25%가 남아요(10% 이하). 촉매 가는 반감기가 20초라서 300 K에서는 25%가 남아 목표에 못 미쳐요. 촉매 가도 310 K에서 330 K까지는 반감기가 10초 이하가 되어 통과해요. 1차 반응의 반감기는 처음 농도와 상관없어요. 340 K는 안전 온도를 넘어요.' }
+    explain: '정답 예: 촉매 나, 300 K, 처음 농도 0.80 M, 반감기는 그대로예요. 300 K에서 촉매 나의 반감기는 10초라서 40초에 4번 지나고, 100 · (1/2)^4 = 6.25%가 남아요(10% 이하). 촉매 가는 반감기가 20초라서 300 K에서는 25%가 남아 목표에 못 미쳐요. 촉매 가도 310 K에서 330 K까지는 반감기가 10초 이하가 되어 통과해요. 1차 반응의 반감기는 처음 농도와 상관없어요. 340 K는 안전 온도를 넘어요.' }
 ];
 
 // ---------- 시제품 만들기 전 미리보기. 판정(check)이 이미 계산하는 값만 같은 식으로 보여 주고, 통과와 미달은 말하지 않아요 ----------
@@ -2560,6 +2560,8 @@ var scn='std';Object.keys(SCN).forEach(function(k){var b=document.createElement(
 function dsc(){$('#diffD').textContent=DL[diff][1];$('#scnD').textContent=SCN[scn].d;}dsc();
 var selCo=Object.keys(COMPANIES)[0],TAG=['추천 · 첫 플레이','','고난도'];Object.keys(COMPANIES).forEach(function(k,i){var c=COCO[k],b=document.createElement('button');b.className='co'+(i===0?' on':'');b.dataset.k=k;b.innerHTML='<span class="ic">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small>'+(TAG[i]?'<em class="tg'+(i===2?' hd':'')+'">'+TAG[i]+'</em>':'')+'</span>';b.onclick=function(){selCo=k;$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===k);});};$('#cos').appendChild(b);});
 function syncStart(){paintParts();$$('#diffs .pill').forEach(function(x){x.classList.toggle('on',x.dataset.d===diff);});$$('#scns .pill').forEach(function(x){x.classList.toggle('on',x.dataset.s===scn);});$$('#cos .co').forEach(function(x){x.classList.toggle('on',x.dataset.k===selCo);});dsc();}
+var MANUAL={'alz':'목표: 156주(3년) 안에 인지 기능 50% 이상, 아밀로이드 20 미만을 만들면 승리예요. 타우가 맨 위 감각운동피질에 닿거나, 신뢰도가 0이 되거나, 경쟁사가 먼저 승인받으면 패배예요.\n\n1. 연구 본부에서 조이스틱, 방향키, 화면 클릭으로 걸어가 오른쪽 뇌 분석 모니터 앞에서 E 키나 열기 버튼을 눌러요.\n2. 오른쪽 아래 재생 버튼(또는 스페이스바)을 누르면 시간이 흘러요. 1x, 2x로 빠르기를 바꿔요.\n3. 연구점수가 모이면 왼쪽 아래 개발 버튼으로 약 개발 트리를 열어요. 주황 동그라미는 지금 살 수 있는 기술이에요. 눌러서 설명을 보고 개발하기를 눌러요.\n4. 합성이 필요한 기술은 냉각, 가열, 촉매 중 하나를 골라요. 열을 내는 반응은 식히고, 단백질 부분은 데우지 않아요.\n5. 시스템 관문 문제가 뜨면 풀어서 비용의 절반을 돌려받아요. 틀리면 힌트와 해설을 바로 보여 주고, 개발은 그대로 진행돼요.\n6. 임상 시험 버튼으로 약의 성능을 시험해 연구점수를 벌어요.\n7. 오른쪽 투여량 막대를 올리면 찌꺼기가 빨리 지워지지만 부작용 위험도 올라가요.\n8. 사건 카드가 뜨면 하나를 골라요. 가장 알맞은 선택이면 연구점수를 더 받아요.\n\n창이 열려 있는 동안은 시간이 멈춰요. 오른쪽 위 메뉴에서 도움말과 처음부터 다시를 고를 수 있어요.','p2':'미션 8개를 순서대로 풀어요. 통과한 미션 수로 100점 만점 점수가 나오고, 60점 이상이면 승인이에요.\n\n1. 맵에서 조이스틱, 방향키, 화면 클릭으로 걸어가 장소 앞에서 E 키나 열기 버튼을 눌러 미션을 열어요. 한 맵의 장소 2곳을 끝내면 오른쪽 문이 열려요.\n2. 미션 화면 왼쪽에서 목표, 요구 조건, 계산에 쓰는 값을 읽어요.\n3. 가운데에서 숫자 칸에 값을 적고(쉼표 없이), 고르는 문항은 버튼을 눌러요. 다 채우면 시제품 만들기를 눌러요.\n4. 오른쪽에 기준마다 통과와 미달이 나와요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 두 번째도 미달이면 0점과 해설이 나와요.\n5. 위쪽 조작 방법 버튼을 누르면 지금 미션에서 할 일을 다시 볼 수 있어요.\n\n쉬움을 고르면 카드와 버튼으로 하는 쉬운 미션이고, 틀려도 몇 번이든 다시 할 수 있어요.','p3':'장소 5곳(접수대, 농도 계산실, 용액 제조실, 삼투압 검사실, 최종 품질 검사실)을 순서대로 끝내서 0.9% NaCl 용액을 만들어요. 60점 이상이면 성공이에요.\n\n1. 조이스틱, 방향키, 화면 클릭으로 걸어가 장소 앞에서 E 키나 열기 버튼을 눌러요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려요.\n2. 창 왼쪽에서 할 일과 계산식을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적거나 골라요.\n3. 아래 버튼(계산 확인, 제조 시작 등)을 누르면 결과 표가 나와요.\n4. 틀릴 때마다 그 장소 점수가 5점씩 깎이지만, 통과할 때까지 다시 할 수 있어요.\n5. 통과하면 다음 장소로 버튼을 눌러요. 캐릭터가 다음 장소로 걸어가요.\n6. 장소를 통과하면 연구 포인트를 받고, 포인트가 모여야 다음 장소가 열려요.','p4':'미션 8개를 순서대로 풀어요. 통과한 미션 수로 100점 만점 점수가 나오고, 60점 이상이면 승인이에요.\n\n1. 맵에서 조이스틱, 방향키, 화면 클릭으로 걸어가 장소 앞에서 E 키나 열기 버튼을 눌러 미션을 열어요.\n2. 왼쪽에서 목표, 주어진 값과 공식, 풀이 순서를 읽어요.\n3. 가운데에서 숫자 칸에 값을 적고(쉼표 없이), 고르는 문항은 버튼을 눌러요. 다 채우면 아래 버튼을 눌러요.\n4. 오른쪽에 기준마다 통과와 미달이 나와요. 어려움은 미달이면 한 번 더 고칠 수 있고, 쉬움은 틀려도 몇 번이든 다시 할 수 있어요.\n5. 위쪽 조작 방법 버튼을 누르면 지금 미션에서 할 일을 다시 볼 수 있어요.'};
+$('#manBtn').onclick=function(){var pb=$('#parts .pill.on');dlg('설명서'+(pb?': '+pb.textContent:''),MANUAL[partId]||MANUAL.p2,[['알겠어요']]);};
 $('#goBtn').onclick=function(){if(partId==='alz')aeOpen(selCo);else if(partId==='p4'&&P4D==='easy')mBegin('p4e');else mBegin(partId==='p2'&&P2D==='easy'?'p2e':partId);};
 var AK='neuroinc.adv',selAdv=null;function advGet(){try{return JSON.parse(localStorage.getItem(AK)||'[]');}catch(e){return [];}}
 function advBox(){var a=advGet();selAdv=null;if(!a.length)return '<div class="rule dim">자문위원: 아직 없어요. 승리할 때마다 한 명이 합류해요.</div>';return '<div class="rule"><b>자문위원 선임</b> <span class="dim">한 명만 고를 수 있어요</span><div id="advs" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+a.map(function(id){return ADVISORS[id]?'<button class="pill" data-a="'+id+'" title="'+ADVISORS[id].d+'">'+ADVISORS[id].ko+' · '+ADVISORS[id].d+'</button>':'';}).join('')+'</div></div>';}
@@ -2895,7 +2897,7 @@ function goHome(){resetUi();$('#start').classList.add('show');}
 // ---------- 미션 모드 (파트 2에서 4). 엔진은 MISSION, 화면은 #mOv #mBrief #mChap #mEnd #mMenu 가 따로 맡아요. 알츠하이머 판(st, gs)과 상태를 나누지 않고 mr 하나로만 써요 ----------
 var MI=MISSION,mr=null,mvals={},mph='edit',mshown=null,mBusy=false,MBK='neuroinc.mbest';
 ['mOv','mBrief','mChap','mEnd','mMenu'].forEach(function(id){var e=document.createElement('div');e.id=id;e.className='ov';
-  e.innerHTML=id==='mOv'?'<div id="mBg" aria-hidden="true"></div><div id="mTop"><button class="rbtn sm bk" id="mBack" title="뒤로 가기" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="nm">NEURO <i>INC.</i></div><span id="mNo"></span><div id="mDots"></div><span id="mScore"></span><button class="rbtn sm" id="mBtnMenu" title="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div><div class="mpn" id="mLeft"></div><div class="mpn" id="mMid"></div><div class="mpn" id="mRight"></div>'
+  e.innerHTML=id==='mOv'?'<div id="mBg" aria-hidden="true"></div><div id="mTop"><button class="rbtn sm bk" id="mBack" title="뒤로 가기" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="nm">NEURO <i>INC.</i></div><span id="mNo"></span><div id="mDots"></div><button class="btn gh mhb" id="mBtnHelp">조작 방법</button><span id="mScore"></span><button class="rbtn sm" id="mBtnMenu" title="메뉴" aria-label="메뉴"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div><div class="mpn" id="mLeft"></div><div class="mpn" id="mMid"></div><div class="mpn" id="mRight"></div>'
     :id==='mEnd'?'<div class="mc" id="mEndBox"></div>':'<div class="card"><div class="in" id="'+id+'Box"></div></div>';
   $('#stage').insertBefore(e,$('#event'));});
 function mBest(){try{var b=JSON.parse(localStorage.getItem(MBK)||'{}');return b&&typeof b==='object'?b:{};}catch(e){return {};}}
@@ -3073,9 +3075,9 @@ T['p4.1']={s:'<rect x="30" y="30" width="110" height="90" rx="14" fill="'+P+'" s
   +[['low','낮음'],['ok','범위 안'],['high','높음']].map(function(r,i){return '<circle id="a_l'+r[0]+'" class="tr" cx="356" cy="'+(34+i*34)+'" r="9" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(372,38+i*34,r[1],D,'start',12);}).join(''),
   u:function(m){O('nd','opacity',ng(m.p)?.4:1);rot('nd',ng(m.p)?-90:cl(m.p/4,0,1)*180-90);['low','ok','high'].forEach(function(k){O('l'+k,'fill',m.s===k?A:P);});}};
 
-T['p4.2']={s:[['CO',40],['O₂',100],['N₂',160]].map(function(r){return '<rect x="'+(r[1]-24)+'" y="20" width="48" height="56" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(r[1],54,r[0],W,'middle',14);}).join('')+ln(40,80,40,96,B,3)+ln(100,80,100,96,B,3)+ln(160,80,160,96,B,3)
+T['p4.2']={s:[['CO',60],['N₂',142]].map(function(r){return '<rect x="'+(r[1]-24)+'" y="20" width="48" height="56" rx="10" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(r[1],54,r[0],W,'middle',14);}).join('')+ln(60,80,60,96,B,3)+ln(142,80,142,96,B,3)
   +'<rect x="16" y="96" width="170" height="44" rx="12" fill="'+P+'" stroke="'+B+'" stroke-width="3"/>'+tx(101,123,'혼합 탱크',D,'middle',12)
-  +'<line x1="236" x2="420" y1="124" y2="124" stroke="'+B+'" stroke-width="3"/>'+[['xb','내 몰분율',260],['pa','내 CO 분압',320],['pb','내 O₂ 분압',380]].map(function(r){return bar(r[0],r[2]-18,24,36,100,r[0]==='xb'?G:L,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join(''),
+  +'<line x1="236" x2="420" y1="124" y2="124" stroke="'+B+'" stroke-width="3"/>'+[['xb','내 몰분율',260],['pa','내 CO 분압',320],['pb','내 N₂ 분압',380]].map(function(r){return bar(r[0],r[2]-18,24,36,100,r[0]==='xb'?G:L,4,.85)+tx(r[2],140,r[1],D,'middle',10);}).join(''),
   u:function(m){sc('xb',ng(m.x)?0:m.x);sc('pa',ng(m.a)?0:m.a/3);sc('pb',ng(m.b)?0:m.b/3);}};
 
 T['p4.3']={s:tx(217,22,'2CO(g) + O₂(g) → 2CO₂(g)',W,'middle',16)+'<line x1="40" x2="400" y1="130" y2="130" stroke="'+B+'" stroke-width="3"/>'+[['a','(가) O₂',70],['b','(나) CO₂',160],['c','(다) CO',250],['d','(라) 공급 밸브',345]].map(function(r){return bar(r[0],r[2]-22,40,44,90,r[0]==='b'?G:(r[0]==='a'?L:(r[0]==='d'?B:A)),4,.85)+tx(r[2],146,r[1],D,'middle',11);}).join(''),
@@ -3323,6 +3325,9 @@ function mShowEnd(){
    '<div class="ft"><div class="note">모든 수치는 교육용으로 단순화한 값이에요.</div><button class="btn gh" id="mCopy">결과 복사</button><button class="btn gh" id="mHome">처음 화면으로</button><button class="btn big" id="mAgain">같은 의뢰 다시</button></div>';
   $('#mCopy').onclick=function(){mCopy(this);};$('#mHome').onclick=mHome;$('#mAgain').onclick=mAgain;
   $('#mEnd').classList.add('show');sfx(o.approved?'win':'lose');if(o.approved)burst($('#mGrade'));JX.slam($('#mGrade'));JX.count($('#mEndBox .pill.m.on'),0,o.score,700);}
+function mHelpBody(){if(mr.part.lab)return '조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려서 다음 맵으로 갈 수 있어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.';if(mr.part.easy)return '맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요.\n왼쪽에서 힌트 카드와 할 일을 읽어요. 가운데에서 버튼을 누르고, 카드를 눌러서 칸에 놓고, 답을 골라 확인하기를 눌러요.\n틀려도 점수는 깎이지 않고 몇 번이든 다시 할 수 있어요. 왜 틀렸는지는 한 줄로 알려 줘요. 60점 이상이면 승인이에요.';return (ROOM?'맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 맵으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.';}
+function mHelpNow(){if(!mr||mr.part.lab||(typeof ROOM!=='undefined'&&ROOM&&ROOM.ent!==mr.idx&&!$('#mMid').innerHTML))return '';var q=mr.part.quests[mr.idx];if(!q||!q.inputs)return '';var n=q.inputs.filter(function(i){return i.type==='num';}).length,c=q.inputs.length-n,t=[];if(n)t.push('숫자 칸 '+n+'개에 값을 적어요(쉼표 없이 숫자만)');if(c)t.push('고르는 문항 '+c+'개는 버튼을 눌러 골라요');if(q.trial)t.push('시험 가동 버튼으로 조건을 3번까지 비교해요');if(q.simBtn)t.push('미리 보기 버튼으로 결과를 먼저 볼 수 있어요');return t.length?'지금 미션 '+(mr.idx+1)+': '+t.join(', ')+'. 다 채우면 아래 '+(mr.part.easy?'확인하기':'시제품 만들기')+' 버튼을 눌러요.\n\n':'';}
+function mHelpShow(){dlg('조작 방법',mHelpNow()+mHelpBody(),[['알겠어요']]);}
 function mMenuOpen(){if(!mr||mr.over||mBlocked())return;mMenuPaint();$('#mMenu').classList.add('show');var f=$('#mMenuBox .ch');if(f)f.focus();}
 function mMenuClose(){$('#mMenu').classList.remove('show');}
 function mMenuPaint(){var M=[['go','이어 하기',''],['again','같은 의뢰 다시','이 파트를 첫 미션부터 새로 시작해요'],['home','처음 화면으로','파트 고르기부터 다시 해요'],['snd',muted?'소리 끔':'소리 켬',muted?'누르면 소리가 켜져요':'누르면 소리가 꺼져요'],['help','도움말','사용법 안내를 다시 봐요'],['about','출처와 안내','']];
@@ -3333,11 +3338,9 @@ function mMenuDo(k){
   else if(k==='again')dlg('같은 의뢰를 다시 할까요?','지금까지의 진행은 사라져요. 같은 파트를 첫 미션부터 새로 시작해요.',[['취소',null,1],['같은 의뢰 다시',function(){mMenuClose();mAgain();}]]);
   else if(k==='home')dlg('처음 화면으로 갈까요?','지금까지의 진행은 사라져요.',[['취소',null,1],['처음 화면으로',mHome]]);
   else if(k==='snd'){muted=!muted;try{localStorage.setItem('neuroinc.mute',muted?'1':'0');}catch(e){}mMenuPaint();var s=$('#mMenuBox [data-m=snd]');if(s)s.focus();}
-  else if(k==='help'&&mr.part.lab)dlg('도움말','조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려서 다음 맵으로 갈 수 있어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.',[['알겠어요']]);
-  else if(k==='help'&&mr.part.easy)dlg('도움말','맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요.\n왼쪽에서 힌트 카드와 할 일을 읽어요. 가운데에서 버튼을 누르고, 카드를 눌러서 칸에 놓고, 답을 골라 확인하기를 눌러요.\n틀려도 점수는 깎이지 않고 몇 번이든 다시 할 수 있어요. 왜 틀렸는지는 한 줄로 알려 줘요. 60점 이상이면 승인이에요.',[['알겠어요']]);
-  else if(k==='help')dlg('도움말',(ROOM?'맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 맵으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.',[['알겠어요']]);
+  else if(k==='help')mHelpShow();
   else if(k==='about')dlg('출처와 안내','글꼴은 Noto Sans KR이고 SIL Open Font License 1.1로 쓸 수 있어요. Google Fonts에서 불러와요.\n효과음은 Kenney(kenney.nl)의 Interface Sounds와 Music Jingles예요. Creative Commons Zero로 공개되어 누구나 쓸 수 있어요.\n수치는 교육용으로 단순화한 값이에요. 실제 공정이나 치료 판단에 쓰면 안 돼요.',[['닫기']]);}
-$('#mBtnMenu').onclick=mMenuOpen;$('#mBack').onclick=function(){if(AE.on){mHome();return;}if(mr&&labOn()&&LB.win>=0){labClose();return;}mMenuDo('home');};
+$('#mBtnMenu').onclick=mMenuOpen;$('#mBtnHelp').onclick=function(){if(mr&&!mBlocked())mHelpShow();};$('#mBack').onclick=function(){if(AE.on){mHome();return;}if(mr&&labOn()&&LB.win>=0){labClose();return;}mMenuDo('home');};
 // ---------- 파트 3 연구실 (연구실을 걸어 다니며 장소 5곳의 미션을 열어요). 판정과 점수는 MI.lab 이 하고, 여기는 화면과 움직임만 맡아요 ----------
 var ROOM=null,RTH={p2:'fac',p2e:'fac',p4:'gas',p4e:'gas'},LM={k:0,maps:[],S:[]};
 var LB={pos:{x:250,y:690},tg:null,open:-1,keys:{},raf:0,last:0,win:-1,res:null,doc:false,near:-1,face:1,busy:false,pk:'',nd:0};
@@ -3542,15 +3545,15 @@ function labMid(q,i){
   var rs=q.check({a:'yes'},null,mr.lab);
   return o+'<div class="art"><svg viewBox="0 0 400 190" aria-hidden="true">'+labFlask('translate(80 8) scale(.8)')+'<text x="80" y="170" font-size="13" fill="'+D+'" text-anchor="middle">최종 용액</text><rect x="236" y="40" width="140" height="110" rx="14" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="252" y="54" width="108" height="34" rx="6" fill="'+LC.G+'" fill-opacity=".25"/><circle cx="268" cy="118" r="9" fill="none" stroke="'+LC.A+'" stroke-width="3"/><path d="M292 112h56M292 126h40" stroke="'+D+'" stroke-width="4" stroke-linecap="round"/><text x="306" y="170" font-size="13" fill="'+D+'" text-anchor="middle">품질 검사 장치</text></svg></div><div class="ltb"><div class="lrow hd"><span>검사 항목</span><span>목표</span><span>결과</span></div>'+rs.map(function(x){return '<div class="lrow"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span></div>';}).join('')+'</div>';}
 function labCalc(){var B=LC.B,D=LC.D,W=LC.W,P=LC.P,G=LC.G,bx=function(x,w){return '<rect x="'+x+'" y="62" width="'+w+'" height="30" rx="6" fill="#0b1626" stroke="'+LC.A+'" stroke-width="2.5" stroke-dasharray="5 3"/>';};
-  return '<div class="art"><svg viewBox="0 0 400 130" aria-hidden="true"><rect x="10" y="6" width="380" height="118" rx="16" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="26" y="16" width="348" height="12" rx="4" fill="'+G+'" opacity=".25"/><text x="200" y="48" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle">농도 계산기</text>'
-   +'<text x="30" y="84" font-size="15" fill="'+D+'">농도(%) =</text>'+bx(118,70)+'<text x="200" y="83" font-size="18" font-weight="800" fill="'+D+'" text-anchor="middle">÷</text>'+bx(212,70)+'<text id="l_cg" x="153" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text id="l_cv" x="247" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text x="290" y="84" font-size="15" fill="'+D+'">· 100</text><text x="153" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용질의 질량(g)</text><text x="247" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용액의 부피(mL)</text></svg></div>';}
+  return '<div class="art"><svg viewBox="0 0 400 166" aria-hidden="true"><rect x="10" y="6" width="380" height="156" rx="16" fill="'+P+'" stroke="'+B+'" stroke-width="3"/><rect x="26" y="16" width="348" height="12" rx="4" fill="'+G+'" opacity=".25"/><text x="200" y="48" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle">농도 계산기</text>'
+   +'<text x="30" y="84" font-size="15" fill="'+D+'">농도(%) =</text>'+bx(118,70)+'<text x="200" y="83" font-size="18" font-weight="800" fill="'+D+'" text-anchor="middle">÷</text>'+bx(212,70)+'<text id="l_cg" x="153" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text id="l_cv" x="247" y="82" font-size="15" font-weight="800" fill="'+W+'" text-anchor="middle"></text><text x="290" y="84" font-size="15" fill="'+D+'">· 100</text><text x="153" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용질의 질량(g)</text><text x="247" y="108" font-size="11" fill="'+D+'" text-anchor="middle">용액의 부피(mL)</text><rect x="26" y="122" width="348" height="34" rx="8" fill="#0b1626" stroke="'+B+'" stroke-width="2"/><text x="40" y="145" font-size="15" fill="'+D+'">계산 결과</text><text id="l_cr" x="360" y="145" font-size="17" font-weight="800" fill="'+LC.A+'" text-anchor="end">질량과 부피를 적으면 나와요</text></svg></div>';}
 function labMeasTxt(){var m=mr.lab.data.made,M=MI.lab.molar(m.g,m.vol);return 'NaCl '+(Math.round(M*1000)/1000)+' M, 이온 2개로 나뉘어요<br>'+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 약 '+MI.lab.osm(m.g,m.vol)+' mOsm/L';}
 function labVis(){var on=!!(mr&&mr.lab.loaded);lS('l_pt','opacity',on?1:0);lS('l_tk','opacity',on?1:.35);}
 function labLoad(){var r=MI.lab.load(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var b=$('#lwLd'),m=$('#lwMeas'),e=$('#lwMv');if(b)b.disabled=true;if(m)m.disabled=false;if(e)e.textContent='용액을 넣었어요. 측정 버튼을 눌러요';labVis();return r;}
 function labMeasure(){if(!mr.lab.loaded){note(mr.lab.data.made?'먼저 용액 넣기 버튼을 눌러요.':'먼저 용액을 만들어요.');return null;}var r=MI.lab.measure(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var e=$('#lwMv');if(e)e.innerHTML=labMeasTxt();return r;}
 function labUpd(){
   var i=LB.win;
-  if(i===1){var cg=$('#l_cg'),cv=$('#l_cv');if(cg)cg.textContent=(mvals.g==null?'':String(mvals.g)).slice(0,7);if(cv)cv.textContent=(mvals.V==null?'':String(mvals.V)).slice(0,7);['nacl','sugar','glucose'].forEach(function(k){lS('l_j'+k,'stroke',mvals.m===k?LC.A:LC.B);});var V=parseFloat(mvals.V);lS('l_lq','transform','scaleY('+lcl(isNaN(V)?0:V/2000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(isNaN(V)?0:V/2000,0,1))+'px)');}
+  if(i===1){var cg=$('#l_cg'),cv=$('#l_cv');if(cg)cg.textContent=(mvals.g==null?'':String(mvals.g)).slice(0,7);if(cv)cv.textContent=(mvals.V==null?'':String(mvals.V)).slice(0,7);var cr=$('#l_cr'),gg=MI.parseNum?MI.parseNum(mvals.g):parseFloat(mvals.g),vv=MI.parseNum?MI.parseNum(mvals.V):parseFloat(mvals.V);if(cr){var ok=isFinite(gg)&&isFinite(vv)&&vv>0;cr.textContent=ok?'농도 '+(Math.round(gg/vv*100*10000)/10000)+'%':'질량과 부피를 적으면 나와요';cr.setAttribute('font-size',ok?'17':'13');}['nacl','sugar','glucose'].forEach(function(k){lS('l_j'+k,'stroke',mvals.m===k?LC.A:LC.B);});var V=parseFloat(mvals.V);lS('l_lq','transform','scaleY('+lcl(isNaN(V)?0:V/2000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(isNaN(V)?0:V/2000,0,1))+'px)');}
   if(i===2){var g=parseFloat(mvals.g),W=parseFloat(mvals.V);g=isNaN(g)||g<0?0:g;W=isNaN(W)||W<0?0:W;var vol=MI.lab.vol(g,W,mvals.how||'fill');
     lS('l_lq','transform','scaleY('+lcl(vol/3000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(W/3000,0,1))+'px)');lS('l_sl','transform','scale('+lcl(g/20,0,1.4)+')');
     var lv=$('#lwLv');if(lv)lv.textContent=MI.lab.live(mvals).line;var dp=$('#lwDp');if(dp)dp.textContent=labDp();}
