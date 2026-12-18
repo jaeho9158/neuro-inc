@@ -1174,7 +1174,7 @@ var Q4 = [
         row('(다) 반응하는 CO ' + fmt(c, 3) + ' mol', within(c, 1.95, 2.05), c > 2.05 ? '너무 많아요. O₂ 1 mol이 CO 몇 mol과 반응하는지 봐요.' : '너무 적어요. O₂ 1 mol이 CO 몇 mol과 반응하는지 봐요.'),
         row('(라) O₂ 공급 밸브 ' + fmt(Number(v.d), 1) + ' mol', eq(Number(v.d), W / 2), Number(v.d) > W / 2 ? 'O₂가 남아요. CO 3.0 mol과 계수비 2 : 1로 맞춰 설정해요.' : 'O₂가 모자라서 CO가 남아요. CO 3.0 mol과 계수비 2 : 1로 맞춰 설정해요.')];
     },
-    explain: '정답: (가) 1.5 mol, (나) 3.0 mol, (다) 2.0 mol, (라) 공급 밸브 1.5 mol. 2CO(g) + O₂(g) → 2CO₂(g)에서 CO : O₂ : CO₂ = 2 : 1 : 2예요. CO 3.0 mol에는 O₂ 1.5 mol이 필요하고 CO₂ 3.0 mol이 생겨요. O₂ 1.0 mol이면 CO 2.0 mol만 반응해요. 공급 밸브도 계수비에 맞춰 O₂ 1.5 mol로 설정해요. 미션 2의 원료(CO 3.0 mol, O₂ 1.5 mol)는 계수비에 꼭 맞아요.' },
+    explain: '정답: (가) 1.5 mol, (나) 3.0 mol, (다) 2.0 mol, (라) 공급 밸브 1.5 mol. 2CO(g) + O₂(g) → 2CO₂(g)에서 CO : O₂ : CO₂ = 2 : 1 : 2예요. CO 3.0 mol에는 O₂ 1.5 mol이 필요하고 CO₂ 3.0 mol이 생겨요. O₂ 1.0 mol이면 CO 2.0 mol만 반응해요. 공급 밸브도 계수비에 맞춰 O₂ 1.5 mol로 설정해요.' },
 
   { id: 4, title: '반응 엔탈피와 에너지 변화 분석',
     goal: '헤스 법칙으로 CO가 산소와 반응할 때 나오는 열을 구하고, 반응 경로를 비교해요.',

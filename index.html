@@ -1705,7 +1705,7 @@ var Q4 = [
         row('(다) 반응하는 CO ' + fmt(c, 3) + ' mol', within(c, 1.95, 2.05), c > 2.05 ? '너무 많아요. O₂ 1 mol이 CO 몇 mol과 반응하는지 봐요.' : '너무 적어요. O₂ 1 mol이 CO 몇 mol과 반응하는지 봐요.'),
         row('(라) O₂ 공급 밸브 ' + fmt(Number(v.d), 1) + ' mol', eq(Number(v.d), W / 2), Number(v.d) > W / 2 ? 'O₂가 남아요. CO 3.0 mol과 계수비 2 : 1로 맞춰 설정해요.' : 'O₂가 모자라서 CO가 남아요. CO 3.0 mol과 계수비 2 : 1로 맞춰 설정해요.')];
     },
-    explain: '정답: (가) 1.5 mol, (나) 3.0 mol, (다) 2.0 mol, (라) 공급 밸브 1.5 mol. 2CO(g) + O₂(g) → 2CO₂(g)에서 CO : O₂ : CO₂ = 2 : 1 : 2예요. CO 3.0 mol에는 O₂ 1.5 mol이 필요하고 CO₂ 3.0 mol이 생겨요. O₂ 1.0 mol이면 CO 2.0 mol만 반응해요. 공급 밸브도 계수비에 맞춰 O₂ 1.5 mol로 설정해요. 미션 2의 원료(CO 3.0 mol, O₂ 1.5 mol)는 계수비에 꼭 맞아요.' },
+    explain: '정답: (가) 1.5 mol, (나) 3.0 mol, (다) 2.0 mol, (라) 공급 밸브 1.5 mol. 2CO(g) + O₂(g) → 2CO₂(g)에서 CO : O₂ : CO₂ = 2 : 1 : 2예요. CO 3.0 mol에는 O₂ 1.5 mol이 필요하고 CO₂ 3.0 mol이 생겨요. O₂ 1.0 mol이면 CO 2.0 mol만 반응해요. 공급 밸브도 계수비에 맞춰 O₂ 1.5 mol로 설정해요.' },
 
   { id: 4, title: '반응 엔탈피와 에너지 변화 분석',
     goal: '헤스 법칙으로 CO가 산소와 반응할 때 나오는 열을 구하고, 반응 경로를 비교해요.',
@@ -2699,7 +2699,6 @@ function onNodeGo(id){
 // ---------- 시스템 관문 창 (개발하기를 처음 누를 때 한 번. 열려 있는 동안 halted()가 시간을 멈춰요) ----------
 var gateEl=document.createElement('div');gateEl.className='ov';gateEl.id='gateOv';gateEl.innerHTML='<div class="card gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="in" id="gateBox"></div></div>';$('#stage').insertBefore(gateEl,$('#event'));
 var gs=null; // {id, q, g(관문 진행), vals, phase: edit|passed|fail1|fail2, shown, cont}
-function eul(n){return /[2459]$/.test(String(Math.round(n)))?'를':'을';} // 숫자 뒤 을/를(2, 4, 5, 9로 끝나면 를)
 function gh(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function gateLine(id){var q=GATE.questFor(id),r=GATE.result(st,id);if(!q)return '';
   return '<div class="dim" style="margin-top:3px">이 항목의 시스템: '+gh(q.system.name)+(r?(r==='pass'?' <b class="good">가동 중</b>':' <b class="warn">미가동</b>'):'')+'</div>';}
@@ -2742,12 +2741,12 @@ function paintGate(){
   if(!r)rt+='<p class="dim">'+(gs.g.tries?'한 번 더 고치는 중이에요. 다시 내면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 미달이면 힌트와 해설을 바로 보여 줘요.')+'</p>';
   else{
     rt+=whyBox(r.rows)+r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
-    if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+GATE.reward(c)+eul(GATE.reward(c))+' 돌려받아요.</div>';
+    if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+eul(GATE.reward(c))+' 돌려받아요.</div>';
     else if(r.retry)rt+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="gRt">한 번 더 고치기</button>';
     else rt+='<div class="res no">미달이라 시스템이 <b>미가동</b>이에요. 보상은 없고 개발은 그대로 진행돼요.</div><div class="ex"><b>해설</b><br>'+gh(r.explain)+'</div>';
     if(done)rt+='<button class="btn nxb" id="gGo">개발 계속하기</button>';}
   $('#gateBox').innerHTML='<div class="gtop"><div><div class="gk">시스템 관문</div><h2 id="gateT">'+gh(EASY[id][0])+', 개발 전 점검</h2></div>'+(done?'':'<button class="btn gh" id="gSkip">건너뛰고 개발하기</button>')+'</div>'+
-   '<p class="gnote">문제를 풀어 시스템을 가동하면 개발 비용(연구점수 '+c+')의 절반인 '+GATE.reward(c)+eul(GATE.reward(c))+' 돌려받아요. 못 풀어도 개발은 그대로 진행돼요. 이 창이 열려 있는 동안 시간은 멈춰요.</p>'+
+   '<p class="gnote">문제를 풀어 시스템을 가동하면 개발 비용(연구점수 '+c+')의 절반인 '+eul(GATE.reward(c))+' 돌려받아요. 못 풀어도 개발은 그대로 진행돼요. 이 창이 열려 있는 동안 시간은 멈춰요.</p>'+
    '<div class="gcols"><div class="gpn" id="gLeft">'+left+'</div><div class="gpn" id="gMid">'+mid+'</div><div class="gpn" id="gRight">'+rt+'</div></div>';
   $$('#gateBox [data-k]').forEach(function(e){
     if(lock){e.disabled=true;return;}
@@ -3329,8 +3328,8 @@ function mShowEnd(){
   $('#mEnd').classList.add('show');sfx(o.approved?'win':'lose');if(o.approved)burst($('#mGrade'));JX.slam($('#mGrade'));JX.count($('#mEndBox .pill.m.on'),0,o.score,700);}
 function mHelpBody(){if(mr.part.lab)return '조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려서 다음 맵으로 갈 수 있어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.';if(mr.part.easy)return '맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요.\n왼쪽에서 힌트 카드와 할 일을 읽어요. 가운데에서 버튼을 누르고, 카드를 눌러서 칸에 놓고, 답을 골라 확인하기를 눌러요.\n틀려도 점수는 깎이지 않고 몇 번이든 다시 할 수 있어요. 왜 틀렸는지는 한 줄로 알려 줘요. 60점 이상이면 승인이에요.';return (ROOM?'맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 맵으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.';}
 function mHelpNow(){if(!mr||mr.part.lab||(typeof ROOM!=='undefined'&&ROOM&&ROOM.ent!==mr.idx&&!$('#mMid').innerHTML))return '';var q=mr.part.quests[mr.idx];if(!q||!q.inputs)return '';var n=q.inputs.filter(function(i){return i.type==='num';}).length,c=q.inputs.length-n,t=[];if(n)t.push('숫자 칸 '+n+'개에 값을 적어요(쉼표 없이 숫자만)');if(c)t.push('고르는 문항 '+c+'개는 버튼을 눌러 골라요');if(q.trial)t.push('시험 가동 버튼으로 조건을 3번까지 비교해요');if(q.simBtn)t.push('미리 보기 버튼으로 결과를 먼저 볼 수 있어요');return t.length?'지금 미션 '+(mr.idx+1)+': '+t.join(', ')+'. 다 채우면 아래 '+(mr.part.easy?'확인하기':'시제품 만들기')+' 버튼을 눌러요.\n\n':'';}
-function mGuide(){if(!mr||mr.part.lab)return;if(!mr.guided)mr.guided={};if(mr.guided[mr.idx])return;mr.guided[mr.idx]=1;var q=mr.part.quests[mr.idx];if(!q)return;var steps=(q.req||[]).map(function(s,i){return (i+1)+'. '+s;}).join('\n');dlg('미션 '+(mr.idx+1)+' 조작 방법: '+q.title,mHelpNow()+(steps?(mr.part.easy?'플레이 순서\n':'할 일\n')+steps+'\n\n':'')+(mr.part.easy?'틀리면 왜 틀렸는지 한 줄로 알려 주고, 몇 번이든 다시 할 수 있어요.':'틀리면 틀린 이유와 힌트가 나오고, 한 번 더 고칠 수 있어요.')+' 다시 보려면 위쪽 조작 방법 버튼을 눌러요.',[['시작해요']]);}
-function labGuide(i){if(!mr||!mr.part.lab)return;if(!mr.guided)mr.guided={};if(mr.guided['l'+i])return;mr.guided['l'+i]=1;var q=LQ(i);if(!q)return;dlg('장소 '+(i+1)+' 조작 방법: '+MI.lab.PLACES[i],'왼쪽에서 할 일과 계산식을 읽고, 가운데 장치를 보고, 오른쪽에서 값을 적거나 골라요. 다 하면 아래 버튼을 눌러요.\n\n할 일\n'+(q.req||[]).map(function(s,k){return (k+1)+'. '+s;}).join('\n')+'\n\n틀리면 틀린 이유와 풀이 힌트가 나와요. 틀릴 때마다 이 장소 점수가 5점 깎이지만 통과할 때까지 다시 할 수 있어요.',[['시작해요']]);}
+function mGuide(){if(!mr||mr.part.lab||mBlocked()||(typeof LB!=='undefined'&&LB.win!==mr.idx))return;if(!mr.guided)mr.guided={};if(mr.guided[mr.idx])return;mr.guided[mr.idx]=1;var q=mr.part.quests[mr.idx];if(!q)return;var steps=(q.req||[]).map(function(s,i){return (i+1)+'. '+s;}).join('\n');dlg('미션 '+(mr.idx+1)+' 조작 방법: '+q.title,mHelpNow()+(steps?(mr.part.card?'풀이 순서\n':mr.part.easy?'플레이 순서\n':'할 일\n')+steps+'\n\n':'')+(mr.part.easy?'틀리면 왜 틀렸는지 한 줄로 알려 주고, 몇 번이든 다시 할 수 있어요.':'틀리면 틀린 이유와 힌트가 나오고, 한 번 더 고칠 수 있어요.')+' 다시 보려면 위쪽 조작 방법 버튼을 눌러요.',[['시작해요',function(){var f=$('#mMid [data-k]');if(f)f.focus();}]]);}
+function labGuide(i){if(!mr||!mr.part.lab||mBlocked()||LB.win!==i)return;if(!mr.guided)mr.guided={};if(mr.guided['l'+i])return;mr.guided['l'+i]=1;var q=LQ(i);if(!q)return;dlg('장소 '+(i+1)+' 조작 방법: '+MI.lab.PLACES[i],'왼쪽에서 할 일과 계산식을 읽고, 가운데 장치를 보고, 오른쪽에서 값을 적거나 골라요. 다 하면 아래 버튼을 눌러요.\n\n할 일\n'+(q.req||[]).map(function(s,k){return (k+1)+'. '+s;}).join('\n')+'\n\n틀리면 틀린 이유와 풀이 힌트가 나와요. 틀릴 때마다 이 장소 점수가 5점 깎이지만 통과할 때까지 다시 할 수 있어요.',[['시작해요',function(){var f=$('#lWin [data-k]');if(f)f.focus();}]]);}
 function mHelpShow(){dlg('조작 방법',mHelpNow()+mHelpBody(),[['알겠어요']]);}
 function mMenuOpen(){if(!mr||mr.over||mBlocked())return;mMenuPaint();$('#mMenu').classList.add('show');var f=$('#mMenuBox .ch');if(f)f.focus();}
 function mMenuClose(){$('#mMenu').classList.remove('show');}
@@ -3505,7 +3504,7 @@ function labWin(){
   if(go)go.onclick=labGo;
   if(dc)dc.onclick=function(){LB.doc=true;labWin();var g=$('#lwGo');if(g)g.focus();};
   if(ms)ms.onclick=labMeasure;var ld=$('#lwLd');if(ld)ld.onclick=labLoad;
-  if(nx)nx.onclick=function(){labClose();if(mr.lab.over){mr.over=mr.lab.over;mShowEnd();}else{sfx('done');var nx=mr.lab.done.indexOf(false);note('다음 장소로 가요: '+MI.lab.PLACES[nx]);labGoTo(nx);}};
+  if(nx)nx.onclick=function(){labClose();if(mr.lab.over){mr.over=mr.lab.over;mShowEnd();}else{sfx('done');var nx=mr.lab.done.indexOf(false);if(nx<0)return;note('다음 장소로 가요: '+MI.lab.PLACES[nx]);labGoTo(nx);}};
   if(rt)rt.onclick=function(){if(res.redo>=0){labClose();note(MI.lab.PLACES[res.redo]+'부터 다시 해요.');}else{LB.res=null;labWin();var f=$('#lWin [data-k]');if(f)f.focus();}};
   $$('#lWin [data-k]').forEach(function(e){var inp=q.inputs.filter(function(x){return x.key===e.dataset.k;})[0];
     if(e.tagName==='BUTTON'){e.onclick=function(){var o=inp.options.filter(function(x){return String(x[0])===e.dataset.v;})[0];mvals[inp.key]=o[0];$$('#lWin [data-k="'+inp.key+'"]').forEach(function(b){b.classList.toggle('on',b===e);});labUpd();};}
@@ -3557,7 +3556,7 @@ function labLoad(){var r=MI.lab.load(mr.lab);if(!r){note('먼저 용액을 만�
 function labMeasure(){if(!mr.lab.loaded){note(mr.lab.data.made?'먼저 용액 넣기 버튼을 눌러요.':'먼저 용액을 만들어요.');return null;}var r=MI.lab.measure(mr.lab);if(!r){note('먼저 용액을 만들어요.');return null;}sfx('good');var e=$('#lwMv');if(e)e.innerHTML=labMeasTxt();return r;}
 function labUpd(){
   var i=LB.win;
-  if(i===1){var cg=$('#l_cg'),cv=$('#l_cv');if(cg)cg.textContent=(mvals.g==null?'':String(mvals.g)).slice(0,7);if(cv)cv.textContent=(mvals.V==null?'':String(mvals.V)).slice(0,7);var cr=$('#l_cr'),gg=MI.parseNum?MI.parseNum(mvals.g):parseFloat(mvals.g),vv=MI.parseNum?MI.parseNum(mvals.V):parseFloat(mvals.V);if(cr){var ok=isFinite(gg)&&isFinite(vv)&&vv>0;cr.textContent=ok?'농도 '+(Math.round(gg/vv*100*10000)/10000)+'%':'질량과 부피를 적으면 나와요';cr.setAttribute('font-size',ok?'17':'13');}['nacl','sugar','glucose'].forEach(function(k){lS('l_j'+k,'stroke',mvals.m===k?LC.A:LC.B);});var V=parseFloat(mvals.V);lS('l_lq','transform','scaleY('+lcl(isNaN(V)?0:V/2000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(isNaN(V)?0:V/2000,0,1))+'px)');}
+  if(i===1){var cg=$('#l_cg'),cv=$('#l_cv');if(cg)cg.textContent=(mvals.g==null?'':String(mvals.g)).slice(0,7);if(cv)cv.textContent=(mvals.V==null?'':String(mvals.V)).slice(0,7);var cr=$('#l_cr'),gg=MI.parseNum?MI.parseNum(mvals.g):parseFloat(mvals.g),vv=MI.parseNum?MI.parseNum(mvals.V):parseFloat(mvals.V);if(cr){var ok=mvals.g!=null&&mvals.g!==''&&mvals.V!=null&&mvals.V!==''&&isFinite(gg)&&isFinite(vv)&&vv>0;cr.textContent=ok?'농도 '+(Math.round(gg/vv*100*10000)/10000)+'%':'질량과 부피를 적으면 나와요';cr.setAttribute('font-size',ok?'17':'13');}['nacl','sugar','glucose'].forEach(function(k){lS('l_j'+k,'stroke',mvals.m===k?LC.A:LC.B);});var V=parseFloat(mvals.V);lS('l_lq','transform','scaleY('+lcl(isNaN(V)?0:V/2000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(isNaN(V)?0:V/2000,0,1))+'px)');}
   if(i===2){var g=parseFloat(mvals.g),W=parseFloat(mvals.V);g=isNaN(g)||g<0?0:g;W=isNaN(W)||W<0?0:W;var vol=MI.lab.vol(g,W,mvals.how||'fill');
     lS('l_lq','transform','scaleY('+lcl(vol/3000,0,1)+')');lS('l_mk','transform','translateY('+178*(1-lcl(W/3000,0,1))+'px)');lS('l_sl','transform','scale('+lcl(g/20,0,1.4)+')');
     var lv=$('#lwLv');if(lv)lv.textContent=MI.lab.live(mvals).line;var dp=$('#lwDp');if(dp)dp.textContent=labDp();}
@@ -3567,7 +3566,7 @@ function labRes(r,i){
   var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3>'+whyBox(r.rows)+'<div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
    +r.rows.map(function(x){return '<div class="lrow '+(x.ok?'ok':'no')+'"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span><span class="r">'+gh(x.r)+'</span></div>'+(!x.ok&&x.hint?'<div class="lhn">'+gh(x.hint)+'</div>':'');}).join('')+'</div>';
   if(r.pass){var m=mr.lab.data.made,M=m?MI.lab.molar(m.g,m.vol):0;
-    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp+eul(r.rp):'을')+' 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
+    return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+eul(r.rp):'을')+' 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}
   return o+'<div class="ex"><b>풀이 힌트</b><br>'+gh(r.how)+'</div><div class="res no">'+(r.pen?'틀려서 '+r.pen+'점이 깎였어요.':'이미 0점이라 더 깎이지 않아요.')+' 이 장소에서 받을 수 있는 점수는 '+r.left+'점이에요. 통과할 때까지 다시 해도 돼요.'+(r.redo>=0?' '+gh(MI.lab.PLACES[r.redo])+'부터 다시 해야 해요.':'')+'</div><button class="btn nxb" id="lwRt">다시 계산하기</button>';}
 function labGo(){
   if(LB.win<0||LB.busy||mBlocked())return;
