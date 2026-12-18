@@ -384,7 +384,7 @@ function paintGate(){
   var rt='<h3>품질 검증</h3>';
   if(!r)rt+='<p class="dim">'+(gs.g.tries?'한 번 더 고치는 중이에요. 다시 내면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 미달이면 힌트와 해설을 바로 보여 줘요.')+'</p>';
   else{
-    rt+=r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
+    rt+=whyBox(r.rows)+r.rows.map(function(x){return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?'통과':'미달')+'</span><div><div>'+gh(x.label)+'</div>'+(!x.ok&&x.hint?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
     if(r.pass)rt+='<div class="res ok"><b>시스템 가동</b> 개발을 시작하면 연구점수 '+GATE.reward(c)+eul(GATE.reward(c))+' 돌려받아요.</div>';
     else if(r.retry)rt+='<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="gRt">한 번 더 고치기</button>';
     else rt+='<div class="res no">미달이라 시스템이 <b>미가동</b>이에요. 보상은 없고 개발은 그대로 진행돼요.</div><div class="ex"><b>해설</b><br>'+gh(r.explain)+'</div>';
@@ -911,10 +911,11 @@ function mDeclare(k,v){if(!mr||mBusy||mph!=='edit'||mBlocked())return null;var q
   if(mvals[k+'_d']==null){note(inp.need);return null;}mvals[k]=mvals[k+'_d'];sfx('good');slUp(k);mLive();return mvals[k];}
 // 시뮬레이션 버튼(동시 가동, N₂ 추가): 고른 값의 결과만 보여 주고 판정에는 안 써요
 function mSim(){if(!mr||mBusy||mph!=='edit'||mBlocked())return null;var r=MI.simRun(mr,mvals);if(r.invalid){note(r.msg);return r;}sfx('start');if(mView().gf)mMid();else mLive();return r;}
+function whyBox(rows){var f=(rows||[]).filter(function(x){return !x.ok;});if(!f.length)return '';var h=f.filter(function(x){return x.hint;})[0];return '<div class="why"><b>틀린 이유</b> '+(h?gh(h.hint):gh(f[0].label)+'이 기준에 맞지 않아요.')+(f.length>1?' <span>(틀린 항목 '+f.length+'개)</span>':'')+'</div>';}
 function mRight(){var r=mshown,E=mr.part.easy,last=mr.idx+1>=mr.part.quests.length,o='<h3>'+(E?'결과 확인':'품질 검증')+'</h3>';
   if(!r)o+='<p class="dim">'+(E?'차근차근 해 보고 확인하기 버튼을 눌러요. 틀려도 점수는 깎이지 않고, 몇 번이든 다시 할 수 있어요.':(mr.tries?'한 번 더 고치는 중이에요. 다시 만들면 마지막 검증이에요.':'시제품을 만들면 기준마다 통과와 미달을 알려 줘요. 통과하면 점수가 올라가고, 미달이면 한 번 더 고칠 수 있어요.'))+'</p><div class="mEmpty">'+(E?'확인하면 여기에 결과가 나와요.':'시제품을 만들면 여기에 결과가 나와요.')+'</div>'+mTrCards();
   else{var hn=false;
-    o+=r.rows.map(function(x){var h=!x.ok&&x.hint&&(!E||!hn);if(h)hn=true; // 쉬운 버전은 틀린 이유를 한 줄만 보여 줘요
+    o+=whyBox(r.rows)+r.rows.map(function(x){var h=!x.ok&&x.hint&&(!E||!hn);if(h)hn=true; // 쉬운 버전은 틀린 이유를 한 줄만 보여 줘요
       return '<div class="qr '+(x.ok?'ok':'no')+'"><span class="tag">'+(x.ok?(E?'좋아요':'통과'):(E?'아쉬워요':'미달'))+'</span><div><div>'+gh(x.label)+'</div>'+(h?'<div class="hn">'+gh(x.hint)+'</div>':'')+'</div></div>';}).join('');
     if(r.pass)o+='<div class="res ok">통과했어요. 점수가 올라가요.</div>'+(r.star?'<div class="res ok"><b>보너스 별 1개</b>를 받았어요.</div>':'')+(r.after?'<div class="ex"><b>해설</b><br>'+gh(r.after).replace(/\n/g,'<br>')+'</div>':'')+'<button class="btn nxb" id="mNx">'+(last?'결과 보기':'다음 미션')+'</button>';
     else if(r.retry)o+=E?'<div class="res">아쉬워요. 점수는 그대로예요. 힌트를 보고 다시 해 봐요.</div><button class="btn nxb" id="mRt">다시 해 보기</button>':'<div class="res">미달이에요. 힌트를 보고 한 번 더 고칠 수 있어요.</div><button class="btn nxb" id="mRt">한 번 더 고치기</button>';
@@ -971,6 +972,8 @@ function mShowEnd(){
   $('#mEnd').classList.add('show');sfx(o.approved?'win':'lose');if(o.approved)burst($('#mGrade'));JX.slam($('#mGrade'));JX.count($('#mEndBox .pill.m.on'),0,o.score,700);}
 function mHelpBody(){if(mr.part.lab)return '조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵은 3개이고, 앞 장소를 끝내면 문이 열려서 다음 맵으로 갈 수 있어요. 창 안에서는 왼쪽 설명을 읽고, 가운데 장치를 보고, 오른쪽에 값을 적은 뒤 아래 버튼을 눌러요.\n틀린 답을 낼 때마다 그 장소의 점수가 5점씩 깎여요. 통과해야 연구 포인트를 받고 다음 장소가 열려요. 60점 이상이면 프로젝트 성공이에요.';if(mr.part.easy)return '맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요.\n왼쪽에서 힌트 카드와 할 일을 읽어요. 가운데에서 버튼을 누르고, 카드를 눌러서 칸에 놓고, 답을 골라 확인하기를 눌러요.\n틀려도 점수는 깎이지 않고 몇 번이든 다시 할 수 있어요. 왜 틀렸는지는 한 줄로 알려 줘요. 60점 이상이면 승인이에요.';return (ROOM?'맵에서는 조이스틱이나 방향키로 걸어요. 장소 앞에서 열기 버튼이나 E 키를 누르거나 장소를 눌러서 미션을 열어요. 맵마다 장소가 2곳이고, 둘 다 끝내면 오른쪽 문이 열려서 다음 맵으로 가요. 미션 화면에서 왼쪽 위 뒤로 가기 버튼을 누르면 맵으로 돌아와요.\n':'')+'왼쪽에서 미션 이름, 목표, 요구 조건, 계산에 쓰는 값을 읽어요. 가운데에서 값을 정하거나 골라서 시제품 만들기를 눌러요. 숫자 칸에서 Enter를 눌러도 돼요.\n오른쪽에서 기준마다 통과와 미달을 알려 줘요. 통과하면 미션 점수를 받아요. 미달이면 힌트를 보고 한 번 더 고칠 수 있고, 또 미달이면 0점과 해설이 나와요.\n모든 미션을 마치면 등급이 나와요. 60점 이상이면 승인이에요.';}
 function mHelpNow(){if(!mr||mr.part.lab||(typeof ROOM!=='undefined'&&ROOM&&ROOM.ent!==mr.idx&&!$('#mMid').innerHTML))return '';var q=mr.part.quests[mr.idx];if(!q||!q.inputs)return '';var n=q.inputs.filter(function(i){return i.type==='num';}).length,c=q.inputs.length-n,t=[];if(n)t.push('숫자 칸 '+n+'개에 값을 적어요(쉼표 없이 숫자만)');if(c)t.push('고르는 문항 '+c+'개는 버튼을 눌러 골라요');if(q.trial)t.push('시험 가동 버튼으로 조건을 3번까지 비교해요');if(q.simBtn)t.push('미리 보기 버튼으로 결과를 먼저 볼 수 있어요');return t.length?'지금 미션 '+(mr.idx+1)+': '+t.join(', ')+'. 다 채우면 아래 '+(mr.part.easy?'확인하기':'시제품 만들기')+' 버튼을 눌러요.\n\n':'';}
+function mGuide(){if(!mr||mr.part.lab)return;if(!mr.guided)mr.guided={};if(mr.guided[mr.idx])return;mr.guided[mr.idx]=1;var q=mr.part.quests[mr.idx];if(!q)return;var steps=(q.req||[]).map(function(s,i){return (i+1)+'. '+s;}).join('\n');dlg('미션 '+(mr.idx+1)+' 조작 방법: '+q.title,mHelpNow()+(steps?(mr.part.easy?'플레이 순서\n':'할 일\n')+steps+'\n\n':'')+(mr.part.easy?'틀리면 왜 틀렸는지 한 줄로 알려 주고, 몇 번이든 다시 할 수 있어요.':'틀리면 틀린 이유와 힌트가 나오고, 한 번 더 고칠 수 있어요.')+' 다시 보려면 위쪽 조작 방법 버튼을 눌러요.',[['시작해요']]);}
+function labGuide(i){if(!mr||!mr.part.lab)return;if(!mr.guided)mr.guided={};if(mr.guided['l'+i])return;mr.guided['l'+i]=1;var q=LQ(i);if(!q)return;dlg('장소 '+(i+1)+' 조작 방법: '+MI.lab.PLACES[i],'왼쪽에서 할 일과 계산식을 읽고, 가운데 장치를 보고, 오른쪽에서 값을 적거나 골라요. 다 하면 아래 버튼을 눌러요.\n\n할 일\n'+(q.req||[]).map(function(s,k){return (k+1)+'. '+s;}).join('\n')+'\n\n틀리면 틀린 이유와 풀이 힌트가 나와요. 틀릴 때마다 이 장소 점수가 5점 깎이지만 통과할 때까지 다시 할 수 있어요.',[['시작해요']]);}
 function mHelpShow(){dlg('조작 방법',mHelpNow()+mHelpBody(),[['알겠어요']]);}
 function mMenuOpen(){if(!mr||mr.over||mBlocked())return;mMenuPaint();$('#mMenu').classList.add('show');var f=$('#mMenuBox .ch');if(f)f.focus();}
 function mMenuClose(){$('#mMenu').classList.remove('show');}
@@ -1063,7 +1066,7 @@ function lmGo(k,d){var f=$('#lFd');if(!LM.maps[k]||k===LM.k)return k+1;lmSet(k);
   labPaintRoom();labAv(false);labNear();return k+1;}
 function lmDoorGo(d){if(d>0&&!lmDone(LM.k)){LB.tg=null;LB.pos.x=1296;sfx('bad');note(ROOM?'앞 미션을 먼저 끝내요.':'앞 장소를 먼저 끝내요'+doorNeed()+'.');return null;}
   if(d<0&&LM.k<1)return null;sfx('start');return lmGo(LM.k+d,d);}
-function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx)mEnter();ezFit();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
+function rmShow(i){var mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=i;LB.keys={};LB.tg=null;LB.open=-1;$('#mOv').classList.remove('lr');if(ROOM.ent!==mr.idx){mEnter();setTimeout(mGuide,250);}ezFit();labAv(false);labNear();var f=$('#mMid [data-k]');if(f)f.focus();return i+1;}
 function rmBack(i){var s=labSt()[i],mk=lmOf(i);if(mk>=0&&mk!==LM.k)lmGo(mk,0);LB.win=-1;LB.keys={};LB.tg=null;LB.open=-1;if(s)LB.pos={x:s.x,y:s.y};$('#mOv').classList.add('lr');labPaintRoom();labTop();labAv(false);labNear();var c=$('#lRoom .lst.cur');if(c)c.focus();}
 function rmEnsure(){if(ROOM&&LB.win<0)rmShow(mr.idx);}
 function labRoomHtml(){
@@ -1129,7 +1132,7 @@ function labOpen(i){
   if(s.done[i]){note('이미 끝난 장소예요.');return null;}
   if(!MI.lab.can(s,i)){sfx('bad');note('연구 포인트 '+MI.lab.NEED[i]+'이 필요해요. 앞 장소를 먼저 끝내요.');return null;}
   LB.win=i;LB.res=null;LB.keys={};LB.tg=null;LB.open=-1;LB.busy=false;mvals=i===2?{V:'500'}:{};sfx('start');
-  labWin();$('#lWin').classList.add('show');labNear();
+  labWin();$('#lWin').classList.add('show');labNear();setTimeout(function(){labGuide(i);},250);
   var f=$('#lWin [data-k]')||$('#lwGo');if(f&&!f.disabled)f.focus();return i+1;}
 function labClose(){
   if(LB.win<0)return;
@@ -1204,7 +1207,7 @@ function labUpd(){
   if(i===3)labVis();
   if(i===4){lS('l_lq','transform','scaleY(.6)');lS('l_mk','transform','translateY('+178*.4+'px)');}}
 function labRes(r,i){
-  var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3><div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
+  var o='<h3>'+(r.pass?'통과했어요':'결과를 확인해요')+'</h3>'+whyBox(r.rows)+'<div class="lrt"><div class="lrow hd"><span>항목</span><span>목표</span><span>입력</span><span>결과</span></div>'
    +r.rows.map(function(x){return '<div class="lrow '+(x.ok?'ok':'no')+'"><span class="n">'+gh(x.label)+'</span><span>'+gh(x.t)+'</span><span>'+gh(x.i)+'</span><span class="r">'+gh(x.r)+'</span></div>'+(!x.ok&&x.hint?'<div class="lhn">'+gh(x.hint)+'</div>':'');}).join('')+'</div>';
   if(r.pass){var m=mr.lab.data.made,M=m?MI.lab.molar(m.g,m.vol):0;
     return o+'<div class="res ok"><b>통과</b> '+r.pts+'점'+(r.rp?'과 연구 포인트 '+r.rp+eul(r.rp):'을')+' 받았어요.</div>'+(i===1?'<div class="ex"><b>확인</b><br>'+labMolTxt()+'</div>':'')+(i===3?'<div class="ex"><b>확인</b><br>NaCl은 물에서 이온 2개로 나뉘어요. '+(Math.round(M*1000)/1000)+' × 2 = '+(Math.round(M*2000)/1000)+' Osm/L, 곧 '+Math.round(M*2000)+' mOsm/L예요.</div>':'')+'<button class="btn nxb" id="lwNx">'+(mr.lab.over?'결과 보기':'다음 장소로')+'</button>';}

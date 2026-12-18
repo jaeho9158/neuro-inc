@@ -33,7 +33,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 b,.b{font-weight:800}
 #stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--sea)}
 #game{position:absolute;inset:0}
-#brain{position:absolute;left:210px;right:350px;top:160px;bottom:185px;width:auto;height:auto}
+#brain{position:absolute;left:210px;right:350px;top:160px;bottom:185px;width:calc(100% - 560px);height:calc(100% - 345px)}
 /* 실험실 배경과 홀로그램 모니터(장식, 클릭 통과) */
 #gBgW{position:absolute;left:0;top:64px;right:0;bottom:0;overflow:hidden;pointer-events:none}#gBgW svg{display:block;width:100%;height:100%}#gBgW::after{content:"";position:absolute;inset:0;background:rgba(5,10,18,.74)}
 #brMon,#brScan{position:absolute;left:192px;right:338px;top:150px;bottom:150px;border-radius:18px;pointer-events:none}
@@ -456,6 +456,7 @@ u.jg.dn{opacity:.85}u.jg.up{background:#b9ffd5;z-index:2}u.jg.up.bad{background:
 #mMid.tight2 .art svg{max-height:200px}#mMid.tight2 .gp svg{max-height:220px}#mMid.tight2 .art svg,#mMid.tight2 .gp svg{display:block;width:100%}#mMid.tight2 .art,#mMid.tight2 .gp{min-height:auto!important}#mMid.tight2 .art svg{height:150px;max-height:none}#mMid.tight2 .gp svg{height:190px;max-height:none}#mMid.tight2s .art svg{height:115px}#mMid.tight2s .gp svg{height:140px}#mMid.tight3 .art{display:none}#mMid.tight3 .gp svg{height:120px}#mMid.p4m.tight2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start}#mMid.p4m.tight2>h3,#mMid.p4m.tight2>.art,#mMid.p4m.tight2>.gp,#mMid.p4m.tight2>.sech,#mMid.p4m.tight2>.rem,#mMid.p4m.tight2>.mkb,#mMid.p4m.tight2>.facts{grid-column:1/-1}#mMid.p4m.tight2 .mi{margin:3px 0}#mMid.p4m.tight2 .opts{gap:5px}#mMid.p4m.tight2 .opts .pill{padding:1px 10px;font-size:13px}#mMid.p4m.tight2 .mi label,#mMid.p4m.tight2 .mi .lb{font-size:13px;margin-bottom:2px}
 #mMid.tight3>h3{display:none}#mMid.tight3 .art svg{max-height:110px}#mMid.tight3 .gp svg{max-height:130px}#mMid.tight3 .mkb{margin-top:4px;padding:8px}#mMid.tight3 .sech{margin:4px 0 0;padding-top:2px;font-size:12px}#mMid.tight3 .mi{margin:1px 0}
 #start .gorow{display:flex;gap:12px;justify-content:center;align-items:center}#mTop .mhb{min-height:36px;padding:4px 14px;font-size:14px;margin-right:10px}
+.why{background:#ff5a5a1f;border:2px solid #ff7a7a;border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:15px;line-height:1.5;color:#ffd9d9}.why b{color:#ff9a9a;margin-right:6px}.why span{color:#ffbcbc;font-size:13px}
 </style>
 </head>
 <body>
